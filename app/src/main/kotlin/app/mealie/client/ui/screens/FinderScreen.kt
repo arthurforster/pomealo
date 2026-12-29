@@ -1,5 +1,9 @@
 package app.mealie.client.ui.screens
 
+import app.mealie.client.ui.components.Pinned
+import androidx.compose.runtime.CompositionLocalProvider
+import app.mealie.client.ui.theme.LocalOnCard
+import app.mealie.client.ui.theme.CardShape
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
@@ -81,11 +85,9 @@ fun FinderScreen() {
     val nav = LocalNav.current
     val c = MaterialTheme.colorScheme
     val vm = viewModel { FinderVm(app.store) }
-    LazyColumn(Modifier.fillMaxSize().background(c.background), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 80.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Pinned("Was hast du da?", onBack = { nav.back() }) { top -> LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = top, bottom = 80.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         item("head") {
-            Column(Modifier.statusBarsPadding().padding(top = 12.dp), Arrangement.spacedBy(14.dp)) {
-                RoundButton(Ic.ArrowLeft, "Zurück") { nav.back() }
-                Text("Was hast du da?", style = MaterialTheme.typography.displaySmall)
+            Column(Modifier.padding(top = 2.dp), Arrangement.spacedBy(14.dp)) {
                 Field(vm.search, { vm.search = it }, "Zutat hinzufügen", icon = Ic.Salad, container = c.surfaceContainerLowest)
                 FlowRow(Modifier.fillMaxWidth().animateContentSize(Springs.size), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(8.dp)) {
                     vm.have.forEach { f -> androidx.compose.runtime.key(f.id) { Chip(f.name, true, icon = Ic.X) { vm.toggle(f) } } }
@@ -109,13 +111,14 @@ fun FinderScreen() {
         if (vm.have.isEmpty()) item("start") { Empty(Ic.Utensils, "Reste werden Rezepte", "Wähle aus, was im Kühlschrank liegt. Mealie sortiert deine Rezepte danach, wie wenig noch fehlt.") }
         else if (res != null && res.isEmpty()) item("none") { Empty(Ic.Search, "Noch nichts dabei", "Erlaube ein paar fehlende Zutaten mehr oder füge weitere hinzu.") }
         itemsIndexed(res.orEmpty(), key = { _, s -> s.recipe.id }) { i, s ->
-            Column(Modifier.animateItem(Springs.fade(), Springs.offset, Springs.fade()).enter(vm.entrance, s.recipe.id, i, 24.dp).clip(RoundedCornerShape(26.dp)).background(c.surfaceContainerLowest).padding(8.dp)) {
-                DishRow(s.recipe, source = "finder")
-                Box(Modifier.padding(start = 8.dp, end = 8.dp, bottom = 8.dp)) {
-                    if (s.missingFoods.isEmpty()) Text("Alles da", color = c.primary, style = MaterialTheme.typography.labelLarge)
+            Column(Modifier.animateItem(Springs.fade(), Springs.offset, Springs.fade()).enter(vm.entrance, s.recipe.id, i, 24.dp).background(c.surfaceContainerLowest, CardShape).padding(horizontal = 14.dp, vertical = 6.dp)) {
+                CompositionLocalProvider(LocalOnCard provides true) { DishRow(s.recipe, source = "finder") }
+                Box(Modifier.padding(bottom = 8.dp)) {
+                    if (s.missingFoods.isEmpty()) Text("Alles da", color = c.secondary, style = MaterialTheme.typography.titleSmall)
                     else Text("Fehlt: " + s.missingFoods.take(5).joinToString(", ") { it.name } + if (s.missingFoods.size > 5) " und ${s.missingFoods.size - 5} mehr" else "", color = c.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
                 }
             }
         }
+    }
     }
 }

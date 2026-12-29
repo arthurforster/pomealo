@@ -32,7 +32,8 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            signingConfig = signingConfigs.getByName("release")
+            // Ohne den Schlüssel (er liegt absichtlich nicht im Repo) wird mit dem Debug-Schlüssel signiert.
+            signingConfig = signingConfigs.getByName("release").takeIf { it.storeFile?.exists() == true } ?: signingConfigs.getByName("debug")
         }
     }
 
@@ -91,6 +92,5 @@ dependencies {
     implementation(libs.coroutines.android)
     implementation(libs.haze)
     implementation(libs.haze.blur)
-    implementation(libs.material.kolor)
     implementation(libs.reorderable)
 }

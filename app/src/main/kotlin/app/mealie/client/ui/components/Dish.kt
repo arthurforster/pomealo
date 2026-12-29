@@ -1,5 +1,16 @@
 package app.mealie.client.ui.components
 
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.TileMode
+import androidx.compose.ui.graphics.BlurEffect
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.BoxScope
+import android.os.Build
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.Shape
+import app.mealie.client.ui.theme.divider
+import app.mealie.client.ui.theme.LocalOnCard
+import app.mealie.client.ui.theme.CardShape
 import android.content.Context
 import android.graphics.Bitmap
 import androidx.compose.foundation.background
@@ -88,9 +99,9 @@ fun DishImage(
     }
     val back = seed?.let { Color(it).copy(alpha = 0.35f) } ?: base.surfaceContainerHighest
     if (url == null) {
-        val hue = remember(id) { (id.hashCode() and 0xFFFF) % 3 }
-        val (a, b) = listOf(base.tertiaryContainer to base.onTertiaryContainer, base.secondaryContainer to base.onSecondaryContainer, base.primaryContainer to base.onPrimaryContainer)[hue]
-        Box(modifier.background(a), Alignment.Center) { Icon(Ic.CookingPot, null, Modifier.fillMaxSize(0.3f), b.copy(alpha = 0.55f)) }
+        val warm = remember(id) { listOf(Color(0xFFFF9F5A), Color(0xFF6CC47A), Color(0xFF7FA8F5))[(id.hashCode() and 0xFFFF) % 3] }
+        val back = remember(warm, base) { Brush.linearGradient(listOf(lerp(base.surfaceContainerLowest, warm, 0.16f), lerp(base.surfaceContainerLowest, warm, 0.42f))) }
+        Box(modifier.background(back), Alignment.Center) { Icon(Ic.CookingPot, null, Modifier.fillMaxSize(0.28f), (if (dark) Color.White else warm).copy(alpha = if (dark) 0.5f else 0.9f)) }
         return
     }
     val req = remember(url) {
@@ -115,10 +126,10 @@ fun Meta(icon: androidx.compose.ui.graphics.vector.ImageVector, text: String, co
 fun DishCard(recipe: RecipeSummary, source: String, modifier: Modifier = Modifier, ratio: Float = 0.86f, rating: Double? = recipe.rating) {
     val nav = LocalNav.current
     val r = remember(recipe, source) { recipe.route(source) }
-    Column(modifier.pressable(label = "Rezept öffnen") { nav.go(r) }.semantics(mergeDescendants = true) {}) {
-        DishImage(recipe.id, recipe.image, Modifier.shared("img-$source-${recipe.id}", 26.dp, 0.dp).fillMaxWidth().aspectRatio(ratio).clip(RoundedCornerShape(26.dp)))
-        Text(recipe.name, Modifier.padding(start = 6.dp, end = 6.dp, top = 11.dp), style = MaterialTheme.typography.titleLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
-        Row(Modifier.padding(start = 6.dp, top = 5.dp, bottom = 6.dp), Arrangement.spacedBy(12.dp)) {
+    Column(modifier.pressable(label = "Rezept öffnen", corner = 20.dp, light = Color.White.copy(alpha = 0.24f)) { nav.go(r) }.semantics(mergeDescendants = true) {}) {
+        DishImage(recipe.id, recipe.image, Modifier.shared("img-$source-${recipe.id}", 20.dp, 0.dp).fillMaxWidth().aspectRatio(ratio).clip(CardShape))
+        Text(recipe.name, Modifier.padding(start = 4.dp, end = 4.dp, top = 10.dp), style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Row(Modifier.padding(start = 4.dp, top = 3.dp, bottom = 6.dp), Arrangement.spacedBy(12.dp)) {
             recipe.timeLabel?.let { Meta(Ic.Clock, it) }
             rating?.takeIf { it > 0 }?.let { Meta(Ic.Star, if (it % 1.0 == 0.0) it.toInt().toString() else "%.1f".format(it)) }
         }
@@ -127,35 +138,48 @@ fun DishCard(recipe: RecipeSummary, source: String, modifier: Modifier = Modifie
 
 /** Breite Karte mit Text auf dem Bild. */
 @Composable
-fun DishBanner(recipe: RecipeSummary, source: String, kicker: String?, modifier: Modifier = Modifier, corner: Dp = 32.dp, imageModifier: Modifier = Modifier) {
+fun DishBanner(recipe: RecipeSummary, source: String, kicker: String?, modifier: Modifier = Modifier, corner: Dp = 24.dp, imageModifier: Modifier = Modifier) {
     val nav = LocalNav.current
     val r = remember(recipe, source) { recipe.route(source) }
-    Box(modifier.pressable(scale = 0.97f, label = "Rezept öffnen") { nav.go(r) }.clip(RoundedCornerShape(corner)).semantics(mergeDescendants = true) {}) {
+    Box(modifier.pressable(scale = 0.97f, label = "Rezept öffnen", corner = corner, light = Color.White.copy(alpha = 0.24f)) { nav.go(r) }.clip(RoundedCornerShape(corner)).semantics(mergeDescendants = true) {}) {
         Box(Modifier.shared("img-$source-${recipe.id}", corner, 0.dp).fillMaxSize().clip(RoundedCornerShape(corner))) {
             DishImage(recipe.id, recipe.image, Modifier.fillMaxSize().then(imageModifier))
         }
-        Box(Modifier.fillMaxSize().background(remember { Brush.verticalGradient(0.35f to Color.Transparent, 1f to Color(0xD9000000)) }))
+        Box(Modifier.fillMaxSize().background(remember { Brush.verticalGradient(0.45f to Color.Transparent, 1f to Color(0xC0000000)) }))
         Column(Modifier.align(Alignment.BottomStart).padding(22.dp), Arrangement.spacedBy(6.dp)) {
-            if (kicker != null) Text(kicker, style = MaterialTheme.typography.labelLarge, color = Color.White.copy(alpha = 0.86f))
+            if (kicker != null) Text(kicker, style = MaterialTheme.typography.titleSmall, color = Color.White.copy(alpha = 0.86f))
             Text(recipe.name, style = MaterialTheme.typography.headlineLarge, color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
     }
 }
 
 @Composable
-fun DishRow(recipe: RecipeSummary, modifier: Modifier = Modifier, source: String? = null, trailing: @Composable () -> Unit = {}, onClick: (() -> Unit)? = null) {
+fun DishRow(recipe: RecipeSummary, modifier: Modifier = Modifier, source: String? = null, shape: Shape = CardShape, divider: Boolean = false, trailing: @Composable () -> Unit = {}, onClick: (() -> Unit)? = null) {
     val nav = LocalNav.current
     Row(
         modifier.pressable(scale = 0.975f) { if (onClick != null) onClick() else nav.go(recipe.route(source ?: "row")) }
-            .fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(MaterialTheme.colorScheme.surfaceContainerLowest).padding(8.dp),
+            .fillMaxWidth().then(if (LocalOnCard.current) Modifier.padding(vertical = 6.dp) else Modifier.background(MaterialTheme.colorScheme.surfaceContainerLowest, shape).divider(divider, start = 88.dp).padding(horizontal = 14.dp, vertical = 10.dp)),
         Arrangement.spacedBy(14.dp), Alignment.CenterVertically,
     ) {
-        val img = if (source != null) Modifier.shared("img-$source-${recipe.id}", 18.dp, 0.dp) else Modifier
-        DishImage(recipe.id, recipe.image, img.size(68.dp).clip(RoundedCornerShape(18.dp)), MealieApi.ImageSize.Card)
+        val img = if (source != null) Modifier.shared("img-$source-${recipe.id}", 14.dp, 0.dp) else Modifier
+        DishImage(recipe.id, recipe.image, img.size(60.dp).clip(RoundedCornerShape(14.dp)), MealieApi.ImageSize.Card)
         Column(Modifier.weight(1f), Arrangement.spacedBy(3.dp)) {
             Text(recipe.name, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
             recipe.timeLabel?.let { Meta(Ic.Clock, it) }
         }
         trailing()
     }
+}
+
+/** Das Foto spiegelt sich weich auf dem Grund unter der Karte, als stünde sie auf einer matten Fläche. */
+@Composable
+fun BoxScope.Reflection(id: String, image: String?) {
+    if (Build.VERSION.SDK_INT < 31) return
+    val strength = if (LocalDark.current) 0.75f else 0.55f
+    Box(
+        Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(76.dp).graphicsLayer {
+            translationY = 42.dp.toPx(); scaleY = -1f; alpha = strength
+            val b = 20.dp.toPx(); renderEffect = BlurEffect(b, b, TileMode.Decal); clip = false
+        }.padding(horizontal = 14.dp),
+    ) { DishImage(id, image, Modifier.fillMaxSize(), description = null) }
 }

@@ -1,5 +1,8 @@
 package app.mealie.client.ui.screens
 
+import app.mealie.client.ui.theme.Tile
+import app.mealie.client.ui.theme.IconTile
+import app.mealie.client.ui.theme.CardShape
 import android.content.ClipboardManager
 import android.content.Context
 import android.graphics.Bitmap
@@ -79,7 +82,7 @@ import app.mealie.client.ui.components.Field
 import app.mealie.client.ui.components.PillButton
 import app.mealie.client.ui.components.RoundButton
 import app.mealie.client.ui.motion.Confetti
-import app.mealie.client.ui.motion.DoughBlob
+import app.mealie.client.ui.motion.LightOrb
 import app.mealie.client.ui.motion.MorphText
 import app.mealie.client.ui.motion.Springs
 import app.mealie.client.ui.motion.pressable
@@ -145,23 +148,25 @@ private fun Menu(pick: (Mode, List<Attachment>) -> Unit) {
     Column(Modifier.padding(24.dp)) {
         TrayTitle("Neues Rezept")
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            BigTile(Ic.Camera, "Foto", c.primaryContainer, c.onPrimaryContainer, Modifier.weight(1f)) { pick(Mode.Photo, emptyList()) }
-            BigTile(Ic.Link, "Link, Video", c.secondaryContainer, c.onSecondaryContainer, Modifier.weight(1f)) { pick(Mode.Link, emptyList()) }
+            BigTile(Ic.Camera, "Foto", "Kochbuch, Zettel", Tile.Orange, Modifier.weight(1f)) { pick(Mode.Photo, emptyList()) }
+            BigTile(Ic.Link, "Link, Video", "Webseite, TikTok", Tile.Blue, Modifier.weight(1f)) { pick(Mode.Link, emptyList()) }
         }
         Row(Modifier.padding(top = 12.dp, bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            BigTile(Ic.WandSparkles, "Idee, Text", c.tertiaryContainer, c.onTertiaryContainer, Modifier.weight(1f)) { pick(Mode.Text, emptyList()) }
-            BigTile(Ic.FileText, "Dokument", c.surfaceContainerHigh, c.onSurface, Modifier.weight(1f)) { pick(Mode.Doc, emptyList()) }
+            BigTile(Ic.WandSparkles, "Idee, Text", "Die KI schreibt es aus", Tile.Violet, Modifier.weight(1f)) { pick(Mode.Text, emptyList()) }
+            BigTile(Ic.FileText, "Dokument", "PDF, Word, Text", Tile.Green, Modifier.weight(1f)) { pick(Mode.Doc, emptyList()) }
         }
-        MenuRow(Ic.Pencil, "Selbst schreiben") { pick(Mode.Blank, emptyList()) }
+        MenuRow(Ic.Pencil, "Selbst schreiben", chevron = true) { pick(Mode.Blank, emptyList()) }
         if (ai?.aiEnabled == false) MenuRow(Ic.Sparkles, "KI einrichten", c.primary, "Für Fotos, Texte und Videos braucht Mealie einen Anbieter") { tray.close(); nav.go(Route.Ai) }
     }
 }
 
 @Composable
-private fun BigTile(icon: ImageVector, text: String, bg: androidx.compose.ui.graphics.Color, fg: androidx.compose.ui.graphics.Color, modifier: Modifier, onClick: () -> Unit) {
-    Column(modifier.pressable(scale = 0.94f, onClick = onClick).clip(RoundedCornerShape(28.dp)).background(bg).height(116.dp).fillMaxWidth().padding(18.dp), Arrangement.SpaceBetween) {
-        Icon(icon, null, Modifier.size(28.dp), fg)
-        Text(text, style = MaterialTheme.typography.titleLarge, color = fg)
+private fun BigTile(icon: ImageVector, text: String, sub: String, color: androidx.compose.ui.graphics.Color, modifier: Modifier, onClick: () -> Unit) {
+    val c = MaterialTheme.colorScheme
+    Column(modifier.pressable(scale = 0.94f, onClick = onClick).background(c.surfaceContainer, CardShape).fillMaxWidth().padding(16.dp)) {
+        IconTile(icon, color)
+        Text(text, Modifier.padding(top = 14.dp), style = MaterialTheme.typography.titleMedium)
+        Text(sub, style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant)
     }
 }
 
@@ -233,8 +238,8 @@ private fun Compose(mode: Mode, files: List<Attachment>, setFiles: (List<Attachm
             LazyRow(Modifier.bleed(24), contentPadding = PaddingValues(horizontal = 24.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 items(files, key = { it.uri.toString() }) { f ->
                     Box(Modifier.animateItem(Springs.fade(), Springs.offset, Springs.fade()).size(104.dp)) {
-                        if (f.isImage) AsyncImage(f.uri, null, Modifier.size(104.dp).clip(RoundedCornerShape(24.dp)).background(c.surfaceContainerHigh), contentScale = ContentScale.Crop)
-                        else Column(Modifier.size(104.dp).clip(RoundedCornerShape(24.dp)).background(c.surfaceContainerHigh).padding(12.dp), Arrangement.SpaceBetween) {
+                        if (f.isImage) AsyncImage(f.uri, null, Modifier.size(104.dp).clip(RoundedCornerShape(16.dp)).background(c.surfaceContainerHigh), contentScale = ContentScale.Crop)
+                        else Column(Modifier.size(104.dp).clip(RoundedCornerShape(16.dp)).background(c.surfaceContainerHigh).padding(12.dp), Arrangement.SpaceBetween) {
                             Icon(Ic.FileText, null, Modifier.size(22.dp), c.primary)
                             Text(f.name, style = MaterialTheme.typography.labelSmall, maxLines = 3, overflow = TextOverflow.Ellipsis)
                         }
@@ -268,7 +273,7 @@ private fun Compose(mode: Mode, files: List<Attachment>, setFiles: (List<Attachm
 @Composable
 private fun AiHint(onClick: () -> Unit) {
     val c = MaterialTheme.colorScheme
-    Row(Modifier.fillMaxWidth().pressable(onClick = onClick).clip(RoundedCornerShape(24.dp)).background(c.tertiaryContainer).padding(18.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().pressable(onClick = onClick).clip(RoundedCornerShape(16.dp)).background(c.tertiaryContainer).padding(18.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
         Icon(Ic.Plug, null, Modifier.size(22.dp), c.onTertiaryContainer)
         Text("Dafür braucht dein Mealie einen KI-Anbieter. Jetzt einrichten.", Modifier.weight(1f), c.onTertiaryContainer, style = MaterialTheme.typography.bodyMedium)
         Icon(Ic.ChevronRight, null, Modifier.size(20.dp), c.onTertiaryContainer)
@@ -285,7 +290,7 @@ private fun Run(s: ImportState, again: () -> Unit) {
         Column(Modifier.fillMaxWidth().padding(24.dp), Arrangement.spacedBy(16.dp), Alignment.CenterHorizontally) {
             when (s) {
                 is ImportState.Working -> {
-                    DoughBlob(Triple(c.primary, c.tertiaryContainer, c.secondary), Modifier.padding(vertical = 14.dp).size(190.dp))
+                    LightOrb(Modifier.padding(vertical = 6.dp).size(210.dp))
                     MorphText(s.message.trimEnd('.', '…'), style = MaterialTheme.typography.titleLarge)
                     Text("Du kannst weiterstöbern. Ich melde mich, wenn es fertig ist.", style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant, textAlign = TextAlign.Center)
                     PillButton("Im Hintergrund lassen", Modifier.fillMaxWidth(), container = c.surfaceContainerHigh, content = c.onSurface) { tray.close() }
@@ -294,7 +299,7 @@ private fun Run(s: ImportState, again: () -> Unit) {
                     val r = s.recipe
                     val pop = remember { Animatable(0.6f) }
                     LaunchedEffect(Unit) { pop.animateTo(1f, Springs.bouncy()) }
-                    Box(Modifier.graphicsLayer { scaleX = pop.value; scaleY = pop.value; rotationZ = (1f - pop.value) * -12f }.fillMaxWidth().aspectRatio(1.35f).clip(RoundedCornerShape(30.dp))) {
+                    Box(Modifier.graphicsLayer { scaleX = pop.value; scaleY = pop.value; rotationZ = (1f - pop.value) * -12f }.fillMaxWidth().aspectRatio(1.35f).clip(CardShape)) {
                         DishImage(r.id, r.image, Modifier.matchParentSize(), MealieApi.ImageSize.Full, r.name)
                     }
                     Text(r.name, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)

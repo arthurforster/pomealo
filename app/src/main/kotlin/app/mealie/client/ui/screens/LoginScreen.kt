@@ -1,5 +1,8 @@
 package app.mealie.client.ui.screens
 
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import android.net.Uri
 import android.util.Base64
 import androidx.activity.compose.BackHandler
@@ -27,6 +30,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -167,7 +171,10 @@ fun LoginScreen() {
 
     val c = MaterialTheme.colorScheme
     Box(Modifier.fillMaxSize().background(c.background)) {
-        Produce(if (base == null) 0f else 1f, Modifier.fillMaxSize())
+        // Die Tastatur schiebt die Formen mit nach oben, damit der Text frei steht.
+        val ime = androidx.compose.foundation.layout.WindowInsets.ime
+        val density = androidx.compose.ui.platform.LocalDensity.current
+        Produce(if (base == null) 0f else 1f, Modifier.fillMaxSize().graphicsLayer { translationY = -ime.getBottom(density) * 0.72f })
         Column(
             Modifier.align(Alignment.BottomCenter).imePadding().navigationBarsPadding().verticalScroll(rememberScrollState())
                 .padding(horizontal = 24.dp, vertical = 24.dp).widthIn(max = 480.dp).fillMaxWidth(),
@@ -206,11 +213,11 @@ fun LoginScreen() {
                 }
             }
             AnimatedVisibility(error != null, enter = expandVertically(Springs.size) + fadeIn(), exit = shrinkVertically(Springs.size) + fadeOut()) {
-                MorphText(error.orEmpty().take(58), style = MaterialTheme.typography.titleSmall, color = c.error)
+                MorphText(error.orEmpty().take(90), Modifier.fillMaxWidth(), style = MaterialTheme.typography.titleSmall, color = c.error)
             }
             PillButton(
                 if (busy) (if (base == null) "Verbinde" else "Melde an") else if (base == null) "Verbinden" else "Anmelden",
-                Modifier.fillMaxWidth(), loading = busy, height = 62.dp,
+                Modifier.fillMaxWidth(), loading = busy, height = 54.dp,
                 enabled = if (base == null) url.isNotBlank() else pass.isNotBlank() && (useToken || user.isNotBlank()),
             ) { submit() }
             AnimatedVisibility(base != null, enter = expandVertically(Springs.size) + fadeIn(), exit = shrinkVertically(Springs.size) + fadeOut()) {
@@ -232,38 +239,42 @@ fun LoginScreen() {
     }
 }
 
-/** Gemüsekiste: große, langsam schwebende Formen. Beim Schrittwechsel ordnen sie sich federnd neu. */
+/** Obst aus Licht: schwebende Glaskugeln. Beim Schrittwechsel ordnen sie sich federnd neu. */
 @Composable
 private fun Produce(step: Float, modifier: Modifier) {
-    val c = MaterialTheme.colorScheme
     val t by rememberInfiniteTransition(label = "float").animateFloat(0f, 1f, infiniteRepeatable(tween(26_000, easing = LinearEasing)), label = "t")
     val s = remember { Animatable(step) }
     val open = remember { Animatable(0f) }
     LaunchedEffect(step) { s.animateTo(step, Springs.bouncy()) }
     LaunchedEffect(Unit) { open.animateTo(1f, Springs.bouncy()) }
-    val shapes = remember { with(MaterialShapes) { listOf(Cookie12Sided, Clover4Leaf, Sunny, Pill, Flower, Bun).map { it.toPath(android.graphics.Path()).asComposePath() } } }
-    // x, y (Anteil), Größe, dann dieselben Werte für Schritt 2
+    // x, y (Anteil), Durchmesser, dann dieselben Werte für Schritt 2. Hinten zuerst.
     val spots = remember {
         listOf(
-            floatArrayOf(.24f, .13f, .62f, .84f, .10f, .50f), floatArrayOf(.88f, .20f, .46f, .16f, .20f, .58f),
-            floatArrayOf(.62f, .33f, .27f, .52f, .30f, .22f), floatArrayOf(.12f, .36f, .26f, .92f, .33f, .28f),
-            floatArrayOf(.66f, .05f, .24f, .46f, .06f, .26f), floatArrayOf(.40f, .29f, .16f, .30f, .36f, .15f),
+            floatArrayOf(.66f, .06f, .20f, .46f, .07f, .24f), floatArrayOf(.10f, .37f, .20f, .93f, .33f, .24f),
+            floatArrayOf(.88f, .20f, .44f, .14f, .21f, .52f), floatArrayOf(.26f, .15f, .58f, .82f, .12f, .46f),
+            floatArrayOf(.60f, .33f, .25f, .52f, .31f, .20f), floatArrayOf(.40f, .32f, .11f, .30f, .37f, .12f),
         )
     }
-    val colors = listOf(c.primary, c.secondary, c.tertiaryContainer, c.primaryContainer, c.secondaryContainer, c.tertiary)
-    val m = remember { Matrix() }; val path = remember { Path() }
+    val colors = remember { listOf(Color(0xFF8E7BFF), Color(0xFF57B8FF), Color(0xFF63C93F), Color(0xFFFF6A32), Color(0xFFFFBE2E), Color(0xFFF0466A)) }
     Canvas(modifier) {
         val w = size.width
         spots.forEachIndexed { i, p ->
             val k = s.value
-            val o = ((open.value - i * 0.02f)).coerceAtLeast(0f)
+            val o = (open.value - i * 0.02f).coerceAtLeast(0f)
             val a = (t + i * 0.17f) * 2f * PI.toFloat()
             val x = (p[0] + (p[3] - p[0]) * k) * w + sin(a) * 9.dp.toPx()
             val y = (p[1] + (p[4] - p[1]) * k) * size.height + sin(a * 2 + i) * 7.dp.toPx()
-            val z = (p[2] + (p[5] - p[2]) * k) * w * o
-            m.reset(); m.translate(x, y); m.rotateZ(sin(a) * 14f + k * 60f * if (i % 2 == 0) 1 else -1); m.scale(z, z); m.translate(-0.5f, -0.5f)
-            path.rewind(); path.addPath(shapes[i], Offset.Zero); path.transform(m)
-            drawPath(path, colors[i])
+            val r = (p[2] + (p[5] - p[2]) * k) * w * o / 2
+            if (r > 1f) sphere(Offset(x, y), r, colors[i])
         }
     }
+}
+
+private fun androidx.compose.ui.graphics.drawscope.DrawScope.sphere(m: Offset, r: Float, c: Color) {
+    val low = m + Offset(0f, r * 0.32f)
+    drawCircle(Brush.radialGradient(listOf(c.copy(alpha = 0.42f), c.copy(alpha = 0f)), low, r * 1.32f), r * 1.32f, low)
+    drawCircle(Brush.radialGradient(0f to lerp(c, Color.White, 0.42f), 0.55f to c, 1f to lerp(c, Color.Black, 0.06f), center = m + Offset(-r * 0.3f, -r * 0.4f), radius = r * 1.55f), r, m)
+    drawCircle(Brush.radialGradient(listOf(Color.White.copy(alpha = 0.50f), Color.White.copy(alpha = 0f)), m + Offset(r * 0.28f, r * 0.86f), r * 0.85f), r, m)
+    drawCircle(Brush.radialGradient(listOf(Color.White.copy(alpha = 0.75f), Color.White.copy(alpha = 0f)), m + Offset(-r * 0.36f, -r * 0.5f), r * 0.42f), r, m)
+    drawCircle(Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.75f), Color.White.copy(alpha = 0.05f), Color.White.copy(alpha = 0.45f)), m.y - r, m.y + r), r - 0.6.dp.toPx(), m, style = androidx.compose.ui.graphics.drawscope.Stroke(1.2.dp.toPx()))
 }

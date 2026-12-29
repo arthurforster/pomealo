@@ -1,5 +1,12 @@
 package app.mealie.client.ui.screens
 
+import app.mealie.client.ui.theme.Tile
+import app.mealie.client.ui.components.Pinned
+import app.mealie.client.ui.components.Caption
+import app.mealie.client.ui.theme.LocalDark
+import app.mealie.client.ui.theme.luminous
+import app.mealie.client.ui.theme.aura
+import app.mealie.client.ui.theme.CardShape
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.background
@@ -18,10 +25,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -74,38 +79,35 @@ fun MoreTab() {
     var stats by remember { mutableStateOf<Statistics?>(null) }
     var version by rememberSaveable { mutableStateOf("") }
     LaunchedEffect(Unit) { launch { runCatching { app.api.statistics() }.onSuccess { stats = it } }; launch { runCatching { app.api.probe(app.session.baseUrl!!) }.onSuccess { version = it.version } } }
-    val spin = remember { Animatable(0f) }
-    val scope = rememberCoroutineScope()
 
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).statusBarsPadding().padding(start = 16.dp, end = 16.dp, top = 18.dp, bottom = 160.dp), Arrangement.spacedBy(16.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(18.dp)) {
-            Box(Modifier.size(84.dp).pressable(scale = 0.9f, label = "Drehen") { scope.launch { spin.animateTo(spin.targetValue + 120f, Springs.bouncy()) } }, Alignment.Center) {
-                Box(Modifier.fillMaxSize().graphicsLayer { rotationZ = spin.value }.clip(MaterialShapes.Cookie9Sided.toShape()).background(c.primary))
-                Text(user?.displayName?.take(1)?.uppercase().orEmpty(), style = MaterialTheme.typography.displaySmall, color = c.onPrimary)
+    Pinned("Mehr") { top -> Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, top = top + 6.dp, bottom = 160.dp)) {
+        Row(Modifier.padding(horizontal = 4.dp), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
+            Box(Modifier.pressable(scale = 0.9f, light = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.5f)) {}.size(64.dp).luminous(c.primary, CircleShape), Alignment.Center) {
+                Text(user?.displayName?.take(1)?.uppercase().orEmpty(), style = MaterialTheme.typography.headlineLarge, color = c.onPrimary)
             }
             Column {
-                Text(user?.displayName.orEmpty(), style = MaterialTheme.typography.displaySmall)
+                Text(user?.displayName.orEmpty(), style = MaterialTheme.typography.headlineLarge)
                 Text(listOfNotNull(user?.household?.takeIf { it.isNotBlank() }, app.session.baseUrl?.toUri()?.host).joinToString(" · "), style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
             }
         }
-        Row(Modifier.fillMaxWidth().padding(top = 8.dp), Arrangement.spacedBy(12.dp)) {
-            Stat(stats?.totalRecipes, "Rezepte", c.primaryContainer, c.onPrimaryContainer, Modifier.weight(1.3f))
-            Stat(stats?.totalTags, "Tags", c.secondaryContainer, c.onSecondaryContainer, Modifier.weight(1f))
-            Stat(stats?.totalUsers, "Köche", c.tertiaryContainer, c.onTertiaryContainer, Modifier.weight(1f))
+        Row(Modifier.fillMaxWidth().padding(top = 24.dp, bottom = 8.dp), Arrangement.spacedBy(10.dp)) {
+            Stat(stats?.totalRecipes, "Rezepte", Modifier.weight(1f))
+            Stat(stats?.totalTags, "Tags", Modifier.weight(1f))
+            Stat(stats?.totalUsers, "Köche", Modifier.weight(1f))
         }
-        Column(Modifier.clip(RoundedCornerShape(32.dp)).background(c.surfaceContainerLowest).padding(horizontal = 18.dp, vertical = 8.dp)) {
-            MenuRow(Ic.Salad, "Kochen, was da ist", sub = "Vorschläge aus deinen Vorräten") { nav.go(Route.Finder) }
-            MenuRow(Ic.Sparkles, "KI-Anbieter", sub = when (ai?.aiEnabled) { true -> ai?.providers?.firstOrNull { it.id == ai?.defaultProviderId }?.name ?: "Eingerichtet"; false -> "Noch nicht eingerichtet"; null -> null }) { nav.go(Route.Ai) }
-            MenuRow(Ic.Globe, "Mealie im Browser", sub = "Verwaltung und Einstellungen") {
+        Caption("Küche")
+        Column(Modifier.background(c.surfaceContainerLowest, CardShape).padding(horizontal = 16.dp)) {
+            MenuRow(Ic.Salad, "Kochen, was da ist", duo = Tile.Leaf, sub = "Vorschläge aus deinen Vorräten", divider = true, chevron = true) { nav.go(Route.Finder) }
+            MenuRow(Ic.Sparkles, "KI-Anbieter", duo = Tile.Sand, value = when (ai?.aiEnabled) { true -> ai?.providers?.firstOrNull { it.id == ai?.defaultProviderId }?.name ?: "An"; false -> "Aus"; null -> null }, divider = true, chevron = true) { nav.go(Route.Ai) }
+            MenuRow(Ic.Globe, "Mealie im Browser", duo = Tile.Sky, chevron = true) {
                 runCatching { androidx.browser.customtabs.CustomTabsIntent.Builder().build().launchUrl(ctx, app.session.baseUrl!!.toUri()) }
             }
         }
-        Column(Modifier.clip(RoundedCornerShape(32.dp)).background(c.surfaceContainerLowest).padding(18.dp), Arrangement.spacedBy(14.dp)) {
-            Text("Erscheinungsbild", style = MaterialTheme.typography.titleMedium)
-            ThemePicker()
-        }
+        Caption("Darstellung", Modifier.padding(top = 8.dp))
+        ThemePicker()
+        androidx.compose.foundation.layout.Spacer(Modifier.height(24.dp))
         val a = remember { Anchor() }
-        PillButton("Abmelden", Modifier.anchor(a).fillMaxWidth(), Ic.LogOut, container = c.surfaceContainerLowest, content = c.error) {
+        PillButton("Abmelden", Modifier.anchor(a).fillMaxWidth(), container = c.surfaceContainerLowest, content = c.error) {
             tray.open(a.rect) {
                 Column(Modifier.padding(24.dp), Arrangement.spacedBy(12.dp)) {
                     Text("Wirklich abmelden?", style = MaterialTheme.typography.headlineMedium)
@@ -114,17 +116,18 @@ fun MoreTab() {
                 }
             }
         }
-        Text("App ${BuildConfig.VERSION_NAME}" + if (version.isNotBlank()) "   Server $version" else "", Modifier.align(Alignment.CenterHorizontally), c.onSurfaceVariant, style = MaterialTheme.typography.labelMedium)
-    }
+        Text("App ${BuildConfig.VERSION_NAME}" + if (version.isNotBlank()) " · Server $version" else "", Modifier.align(Alignment.CenterHorizontally).padding(top = 16.dp), c.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+    } }
 }
 
 @Composable
-private fun Stat(value: Int?, label: String, bg: androidx.compose.ui.graphics.Color, fg: androidx.compose.ui.graphics.Color, modifier: Modifier) {
+private fun Stat(value: Int?, label: String, modifier: Modifier) {
+    val c = MaterialTheme.colorScheme
     var shown by rememberSaveable { mutableIntStateOf(0) }
     LaunchedEffect(value) { if (value != null) shown = value }
-    Column(modifier.clip(RoundedCornerShape(28.dp)).background(bg).padding(18.dp)) {
-        MorphText("$shown", style = NumberStyle.copy(fontSize = MaterialTheme.typography.displaySmall.fontSize), color = fg, mode = MorphMode.Digits)
-        Text(label, style = MaterialTheme.typography.titleSmall, color = fg.copy(alpha = 0.8f))
+    Column(modifier.background(c.surfaceContainerLowest, CardShape).padding(horizontal = 16.dp, vertical = 14.dp), Arrangement.spacedBy(14.dp)) {
+        Text(label, style = MaterialTheme.typography.titleSmall)
+        MorphText("$shown", style = NumberStyle.copy(fontSize = MaterialTheme.typography.headlineLarge.fontSize), color = c.onSurface, mode = MorphMode.Digits)
     }
 }
 
@@ -134,19 +137,20 @@ private fun ThemePicker() {
     val switch = LocalThemeSwitch.current
     val c = MaterialTheme.colorScheme
     val mode by app.session.theme.collectAsStateWithLifecycle()
+    val knob = if (LocalDark.current) c.surfaceContainerHighest else c.surfaceContainerLowest
     val left = remember { Animatable(mode.ordinal.toFloat()) }
     val right = remember { Animatable(mode.ordinal + 1f) }
     LaunchedEffect(mode) {
         val s = mode.ordinal.toFloat(); val fwd = s > left.value
         launch { left.animateTo(s, if (fwd) Springs.smooth() else Springs.snappy()) }; launch { right.animateTo(s + 1, if (fwd) Springs.snappy() else Springs.smooth()) }
     }
-    Row(Modifier.fillMaxWidth().height(56.dp).clip(CircleShape).background(c.surfaceContainerHigh).drawBehind {
-        val w = size.width / 3; val i = 5.dp.toPx()
-        drawRoundRect(c.onSurface, Offset(left.value * w + i, i), Size((right.value - left.value) * w - 2 * i, size.height - 2 * i), CornerRadius(size.height / 2))
+    Row(Modifier.fillMaxWidth().height(50.dp).background(c.surfaceContainerHigh, CircleShape).drawBehind {
+        val w = size.width / 3; val i = 4.dp.toPx()
+        drawRoundRect(knob, Offset(left.value * w + i, i), Size((right.value - left.value) * w - 2 * i, size.height - 2 * i), CornerRadius(size.height / 2))
     }) {
         ThemeMode.entries.forEach { m ->
             val a = remember { Anchor() }
-            val fg by animateColorAsState(if (m == mode) c.surface else c.onSurface, Springs.fade(), label = "fg")
+            val fg by animateColorAsState(if (m == mode) c.onSurface else c.onSurfaceVariant, Springs.fade(), label = "fg")
             Row(Modifier.weight(1f).fillMaxSize().anchor(a).pressable(scale = 0.92f, haptic = HapticFeedbackType.SegmentTick) { if (m != mode) switch.request?.invoke(m, a.rect.center) }, Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), Alignment.CenterVertically) {
                 Icon(when (m) { ThemeMode.System -> Ic.SunMoon; ThemeMode.Light -> Ic.Sun; ThemeMode.Dark -> Ic.Moon }, null, Modifier.size(18.dp), fg)
                 Text(m.label, style = MaterialTheme.typography.labelLarge, color = fg, maxLines = 1)

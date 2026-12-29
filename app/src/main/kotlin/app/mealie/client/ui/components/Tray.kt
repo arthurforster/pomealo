@@ -1,5 +1,12 @@
 package app.mealie.client.ui.components
 
+import dev.chrisbanes.haze.blur.hazeBlur
+import dev.chrisbanes.haze.blur.HazeColorEffect
+import dev.chrisbanes.haze.blur.HazeBlurStyle
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.HazeInput
+import app.mealie.client.ui.theme.LocalDark
+import app.mealie.client.ui.theme.LocalOnCard
 import androidx.activity.compose.PredictiveBackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.gestures.Orientation
@@ -86,7 +93,7 @@ private class MorphShape(private val origin: Rect, private val p: Float, private
 }
 
 @Composable
-fun TrayHost(state: TrayState) {
+fun TrayHost(state: TrayState, haze: HazeState) {
     val spec = state.spec ?: return
     key(state.generation) {
         val scope = rememberCoroutineScope()
@@ -95,6 +102,13 @@ fun TrayHost(state: TrayState) {
         var bounds by remember { mutableStateOf(Rect.Zero) }
         val surface = MaterialTheme.colorScheme.surfaceContainerLowest
         val tint = spec.tint ?: surface
+        val dark = LocalDark.current
+        val style = remember(surface) {
+            HazeBlurStyle {
+                backgroundColor(surface); blurRadius(36.dp); noiseFactor(0f)
+                colorEffects(listOf(HazeColorEffect.tint(surface.copy(alpha = if (dark) 0.80f else 0.84f)))); fallbackColorEffect(HazeColorEffect.tint(surface))
+            }
+        }
 
         LaunchedEffect(state.isOpen) {
             if (state.isOpen) p.animateTo(1f, Springs.smooth())
@@ -132,7 +146,7 @@ fun TrayHost(state: TrayState) {
         Box(Modifier.fillMaxSize()) {
             Box(
                 Modifier.fillMaxSize()
-                    .drawBehind { drawRect(Color(0xFF0A0D09), alpha = 0.52f * p.value.coerceIn(0f, 1f) * (1f - (drag.value / (bounds.height * 1.4f + 1f)).coerceIn(0f, 0.7f))) }
+                    .drawBehind { drawRect(Color.Black, alpha = 0.34f * p.value.coerceIn(0f, 1f) * (1f - (drag.value / (bounds.height * 1.4f + 1f)).coerceIn(0f, 0.7f))) }
                     .then(if (state.isOpen) Modifier.pointerInput(Unit) { detectTapGestures { state.close() } } else Modifier),
             )
             Box(
@@ -145,14 +159,19 @@ fun TrayHost(state: TrayState) {
                             ?: Rect(size.width * 0.35f, size.height + 40f, size.width * 0.65f, size.height + 140f)
                         translationY = drag.value * v
                         clip = true
-                        shape = MorphShape(o, v.coerceIn(0f, 1f), o.minDimension / 2f, 34.dp.toPx())
+                        shape = MorphShape(o, v.coerceIn(0f, 1f), o.minDimension / 2f, 30.dp.toPx())
                         if (v > 1f) { val s = 1f + (v - 1f) * 0.35f; scaleX = s; scaleY = s }
                     }
-                    .drawBehind { drawRect(lerp(tint, surface, (p.value * 2.2f).coerceIn(0f, 1f))) }
+                    .hazeBlur(HazeInput.Backdrop(haze), style)
+                    .drawBehind {
+                        // Der Knopf, aus dem die Schublade wächst, gibt ihr anfangs seine Farbe; danach wird sie zu Glas.
+                        val k = (p.value * 2.2f).coerceIn(0f, 1f)
+                        if (k < 1f) drawRect(tint, alpha = 1f - k)
+                    }
                     .nestedScroll(nested)
                     .draggable(rememberDraggableState { pull(it) }, Orientation.Vertical, onDragStopped = { settle(it) }),
             ) {
-                CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface) {
+                CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface, LocalOnCard provides true) {
                     Box(
                         Modifier.fillMaxWidth().heightIn(min = 80.dp).graphicsLayer {
                             alpha = ((p.value - 0.35f) / 0.5f).coerceIn(0f, 1f)

@@ -113,7 +113,7 @@ fun DayPicker(selected: LocalDate, onSelect: (LocalDate) -> Unit) {
             val bg by animateColorAsState(if (on) c.primary else c.surfaceContainer, Springs.fade(), label = "bg")
             val fg by animateColorAsState(if (on) c.onPrimary else c.onSurface, Springs.fade(), label = "fg")
             Column(
-                Modifier.pressable(scale = 0.9f, haptic = HapticFeedbackType.SegmentTick) { onSelect(d) }.width(58.dp).clip(RoundedCornerShape(22.dp)).background(bg).padding(vertical = 12.dp),
+                Modifier.pressable(scale = 0.9f, haptic = HapticFeedbackType.SegmentTick) { onSelect(d) }.width(58.dp).clip(RoundedCornerShape(16.dp)).background(bg).padding(vertical = 12.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Text(d.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.GERMAN).trimEnd('.'), style = MaterialTheme.typography.labelMedium, color = fg.copy(alpha = 0.75f))
@@ -168,7 +168,7 @@ private fun TimerCard(t: CookTimer) {
     val now = rememberNow(!t.paused)
     val slosh = rememberSlosh(true)
     val done = t.done(now)
-    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(30.dp)).background(c.surfaceContainer).padding(14.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().background(c.surfaceContainer, RoundedCornerShape(20.dp)).padding(14.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
         LiquidDial({ if (done) 1f else t.leftMillis() / t.total.toFloat() }, slosh, if (done) c.secondary else c.primary, c.surfaceContainerHighest, Modifier.size(78.dp), 5f)
         Column(Modifier.weight(1f)) {
             MorphText(if (done) "Fertig" else Durations.clock((t.leftMillis(now) + 999) / 1000), style = NumberStyle.copy(fontSize = MaterialTheme.typography.headlineMedium.fontSize), mode = MorphMode.Digits)
@@ -178,9 +178,9 @@ private fun TimerCard(t: CookTimer) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (!done) {
-                    RoundButton(if (t.paused) Ic.PlayFilled else Ic.PauseFilled, if (t.paused) "Weiter" else "Pause", size = 42.dp) { app.timers.toggle(t.id); slosh.kick(3f) }
+                    RoundButton(if (t.paused) Ic.PlayFilled else Ic.PauseFilled, if (t.paused) "Weiter" else "Pause", size = 42.dp, container = c.surfaceContainerHighest) { app.timers.toggle(t.id); slosh.kick(3f) }
                 }
-                RoundButton(if (done) Ic.Check else Ic.X, "Timer entfernen", size = 42.dp) { app.timers.remove(t.id) }
+                RoundButton(if (done) Ic.Check else Ic.X, "Timer entfernen", size = 42.dp, container = c.surfaceContainerHighest) { app.timers.remove(t.id) }
             }
             Text("+1 Min", pressIcon { app.timers.addMinute(t.id); slosh.kick(-4f) }.padding(6.dp).align(Alignment.CenterHorizontally), c.primary, style = MaterialTheme.typography.labelLarge)
         }

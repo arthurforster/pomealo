@@ -1,5 +1,8 @@
 package app.mealie.client.ui.screens
 
+import app.mealie.client.ui.theme.glass
+import app.mealie.client.ui.components.Pinned
+import app.mealie.client.ui.theme.groupShape
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -95,20 +98,18 @@ fun SearchScreen() {
     LaunchedEffect(list) {
         snapshotFlow { (list.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0) to list.layoutInfo.totalItemsCount }.collect { (l, n) -> if (n > 5 && l > n - 6) vm.pager.more() }
     }
-    Column(Modifier.fillMaxSize().background(c.background).statusBarsPadding()) {
-        Row(Modifier.padding(16.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
-            RoundButton(Ic.ArrowLeft, "Zurück", size = 56.dp, container = c.surfaceContainerLowest) { nav.back() }
-            Field(
-                vm.text, { vm.text = it }, "Gericht, Zutat, Tag", Modifier.weight(1f).sharedContainer("search", 28.dp).focusRequester(focus), icon = Ic.Search,
-                container = c.surfaceContainerLowest, shape = CircleShape, keyboard = KeyboardOptions(imeAction = ImeAction.Search),
-                trailing = if (vm.text.isEmpty()) null else { { Icon(Ic.X, "Leeren", Modifier.then(pressIcon { vm.text = "" }), c.onSurfaceVariant) } },
-            )
-        }
-        LazyColumn(Modifier.fillMaxSize(), list, PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 60.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Pinned("Suche", onBack = { nav.back() }, bar = {
+        Field(
+            vm.text, { vm.text = it }, "Gericht, Zutat, Tag", Modifier.weight(1f).sharedContainer("search", 24.dp).glass(CircleShape).focusRequester(focus), icon = Ic.Search,
+            container = androidx.compose.ui.graphics.Color.Transparent, shape = CircleShape, keyboard = KeyboardOptions(imeAction = ImeAction.Search),
+            trailing = if (vm.text.isEmpty()) null else { { Icon(Ic.X, "Leeren", Modifier.then(pressIcon { vm.text = "" }), c.onSurfaceVariant) } },
+        )
+    }) { top ->
+        LazyColumn(Modifier.fillMaxSize(), list, PaddingValues(start = 16.dp, end = 16.dp, top = top + 4.dp, bottom = 60.dp)) {
             item("count") {
                 MorphText(
                     if (vm.text.isBlank()) "Neueste Rezepte" else if (vm.pager.loading) "Suche" else if (vm.pager.total == 1) "1 Treffer" else "${vm.pager.total} Treffer",
-                    Modifier.padding(start = 6.dp, bottom = 4.dp), MaterialTheme.typography.titleSmall, c.onSurfaceVariant,
+                    Modifier.padding(start = 16.dp, bottom = 8.dp), MaterialTheme.typography.bodyMedium, c.onSurfaceVariant,
                 )
             }
             if (vm.pager.items.isEmpty() && !vm.pager.loading) item("none") {
@@ -116,7 +117,7 @@ fun SearchScreen() {
                 if (e != null) Empty(Ic.CloudOff, "Keine Verbindung", e.readable()) else Empty(Ic.Search, "Kein Treffer", "Versuch es mit einer Zutat oder einem kürzeren Wort.")
             }
             itemsIndexed(vm.pager.items, key = { _, r -> r.id }) { i, r ->
-                DishRow(r, Modifier.animateItem(fadeInSpec = Springs.fade(), placementSpec = Springs.offset, fadeOutSpec = Springs.fade()).enter(vm.entrance, r.id, i, 24.dp), "search")
+                DishRow(r, Modifier.animateItem(fadeInSpec = Springs.fade(), placementSpec = Springs.offset, fadeOutSpec = Springs.fade()).enter(vm.entrance, r.id, i, 24.dp), "search", groupShape(i == 0, i == vm.pager.items.lastIndex), i < vm.pager.items.lastIndex)
             }
         }
     }
@@ -136,17 +137,11 @@ fun BookScreen(book: Route.Book) {
     val nav = LocalNav.current
     val c = MaterialTheme.colorScheme
     val vm = viewModel(key = book.slug) { BookVm(app.store, book.slug) }
-    LazyVerticalStaggeredGrid(
-        StaggeredGridCells.Adaptive(160.dp), Modifier.fillMaxSize().background(c.background),
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 60.dp), verticalItemSpacing = 16.dp, horizontalArrangement = Arrangement.spacedBy(14.dp),
+    Pinned(book.name, onBack = { nav.back() }) { top -> LazyVerticalStaggeredGrid(
+        StaggeredGridCells.Adaptive(160.dp), Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = top, bottom = 60.dp), verticalItemSpacing = 16.dp, horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        item("h", span = StaggeredGridItemSpan.FullLine) {
-            Column(Modifier.statusBarsPadding().padding(top = 12.dp, bottom = 6.dp)) {
-                RoundButton(Ic.ArrowLeft, "Zurück") { nav.back() }
-                Text(book.name, Modifier.padding(top = 22.dp), style = MaterialTheme.typography.displaySmall)
-                if (book.description.isNotBlank()) Text(book.description, Modifier.padding(top = 4.dp), c.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge)
-            }
-        }
+        if (book.description.isNotBlank()) item("h", span = StaggeredGridItemSpan.FullLine) { Text(book.description, Modifier.padding(start = 4.dp), c.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium) }
         if (vm.pager.items.isEmpty() && !vm.pager.loading) item("e", span = StaggeredGridItemSpan.FullLine) {
             Empty(Ic.BookOpen, "Noch leer", vm.pager.error?.readable() ?: "Kein Rezept passt gerade zu den Regeln dieses Kochbuchs.")
         }
@@ -154,7 +149,7 @@ fun BookScreen(book: Route.Book) {
             if (i == vm.pager.items.lastIndex) LaunchedEffect(r.id) { vm.pager.more() }
             DishCard(r, "book", Modifier.enter(vm.entrance, r.id, i), ratio(i))
         }
-    }
+    } }
 }
 
 @Composable

@@ -1,5 +1,10 @@
 package app.mealie.client.ui.screens
 
+import app.mealie.client.ui.components.Pinned
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.lazy.itemsIndexed
+import app.mealie.client.ui.theme.divider
+import app.mealie.client.ui.theme.groupShape
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
@@ -176,13 +181,13 @@ fun ShoppingTab() {
     val groups = remember(vm.items) { open.groupBy { it.label?.takeIf { l -> l.name.isNotBlank() } }.toList().sortedBy { (l, _) -> l?.name ?: "\uFFFF" } }
     fun add() { if (text.isNotBlank()) { vm.add(text); text = "" } }
 
-    Box(Modifier.fillMaxSize()) {
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 170.dp)) {
+    Pinned(
+        if (open.isEmpty() && done.isNotEmpty()) "Alles im Korb" else if (open.size == 1) "Noch 1 Ding" else if (open.isEmpty()) "Einkauf" else "Noch ${open.size} Dinge",
+        overlay = { Confetti(vm.party, listOf(c.primary, c.secondary, c.tertiary, c.tertiaryContainer, c.primaryContainer)) },
+    ) { top ->
+        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = top, bottom = 170.dp)) {
             item("head") {
-                Column(Modifier.statusBarsPadding().padding(top = 18.dp), Arrangement.spacedBy(16.dp)) {
-                    Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-                        MorphText(if (open.isEmpty() && done.isNotEmpty()) "Alles im Korb" else if (open.size == 1) "Noch 1 Ding" else if (open.isEmpty()) "Einkauf" else "Noch ${open.size} Dinge", style = MaterialTheme.typography.displayMedium)
-                    }
+                Column(Modifier.padding(top = 4.dp), Arrangement.spacedBy(16.dp)) {
                     ProgressBar(if (vm.items.isEmpty()) 0f else done.size / vm.items.size.toFloat())
                     LazyRow(Modifier.bleed(16), horizontalArrangement = Arrangement.spacedBy(8.dp), contentPadding = PaddingValues(horizontal = 16.dp)) {
                         items(vm.lists, key = { it.id }) { l ->
@@ -206,25 +211,24 @@ fun ShoppingTab() {
             }
             groups.forEach { (label, l) ->
                 item("g-${label?.id}", "g") {
-                    Row(Modifier.animateItem(Springs.fade(), Springs.offset, Springs.fade()).padding(start = 6.dp, top = 24.dp, bottom = 8.dp), Arrangement.spacedBy(9.dp), Alignment.CenterVertically) {
+                    Row(Modifier.animateItem(Springs.fade(), Springs.offset, Springs.fade()).padding(start = 16.dp, top = 22.dp, bottom = 8.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
                         val col = remember(label) { runCatching { Color(label!!.color.toColorInt()) }.getOrNull() } ?: c.outline
-                        Box(Modifier.size(11.dp).clip(CircleShape).background(col))
-                        Text(label?.name ?: "Sonstiges", style = MaterialTheme.typography.titleMedium, color = c.onSurfaceVariant)
+                        Box(Modifier.size(8.dp).clip(CircleShape).background(col))
+                        Text(label?.name ?: "Sonstiges", style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
                     }
                 }
-                items(l, { it.id }, { "i" }) { i -> ItemRow(i, vm, Modifier.animateItem(Springs.fade(), Springs.offset, Springs.fade())) }
+                itemsIndexed(l, { _, i -> i.id }, { _, _ -> "i" }) { n, i -> ItemRow(i, vm, n == 0, n == l.lastIndex, Modifier.animateItem(Springs.fade(), Springs.offset, Springs.fade())) }
             }
             if (done.isNotEmpty()) {
                 item("done", "g") {
-                    Row(Modifier.animateItem(Springs.fade(), Springs.offset, Springs.fade()).fillMaxWidth().padding(start = 6.dp, top = 26.dp, bottom = 8.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-                        MorphText("Im Korb (${done.size})", style = MaterialTheme.typography.titleMedium, color = c.onSurfaceVariant)
+                    Row(Modifier.animateItem(Springs.fade(), Springs.offset, Springs.fade()).fillMaxWidth().padding(start = 16.dp, top = 22.dp, bottom = 8.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+                        MorphText("Im Korb (${done.size})", style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
                         Text("Aufräumen", pressIcon { vm.remove(done) }.padding(6.dp), c.primary, style = MaterialTheme.typography.labelLarge)
                     }
                 }
-                items(done, { it.id }, { "i" }) { i -> ItemRow(i, vm, Modifier.animateItem(Springs.fade(), Springs.offset, Springs.fade())) }
+                itemsIndexed(done, { _, i -> i.id }, { _, _ -> "i" }) { n, i -> ItemRow(i, vm, n == 0, n == done.lastIndex, Modifier.animateItem(Springs.fade(), Springs.offset, Springs.fade())) }
             }
         }
-        Confetti(vm.party, listOf(c.primary, c.secondary, c.tertiary, c.tertiaryContainer, c.primaryContainer))
     }
 }
 
@@ -232,7 +236,7 @@ fun ShoppingTab() {
 private fun ProgressBar(value: Float) {
     val c = MaterialTheme.colorScheme
     val p by animateFloatAsState(value, Springs.bouncy(), label = "p")
-    Box(Modifier.fillMaxWidth().size(12.dp).fillMaxWidth().drawBehind {
+    Box(Modifier.fillMaxWidth().height(7.dp).drawBehind {
         val r = CornerRadius(size.height / 2)
         drawRoundRect(c.surfaceContainerHigh, cornerRadius = r)
         if (p > 0.004f) drawRoundRect(c.secondary, size = Size((size.width * p.coerceIn(0f, 1f)).coerceAtLeast(size.height), size.height), cornerRadius = r)
@@ -241,7 +245,7 @@ private fun ProgressBar(value: Float) {
 
 /** Abhaken streicht den Text Zeile für Zeile durch; nach links wischen entfernt den Eintrag. */
 @Composable
-private fun ItemRow(i: ShoppingItem, vm: ShoppingVm, modifier: Modifier) {
+private fun ItemRow(i: ShoppingItem, vm: ShoppingVm, first: Boolean, last: Boolean, modifier: Modifier) {
     val c = MaterialTheme.colorScheme
     val scope = rememberCoroutineScope()
     val haptics = LocalHapticFeedback.current
@@ -250,8 +254,9 @@ private fun ItemRow(i: ShoppingItem, vm: ShoppingVm, modifier: Modifier) {
     var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
     var armed by remember { mutableStateOf(false) }
     val pop by animateFloatAsState(if (armed) 1.25f else 1f, Springs.bouncy(), label = "arm")
-    Box(modifier.padding(vertical = 4.dp)) {
-        Box(Modifier.matchParentSize().graphicsLayer { alpha = (x.value.absoluteValue / 60f).coerceIn(0f, 1f) }.clip(RoundedCornerShape(22.dp)).background(c.error).padding(end = 22.dp), Alignment.CenterEnd) {
+    val shape = groupShape(first, last)
+    Box(modifier) {
+        Box(Modifier.matchParentSize().graphicsLayer { alpha = (x.value.absoluteValue / 60f).coerceIn(0f, 1f) }.clip(shape).background(c.error).padding(end = 22.dp), Alignment.CenterEnd) {
             Icon(Ic.Trash, null, Modifier.size(22.dp).graphicsLayer { scaleX = pop; scaleY = pop }, c.onError)
         }
         Row(
@@ -263,8 +268,9 @@ private fun ItemRow(i: ShoppingItem, vm: ShoppingVm, modifier: Modifier) {
                 }, Orientation.Horizontal, onDragStopped = { v ->
                     if (armed || v < -2200f) { x.animateTo(-1600f, Springs.snappy(), v); vm.remove(listOf(i)) } else x.animateTo(0f, Springs.bouncy(), v)
                 })
-                .pressable(scale = 0.975f, haptic = HapticFeedbackType.Confirm) { vm.toggle(i) }
-                .clip(RoundedCornerShape(22.dp)).background(c.surfaceContainerLowest).padding(horizontal = 16.dp, vertical = 14.dp),
+                .background(c.surfaceContainerLowest, shape).divider(!last, 53.dp)
+                .pressable(scale = 0.985f, haptic = HapticFeedbackType.Confirm) { vm.toggle(i) }
+                .padding(horizontal = 16.dp, vertical = 14.dp),
             Arrangement.spacedBy(14.dp), Alignment.CenterVertically,
         ) {
             CheckMark(i.checked)

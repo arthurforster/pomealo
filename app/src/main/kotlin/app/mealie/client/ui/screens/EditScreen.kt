@@ -1,5 +1,18 @@
 package app.mealie.client.ui.screens
 
+import dev.chrisbanes.haze.hazeSource
+import androidx.compose.runtime.CompositionLocalProvider
+import app.mealie.client.ui.theme.LocalGlass
+import app.mealie.client.ui.components.statusBarHeight
+import app.mealie.client.ui.components.EdgeBlur
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import app.mealie.client.ui.theme.CardShape
 import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -103,6 +116,7 @@ class EditLine(val raw: JsonObject?, start: String, head: String = "") {
     var text by mutableStateOf(start)
     val originalHead = head
     var head by mutableStateOf(head)
+    val focus = androidx.compose.ui.focus.FocusRequester()
 }
 
 class EditVm(private val store: Store, private val slug: String) : ViewModel() {
@@ -113,6 +127,20 @@ class EditVm(private val store: Store, private val slug: String) : ViewModel() {
     var prep by mutableStateOf(""); var perform by mutableStateOf(""); var total by mutableStateOf("")
     val ingredients = mutableStateListOf<EditLine>()
     val steps = mutableStateListOf<EditLine>()
+    /** Neue Zeile, die gleich den Cursor bekommen soll. */
+    var fresh by mutableStateOf<String?>(null)
+    fun addLine(l: MutableList<EditLine>, after: EditLine? = null) {
+        val n = EditLine(null, ""); val i = after?.let { l.indexOf(it) } ?: -1
+        l.add(if (i < 0) l.size else i + 1, n); fresh = n.key
+    }
+    /** Eingefügte Listen verteilen sich auf eigene Zeilen. */
+    fun typed(l: EditLine, v: String) {
+        val parts = v.split('\n').map { it.trim().removePrefix("- ").removePrefix("• ") }.filter { it.isNotEmpty() }
+        if ('\n' !in v || parts.size < 2) { l.text = v.replace("\n", ""); return }
+        l.text = parts[0]
+        val at = ingredients.indexOf(l) + 1
+        ingredients.addAll(at, parts.drop(1).map { EditLine(null, "").apply { text = it } })
+    }
     val categories = mutableStateListOf<JsonObject>()
     val tags = mutableStateListOf<JsonObject>()
     var allCategories by mutableStateOf<List<JsonObject>>(emptyList()); private set
@@ -242,16 +270,18 @@ fun EditScreen(route: Route.Edit) {
         if (move(vm.ingredients) || move(vm.steps)) haptics.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
     }
 
+    val state = dev.chrisbanes.haze.rememberHazeState()
     Box(Modifier.fillMaxSize().background(c.background)) {
+        Box(Modifier.fillMaxSize().hazeSource(state).background(c.background)) {
         val r = vm.recipe
         if (r == null) { vm.error?.let { Empty(Ic.CloudOff, "Rezept nicht geladen", it.readable(), Modifier.statusBarsPadding().padding(top = 60.dp), "Erneut versuchen") { vm.load() } } }
-        else LazyColumn(Modifier.fillMaxSize().imePadding(), list, PaddingValues(start = 16.dp, end = 16.dp, top = 118.dp, bottom = 130.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        else LazyColumn(Modifier.fillMaxSize().imePadding(), list, PaddingValues(start = 16.dp, end = 16.dp, top = statusBarHeight + 70.dp, bottom = 130.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             item("photo") {
-                Box(Modifier.fillMaxWidth().aspectRatio(1.7f).pressable(scale = 0.98f, label = "Foto ändern") { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }.clip(RoundedCornerShape(32.dp)).background(c.surfaceContainerHigh)) {
+                Box(Modifier.fillMaxWidth().aspectRatio(1.7f).pressable(scale = 0.98f, label = "Foto ändern") { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }.clip(CardShape).background(c.surfaceContainerHigh)) {
                     if (vm.photo != null) AsyncImage(vm.photo, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
                     else DishImage(r.id, r.image, Modifier.fillMaxSize(), MealieApi.ImageSize.Full, r.name)
-                    Row(Modifier.align(Alignment.BottomEnd).padding(12.dp).clip(CircleShape).background(c.inverseSurface).padding(horizontal = 16.dp, vertical = 10.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
-                        Icon(Ic.Camera, null, Modifier.size(16.dp), c.inverseOnSurface); Text("Foto ändern", style = MaterialTheme.typography.labelLarge, color = c.inverseOnSurface)
+                    Row(Modifier.align(Alignment.BottomEnd).padding(12.dp).background(Color.Black.copy(alpha = 0.55f), CircleShape).padding(horizontal = 14.dp, vertical = 9.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+                        Icon(Ic.Camera, null, Modifier.size(16.dp), Color.White); Text("Foto ändern", style = MaterialTheme.typography.titleSmall, color = Color.White)
                     }
                 }
             }
@@ -281,27 +311,32 @@ fun EditScreen(route: Route.Edit) {
             itemsIndexed(vm.ingredients, { _, l -> l.key }, { _, _ -> "l" }) { _, l ->
                 ReorderableItem(reorder, l.key) { dragging ->
                     LineRow(dragging, Modifier.draggableHandle(onDragStarted = { haptics.performHapticFeedback(HapticFeedbackType.LongPress) }), { vm.ingredients.remove(l) }) {
-                        Field(l.text, { l.text = it }, "250 g Mehl", container = c.surfaceContainerLowest, singleLine = false)
+                        Focus(vm, l)
+                        Field(l.text, { vm.typed(l, it) }, "250 g Mehl", Modifier.focusRequester(l.focus), keyboard = KeyboardOptions(KeyboardCapitalization.Sentences, imeAction = ImeAction.Next), actions = KeyboardActions(onNext = { vm.addLine(vm.ingredients, l) }), container = c.surfaceContainerLowest, singleLine = false)
                     }
                 }
             }
-            item("ai") { AddRow("Zutat") { vm.ingredients += EditLine(null, "") } }
+            item("ai") { AddRow("Zutat") { vm.addLine(vm.ingredients) } }
             item("ts") { SectionTitle("Zubereitung", Modifier.padding(top = 18.dp)) }
             itemsIndexed(vm.steps, { _, l -> l.key }, { _, _ -> "s" }) { i, l ->
                 ReorderableItem(reorder, l.key) { dragging ->
                     LineRow(dragging, Modifier.draggableHandle(onDragStarted = { haptics.performHapticFeedback(HapticFeedbackType.LongPress) }), { vm.steps.remove(l) }) {
                         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             if (l.head.isNotBlank() || l.originalHead.isNotBlank()) Field(l.head, { l.head = it }, "Kurztitel", container = c.surfaceContainerLowest, style = MaterialTheme.typography.titleMedium)
-                            Field(l.text, { l.text = it }, "Schritt ${i + 1}", container = c.surfaceContainerLowest, singleLine = false, minLines = 2, maxLines = 14)
+                            Focus(vm, l)
+                            Field(l.text, { l.text = it }, "Schritt ${i + 1}", Modifier.focusRequester(l.focus), keyboard = KeyboardOptions(KeyboardCapitalization.Sentences), container = c.surfaceContainerLowest, singleLine = false, minLines = 2, maxLines = 14)
                         }
                     }
                 }
             }
-            item("as") { AddRow("Schritt") { vm.steps += EditLine(null, "") } }
+            item("as") { AddRow("Schritt") { vm.addLine(vm.steps) } }
         }
-        Row(Modifier.fillMaxWidth().background(c.background.copy(alpha = 0.96f)).statusBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+        }
+        EdgeBlur(state, statusBarHeight + 78.dp)
+        CompositionLocalProvider(LocalGlass provides state) {
+        Row(Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
             RoundButton(Ic.X, "Schließen") { leave() }
-            PillButton("Sichern", height = 48.dp, enabled = vm.name.isNotBlank() && vm.dirty, loading = vm.saving) {
+            PillButton("Sichern", height = 44.dp, enabled = vm.name.isNotBlank() && vm.dirty, loading = vm.saving) {
                 vm.save({ u -> withContext(Dispatchers.IO) { photoUpload(ctx, u) } }) { saved ->
                     nav.back()
                     val top = nav.top
@@ -309,7 +344,13 @@ fun EditScreen(route: Route.Edit) {
                 }
             }
         }
+        }
     }
+}
+
+@Composable
+private fun Focus(vm: EditVm, l: EditLine) = LaunchedEffect(vm.fresh) {
+    if (vm.fresh == l.key) { androidx.compose.runtime.withFrameNanos {}; runCatching { l.focus.requestFocus() }; vm.fresh = null }
 }
 
 @Composable
@@ -317,7 +358,7 @@ private fun LineRow(dragging: Boolean, handle: Modifier, onRemove: () -> Unit, c
     val c = MaterialTheme.colorScheme
     val lift by animateFloatAsState(if (dragging) 1f else 0f, Springs.bouncy(), label = "lift")
     Row(
-        Modifier.fillMaxWidth().graphicsLayer { val s = 1f + 0.03f * lift; scaleX = s; scaleY = s }.shadow((14 * lift.coerceIn(0f, 1f)).dp, RoundedCornerShape(20.dp)).clip(RoundedCornerShape(20.dp)).background(c.surfaceContainerLowest),
+        Modifier.fillMaxWidth().graphicsLayer { val s = 1f + 0.03f * lift; scaleX = s; scaleY = s }.shadow((14 * lift.coerceIn(0f, 1f)).dp, RoundedCornerShape(16.dp)).clip(RoundedCornerShape(16.dp)).background(c.surfaceContainerLowest),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(handle.padding(start = 6.dp).size(36.dp, 48.dp), Alignment.Center) { Icon(Ic.GripVertical, "Verschieben", Modifier.size(20.dp), c.outline) }

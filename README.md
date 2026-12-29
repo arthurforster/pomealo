@@ -1,1 +1,37 @@
-# mealie-app
+# Mealie für Android
+
+Native App für [Mealie](https://mealie.io), gebaut mit Kotlin und Jetpack Compose. Getestet gegen Mealie 3.33, Android 8 oder neuer.
+
+## Was sie kann
+
+- **Rezepte**: Suche, Filter, Favoriten, Bewertungen, Kommentare, Portionen umrechnen, Bearbeiten
+- **Mit KI anlegen**: aus Fotos, Dokumenten, Links, Videos oder einer Idee, mit Live-Fortschritt. Der Anbieter wird in der App eingerichtet, der Schlüssel liegt nur auf dem Mealie-Server.
+- **Kochmodus**: Schritt für Schritt, mit Timern, die auch bei geschlossener App klingeln
+- **Planer**: Woche per Ziehen und Ablegen planen, Gerichte auswürfeln
+- **Einkauf**: Listen, Freitext-Eingabe, ganze Rezepte oder Wochen übernehmen
+- **Kochen, was da ist**: Vorschläge aus vorhandenen Zutaten
+
+## Angemeldet bleiben
+
+Beim Anmelden legt die App auf dem Server ein eigenes API-Token für das Gerät an und erneuert es selbst, bevor es abläuft. Die Anmeldung endet nur, wenn du dich abmeldest, das Token in Mealie löschst oder der Server sein Geheimnis neu erzeugt.
+
+## Bauen
+
+Android SDK 37 und JDK 21 genügen, es gibt keine GitHub Actions:
+
+```
+./gradlew :app:assembleRelease
+```
+
+Die APK liegt danach in `app/build/outputs/apk/release/`. Der Signaturschlüssel gehört nach `signing/mealie-release.jks` und ist nicht im Repo; fehlt er, wird mit dem Debug-Schlüssel signiert. Updates lassen sich nur über eine Installation mit demselben Schlüssel einspielen.
+
+## Aufbau
+
+| Ordner | Inhalt |
+| --- | --- |
+| `data` | Schnittstelle zu Mealie, Anmeldung, Zwischenspeicher, Importe, Timer |
+| `ui/motion` | Federn, Tippen mit Lichtschein, Overshoot an Listenkanten, Textübergänge, Shader |
+| `ui/theme` | Farben, Glas, weiche Ecken, Symbole |
+| `ui/components`, `ui/screens` | Bausteine und Bildschirme |
+
+Symbole: [Lucide](https://lucide.dev), ISC-Lizenz.

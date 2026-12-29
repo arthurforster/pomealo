@@ -1,5 +1,11 @@
 package app.mealie.client.ui.screens
 
+import app.mealie.client.ui.theme.floating
+import app.mealie.client.ui.components.Pinned
+import androidx.compose.runtime.CompositionLocalProvider
+import app.mealie.client.ui.theme.luminous
+import app.mealie.client.ui.theme.LocalOnCard
+import app.mealie.client.ui.theme.CardShape
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
@@ -175,27 +181,21 @@ fun PlanTab() {
         }
     }
 
-    Box(Modifier.fillMaxSize().onGloballyPositioned { root = it.boundsInRoot() }) {
-        LazyColumn(Modifier.fillMaxSize(), list, PaddingValues(start = 16.dp, end = 16.dp, bottom = 160.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            item("head") {
-                Column(Modifier.statusBarsPadding().padding(top = 18.dp)) {
-                    Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-                        Column {
-                            Text("Woche ${vm.monday.get(IsoFields.WEEK_OF_WEEK_BASED_YEAR)}", style = MaterialTheme.typography.displayMedium)
-                            MorphText(rangeLabel(vm.monday), style = MaterialTheme.typography.titleMedium, color = c.onSurfaceVariant)
-                        }
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            RoundButton(Ic.ArrowLeft, "Vorige Woche", container = c.surfaceContainerLowest) { vm.week(vm.monday.minusWeeks(1)) }
-                            RoundButton(Ic.ArrowRight, "Nächste Woche", container = c.surfaceContainerLowest) { vm.week(vm.monday.plusWeeks(1)) }
-                        }
-                    }
-                }
-            }
+    Pinned(
+        "Woche ${vm.monday.get(IsoFields.WEEK_OF_WEEK_BASED_YEAR)}", Modifier.onGloballyPositioned { root = it.boundsInRoot() },
+        actions = {
+            RoundButton(Ic.ArrowLeft, "Vorige Woche", size = 46.dp) { vm.week(vm.monday.minusWeeks(1)) }
+            RoundButton(Ic.ArrowRight, "Nächste Woche", size = 46.dp) { vm.week(vm.monday.plusWeeks(1)) }
+        },
+        overlay = { drag?.let { g -> Carried(g, pos.value, root, lift.value) } },
+    ) { top ->
+        LazyColumn(Modifier.fillMaxSize(), list, PaddingValues(start = 16.dp, end = 16.dp, top = top, bottom = 160.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            item("head") { MorphText(rangeLabel(vm.monday), Modifier.padding(start = 4.dp), style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant) }
             item("strip") {
                 AnimatedContent(vm.monday, label = "week", transitionSpec = {
                     val d = if (targetState > initialState) 1 else -1
                     (slideInHorizontally(Springs.offset) { d * it } + fadeIn(Springs.fade())) togetherWith (slideOutHorizontally(Springs.offset) { -d * it } + fadeOut(Springs.fade()))
-                }) { m -> WeekStrip(m, today, vm) { i -> scope.launch { list.animateScrollToItem(i + 2, -40) } } }
+                }) { m -> WeekStrip(m, today, vm) { i -> scope.launch { list.animateScrollToItem(i + 2) } } }
             }
             items(7, key = { "day$it" }) { i ->
                 val day = vm.monday.plusDays(i.toLong())
@@ -205,14 +205,14 @@ fun PlanTab() {
                 Column(
                     Modifier.fillMaxWidth().onGloballyPositioned { days[day] = it.boundsInRoot() }
                         .graphicsLayer { val s = 1f + 0.018f * glow; scaleX = s; scaleY = s }
-                        .clip(RoundedCornerShape(30.dp)).background(c.surfaceContainerLowest).drawBehind { drawRect(c.primaryContainer, alpha = glow) }.padding(16.dp),
+                        .clip(CardShape).background(c.surfaceContainerLowest).drawBehind { drawRect(c.primaryContainer, alpha = glow) }.padding(16.dp),
                     Arrangement.spacedBy(10.dp),
-                ) {
+                ) { CompositionLocalProvider(LocalOnCard provides true) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text(day.dayName(), Modifier.weight(1f), if (day == today) c.primary else c.onSurface, style = MaterialTheme.typography.titleLarge)
-                        RoundButton(Ic.Dices, "Zufälliges Gericht", size = 40.dp) { vm.dice(day) }
+                        RoundButton(Ic.Dices, "Zufälliges Gericht", size = 36.dp) { vm.dice(day) }
                         val a = remember { Anchor() }
-                        RoundButton(Ic.Plus, "Gericht einplanen", Modifier.anchor(a), size = 40.dp) { tray.open(a.rect) { PickTray(day, vm) } }
+                        RoundButton(Ic.Plus, "Gericht einplanen", Modifier.anchor(a), size = 36.dp) { tray.open(a.rect) { PickTray(day, vm) } }
                     }
                     entries.forEach { e ->
                         key(e.id) {
@@ -239,7 +239,7 @@ fun PlanTab() {
                             )
                         }
                     }
-                }
+                } }
             }
             item("shop") {
                 val ids = (0L..6L).flatMap { vm.of(vm.monday.plusDays(it)) }.mapNotNull { e -> e.recipeId?.let { it to e.recipeScale } }
@@ -247,15 +247,18 @@ fun PlanTab() {
                 if (ids.isNotEmpty()) PillButton("Woche auf die Einkaufsliste", Modifier.anchor(a).fillMaxWidth(), Ic.ShoppingBasket) { tray.open(a.rect) { ToShoppingTray(ids) } }
             }
         }
-        drag?.let { g ->
-            val d = LocalDensity.current
-            Box(
-                Modifier.offset { IntOffset((pos.value.x - root.left).roundToInt(), (pos.value.y - root.top).roundToInt()) }.width(with(d) { g.from.width.toDp() })
-                    .graphicsLayer { val s = 1f + 0.05f * lift.value; scaleX = s; scaleY = s; rotationZ = -2.2f * lift.value }
-                    .shadow(20.dp, RoundedCornerShape(22.dp)).clip(RoundedCornerShape(22.dp)).background(c.surfaceContainerLowest),
-            ) { PlanCard(g.entry, null) }
-        }
     }
+}
+
+@Composable
+private fun Carried(g: Drag, at: Offset, root: Rect, lift: Float) {
+    val d = LocalDensity.current
+    val shape = RoundedCornerShape(16.dp)
+    Box(
+        Modifier.offset { IntOffset((at.x - root.left).roundToInt(), (at.y - root.top).roundToInt()) }.width(with(d) { g.from.width.toDp() })
+            .graphicsLayer { val s = 1f + 0.05f * lift; scaleX = s; scaleY = s; rotationZ = -2.2f * lift }
+            .floating(shape, 1.6f).background(MaterialTheme.colorScheme.surfaceContainerLowest, shape),
+    ) { PlanCard(g.entry, null) }
 }
 
 private val Offset.Companion.VectorConverter get() = androidx.compose.animation.core.TwoWayConverter<Offset, androidx.compose.animation.core.AnimationVector2D>(
@@ -271,13 +274,13 @@ private fun rangeLabel(m: LocalDate): String {
 @Composable
 private fun WeekStrip(m: LocalDate, today: LocalDate, vm: PlanVm, onDay: (Int) -> Unit) {
     val c = MaterialTheme.colorScheme
-    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(c.surfaceContainerLowest).padding(6.dp)) {
+    Row(Modifier.fillMaxWidth().background(c.surfaceContainerLowest, CardShape).padding(5.dp)) {
         repeat(7) { i ->
             val d = m.plusDays(i.toLong()); val on = d == today; val n = vm.of(d).size
             val dot by animateFloatAsState(if (n > 0) 1f else 0f, Springs.bouncy(), label = "dot")
             Column(
-                Modifier.weight(1f).pressable(scale = 0.88f, haptic = HapticFeedbackType.SegmentTick) { onDay(i) }.clip(RoundedCornerShape(22.dp))
-                    .background(if (on) c.primary else c.surfaceContainerLowest).padding(vertical = 10.dp)
+                Modifier.weight(1f).pressable(scale = 0.88f, haptic = HapticFeedbackType.SegmentTick) { onDay(i) }
+                    .then(if (on) Modifier.luminous(c.primary, RoundedCornerShape(16.dp), glow = false) else Modifier).padding(vertical = 10.dp)
                     .drawBehind { val col = if (on) c.onPrimary else c.secondary; drawCircle(col, 2.8f.dp.toPx() * dot.coerceAtLeast(0f), Offset(size.width / 2, size.height + 1.dp.toPx())) },
                 Arrangement.spacedBy(2.dp), Alignment.CenterHorizontally,
             ) {
@@ -309,10 +312,10 @@ private fun PlanCard(e: PlanEntry, menu: Modifier?) {
     val c = MaterialTheme.colorScheme
     Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
         val r = e.recipe
-        if (r != null) Box((if (menu != null) Modifier.shared("img-plan${e.id}-${r.id}", 20.dp, 0.dp) else Modifier).size(68.dp).clip(RoundedCornerShape(20.dp))) { DishImage(r.id, r.image, Modifier.fillMaxSize(), MealieApi.ImageSize.Card, r.name) }
-        else Box(Modifier.size(68.dp).clip(RoundedCornerShape(20.dp)).background(c.surfaceContainerHigh), Alignment.Center) { Icon(Ic.Utensils, null, Modifier.size(24.dp), c.onSurfaceVariant) }
+        if (r != null) Box((if (menu != null) Modifier.shared("img-plan${e.id}-${r.id}", 14.dp, 0.dp) else Modifier).size(60.dp).clip(RoundedCornerShape(14.dp))) { DishImage(r.id, r.image, Modifier.fillMaxSize(), MealieApi.ImageSize.Card, r.name) }
+        else Box(Modifier.size(60.dp).clip(RoundedCornerShape(14.dp)).background(c.surfaceContainerHigh), Alignment.Center) { Icon(Ic.Utensils, null, Modifier.size(24.dp), c.onSurfaceVariant) }
         Column(Modifier.weight(1f)) {
-            Text(e.entryType.label, style = MaterialTheme.typography.labelMedium, color = c.secondary)
+            Text(e.entryType.label, style = MaterialTheme.typography.labelMedium, color = c.onSurfaceVariant)
             Text(r?.name ?: e.title.ifBlank { e.text }, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
         if (menu != null) Box(menu.size(40.dp), Alignment.Center) { Icon(Ic.Ellipsis, "Optionen", Modifier.size(20.dp), c.onSurfaceVariant) }

@@ -1,5 +1,6 @@
 package app.mealie.client.ui.screens
 
+import app.mealie.client.ui.theme.aura
 import android.view.WindowManager
 import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.AnimatedVisibility
@@ -132,13 +133,13 @@ private fun Cooking(r: Recipe, scale: Double) {
     }
     LaunchedEffect(pager) { var first = true; snapshotFlow { pager.currentPage }.collect { if (!first) haptics.performHapticFeedback(HapticFeedbackType.SegmentTick); first = false } }
 
-    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
+    Column(Modifier.fillMaxSize().aura(c.primary, 0.20f, 0.5f).statusBarsPadding().navigationBarsPadding()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
             RoundButton(Ic.X, "Kochmodus beenden") { nav.back() }
             // Fortschritt: jedes Segment füllt sich stufenlos mit der Wischbewegung.
             Row(Modifier.weight(1f), Arrangement.spacedBy(5.dp)) {
                 steps.indices.forEach { i ->
-                    Spacer(Modifier.weight(1f).height(8.dp).drawBehind {
+                    Spacer(Modifier.weight(1f).height(6.dp).drawBehind {
                         val p = (pager.currentPage + pager.currentPageOffsetFraction - i + 1f).coerceIn(0f, 1f)
                         drawRoundRect(c.surfaceContainerHighest, cornerRadius = CornerRadius(size.height / 2))
                         if (p > 0f) drawRoundRect(c.primary, size = Size((size.width * p).coerceAtLeast(size.height), size.height), cornerRadius = CornerRadius(size.height / 2))
@@ -156,7 +157,7 @@ private fun Cooking(r: Recipe, scale: Double) {
                     val o = pager.offset(page); val a = o.absoluteValue.coerceIn(0f, 1f)
                     val s = lerp(1f, 0.90f, a); scaleX = s; scaleY = s; rotationZ = -o.coerceIn(-1f, 1f) * 3.5f; alpha = lerp(1f, 0.55f, a)
                     transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0.5f, 1f)
-                }.clip(RoundedCornerShape(38.dp)).background(if (page == steps.size) c.primaryContainer else c.surfaceContainerLowest),
+                }.clip(RoundedCornerShape(28.dp)).background(if (page == steps.size) c.primaryContainer else c.surfaceContainerLowest),
             ) {
                 if (page < steps.size) CookStep(page, steps[page], r, scale, slosh, active = (pager.currentPage - page).absoluteValue <= 1)
                 else Finish(r, party > 0) { party++; app.scope.launch { runCatching { app.api.setLastMade(r.slug, java.time.Instant.now().toString()) }.onFailure(app.store::fail) } }
@@ -165,13 +166,14 @@ private fun Cooking(r: Recipe, scale: Double) {
 
         // Timer der übrigen Schritte bleiben erreichbar.
         val now = rememberNow(timers.isNotEmpty())
-        AnimatedVisibility(timers.isNotEmpty(), enter = androidx.compose.animation.expandVertically(Springs.size) + fadeIn(), exit = androidx.compose.animation.shrinkVertically(Springs.size) + fadeOut()) {
+        val elsewhere = timers.filterNot { it.key.startsWith("${r.slug}-${pager.currentPage}-") }
+        AnimatedVisibility(elsewhere.isNotEmpty(), enter = androidx.compose.animation.expandVertically(Springs.size) + fadeIn(), exit = androidx.compose.animation.shrinkVertically(Springs.size) + fadeOut()) {
             Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp), Arrangement.spacedBy(8.dp)) {
-                timers.take(3).forEach { t ->
+                elsewhere.take(3).forEach { t ->
                     androidx.compose.runtime.key(t.id) {
                         val a = remember { Anchor() }
                         val done = t.done(now)
-                        val bg by animateColorAsState(if (done) c.tertiaryContainer else c.surfaceContainerHigh, Springs.fade(), label = "t")
+                        val bg by animateColorAsState(if (done) c.secondaryContainer else c.surfaceContainerLowest, Springs.fade(), label = "t")
                         Row(Modifier.anchor(a).pressable {
                             val i = steps.indices.firstOrNull { t.key.startsWith("${r.slug}-$it-") }
                             if (i != null && i != pager.currentPage) scope.launch { pager.animateScrollToPage(i, animationSpec = Springs.smooth()) } else tray.open(a.rect) { TimersTray() }
@@ -186,12 +188,12 @@ private fun Cooking(r: Recipe, scale: Double) {
 
         Row(Modifier.fillMaxWidth().padding(16.dp), Arrangement.spacedBy(10.dp)) {
             AnimatedVisibility(pager.targetPage > 0) {
-                RoundButton(Ic.ArrowLeft, "Schritt zurück", size = 62.dp) { scope.launch { pager.animateScrollToPage(pager.currentPage - 1, animationSpec = Springs.smooth()) } }
+                RoundButton(Ic.ArrowLeft, "Schritt zurück", size = 56.dp) { scope.launch { pager.animateScrollToPage(pager.currentPage - 1, animationSpec = Springs.smooth()) } }
             }
             val last = pager.targetPage >= steps.size
             PillButton(
                 if (last) "Zurück zum Rezept" else if (pager.targetPage == steps.size - 1) "Fast geschafft" else "Nächster Schritt",
-                Modifier.weight(1f), height = 62.dp, container = if (last) c.surfaceContainerHighest else c.primary, content = if (last) c.onSurface else c.onPrimary,
+                Modifier.weight(1f), height = 56.dp, container = if (last) c.surfaceContainerHighest else c.primary, content = if (last) c.onSurface else c.onPrimary,
             ) { if (last) nav.back() else scope.launch { pager.animateScrollToPage(pager.currentPage + 1, animationSpec = Springs.smooth()) } }
         }
     }
@@ -212,7 +214,7 @@ private fun CookStep(i: Int, s: Step, r: Recipe, scale: Double, slosh: SloshStat
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(26.dp), Arrangement.spacedBy(18.dp)) {
         Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("${i + 1}", style = MaterialTheme.typography.displayLarge.copy(fontSize = 84.sp, lineHeight = 80.sp), color = c.primary)
+            Text("${i + 1}", style = MaterialTheme.typography.displayLarge.copy(fontSize = 64.sp, lineHeight = 68.sp), color = c.primary)
             if (!s.title.isNullOrBlank()) Text(s.title, Modifier.padding(bottom = 12.dp), c.onSurfaceVariant, style = MaterialTheme.typography.titleMedium)
         }
         if (!s.summary.isNullOrBlank()) Text(s.summary, style = MaterialTheme.typography.headlineLarge)
@@ -221,10 +223,10 @@ private fun CookStep(i: Int, s: Step, r: Recipe, scale: Double, slosh: SloshStat
         val refs = remember(s, r) { s.ingredientReferences.mapNotNull { ref -> r.recipeIngredient.firstOrNull { it.referenceId == ref.referenceId } } }
         if (refs.isNotEmpty()) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             refs.forEach {
-                Row(Modifier.clip(RoundedCornerShape(16.dp)).background(c.secondaryContainer).padding(horizontal = 14.dp, vertical = 10.dp), Arrangement.spacedBy(7.dp)) {
+                Row(Modifier.background(c.surfaceContainer, CircleShape).padding(horizontal = 14.dp, vertical = 10.dp), Arrangement.spacedBy(7.dp)) {
                     val a = it.amount(scale)
-                    if (a.isNotEmpty()) Text(a, style = NumberStyle.copy(fontSize = 15.sp), color = c.onSecondaryContainer)
-                    Text(it.label, style = MaterialTheme.typography.bodyMedium, color = c.onSecondaryContainer)
+                    if (a.isNotEmpty()) Text(a, style = NumberStyle.copy(fontSize = 15.sp), color = c.onSurface)
+                    Text(it.label, style = MaterialTheme.typography.bodyMedium, color = c.onSurface)
                 }
             }
         }

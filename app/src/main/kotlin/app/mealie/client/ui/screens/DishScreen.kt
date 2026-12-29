@@ -1,5 +1,17 @@
 package app.mealie.client.ui.screens
 
+import app.mealie.client.ui.theme.DuoIcon
+import app.mealie.client.ui.components.statusBarHeight
+import app.mealie.client.ui.components.EdgeBlur
+import dev.chrisbanes.haze.rememberHazeState
+import dev.chrisbanes.haze.hazeSource
+import androidx.compose.runtime.CompositionLocalProvider
+import app.mealie.client.ui.theme.groupShape
+import app.mealie.client.ui.theme.LocalGlass
+import app.mealie.client.ui.theme.CardShape
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.heightIn
+import app.mealie.client.ui.theme.divider
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.animation.AnimatedVisibility
@@ -38,6 +50,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.mutableStateSetOf
@@ -108,6 +121,8 @@ import app.mealie.client.ui.motion.shimmer
 import app.mealie.client.ui.shared
 import app.mealie.client.ui.theme.DishTheme
 import app.mealie.client.ui.theme.Ic
+import app.mealie.client.ui.theme.LocalDark
+import app.mealie.client.ui.theme.StatusBar
 import app.mealie.client.ui.theme.NumberStyle
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.drop
@@ -183,7 +198,14 @@ fun DishScreen(route: Route.Dish) = DishTheme(Seeds[route.id]) {
     val rise = remember { Animatable(0f) }
     LaunchedEffect(Unit) { delay(90); rise.animateTo(1f, Springs.smooth()) }
 
+    // Über dem Foto helle Symbole in der Statusleiste, über der Kopfleiste wieder passend zum Thema.
+    val overPhoto by remember(hasImage) { derivedStateOf { hasImage && scrolled() < heroPx * 0.88f } }
+    StatusBar(dark = LocalDark.current || overPhoto)
+
+    val glass = rememberHazeState()
+    CompositionLocalProvider(LocalGlass provides glass) {
     Box(Modifier.fillMaxSize().background(c.background)) {
+        Box(Modifier.fillMaxSize().hazeSource(glass).background(c.background)) { CompositionLocalProvider(LocalGlass provides null) {
         Box(
             Modifier.fillMaxWidth().height(hero + 36.dp).graphicsLayer {
                 val s = scrolled(); val st = stretch.value
@@ -192,7 +214,7 @@ fun DishScreen(route: Route.Dish) = DishTheme(Seeds[route.id]) {
                 scaleX = z; scaleY = z; transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0.5f, 0f)
             },
         ) {
-            Box(Modifier.shared("img-${route.source}-${route.id}", 0.dp, if (route.source == "search") 18.dp else 26.dp).fillMaxSize()) {
+            Box(Modifier.shared("img-${route.source}-${route.id}", 0.dp, if (route.source == "search") 14.dp else 20.dp).fillMaxSize()) {
                 DishImage(route.id, r?.image ?: route.image, Modifier.fillMaxSize(), MealieApi.ImageSize.Full, route.name)
             }
             Box(Modifier.fillMaxWidth().height(130.dp).graphicsLayer { alpha = rise.value.coerceIn(0f, 1f) }.background(remember { Brush.verticalGradient(listOf(Color(0x73000000), Color.Transparent)) }))
@@ -203,7 +225,7 @@ fun DishScreen(route: Route.Dish) = DishTheme(Seeds[route.id]) {
             item("head") {
                 Column(
                     Modifier.fillMaxWidth().graphicsLayer { translationY = (1f - rise.value) * 90.dp.toPx() + stretch.value * 0.9f; alpha = (rise.value * 1.4f).coerceIn(0f, 1f) }
-                        .clip(RoundedCornerShape(topStart = 36.dp, topEnd = 36.dp)).background(c.background).padding(start = 24.dp, end = 24.dp, top = 28.dp, bottom = 10.dp),
+                        .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)).background(c.background).background(remember(c) { Brush.verticalGradient(listOf(c.primary.copy(alpha = 0.10f), Color.Transparent)) }).padding(start = 20.dp, end = 20.dp, top = 24.dp, bottom = 6.dp),
                     Arrangement.spacedBy(12.dp),
                 ) {
                     Text(r?.name ?: route.name, style = MaterialTheme.typography.displaySmall)
@@ -216,25 +238,25 @@ fun DishScreen(route: Route.Dish) = DishTheme(Seeds[route.id]) {
                 if (r.recipeIngredient.isNotEmpty()) {
                     sheetItem("servings", rise, stretch) { Servings(r, vm) }
                     itemsIndexed(r.recipeIngredient, { i, _ -> "ing$i" }, { _, _ -> "ing" }) { i, ing ->
-                        Sheet(rise, stretch) { IngredientRow(ing, vm.scale, i in vm.ticked) { if (!vm.ticked.add(i)) vm.ticked.remove(i) } }
+                        Sheet(rise, stretch) { IngredientRow(ing, vm.scale, i in vm.ticked, i == 0, i == r.recipeIngredient.lastIndex) { if (!vm.ticked.add(i)) vm.ticked.remove(i) } }
                     }
                     sheetItem("toList", rise, stretch) {
                         val a = remember { Anchor() }
-                        PillButton("Auf die Einkaufsliste", Modifier.anchor(a).fillMaxWidth().padding(top = 14.dp), Ic.ShoppingBasket, container = c.secondaryContainer, content = c.onSecondaryContainer) {
+                        PillButton("Auf die Einkaufsliste", Modifier.anchor(a).fillMaxWidth().padding(top = 14.dp), Ic.ShoppingBasket, container = c.surfaceContainerLowest, content = c.primary) {
                             tray.open(a.rect) { ToShoppingTray(listOf(r.id to vm.scale)) }
                         }
                     }
                 }
                 if (r.recipeInstructions.isNotEmpty()) {
-                    sheetItem("stepsTitle", rise, stretch) { SectionTitle("Zubereitung", Modifier.padding(top = 34.dp, bottom = 6.dp)) }
+                    sheetItem("stepsTitle", rise, stretch) { SectionTitle("Zubereitung", Modifier.padding(start = 4.dp, top = 30.dp, bottom = 12.dp)) }
                     itemsIndexed(r.recipeInstructions, { i, _ -> "st$i" }, { _, _ -> "step" }) { i, s ->
                         Sheet(rise, stretch) { StepRow(i, s, r, vm.scale) }
                     }
                 }
                 if (r.notes.isNotEmpty()) sheetItem("notes", rise, stretch) {
-                    Column(Modifier.padding(top = 26.dp), Arrangement.spacedBy(10.dp)) {
+                    Column(Modifier.padding(top = 14.dp), Arrangement.spacedBy(10.dp)) {
                         r.notes.forEach { n ->
-                            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(c.tertiaryContainer).padding(20.dp), Arrangement.spacedBy(4.dp)) {
+                            Column(Modifier.fillMaxWidth().background(c.tertiaryContainer, CardShape).padding(16.dp), Arrangement.spacedBy(4.dp)) {
                                 if (n.title.isNotBlank()) Text(n.title, style = MaterialTheme.typography.titleLarge, color = c.onTertiaryContainer)
                                 Text(n.text, color = c.onTertiaryContainer, style = MaterialTheme.typography.bodyLarge)
                             }
@@ -247,14 +269,16 @@ fun DishScreen(route: Route.Dish) = DishTheme(Seeds[route.id]) {
             }
         }
 
+        } }
+
         // Kopfleiste: Name übernimmt, sobald die große Überschrift verschwunden ist.
+        EdgeBlur(glass, statusBarHeight + 84.dp, Modifier.graphicsLayer { alpha = ((scrolled() - heroPx * 0.70f) / (heroPx * 0.2f)).coerceIn(0f, 1f) })
+        EdgeBlur(glass, 128.dp, Modifier.align(Alignment.BottomCenter), bottom = true)
         Row(
-            Modifier.fillMaxWidth().drawBehind {
-                val a = ((scrolled() - heroPx * 0.78f) / (heroPx * 0.2f)).coerceIn(0f, 1f); drawRect(c.background, alpha = a)
-            }.statusBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp),
+            Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp),
             Arrangement.spacedBy(10.dp), Alignment.CenterVertically,
         ) {
-            RoundButton(Ic.ArrowLeft, "Zurück", container = c.surface.copy(alpha = 0.92f)) { nav.back() }
+            RoundButton(Ic.ArrowLeft, "Zurück") { nav.back() }
             Text(
                 r?.name ?: route.name,
                 Modifier.weight(1f).graphicsLayer {
@@ -262,21 +286,24 @@ fun DishScreen(route: Route.Dish) = DishTheme(Seeds[route.id]) {
                 },
                 style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
-            HeartButton(route.id in favorites, { app.store.toggleFavorite(route.id, route.slug) }, container = c.surface.copy(alpha = 0.92f), tint = c.onSurface)
+            HeartButton(route.id in favorites, { app.store.toggleFavorite(route.id, route.slug) }, tint = c.onSurface)
             val a = remember { Anchor() }
-            RoundButton(Ic.Ellipsis, "Mehr", Modifier.anchor(a), container = c.surface.copy(alpha = 0.92f)) { if (r != null) tray.open(a.rect) { DishMenu(r) } }
+            RoundButton(Ic.Ellipsis, "Mehr", Modifier.anchor(a)) { if (r != null) tray.open(a.rect) { DishMenu(r) } }
         }
 
         AnimatedVisibility(
             r != null && r.recipeInstructions.isNotEmpty(), Modifier.align(Alignment.BottomCenter),
             enter = androidx.compose.animation.slideInVertically(Springs.offset) { it * 2 } + fadeIn(), exit = fadeOut(),
         ) {
-            Row(Modifier.navigationBarsPadding().padding(horizontal = 20.dp, vertical = 14.dp), Arrangement.spacedBy(10.dp)) {
+            Row(
+                Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 20.dp, vertical = 14.dp), Arrangement.spacedBy(10.dp),
+            ) {
                 val a = remember { Anchor() }
-                RoundButton(Ic.CalendarDays, "Einplanen", Modifier.anchor(a), size = 60.dp, container = c.surfaceContainerHighest) { tray.open(a.rect) { ToPlanTray(r!!.id, null) } }
-                PillButton("Jetzt kochen", Modifier.weight(1f), Ic.Flame, height = 60.dp) { nav.go(Route.Cook(route.slug, vm.scale)) }
+                RoundButton(Ic.CalendarDays, "Einplanen", Modifier.anchor(a), size = 56.dp) { tray.open(a.rect) { ToPlanTray(r!!.id, null) } }
+                PillButton("Jetzt kochen", Modifier.weight(1f), Ic.Flame, height = 56.dp) { nav.go(Route.Cook(route.slug, vm.scale)) }
             }
         }
+    }
     }
 }
 
@@ -287,7 +314,7 @@ private fun LazyListScope.sheetItem(key: String, rise: Animatable<Float, *>, str
 private fun Sheet(rise: Animatable<Float, *>, stretch: Animatable<Float, *>, content: @Composable () -> Unit) {
     Box(
         Modifier.fillMaxWidth().graphicsLayer { translationY = (1f - rise.value) * 130.dp.toPx() + stretch.value * 0.9f; alpha = rise.value.coerceIn(0f, 1f) }
-            .background(MaterialTheme.colorScheme.background).padding(horizontal = 24.dp),
+            .background(MaterialTheme.colorScheme.background).padding(horizontal = 16.dp),
     ) { content() }
 }
 
@@ -302,7 +329,7 @@ private fun Head(r: Recipe, rating: Double, onRate: (Int) -> Unit) {
     }
     Stars(rating, onRate, Modifier.padding(vertical = 2.dp))
     if (r.tags.isNotEmpty()) FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        r.tags.forEach { Text(it.name, Modifier.clip(RoundedCornerShape(12.dp)).background(c.surfaceContainerHigh).padding(horizontal = 12.dp, vertical = 7.dp), c.onSurfaceVariant, style = MaterialTheme.typography.labelMedium) }
+        r.tags.forEach { Text(it.name, Modifier.background(c.surfaceContainerHigh, CircleShape).padding(horizontal = 12.dp, vertical = 6.dp), c.onSurfaceVariant, style = MaterialTheme.typography.labelMedium) }
     }
 }
 
@@ -310,15 +337,15 @@ private fun Head(r: Recipe, rating: Double, onRate: (Int) -> Unit) {
 private fun Servings(r: Recipe, vm: DishVm) {
     val c = MaterialTheme.colorScheme
     fun change(d: Int) { val n = (vm.servings + d); if (n >= 1 && n <= 200) vm.servings = n.roundToInt().toDouble() }
-    Row(Modifier.fillMaxWidth().padding(top = 26.dp, bottom = 10.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().padding(start = 4.dp, top = 22.dp, bottom = 12.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
         Text("Zutaten", style = MaterialTheme.typography.headlineSmall)
-        Row(Modifier.clip(CircleShape).background(c.surfaceContainerHigh).padding(5.dp), verticalAlignment = Alignment.CenterVertically) {
-            RoundButton(Ic.Minus, "Weniger", size = 40.dp, container = c.surfaceContainerLowest) { change(-1) }
+        Row(Modifier.background(c.surfaceContainerHigh, CircleShape).padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
+            RoundButton(Ic.Minus, "Weniger", size = 36.dp, container = c.surfaceContainerLowest) { change(-1) }
             Column(Modifier.width(86.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 MorphText(Quantities.format(vm.servings), style = NumberStyle.copy(fontSize = MaterialTheme.typography.titleLarge.fontSize), mode = MorphMode.Digits)
                 Text(r.yieldLabel, style = MaterialTheme.typography.labelSmall, color = c.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            RoundButton(Ic.Plus, "Mehr", size = 40.dp, container = c.surfaceContainerLowest) { change(1) }
+            RoundButton(Ic.Plus, "Mehr", size = 36.dp, container = c.surfaceContainerLowest) { change(1) }
         }
     }
 }
@@ -329,13 +356,13 @@ fun Ingredient.amount(scale: Double): String {
 }
 
 @Composable
-private fun IngredientRow(i: Ingredient, scale: Double, ticked: Boolean, onTick: () -> Unit) {
+private fun IngredientRow(i: Ingredient, scale: Double, ticked: Boolean, first: Boolean, last: Boolean, onTick: () -> Unit) {
     val c = MaterialTheme.colorScheme
     val dim by animateFloatAsState(if (ticked) 0.42f else 1f, Springs.fade(), label = "dim")
-    Column {
-        if (!i.title.isNullOrBlank()) Text(i.title, Modifier.padding(top = 18.dp, bottom = 4.dp), c.primary, style = MaterialTheme.typography.titleMedium)
-        Row(Modifier.fillMaxWidth().pressable(scale = 0.98f, haptic = HapticFeedbackType.SegmentTick, onClick = onTick).padding(vertical = 10.dp).graphicsLayer { alpha = dim }, Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
-            CheckMark(ticked, color = c.primary, tick = c.onPrimary, size = 24.dp)
+    Column(Modifier.background(c.surfaceContainerLowest, groupShape(first, last)).divider(!last, 53.dp)) {
+        if (!i.title.isNullOrBlank()) Text(i.title, Modifier.padding(start = 16.dp, top = 16.dp), c.primary, style = MaterialTheme.typography.titleMedium)
+        Row(Modifier.fillMaxWidth().pressable(scale = 0.985f, haptic = HapticFeedbackType.SegmentTick, onClick = onTick).padding(horizontal = 16.dp, vertical = 13.dp).graphicsLayer { alpha = dim }, Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
+            CheckMark(ticked, color = c.primary, tick = c.onPrimary, size = 23.dp)
             Column(Modifier.weight(1f)) {
                 val name = i.label
                 Text(name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.W500)
@@ -378,9 +405,9 @@ private fun StepRow(i: Int, s: Step, r: Recipe, scale: Double) {
     val ask = rememberNotificationAsk()
     Column {
         if (!s.title.isNullOrBlank()) Text(s.title, Modifier.padding(top = 18.dp, bottom = 2.dp), c.primary, style = MaterialTheme.typography.titleMedium)
-        Row(Modifier.fillMaxWidth().padding(vertical = 14.dp), Arrangement.spacedBy(16.dp)) {
-            Text("${i + 1}", Modifier.width(34.dp), c.primary, style = MaterialTheme.typography.displaySmall)
-            Column(Modifier.weight(1f).padding(top = 6.dp), Arrangement.spacedBy(6.dp)) {
+        Row(Modifier.fillMaxWidth().padding(bottom = 10.dp).background(c.surfaceContainerLowest, CardShape).padding(16.dp), Arrangement.spacedBy(14.dp)) {
+            Box(Modifier.size(26.dp).background(c.primaryContainer, CircleShape), Alignment.Center) { Text("${i + 1}", color = c.onPrimaryContainer, style = NumberStyle.copy(fontSize = MaterialTheme.typography.titleSmall.fontSize)) }
+            Column(Modifier.weight(1f).padding(top = 1.dp), Arrangement.spacedBy(6.dp)) {
                 if (!s.summary.isNullOrBlank()) Text(s.summary, style = MaterialTheme.typography.titleLarge)
                 StepText(s.text, MaterialTheme.typography.bodyLarge) { sec, _ -> ask(); app.timers.start("${r.slug}-$i-$sec", s.summary?.takeIf { it.isNotBlank() } ?: "Schritt ${i + 1}", r.name, sec) }
                 val refs = remember(s, r) { s.ingredientReferences.mapNotNull { ref -> r.recipeIngredient.firstOrNull { it.referenceId == ref.referenceId } } }
@@ -399,16 +426,16 @@ private fun NutritionBlock(r: Recipe) {
     val p = remember { Animatable(0f) }
     LaunchedEffect(Unit) { p.animateTo(1f, Springs.calm()) }
     Column(Modifier.padding(top = 34.dp)) {
-        SectionTitle("Pro Portion", Modifier.padding(bottom = 14.dp))
-        Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(24.dp), Alignment.CenterVertically) {
+        SectionTitle("Pro Portion", Modifier.padding(start = 4.dp, bottom = 12.dp))
+        Row(Modifier.fillMaxWidth().background(c.surfaceContainerLowest, CardShape).padding(18.dp), Arrangement.spacedBy(24.dp), Alignment.CenterVertically) {
             Box(contentAlignment = Alignment.Center) {
                 val cols = listOf(c.primary, c.secondary, c.tertiary)
-                Canvas(Modifier.size(124.dp)) {
-                    val w = 13.dp.toPx(); var a = -90f
+                Canvas(Modifier.size(112.dp)) {
+                    val w = 10.dp.toPx(); var a = -90f
                     drawCircle(c.surfaceContainerHigh, size.minDimension / 2 - w / 2, style = Stroke(w))
                     listOf(carb, prot, fat).forEachIndexed { i, v ->
                         val sweep = 360f * v / sum * p.value
-                        if (sweep > 9f) drawArc(cols[i], a + 6f, sweep - 12f.coerceAtMost(sweep - 1f), false, Offset(w / 2, w / 2), Size(size.width - w, size.height - w), style = Stroke(w, cap = StrokeCap.Round))
+                        if (sweep > 3f) drawArc(cols[i], a + 9f.coerceAtMost(sweep / 2 - 0.5f), (sweep - 18f).coerceAtLeast(1f), false, Offset(w / 2, w / 2), Size(size.width - w, size.height - w), style = Stroke(w, cap = StrokeCap.Round))
                         a += sweep
                     }
                 }
@@ -441,7 +468,7 @@ private fun Comments(r: Recipe, onSend: (String) -> Unit) {
             androidx.compose.runtime.key(m.id) {
                 val pop = remember { Animatable(0.9f) }
                 LaunchedEffect(Unit) { pop.animateTo(1f, Springs.bouncy()) }
-                Column(Modifier.graphicsLayer { scaleX = pop.value; scaleY = pop.value; transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0f, 1f) }.clip(RoundedCornerShape(6.dp, 24.dp, 24.dp, 24.dp)).background(c.surfaceContainer).padding(horizontal = 18.dp, vertical = 12.dp)) {
+                Column(Modifier.graphicsLayer { scaleX = pop.value; scaleY = pop.value; transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0f, 1f) }.clip(RoundedCornerShape(6.dp, 20.dp, 20.dp, 20.dp)).background(c.surfaceContainerLowest).padding(horizontal = 16.dp, vertical = 12.dp)) {
                     Text(m.user?.fullName ?: m.user?.username ?: "", style = MaterialTheme.typography.labelMedium, color = c.primary)
                     Text(m.text, style = MaterialTheme.typography.bodyMedium)
                 }
@@ -463,14 +490,20 @@ private fun Source(url: String) {
 }
 
 @Composable
-fun MenuRow(icon: ImageVector, text: String, tint: Color = MaterialTheme.colorScheme.onSurface, sub: String? = null, modifier: Modifier = Modifier, trailing: @Composable () -> Unit = {}, onClick: () -> Unit) {
-    Row(modifier.fillMaxWidth().pressable(scale = 0.975f, onClick = onClick).padding(vertical = 11.dp), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
-        Box(Modifier.size(44.dp).clip(RoundedCornerShape(15.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh), Alignment.Center) { Icon(icon, null, Modifier.size(20.dp), tint) }
+fun MenuRow(
+    icon: ImageVector, text: String, tint: Color = MaterialTheme.colorScheme.onSurface, sub: String? = null, modifier: Modifier = Modifier,
+    duo: Color? = null, value: String? = null, chevron: Boolean = false, divider: Boolean = false, trailing: @Composable () -> Unit = {}, onClick: () -> Unit,
+) {
+    val c = MaterialTheme.colorScheme
+    Row(modifier.fillMaxWidth().divider(divider, 38.dp, 0.dp).pressable(scale = 0.985f, corner = 14.dp, onClick = onClick).heightIn(min = 54.dp).padding(vertical = 10.dp), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
+        if (duo != null) DuoIcon(icon, duo, Modifier.size(23.dp)) else Icon(icon, null, Modifier.size(22.dp), tint)
         Column(Modifier.weight(1f)) {
             Text(text, style = MaterialTheme.typography.titleMedium, color = tint)
-            if (sub != null) Text(sub, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (sub != null) Text(sub, style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant)
         }
+        if (value != null) Text(value, Modifier.widthIn(max = 130.dp), c.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
         trailing()
+        if (chevron) Icon(Ic.ChevronRight, null, Modifier.padding(start = 0.dp).size(17.dp), c.outline)
     }
 }
 

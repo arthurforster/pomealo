@@ -1,5 +1,13 @@
 package app.mealie.client.ui
 
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.Image
+import app.mealie.client.ui.theme.tinted
+import app.mealie.client.ui.theme.luminous
+import app.mealie.client.ui.theme.glass
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.animateColorAsState
@@ -58,7 +66,7 @@ import app.mealie.client.data.Durations
 import app.mealie.client.data.ImportState
 import app.mealie.client.ui.components.Anchor
 import app.mealie.client.ui.components.anchor
-import app.mealie.client.ui.motion.DoughBlob
+import app.mealie.client.ui.motion.LightOrb
 import app.mealie.client.ui.motion.MorphMode
 import app.mealie.client.ui.motion.MorphText
 import app.mealie.client.ui.motion.Springs
@@ -74,59 +82,45 @@ import dev.chrisbanes.haze.blur.hazeBlur
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-enum class Tab(val label: String, val icon: ImageVector) {
-    Recipes("Rezepte", Ic.BookOpen), Plan("Planer", Ic.CalendarDays), Shopping("Einkauf", Ic.ShoppingBasket), More("Mehr", Ic.User)
+enum class Tab(val label: String, val icon: ImageVector, val solid: ImageVector) {
+    Recipes("Rezepte", Ic.BookOpen, Ic.BookSolid), Plan("Planer", Ic.CalendarDays, Ic.CalendarSolid),
+    Shopping("Einkauf", Ic.ShoppingBasket, Ic.BasketSolid), More("Mehr", Ic.User, Ic.UserSolid)
 }
 
-private fun slot(t: Tab) = if (t.ordinal < 2) t.ordinal else t.ordinal + 1
-
-/** Schwebende Leiste. Die Markierung hat eine schnelle Vorder- und eine träge Hinterkante und zieht sich beim Wechsel lang. */
+/**
+ * Schwebende Glasleiste, das Plus daneben als eigener Leuchtknopf. Statt einer Markierung wandert ein Lichtfleck
+ * unter das aktive Symbol: Vorne eilt er voraus, hinten zieht er nach.
+ */
 @Composable
 fun Dock(tab: Tab, onTab: (Tab) -> Unit, onCreate: (Anchor) -> Unit, haze: HazeState, modifier: Modifier = Modifier) {
     val c = MaterialTheme.colorScheme
     val dark = LocalDark.current
-    val left = remember { Animatable(slot(tab).toFloat()) }
-    val right = remember { Animatable(slot(tab) + 1f) }
+    val left = remember { Animatable(tab.ordinal.toFloat()) }
+    val right = remember { Animatable(tab.ordinal + 1f) }
     LaunchedEffect(tab) {
-        val s = slot(tab).toFloat()
+        val s = tab.ordinal.toFloat()
         val forward = s > left.value
         launch { left.animateTo(s, if (forward) Springs.smooth() else Springs.snappy()) }
         launch { right.animateTo(s + 1f, if (forward) Springs.snappy() else Springs.smooth()) }
     }
-    val glass = remember(c, dark) {
-        HazeBlurStyle {
-            backgroundColor(c.surface); blurRadius(26.dp); noiseFactor(0f)
-            colorEffects(listOf(HazeColorEffect.tint(c.surfaceContainerLowest.copy(alpha = if (dark) 0.72f else 0.76f))))
-            fallbackColorEffect(HazeColorEffect.tint(c.surfaceContainerLowest.copy(alpha = 0.97f)))
-        }
-    }
-    Row(
-        modifier.widthIn(max = 460.dp).fillMaxWidth().height(70.dp)
-            .shadow(if (dark) 0.dp else 18.dp, CircleShape, ambientColor = Color(0x33101810), spotColor = Color(0x40101810))
-            .clip(CircleShape).hazeBlur(HazeInput.Backdrop(haze), glass)
-            .border(1.dp, c.onSurface.copy(alpha = if (dark) 0.10f else 0.05f), CircleShape)
-            .drawBehind {
-                val w = size.width / 5f
-                val inset = 7.dp.toPx()
-                val l = left.value * w + inset; val r = right.value * w - inset
-                val stretch = ((r - l) / (w - 2 * inset)).coerceAtLeast(1f)
-                val h = (size.height - 2 * inset) / (1f + (stretch - 1f) * 0.16f)
-                drawRoundRect(c.onSurface.copy(alpha = 0.085f), Offset(l, (size.height - h) / 2), Size((r - l).coerceAtLeast(0f), h), CornerRadius(h / 2))
-            },
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        DockItem(Tab.Recipes, tab, onTab, Modifier.weight(1f))
-        DockItem(Tab.Plan, tab, onTab, Modifier.weight(1f))
+    Row(modifier.widthIn(max = 460.dp).fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+        Row(
+            Modifier.weight(1f).height(62.dp).glass(CircleShape, backdrop = haze).drawBehind {
+                val pad = 8.dp.toPx(); val w = (size.width - 2 * pad) / 4f
+                val l = pad + left.value * w; val r = pad + right.value * w
+                val mid = Offset((l + r) / 2, size.height * 0.40f); val rad = size.height * 0.62f
+                scale(((r - l) / (2 * rad) * 1.15f).coerceAtLeast(0.5f), 1f, mid) {
+                    drawCircle(Brush.radialGradient(listOf(c.primary.copy(alpha = if (dark) 0.34f else 0.20f), c.primary.copy(alpha = 0f)), mid, rad), rad, mid)
+                }
+            }.padding(horizontal = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) { Tab.entries.forEach { DockItem(it, tab, onTab, Modifier.weight(1f)) } }
         val a = remember { Anchor() }
-        Box(Modifier.weight(1f).fillMaxHeight(), Alignment.Center) {
-            Box(
-                Modifier.anchor(a).pressable(scale = 0.84f, label = "Rezept anlegen") { onCreate(a) }
-                    .semantics { contentDescription = "Rezept anlegen" }.size(54.dp).clip(CircleShape).background(c.primary),
-                Alignment.Center,
-            ) { Icon(Ic.Plus, null, Modifier.size(26.dp), c.onPrimary) }
-        }
-        DockItem(Tab.Shopping, tab, onTab, Modifier.weight(1f))
-        DockItem(Tab.More, tab, onTab, Modifier.weight(1f))
+        Box(
+            Modifier.anchor(a).pressable(scale = 0.88f, label = "Rezept anlegen", light = Color.White.copy(alpha = 0.5f)) { onCreate(a) }
+                .semantics { contentDescription = "Rezept anlegen" }.size(62.dp).luminous(c.primary, CircleShape),
+            Alignment.Center,
+        ) { Icon(Ic.Plus, null, Modifier.size(27.dp), Color.White) }
     }
 }
 
@@ -134,14 +128,19 @@ fun Dock(tab: Tab, onTab: (Tab) -> Unit, onCreate: (Anchor) -> Unit, haze: HazeS
 private fun DockItem(t: Tab, current: Tab, onTab: (Tab) -> Unit, modifier: Modifier) {
     val on = t == current
     val c = MaterialTheme.colorScheme
-    val lift by animateFloatAsState(if (on) 1f else 0f, Springs.bouncy(), label = "lift")
-    val tint by animateColorAsState(if (on) c.onSurface else c.onSurfaceVariant, Springs.fade(), label = "tint")
+    val lit by animateFloatAsState(if (on) 1f else 0f, Springs.bouncy(), label = "lit")
+    val tint by animateColorAsState(if (on) c.onSurface else c.onSurface.copy(alpha = 0.80f), Springs.fade(), label = "tint")
+    val paper = c.surfaceContainerLowest
     Column(
-        modifier.fillMaxHeight().pressable(scale = 0.88f, haptic = HapticFeedbackType.SegmentTick) { onTab(t) }.semantics { selected = on },
+        modifier.fillMaxHeight().pressable(scale = 0.9f, haptic = HapticFeedbackType.SegmentTick) { onTab(t) }.semantics { selected = on },
         Arrangement.Center, Alignment.CenterHorizontally,
     ) {
-        Icon(t.icon, null, Modifier.size(23.dp).graphicsLayer { translationY = -1.5f.dp.toPx() * lift; val s = 1f + 0.1f * lift; scaleX = s; scaleY = s }, tint)
-        Text(t.label, Modifier.padding(top = 3.dp), style = MaterialTheme.typography.labelSmall, color = tint, maxLines = 1)
+        Box(Modifier.size(24.dp).graphicsLayer { val s = 1f + 0.08f * lit; scaleX = s; scaleY = s }) {
+            Icon(t.icon, null, Modifier.fillMaxSize().graphicsLayer { alpha = 1f - lit.coerceIn(0f, 1f) }, tint)
+            // Die gefüllte Fassung trägt ihre Aussparungen in der Kartenfarbe, deshalb als Bild statt als einfarbiges Symbol.
+            Image(rememberVectorPainter(remember(t, tint, paper) { t.solid.tinted(tint, paper) }), null, Modifier.fillMaxSize().graphicsLayer { alpha = lit.coerceIn(0f, 1f) })
+        }
+        Text(t.label, Modifier.padding(top = 2.dp), style = MaterialTheme.typography.labelSmall, color = tint, maxLines = 1)
     }
 }
 
@@ -166,7 +165,7 @@ private sealed interface Isle {
 @Composable
 fun Island(
     message: String?, import: ImportState, showImport: Boolean, timers: List<CookTimer>,
-    onImport: (Anchor) -> Unit, onTimers: (Anchor) -> Unit, modifier: Modifier = Modifier,
+    onImport: (Anchor) -> Unit, onTimers: (Anchor) -> Unit, haze: HazeState, modifier: Modifier = Modifier,
 ) {
     val c = MaterialTheme.colorScheme
     val anchor = remember { Anchor() }
@@ -186,14 +185,17 @@ fun Island(
     ) { s ->
         if (s == null) { Box(Modifier.size(1.dp)); return@AnimatedContent }
         val tap: () -> Unit = when (s) { is Isle.Work -> { { onImport(anchor) } }; Isle.Timers -> { { onTimers(anchor) } }; else -> { {} } }
+        // Unterlicht: Violett für die KI, sonst die Akzentfarbe
+        val glow = if (s is Isle.Work) Color(0xFF8A6BFF) else c.primary
         Row(
-            Modifier.anchor(anchor).pressable(enabled = s !is Isle.Message, onClick = tap)
-                .shadow(14.dp, RoundedCornerShape(26.dp), spotColor = Color(0x59000000)).clip(RoundedCornerShape(26.dp)).background(c.inverseSurface)
+            Modifier.anchor(anchor).pressable(enabled = s !is Isle.Message, corner = 26.dp, light = Color.White.copy(alpha = 0.2f), onClick = tap)
+                .glass(RoundedCornerShape(26.dp), tint = Color(0xFF0B0B0D), density = 0.80f, backdrop = haze)
+                .drawBehind { drawRect(Brush.verticalGradient(0.55f to Color.Transparent, 1f to glow.copy(alpha = 0.38f))) }
                 .padding(horizontal = 16.dp, vertical = 9.dp).widthIn(max = 330.dp),
             Arrangement.spacedBy(11.dp), Alignment.CenterVertically,
         ) {
             when (s) {
-                is Isle.Message -> Text(s.text, Modifier.padding(vertical = 5.dp), c.inverseOnSurface, style = MaterialTheme.typography.titleSmall, maxLines = 3)
+                is Isle.Message -> Text(s.text, Modifier.padding(vertical = 5.dp), Color.White, style = MaterialTheme.typography.titleSmall, maxLines = 3)
                 is Isle.Work -> ImportLine(s.s)
                 Isle.Timers -> TimerLine(timers)
             }
@@ -207,9 +209,9 @@ private fun ImportLine(s: ImportState) {
     val failed = s is ImportState.Failed
     Box(Modifier.size(32.dp), Alignment.Center) {
         when (s) {
-            is ImportState.Done -> Icon(Ic.CircleCheck, null, Modifier.size(24.dp), c.tertiaryContainer)
-            is ImportState.Failed -> Icon(Ic.TriangleAlert, null, Modifier.size(22.dp), c.tertiaryContainer)
-            else -> DoughBlob(Triple(c.primary, c.tertiaryContainer, c.secondary), Modifier.size(30.dp))
+            is ImportState.Done -> Icon(Ic.CircleCheck, null, Modifier.size(24.dp), c.secondary)
+            is ImportState.Failed -> Icon(Ic.TriangleAlert, null, Modifier.size(22.dp), c.tertiary)
+            else -> LightOrb(Modifier.size(36.dp))
         }
     }
     MorphText(
@@ -218,7 +220,7 @@ private fun ImportLine(s: ImportState) {
             is ImportState.Done -> "Rezept ist fertig"
             else -> if (failed) "Import hat nicht geklappt" else ""
         },
-        style = MaterialTheme.typography.titleSmall, color = c.inverseOnSurface,
+        style = MaterialTheme.typography.titleSmall, color = Color.White,
     )
 }
 
@@ -229,13 +231,13 @@ private fun TimerLine(timers: List<CookTimer>) {
     val t = timers.minBy { it.leftMillis(now) }
     val done = t.done(now)
     val p by animateFloatAsState(if (t.total > 0) t.leftMillis(now) / t.total.toFloat() else 0f, Springs.calm(), label = "p")
-    val accent = if (done) c.tertiaryContainer else c.inversePrimary
+    val accent = if (done) c.secondary else c.inversePrimary
     Canvas(Modifier.size(26.dp)) {
         val w = 3.6f.dp.toPx()
-        drawCircle(c.inverseOnSurface.copy(alpha = 0.18f), size.minDimension / 2 - w / 2, style = Stroke(w))
+        drawCircle(Color.White.copy(alpha = 0.18f), size.minDimension / 2 - w / 2, style = Stroke(w))
         drawArc(accent, -90f, 360f * if (done) 1f else p, false, Offset(w / 2, w / 2), Size(size.width - w, size.height - w), style = Stroke(w, cap = StrokeCap.Round))
     }
-    MorphText(if (done) "Fertig" else Durations.clock((t.leftMillis(now) + 999) / 1000), style = NumberStyle.merge(MaterialTheme.typography.titleMedium.copy(fontFamily = NumberStyle.fontFamily)), color = c.inverseOnSurface, mode = if (done) MorphMode.Letters else MorphMode.Digits)
-    Text(t.label, Modifier.widthIn(max = 150.dp), c.inverseOnSurface.copy(alpha = 0.72f), style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
-    if (timers.size > 1) Text("+${timers.size - 1}", style = MaterialTheme.typography.labelMedium, color = c.inverseOnSurface.copy(alpha = 0.72f))
+    MorphText(if (done) "Fertig" else Durations.clock((t.leftMillis(now) + 999) / 1000), style = NumberStyle.merge(MaterialTheme.typography.titleMedium.copy(fontFamily = NumberStyle.fontFamily)), color = Color.White, mode = if (done) MorphMode.Letters else MorphMode.Digits)
+    Text(t.label, Modifier.widthIn(max = 150.dp), Color.White.copy(alpha = 0.72f), style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    if (timers.size > 1) Text("+${timers.size - 1}", style = MaterialTheme.typography.labelMedium, color = Color.White.copy(alpha = 0.72f))
 }

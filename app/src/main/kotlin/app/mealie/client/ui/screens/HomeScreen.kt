@@ -1,5 +1,20 @@
 package app.mealie.client.ui.screens
 
+import app.mealie.client.ui.components.Reflection
+import app.mealie.client.ui.components.RoundButton
+import app.mealie.client.ui.components.Pinned
+import androidx.compose.runtime.mutableStateMapOf
+import app.mealie.client.data.RecipeSummary
+import app.mealie.client.ui.components.DishImage
+import app.mealie.client.ui.motion.Spinner
+import app.mealie.client.ui.theme.luminous
+import app.mealie.client.ui.theme.glass
+import app.mealie.client.ui.theme.CardShape
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.foundation.layout.BoxScope
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -119,12 +134,17 @@ class RecipesVm(private val store: Store) : ViewModel() {
     var query by mutableStateOf(RecipeQuery()); private set
     var today by mutableStateOf<List<PlanEntry>>(emptyList()); private set
     var books by mutableStateOf<List<Cookbook>>(emptyList()); private set
+    /** Titelbild und Anzahl je Kochbuch. */
+    val covers = mutableStateMapOf<String, Pair<RecipeSummary?, Int>>()
     var categories by mutableStateOf<List<Organizer>>(emptyList()); private set
+    /** Anzahl aller Rezepte, unabhängig vom gerade gesetzten Filter. */
+    var all by mutableIntStateOf(0); private set
     val entrance = Entrance()
     private var job: Job? = null
 
     init {
         pager.load(query); side()
+        viewModelScope.launch { snapshotFlow { if (pager.loading || query.activeFilters > 0) 0 else pager.total }.collect { if (it > 0) all = it } }
         viewModelScope.launch { store.recipesChanged.drop(1).collect { pager.refresh(); side() } }
         viewModelScope.launch { store.planChanged.drop(1).collect { side() } }
         viewModelScope.launch { store.favorites.drop(1).collect { f -> if (query.favoritesOf != null) set(query.copy(favoritesOf = f)) } }
@@ -135,7 +155,10 @@ class RecipesVm(private val store: Store) : ViewModel() {
         job = viewModelScope.launch {
             val d = LocalDate.now().toString()
             launch { runCatching { store.api.plan(d, d) }.onSuccess { l -> today = l.filter { it.recipe != null }.sortedBy { it.entryType.ordinal } } }
-            launch { runCatching { store.api.cookbooks() }.onSuccess { books = it } }
+            launch { runCatching { store.api.cookbooks() }.onSuccess { l ->
+                books = l
+                l.forEach { b -> launch { runCatching { store.api.recipes(RecipeQuery(cookbook = b.slug ?: b.id), 1, 1) }.onSuccess { covers[b.id] = it.items.firstOrNull() to it.total } } }
+            } }
             launch { runCatching { store.api.categories() }.onSuccess { l -> categories = l.filter { it.recipeCount > 0 }.sortedByDescending { it.recipeCount } } }
         }
     }
@@ -164,15 +187,24 @@ private fun RecipesTab() {
     val pager = vm.pager
     val q = vm.query
 
+    BackHandler(q.activeFilters > 0) { vm.set(RecipeQuery(sort = q.sort)) }
+
     LaunchedEffect(grid) {
         snapshotFlow { (grid.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0) to grid.layoutInfo.totalItemsCount }
             .collect { (l, n) -> if (n > 8 && l > n - 8) pager.more() }
     }
 
+    Pinned(greeting(), actions = {
+        RoundButton(Ic.Search, "Suchen", Modifier.sharedContainer("search", 24.dp), size = 46.dp) { nav.go(Route.Search) }
+        Box(
+            Modifier.anchor(filterAnchor).pressable(scale = 0.86f, label = "Filter") { tray.open(filterAnchor.rect) { FilterTray(vm.query, app.store) { vm.set(it) } } }
+                .size(46.dp).then(if (q.activeFilters > 0) Modifier.luminous(c.primary, CircleShape) else Modifier.glass(CircleShape)), Alignment.Center,
+        ) { Icon(Ic.SlidersHorizontal, "Filter", Modifier.size(20.dp), if (q.activeFilters > 0) c.onPrimary else c.onSurface) }
+    }) { top ->
     PullToRefreshBox(
         pager.refreshing, { vm.refresh() }, Modifier.fillMaxSize(), pull,
         indicator = {
-            PullToRefreshDefaults.LoadingIndicator(pull, pager.refreshing, Modifier.align(Alignment.TopCenter).statusBarsPadding(), containerColor = c.primary, color = c.onPrimary)
+            PullLight(pull, pager.refreshing)
         },
     ) {
         LazyVerticalStaggeredGrid(
@@ -180,34 +212,14 @@ private fun RecipesTab() {
                 // Der Inhalt gibt beim Ziehen elastisch nach.
                 translationY = pull.distanceFraction.coerceIn(0f, 1.6f) * 46.dp.toPx()
             }, grid,
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 150.dp),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = top, bottom = 150.dp),
             verticalItemSpacing = 16.dp, horizontalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             item("head", "head", StaggeredGridItemSpan.FullLine) {
-                Column(Modifier.statusBarsPadding().padding(top = 18.dp).graphicsLayer {
-                    // Kopfzeile bleibt leicht zurück und verblasst beim Scrollen
-                    if (grid.firstVisibleItemIndex == 0) { val o = grid.firstVisibleItemScrollOffset; translationY = o * 0.35f; alpha = 1f - (o / 420f).coerceIn(0f, 1f) }
-                }) {
-                    Text(greeting() + (user?.let { "," } ?: ""), style = MaterialTheme.typography.displayMedium, color = c.onSurfaceVariant.copy(alpha = 0.55f))
-                    MorphText(user?.firstName ?: " ", style = MaterialTheme.typography.displayMedium)
-                }
-            }
-            item("search", "search", StaggeredGridItemSpan.FullLine) {
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Row(
-                        Modifier.weight(1f).pressable(scale = 0.98f, label = "Suchen") { nav.go(Route.Search) }.sharedContainer("search", 28.dp)
-                            .clip(CircleShape).background(c.surfaceContainerLowest).height(56.dp).padding(horizontal = 20.dp),
-                        Arrangement.spacedBy(12.dp), Alignment.CenterVertically,
-                    ) {
-                        Icon(Ic.Search, null, Modifier.size(20.dp), c.onSurfaceVariant)
-                        Text(if (pager.total > 0) "In ${pager.total} Rezepten suchen" else "Rezepte suchen", color = c.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    }
-                    Box(Modifier.anchor(filterAnchor).pressable(scale = 0.88f, label = "Filter") {
-                        tray.open(filterAnchor.rect) { FilterTray(vm.query, app.store) { vm.set(it) } }
-                    }.size(56.dp).clip(CircleShape).background(if (q.activeFilters > 0) c.primary else c.surfaceContainerLowest), Alignment.Center) {
-                        Icon(Ic.SlidersHorizontal, "Filter", Modifier.size(20.dp), if (q.activeFilters > 0) c.onPrimary else c.onSurface)
-                    }
-                }
+                MorphText(
+                    (user?.firstName?.let { "Was kochst du heute, $it?" } ?: "Was kochst du heute?") + if (vm.all > 1) " ${vm.all} Rezepte warten." else "",
+                    Modifier.padding(start = 4.dp), style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant,
+                )
             }
             if (vm.today.isNotEmpty() && q.activeFilters == 0) item("today", "today", StaggeredGridItemSpan.FullLine) { Today(vm.today) }
             if (vm.categories.isNotEmpty()) item("cats", "cats", StaggeredGridItemSpan.FullLine) {
@@ -218,7 +230,7 @@ private fun RecipesTab() {
                     }
                 }
             }
-            if (vm.books.isNotEmpty() && q.activeFilters == 0) item("books", "books", StaggeredGridItemSpan.FullLine) { Books(vm.books) }
+            if (vm.books.isNotEmpty() && q.activeFilters == 0) item("books", "books", StaggeredGridItemSpan.FullLine) { Books(vm.books, vm.covers) }
             item("title", "title", StaggeredGridItemSpan.FullLine) {
                 Box(Modifier.padding(top = 8.dp)) {
                     MorphText(
@@ -229,7 +241,7 @@ private fun RecipesTab() {
             }
             if (pager.items.isEmpty() && pager.loading) {
                 items(6, { "sk$it" }, { "sk" }) { i ->
-                    Box(Modifier.fillMaxWidth().aspectRatio(ratio(i)).clip(RoundedCornerShape(26.dp)).shimmer(c.surfaceContainer, c.surfaceContainerLowest.copy(alpha = 0.8f)))
+                    Box(Modifier.fillMaxWidth().aspectRatio(ratio(i)).clip(CardShape).shimmer(c.surfaceContainer, c.surfaceContainerLowest.copy(alpha = 0.8f)))
                 }
             } else if (pager.items.isEmpty()) {
                 item("empty", "empty", StaggeredGridItemSpan.FullLine) {
@@ -243,6 +255,7 @@ private fun RecipesTab() {
                 DishCard(r, "grid", Modifier.animateItem(placementSpec = Springs.offset).enter(vm.entrance, r.id, i), ratio(i), ratings[r.id] ?: r.rating)
             }
         }
+    }
     }
 }
 
@@ -263,37 +276,52 @@ private fun Today(entries: List<PlanEntry>) {
         SectionTitle("Heute", Modifier.padding(top = 8.dp, bottom = 12.dp))
         HorizontalPager(state, Modifier.bleed(16), contentPadding = PaddingValues(horizontal = 16.dp), pageSpacing = 10.dp, key = { entries[it].id }) { i ->
             val e = entries[i]
+            Box(Modifier.padding(bottom = 40.dp).fillMaxWidth().aspectRatio(1.08f).graphicsLayer {
+                val o = state.offset(i).absoluteValue.coerceIn(0f, 1f); val s = 1f - o * 0.07f; scaleX = s; scaleY = s
+            }) {
+            Reflection(e.recipe!!.id, e.recipe.image)
             DishBanner(
-                e.recipe!!, "today${e.id}", e.entryType.label,
-                Modifier.fillMaxWidth().aspectRatio(1.08f).graphicsLayer {
-                    val o = state.offset(i).absoluteValue.coerceIn(0f, 1f); val s = 1f - o * 0.07f; scaleX = s; scaleY = s
-                },
+                e.recipe, "today${e.id}", e.entryType.label, Modifier.fillMaxSize(),
                 imageModifier = Modifier.graphicsLayer { scaleX = 1.18f; scaleY = 1.18f; translationX = state.offset(i) * size.width * 0.09f },
             )
+            }
         }
     }
 }
 
 fun PagerState.offset(page: Int) = (currentPage - page) + currentPageOffsetFraction
 
+/** Kochbücher wie Alben: Titelbild aus dem Buch, Name und Anzahl darunter. */
 @Composable
-private fun Books(books: List<Cookbook>) {
+private fun Books(books: List<Cookbook>, covers: Map<String, Pair<RecipeSummary?, Int>>) {
     val nav = LocalNav.current
     val c = MaterialTheme.colorScheme
     Column {
         SectionTitle("Kochbücher", Modifier.padding(top = 8.dp, bottom = 12.dp))
-        LazyRow(Modifier.bleed(16), horizontalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(horizontal = 16.dp)) {
-            itemsIndexed(books, key = { _, b -> b.id }) { i, b ->
-                val (bg, fg) = when (i % 3) { 0 -> c.secondaryContainer to c.onSecondaryContainer; 1 -> c.tertiaryContainer to c.onTertiaryContainer; else -> c.primaryContainer to c.onPrimaryContainer }
-                // Buchrücken links, damit die Karte als Buch lesbar ist
-                Row(Modifier.pressable { nav.go(Route.Book(b.slug ?: b.id, b.name, b.description)) }.width(190.dp).height(112.dp).clip(RoundedCornerShape(topStart = 8.dp, bottomStart = 8.dp, topEnd = 24.dp, bottomEnd = 24.dp)).background(bg)) {
-                    Box(Modifier.width(10.dp).height(112.dp).background(fg.copy(alpha = 0.16f)))
-                    Column(Modifier.padding(16.dp).fillMaxSize(), Arrangement.SpaceBetween) {
-                        Text(b.name, style = MaterialTheme.typography.titleLarge, color = fg, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                        if (b.description.isNotBlank()) Text(b.description, style = MaterialTheme.typography.bodySmall, color = fg.copy(alpha = 0.75f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        LazyRow(Modifier.bleed(16), horizontalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(horizontal = 16.dp)) {
+            itemsIndexed(books, key = { _, b -> b.id }) { _, b ->
+                val cover = covers[b.id]
+                Column(Modifier.width(136.dp).pressable(corner = 20.dp) { nav.go(Route.Book(b.slug ?: b.id, b.name, b.description)) }) {
+                    Box(Modifier.fillMaxWidth().aspectRatio(1f).clip(CardShape).background(c.surfaceContainerLowest), Alignment.Center) {
+                        val r = cover?.first
+                        if (r != null) DishImage(r.id, r.image, Modifier.fillMaxSize(), description = null) else Icon(Ic.BookOpen, null, Modifier.size(34.dp), c.outline)
                     }
+                    Text(b.name, Modifier.padding(start = 4.dp, top = 9.dp), style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    if (cover != null) Text(if (cover.second == 1) "1 Rezept" else "${cover.second} Rezepte", Modifier.padding(start = 4.dp), c.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
                 }
             }
         }
     }
+}
+
+/** Beim Ziehen füllt sich ein Ring auf einem Glasknopf, beim Laden kreist darin ein Lichtpunkt. */
+@Composable
+fun BoxScope.PullLight(pull: androidx.compose.material3.pulltorefresh.PullToRefreshState, busy: Boolean) {
+    val c = MaterialTheme.colorScheme
+    Box(
+        Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 72.dp).graphicsLayer {
+            val f = pull.distanceFraction.coerceAtLeast(0f); val s = (f * 1.15f).coerceAtMost(1f)
+            alpha = s; scaleX = 0.5f + 0.5f * s; scaleY = scaleX; translationY = (f.coerceAtMost(1.5f) - 1f) * 26.dp.toPx()
+        }.size(44.dp).glass(CircleShape), Alignment.Center,
+    ) { if (busy) Spinner(Modifier.size(21.dp), c.primary) else Spinner(Modifier.size(21.dp), c.primary, progress = { pull.distanceFraction }) }
 }

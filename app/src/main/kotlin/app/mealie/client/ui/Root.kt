@@ -1,5 +1,6 @@
 package app.mealie.client.ui
 
+import app.mealie.client.ui.components.EdgeBlur
 import android.graphics.Bitmap
 import android.os.Handler
 import android.os.Looper
@@ -22,6 +23,7 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.LocalOverscrollFactory
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -64,6 +66,7 @@ import app.mealie.client.MealieApp
 import app.mealie.client.data.ThemeMode
 import app.mealie.client.ui.components.TrayHost
 import app.mealie.client.ui.components.TrayState
+import app.mealie.client.ui.motion.OvershootFactory
 import app.mealie.client.ui.motion.Springs
 import app.mealie.client.ui.screens.AiScreen
 import app.mealie.client.ui.screens.BookScreen
@@ -110,7 +113,7 @@ fun Root(app: MealieApp, shared: SharedInput?, onSharedUsed: () -> Unit) {
     }
 
     MealieTheme(mode) {
-        CompositionLocalProvider(LocalApp provides app, LocalThemeSwitch provides switch, LocalContentColor provides MaterialTheme.colorScheme.onSurface) {
+        CompositionLocalProvider(LocalApp provides app, LocalOverscrollFactory provides OvershootFactory, LocalThemeSwitch provides switch, LocalContentColor provides MaterialTheme.colorScheme.onSurface) {
             Box(Modifier.fillMaxSize()) {
                 Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
                     androidx.compose.animation.AnimatedContent(
@@ -191,6 +194,7 @@ private fun Main(app: MealieApp, sharedInput: SharedInput?, onSharedUsed: () -> 
                     )
                 }
             }
+            AnimatedVisibility(top == Route.Home, Modifier.align(Alignment.BottomCenter), enter = fadeIn(Springs.fade()), exit = fadeOut(Springs.fade())) { EdgeBlur(haze, 104.dp, bottom = true, veil = 0.6f) }
             Column(
                 Modifier.align(Alignment.BottomCenter).navigationBarsPadding().imePadding().padding(horizontal = 16.dp, vertical = 10.dp),
                 Arrangement.spacedBy(10.dp), Alignment.CenterHorizontally,
@@ -199,7 +203,7 @@ private fun Main(app: MealieApp, sharedInput: SharedInput?, onSharedUsed: () -> 
                 Island(
                     message, import, showImport = !tray.isOpen, timers = if (hideTimers) emptyList() else timers,
                     onImport = { a -> tray.open(a.rect) { CreateTray(null) } },
-                    onTimers = { a -> tray.open(a.rect) { TimersTray() } },
+                    onTimers = { a -> tray.open(a.rect) { TimersTray() } }, haze,
                     Modifier.padding(bottom = if (top is Route.Dish) 74.dp else 0.dp),
                 )
                 AnimatedVisibility(
@@ -211,7 +215,7 @@ private fun Main(app: MealieApp, sharedInput: SharedInput?, onSharedUsed: () -> 
                     Dock(tab, { tab = it }, { a -> tray.open(a.rect, tint) { CreateTray(null) } }, haze)
                 }
             }
-            TrayHost(tray)
+            TrayHost(tray, haze)
         }
     }
 }

@@ -12,7 +12,10 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.snapshotFlow
+import kotlinx.coroutines.flow.first
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
@@ -37,10 +40,15 @@ class SloshState {
     var angle by mutableFloatStateOf(0f); private set
     var energy by mutableFloatStateOf(0f); private set
     var phase by mutableFloatStateOf(0f); private set
-    var gravity = 0f
+    /** Beruhigt sich die Oberfläche, hört die Rechnung ganz auf – ein stehender Timer kostet so keinen Akku. */
+    internal var awake by mutableStateOf(true)
     private var velocity = 0f
+    private var calm = 0f
 
-    fun kick(v: Float) { velocity = (velocity + v).coerceIn(-9f, 9f) }
+    var gravity = 0f
+        set(v) { if (abs(v - angle) > 0.035f) { awake = true; calm = 0f }; field = v }
+
+    fun kick(v: Float) { velocity = (velocity + v).coerceIn(-9f, 9f); if (abs(v) > 0.01f) { awake = true; calm = 0f } }
 
     fun step(dt: Float) {
         val target = gravity.coerceIn(-0.9f, 0.9f)
@@ -48,6 +56,8 @@ class SloshState {
         angle = (angle + velocity * dt).coerceIn(-1.1f, 1.1f)
         energy += ((abs(velocity) * 0.5f).coerceAtMost(1f) - energy) * (dt * 3f).coerceAtMost(1f)
         phase = (phase + dt * (1.7f + energy * 5f)) % (2f * PI.toFloat())
+        calm = if (energy < 0.02f) calm + dt else 0f
+        if (calm > 1.2f) awake = false
     }
 }
 
@@ -71,9 +81,10 @@ fun rememberSlosh(active: Boolean): SloshState {
     }
     LaunchedEffect(active) {
         if (!active) return@LaunchedEffect
-        var last = withFrameNanos { it }
-        while (true) withFrameNanos { now ->
-            s.step(((now - last) / 1e9f).coerceIn(0.001f, 0.032f)); last = now
+        while (true) {
+            snapshotFlow { s.awake }.first { it }
+            var last = withFrameNanos { it }
+            while (s.awake) withFrameNanos { now -> s.step(((now - last) / 1e9f).coerceIn(0.001f, 0.032f)); last = now }
         }
     }
     return s
@@ -109,7 +120,7 @@ fun LiquidDial(level: () -> Float, slosh: SloshState, color: Color, track: Color
 
 private fun wave(p: Path, c: Offset, r: Float, top: Float, angle: Float, phase: Float, energy: Float, d: Float) {
     val slope = tan(angle * 0.62f)
-    val amp = (1.8f + energy * 7f) * d
+    val amp = (1.3f + energy * 7.5f) * d
     p.rewind()
     val n = 26
     for (i in 0..n) {

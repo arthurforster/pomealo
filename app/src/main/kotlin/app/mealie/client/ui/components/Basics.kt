@@ -1,5 +1,10 @@
 package app.mealie.client.ui.components
 
+import app.mealie.client.ui.theme.glass
+import androidx.compose.ui.graphics.drawOutline
+import app.mealie.client.ui.theme.luminous
+import app.mealie.client.ui.theme.floating
+import app.mealie.client.ui.theme.LocalOnCard
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
@@ -32,7 +37,7 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LoadingIndicator
+import app.mealie.client.ui.motion.Spinner
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -96,13 +101,14 @@ fun PillButton(
     loading: Boolean = false,
     container: Color = MaterialTheme.colorScheme.primary,
     content: Color = MaterialTheme.colorScheme.onPrimary,
-    height: Dp = 56.dp,
+    height: Dp = 52.dp,
     onClick: () -> Unit,
 ) {
+    val lit = container == MaterialTheme.colorScheme.primary || container == MaterialTheme.colorScheme.error
     val a by animateFloatAsState(if (enabled || loading) 1f else 0.4f, Springs.fade(), label = "a")
     Row(
-        modifier.graphicsLayer { alpha = a }.pressable(enabled && !loading, onClick = onClick)
-            .clip(CircleShape).background(container).heightIn(min = height).padding(horizontal = 24.dp),
+        modifier.graphicsLayer { alpha = a }.pressable(enabled && !loading, light = if (lit) Color.White.copy(alpha = 0.42f) else Color.Unspecified, corner = height / 2, onClick = onClick)
+            .then(if (lit) Modifier.luminous(container, CircleShape, glow = enabled) else Modifier.background(container, CircleShape)).heightIn(min = height).padding(horizontal = 24.dp),
         Arrangement.Center, Alignment.CenterVertically,
     ) {
         AnimatedContent(
@@ -110,7 +116,7 @@ fun PillButton(
             transitionSpec = { (fadeIn(Springs.fade()) + scaleIn(Springs.bouncy(), 0.4f)) togetherWith (fadeOut(Springs.fade()) + scaleOut(Springs.snappy(), 0.4f)) },
         ) { s ->
             when (s) {
-                2 -> Row { LoadingIndicator(Modifier.size(26.dp), content); Spacer(Modifier.width(10.dp)) }
+                2 -> Row(verticalAlignment = Alignment.CenterVertically) { Spinner(Modifier.size(19.dp), content); Spacer(Modifier.width(10.dp)) }
                 1 -> Row { AnimatedContent(icon, label = "i") { i -> if (i != null) Icon(i, null, Modifier.size(20.dp), content) }; Spacer(Modifier.width(10.dp)) }
                 else -> Spacer(Modifier)
             }
@@ -122,12 +128,15 @@ fun PillButton(
 @Composable
 fun RoundButton(
     icon: ImageVector, label: String, modifier: Modifier = Modifier,
-    container: Color = MaterialTheme.colorScheme.surfaceContainerHigh, tint: Color = MaterialTheme.colorScheme.onSurface,
-    size: Dp = 48.dp, onClick: () -> Unit,
+    container: Color = Color.Unspecified, tint: Color = MaterialTheme.colorScheme.onSurface,
+    size: Dp = 44.dp, onClick: () -> Unit,
 ) {
+    // Auf dem Grund schwebt der Knopf als helles Glas, auf Karten liegt er flach auf.
+    val flat = LocalOnCard.current
+
     Box(
         modifier.pressable(scale = 0.86f, onClick = onClick).semantics { contentDescription = label }
-            .size(size).clip(CircleShape).background(container),
+            .size(size).then(if (container != Color.Unspecified) Modifier.background(container, CircleShape) else if (flat) Modifier.background(MaterialTheme.colorScheme.surfaceContainer, CircleShape) else Modifier.glass(CircleShape)),
         Alignment.Center,
     ) {
         AnimatedContent(
@@ -140,28 +149,30 @@ fun RoundButton(
 @Composable
 fun Chip(
     text: String, selected: Boolean, modifier: Modifier = Modifier, icon: ImageVector? = null,
-    idle: Color = MaterialTheme.colorScheme.surfaceContainerHigh, onClick: () -> Unit,
+    idle: Color = Color.Unspecified, onClick: () -> Unit,
 ) {
+    val c = MaterialTheme.colorScheme
+    val card = LocalOnCard.current
+    val rest = if (idle != Color.Unspecified) idle else if (card) c.surfaceContainer else c.surfaceContainerHigh
     val t by animateFloatAsState(if (selected) 1f else 0f, Springs.bouncy(), label = "sel")
-    val bg by animateColorAsState(if (selected) MaterialTheme.colorScheme.onSurface else idle, Springs.fade(), label = "bg")
-    val fg by animateColorAsState(if (selected) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.onSurface, Springs.fade(), label = "fg")
+    val bg by animateColorAsState(if (!selected) rest else if (card) c.primaryContainer else c.surfaceContainerLowest, Springs.fade(), label = "bg")
+    val fg by animateColorAsState(if (selected && card) c.onPrimaryContainer else c.onSurface, Springs.fade(), label = "fg")
     Row(
         modifier.pressable(scale = 0.92f, haptic = HapticFeedbackType.SegmentTick, onClick = onClick)
-            .drawBehind {
-                // Von der weichen Karte zur Pille
-                drawRoundRect(bg, cornerRadius = CornerRadius(size.height * (0.32f + 0.18f * t.coerceIn(0f, 1f))))
-            }
-            .defaultMinSize(minHeight = 40.dp).padding(horizontal = 16.dp),
+            // Die Auswahl hebt sich als weiße Pille vom Grund ab.
+            .then(if (card || t < 0.02f) Modifier else Modifier.floating(CircleShape, t.coerceIn(0f, 1f)))
+            .background(bg, CircleShape)
+            .defaultMinSize(minHeight = 37.dp).padding(horizontal = 16.dp),
         Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), Alignment.CenterVertically,
     ) {
         if (icon != null) Icon(icon, null, Modifier.size(17.dp).graphicsLayer { rotationZ = 0f; val s = 1f + 0.12f * t; scaleX = s; scaleY = s }, fg)
-        Text(text, style = MaterialTheme.typography.labelLarge, color = fg, maxLines = 1)
+        Text(text, style = MaterialTheme.typography.titleSmall, color = fg, maxLines = 1)
     }
 }
 
 /** Herz mit Funkenring. */
 @Composable
-fun HeartButton(on: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, container: Color, tint: Color, size: Dp = 48.dp) {
+fun HeartButton(on: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, tint: Color, size: Dp = 44.dp) {
     val burst = remember { Animatable(1f) }
     val pop = remember { Animatable(1f) }
     val haptics = LocalHapticFeedback.current
@@ -183,7 +194,7 @@ fun HeartButton(on: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier,
     Box(
         modifier.pressable(scale = 0.84f, haptic = null, onClick = onClick)
             .semantics { contentDescription = if (on) "Aus Favoriten entfernen" else "Zu Favoriten" }
-            .size(size).drawBehind { drawCircle(container); drawBurst(burst.value, listOf(c.primary, c.tertiary, c.secondary), this.size.width * 0.78f) },
+            .size(size).glass(CircleShape).drawBehind { drawBurst(burst.value, listOf(c.primary, c.tertiary, c.secondary), this.size.width * 0.78f) },
         Alignment.Center,
     ) {
         Icon(if (on) Ic.HeartFilled else Ic.Heart, null, Modifier.size(size * 0.46f).graphicsLayer { scaleX = pop.value; scaleY = pop.value }, col)
@@ -222,7 +233,7 @@ fun Stars(value: Double, onRate: ((Int) -> Unit)?, modifier: Modifier = Modifier
 
 /** Häkchen, das sich wie mit dem Stift gezogen zeichnet. */
 @Composable
-fun CheckMark(checked: Boolean, modifier: Modifier = Modifier, size: Dp = 26.dp, color: Color = MaterialTheme.colorScheme.secondary, tick: Color = MaterialTheme.colorScheme.onSecondary) {
+fun CheckMark(checked: Boolean, modifier: Modifier = Modifier, size: Dp = 23.dp, color: Color = MaterialTheme.colorScheme.secondary, tick: Color = MaterialTheme.colorScheme.onSecondary) {
     val fill by animateFloatAsState(if (checked) 1f else 0f, Springs.bouncy(), label = "fill")
     val draw by animateFloatAsState(if (checked) 1f else 0f, Springs.smooth(), label = "draw")
     val ring = MaterialTheme.colorScheme.outline
@@ -230,11 +241,11 @@ fun CheckMark(checked: Boolean, modifier: Modifier = Modifier, size: Dp = 26.dp,
     Spacer(
         modifier.size(size).drawBehind {
             val s = this.size.minDimension
-            val r = CornerRadius(s * 0.36f)
+            val r = CornerRadius(s * 0.5f)
             drawRoundRect(ring, Offset(s * .05f, s * .05f), Size(s * .9f, s * .9f), r, Stroke(s * 0.075f), alpha = (1f - fill).coerceIn(0f, 1f))
             if (fill > 0.01f) {
                 val f = fill * s
-                drawRoundRect(color, Offset((s - f) / 2, (s - f) / 2), Size(f, f), CornerRadius(f * 0.36f))
+                drawRoundRect(color, Offset((s - f) / 2, (s - f) / 2), Size(f, f), CornerRadius(f * 0.5f))
             }
             if (draw > 0.02f) {
                 path.rewind(); path.moveTo(s * .28f, s * .52f); path.lineTo(s * .44f, s * .68f); path.lineTo(s * .74f, s * .34f)
@@ -249,23 +260,24 @@ fun CheckMark(checked: Boolean, modifier: Modifier = Modifier, size: Dp = 26.dp,
 fun Field(
     value: String, onChange: (String) -> Unit, placeholder: String, modifier: Modifier = Modifier,
     icon: ImageVector? = null, singleLine: Boolean = true, minLines: Int = 1, maxLines: Int = if (singleLine) 1 else 8,
-    style: TextStyle = MaterialTheme.typography.bodyLarge, container: Color = MaterialTheme.colorScheme.surfaceContainer,
-    shape: Shape = RoundedCornerShape(20.dp), keyboard: KeyboardOptions = KeyboardOptions.Default, actions: KeyboardActions = KeyboardActions.Default,
+    style: TextStyle = MaterialTheme.typography.bodyLarge, container: Color = if (LocalOnCard.current) MaterialTheme.colorScheme.surfaceContainer else MaterialTheme.colorScheme.surfaceContainerLowest,
+    shape: Shape = RoundedCornerShape(16.dp), keyboard: KeyboardOptions = KeyboardOptions.Default, actions: KeyboardActions = KeyboardActions.Default,
     visual: VisualTransformation = VisualTransformation.None, trailing: @Composable (RowScope.() -> Unit)? = null,
 ) {
     var focus by remember { mutableStateOf(false) }
     val glow by animateFloatAsState(if (focus) 1f else 0f, Springs.smooth(), label = "focus")
     val c = MaterialTheme.colorScheme
     Row(
-        modifier.fillMaxWidth().clip(shape).background(container)
+        modifier.fillMaxWidth().background(container, shape)
             .drawBehind {
-                // Fokus: die Linie wächst aus der Mitte
+                // Fokus: ein zarter Lichtsaum statt einer Linie
                 if (glow > 0.01f) {
-                    val w = size.width * glow.coerceAtMost(1f)
-                    drawRect(c.primary, Offset((size.width - w) / 2, size.height - 2.5f.dp.toPx()), Size(w, 2.5f.dp.toPx()))
+                    val o = shape.createOutline(size, layoutDirection, this)
+                    drawOutline(o, c.primary, alpha = 0.10f * glow.coerceIn(0f, 1f), style = Stroke(7.dp.toPx()))
+                    drawOutline(o, c.primary, alpha = 0.55f * glow.coerceIn(0f, 1f), style = Stroke(1.2.dp.toPx()))
                 }
             }
-            .padding(horizontal = 18.dp, vertical = 16.dp),
+            .padding(horizontal = 16.dp, vertical = 14.dp),
         verticalAlignment = if (singleLine) Alignment.CenterVertically else Alignment.Top,
     ) {
         if (icon != null) {
@@ -299,12 +311,17 @@ fun Empty(icon: ImageVector, title: String, text: String, modifier: Modifier = M
     Column(modifier.fillMaxWidth().padding(32.dp), Arrangement.spacedBy(10.dp), Alignment.CenterHorizontally) {
         Box(
             Modifier.graphicsLayer { scaleX = pop.value; scaleY = pop.value; rotationZ = (1f - pop.value) * -30f }
-                .size(84.dp).clip(RoundedCornerShape(30.dp)).background(MaterialTheme.colorScheme.tertiaryContainer),
+                .size(84.dp).background(if (LocalOnCard.current) MaterialTheme.colorScheme.surfaceContainer else MaterialTheme.colorScheme.surfaceContainerLowest, CircleShape),
             Alignment.Center,
-        ) { Icon(icon, null, Modifier.size(36.dp), MaterialTheme.colorScheme.onTertiaryContainer) }
+        ) { Icon(icon, null, Modifier.size(34.dp), MaterialTheme.colorScheme.onSurfaceVariant) }
         Spacer(Modifier)
         Text(title, style = MaterialTheme.typography.headlineSmall, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
         Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
         if (action != null) PillButton(action, Modifier.padding(top = 10.dp), onClick = onAction)
     }
 }
+
+/** Kleine graue Überschrift über einer Karte, wie in den Einstellungen des Systems. */
+@Composable
+fun Caption(text: String, modifier: Modifier = Modifier) =
+    Text(text, modifier.padding(start = 16.dp, top = 8.dp, bottom = 8.dp), MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)

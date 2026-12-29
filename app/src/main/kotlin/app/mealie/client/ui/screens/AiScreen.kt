@@ -1,5 +1,8 @@
 package app.mealie.client.ui.screens
 
+import app.mealie.client.ui.components.Pinned
+import app.mealie.client.ui.theme.CardShape
+import app.mealie.client.ui.theme.Tile
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.SizeTransform
@@ -60,7 +63,7 @@ import app.mealie.client.ui.components.Field
 import app.mealie.client.ui.components.PillButton
 import app.mealie.client.ui.components.RoundButton
 import app.mealie.client.ui.components.anchor
-import app.mealie.client.ui.motion.DoughBlob
+import app.mealie.client.ui.motion.LightOrb
 import app.mealie.client.ui.motion.MorphText
 import app.mealie.client.ui.motion.Springs
 import app.mealie.client.ui.motion.pressable
@@ -90,39 +93,32 @@ fun AiScreen() {
         val old = ai; app.store.setAi(s)
         scope.launch { runCatching { app.api.saveAiSettings(s) }.onSuccess { app.store.setAi(it) }.onFailure { app.store.fail(it); old?.let(app.store::setAi) } }
     }
-    Column(Modifier.fillMaxSize().background(c.background).verticalScroll(rememberScrollState()).statusBarsPadding().navigationBarsPadding().padding(16.dp), Arrangement.spacedBy(16.dp)) {
-        RoundButton(Ic.ArrowLeft, "Zurück") { nav.back() }
+    Pinned("KI-Küche", onBack = { nav.back() }) { top -> Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(start = 16.dp, end = 16.dp, top = top, bottom = 24.dp), Arrangement.spacedBy(16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f), Arrangement.spacedBy(6.dp)) {
-                Text("KI-Küche", style = MaterialTheme.typography.displaySmall)
+            Column(Modifier.weight(1f).padding(start = 4.dp)) {
                 Text("Dein Mealie-Server spricht direkt mit dem Anbieter. Der Schlüssel liegt nur dort, nicht in der App.", style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
             }
-            DoughBlob(Triple(c.primary, c.tertiaryContainer, c.secondary), Modifier.size(104.dp))
+            LightOrb(Modifier.size(112.dp))
         }
         val s = ai
         if (s != null && user?.canManage == false && user?.admin == false) Text("Anbieter kann nur verwalten, wer die Gruppe verwalten darf.", color = c.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
-        s?.providers?.forEach { p ->
-            val a = remember(p.id) { Anchor() }
-            Row(Modifier.anchor(a).pressable(scale = 0.98f) { tray.open(a.rect) { ProviderMenu(p) } }.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(c.surfaceContainerLowest).padding(18.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
-                Box(Modifier.size(46.dp).clip(RoundedCornerShape(16.dp)).background(c.primaryContainer), Alignment.Center) { Icon(Ic.Plug, null, Modifier.size(20.dp), c.onPrimaryContainer) }
-                Column(Modifier.weight(1f)) {
-                    Text(p.name, style = MaterialTheme.typography.titleMedium)
-                    val roles = listOfNotNull("Texte".takeIf { s.defaultProviderId == p.id }, "Fotos".takeIf { s.imageProviderId == p.id }, "Videos".takeIf { s.audioProviderId == p.id })
-                    MorphText(if (roles.isEmpty()) "Nicht verwendet" else roles.joinToString(", "), style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant)
-                }
-                Icon(Ic.Ellipsis, null, Modifier.size(20.dp), c.onSurfaceVariant)
+        if (!s?.providers.isNullOrEmpty()) Column(Modifier.background(c.surfaceContainerLowest, CardShape).padding(horizontal = 16.dp)) {
+            s.providers.forEachIndexed { i, p ->
+                val a = remember(p.id) { Anchor() }
+                val roles = listOfNotNull("Texte".takeIf { s.defaultProviderId == p.id }, "Fotos".takeIf { s.imageProviderId == p.id }, "Videos".takeIf { s.audioProviderId == p.id })
+                MenuRow(Ic.Plug, p.name, duo = Tile.Sky, sub = if (roles.isEmpty()) "Nicht verwendet" else roles.joinToString(", "), modifier = Modifier.anchor(a), chevron = true, divider = i < s.providers.lastIndex) { tray.open(a.rect) { ProviderMenu(p) } }
             }
         }
         val a = remember { Anchor() }
         PillButton(if (s?.providers.isNullOrEmpty()) "Anbieter verbinden" else "Weiteren Anbieter verbinden", Modifier.anchor(a).fillMaxWidth(), Ic.Plus) { tray.open(a.rect, c.primary) { ProviderTray() } }
-        if (s?.aiEnabled == true) Row(Modifier.fillMaxWidth().pressable(scale = 0.98f, role = null) { save(s.copy(enrichNonAiImports = !s.enrichNonAiImports)) }.clip(RoundedCornerShape(28.dp)).background(c.surfaceContainerLowest).padding(18.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
+        if (s?.aiEnabled == true) Row(Modifier.fillMaxWidth().pressable(scale = 0.98f, role = null) { save(s.copy(enrichNonAiImports = !s.enrichNonAiImports)) }.background(c.surfaceContainerLowest, CardShape).padding(16.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text("Importe verfeinern", style = MaterialTheme.typography.titleMedium)
                 Text("Ordnet auch bei normalen Links Zutaten den Schritten zu und ergänzt Zeiten.", style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant)
             }
             Toggle(s.enrichNonAiImports)
         }
-    }
+    } }
 }
 
 /** Schalter, dessen Knopf sich beim Umlegen in die Länge zieht. */
@@ -131,11 +127,11 @@ fun Toggle(on: Boolean) {
     val c = MaterialTheme.colorScheme
     val lead by animateFloatAsState(if (on) 1f else 0f, Springs.snappy(), label = "lead")
     val lag by animateFloatAsState(if (on) 1f else 0f, Springs.smooth(), label = "lag")
-    Box(Modifier.size(54.dp, 32.dp).drawBehind {
-        val r = size.height / 2; val i = 4.dp.toPx(); val d = size.height - 2 * i; val run = size.width - size.height
-        drawRoundRect(lerp(c.outlineVariant, c.primary, lead.coerceIn(0f, 1f)), cornerRadius = CornerRadius(r))
+    Box(Modifier.size(48.dp, 27.dp).drawBehind {
+        val r = size.height / 2; val i = 3.dp.toPx(); val d = size.height - 2 * i; val run = size.width - size.height
+        drawRoundRect(lerp(c.surfaceContainerHighest, c.primary, lead.coerceIn(0f, 1f)), cornerRadius = CornerRadius(r))
         val l = i + run * minOf(lead, lag); val e = i + d + run * maxOf(lead, lag)
-        drawRoundRect(c.surfaceContainerLowest, Offset(l, i), androidx.compose.ui.geometry.Size(e - l, d), CornerRadius(d / 2))
+        drawRoundRect(androidx.compose.ui.graphics.Color.White, Offset(l, i), androidx.compose.ui.geometry.Size(e - l, d), CornerRadius(d / 2))
     })
 }
 
@@ -173,8 +169,8 @@ private fun ProviderTray() {
             TrayTitle("Wer kocht mit?")
             FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp), maxItemsInEachRow = 2) {
                 Preset.entries.forEach { e ->
-                    Box(Modifier.weight(1f).pressable { preset = e }.clip(RoundedCornerShape(24.dp)).background(if (e == Preset.Other) c.surfaceContainerHigh else c.primaryContainer).padding(20.dp)) {
-                        Text(e.label, style = MaterialTheme.typography.titleLarge, color = if (e == Preset.Other) c.onSurface else c.onPrimaryContainer)
+                    Box(Modifier.weight(1f).pressable { preset = e }.background(c.surfaceContainer, CardShape).padding(horizontal = 18.dp, vertical = 20.dp)) {
+                        Text(e.label, style = MaterialTheme.typography.titleMedium)
                     }
                 }
             }
