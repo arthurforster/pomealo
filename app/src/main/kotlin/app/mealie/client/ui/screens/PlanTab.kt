@@ -7,6 +7,13 @@ import app.mealie.client.ui.theme.luminous
 import app.mealie.client.ui.theme.LocalOnCard
 import app.mealie.client.ui.theme.CardShape
 import androidx.compose.animation.AnimatedContent
+import app.mealie.client.ui.theme.glass
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.height
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.fadeIn
@@ -214,6 +221,20 @@ fun PlanTab() {
     Pinned(
         "Woche ${vm.monday.get(IsoFields.WEEK_OF_WEEK_BASED_YEAR)}", scroll, Modifier.onGloballyPositioned { root = it.boundsInRoot() },
         actions = {
+            // Nur in anderen Wochen: zurück zu heute.
+            val now = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
+            AnimatedVisibility(
+                vm.monday != now,
+                enter = fadeIn(Springs.fade()) + scaleIn(Springs.bouncy(), 0.6f, TransformOrigin(1f, 0.5f)),
+                exit = fadeOut(Springs.fade()) + scaleOut(Springs.snappy(), 0.6f, TransformOrigin(1f, 0.5f)),
+            ) {
+                Box(
+                    Modifier.pressable(scale = 0.9f, label = "Zur aktuellen Woche") {
+                        vm.week(now); spot = today to System.nanoTime()
+                        scope.launch { scroll.animateScrollTo(tops[ChronoUnit.DAYS.between(now, today).toInt()].toInt().coerceAtLeast(0), Springs.smooth()) }
+                    }.height(46.dp).glass(CircleShape).padding(horizontal = 16.dp), Alignment.Center,
+                ) { Text("Heute", style = MaterialTheme.typography.titleMedium, maxLines = 1) }
+            }
             RoundButton(Ic.ArrowLeft, "Vorige Woche", size = 46.dp) { vm.week(vm.monday.minusWeeks(1)) }
             RoundButton(Ic.ArrowRight, "Nächste Woche", size = 46.dp) { vm.week(vm.monday.plusWeeks(1)) }
         },

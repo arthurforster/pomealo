@@ -12,16 +12,19 @@ Stand: `[ ]` offen, `[~]` gebaut, noch nicht geprüft, `[x]` gebaut und im Emula
 - [x] Einkaufskorb: Umriss und gefüllte Form sind gleich
 - [x] Leiste unten: mit dem Finger darüber gleiten, Symbole bewegen sich sanft
 - [~] Fenster nach unten gewischt: fliegt nicht mehr zu den drei Punkten zurück
+- [~] Fenster nach oben ziehen: gibt überall weich nach und springt beim Loslassen nicht mehr hoch
 - [~] Planer: Würfel fragt nach der Mahlzeit
 - [~] Planer: Entferntes fällt in sich zusammen
 - [~] Planer: Tag in der Leiste antippen lässt ihn aufleuchten, Datum klein neben jedem Tag
+- [~] Planer: Knopf „Heute“ springt zurück in die aktuelle Woche
 - [~] „Rezepte“ nochmal antippen öffnet die Suche mit Tastatur
 - [~] Buttons leuchten sanfter
 - [~] Leiste unten: keine Standard-Welle mehr beim Antippen
 - [~] Herunterziehen aktualisiert, sobald der Kreis voll ist, nicht erst beim Loslassen
 
 ## Offen
-- [ ] Danke-Knopf für freiwillige Unterstützung (braucht deinen Link)
+- [ ] Danke-Knopf unter „Mehr“ (Empfehlung Ko-fi, wartet auf den Link)
+- [~] Name: Pomealo, im Store „Pomealo for Mealie“, mit neuem Symbol
 - [ ] Nie wieder die Weboberfläche: alles, was Mealie im Web kann, auch in der App
   - [~] Rezept bearbeiten: Nährwerte, Notizen, Küchengeräte, Ertrag, Original-Link, Abschnitte, Zutat mit Menge, Einheit und Lebensmittel, Zutaten mit Schritten verknüpfen, Anhänge, Einstellungen, Foto löschen oder per Link holen
   - [~] Rezept-Aktionen: „Gekocht“ mit Notiz und Foto, Verlauf, Freigabe-Links verwalten, Export und Import als Zip, Drucken und PDF, Import aus HTML/JSON und vielen Links
