@@ -11,6 +11,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.core.content.IntentCompat
+import androidx.core.view.WindowCompat
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import app.mealie.client.ui.Root
 import app.mealie.client.ui.screens.Oidc
@@ -23,7 +24,13 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen().setOnExitAnimationListener { s ->
             // Das Icon springt kurz an und gibt dann den Blick frei.
-            s.view.animate().alpha(0f).setDuration(260).withEndAction { s.remove() }.start()
+            s.view.animate().alpha(0f).setDuration(260).withEndAction {
+                // remove() stellt die Farbe der Systemleisten auf das Thema zurück. Gelten soll, was die Seite gesetzt hat.
+                val bars = WindowCompat.getInsetsController(window, window.decorView)
+                val status = bars.isAppearanceLightStatusBars; val nav = bars.isAppearanceLightNavigationBars
+                s.remove()
+                bars.isAppearanceLightStatusBars = status; bars.isAppearanceLightNavigationBars = nav
+            }.start()
             s.iconView.animate().scaleX(1.5f).scaleY(1.5f).alpha(0f).setDuration(260).start()
         }
         super.onCreate(savedInstanceState)

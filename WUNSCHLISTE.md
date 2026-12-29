@@ -24,5 +24,6 @@ Stand: `[ ]` offen, `[~]` gebaut, noch nicht geprüft, `[x]` gebaut und im Emula
 
 ## Offen
 - [ ] Danke-Knopf unter „Mehr“ (Empfehlung Ko-fi, wartet auf den Link)
-- [~] Name: Pomealo, im Store „Pomealo for Mealie“, mit neuem Symbol
+- [~] Name: Pomealo, im Store „Pomealo for Mealie“, Kennung app.pomealo
+- [x] Symbol: dampfende Schale aus einer halben Pomelo, auf gemeinsamem Raster, geprüft in allen Formen, einfarbig und klein
 - [ ] Nie wieder die Weboberfläche: alles, was Mealie im Web kann, auch in der App
