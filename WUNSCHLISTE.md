@@ -29,7 +29,7 @@ Stand: `[ ]` offen, `[~]` gebaut, noch nicht geprüft, `[x]` gebaut und im Emula
 - [~] Herunterziehen aktualisiert, sobald der Kreis voll ist, nicht erst beim Loslassen
 
 ## Offen
-- [ ] Danke-Knopf unter „Mehr“ (Empfehlung Ko-fi, wartet auf den Link)
+- [ ] Danke-Knopf unter „Mehr“ über Ko-fi, in beiden Fassungen, schaltet nichts frei (wartet auf den Link). Dazu .github/FUNDING.yml für den Sponsor-Knopf auf GitHub
 - [ ] Repo umbenennen und öffentlich stellen. Lizenz, neuer Schlüssel und Autor sind drin, es fehlt noch: App auf main
 - [ ] Aufräumrunde vor dem Veröffentlichen, sobald die Arbeit des Agenten übernommen ist:
   - [ ] App auf Englisch (Hauptsprache) und Deutsch
