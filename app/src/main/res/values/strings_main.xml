@@ -4,7 +4,7 @@
     <!-- Noun, plural. -->
     <string name="tab_recipes">Recipes</string>
     <!-- The meal planner. If your word for meal plan is long, use one short word such as “Plan”. -->
-    <string name="tab_plan">Meal Plan</string>
+    <string name="tab_plan">Meal plan</string>
     <!-- The shopping list. -->
     <string name="tab_shopping">Shopping</string>
     <!-- Everything else: profile, settings, administration. -->

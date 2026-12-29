@@ -10,6 +10,8 @@
     <string name="action_back">Zurück</string>
     <string name="action_retry">Erneut versuchen</string>
     <string name="action_apply">Übernehmen</string>
+    <string name="action_continue">Weiter</string>
+    <string name="join_sentences">%1$s %2$s</string>
     <string name="action_share">Teilen</string>
     <string name="action_clear_input">Leeren</string>
     <string name="action_more">Mehr</string>

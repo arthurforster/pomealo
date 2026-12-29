@@ -29,6 +29,7 @@ import app.mealie.client.data.plain
 import app.mealie.client.data.rememberPickFile
 import app.mealie.client.data.rememberSaveAs
 import app.mealie.client.data.stamp
+import app.mealie.client.data.stampWritten
 import app.mealie.client.data.str
 import app.mealie.client.ui.LocalApp
 import app.mealie.client.ui.LocalTray
@@ -116,7 +117,7 @@ private fun BackupTray(b: JsonObject, save: (String, suspend (java.io.OutputStre
             }
             BackupPage.Restore -> Column(Modifier.padding(24.dp).verticalScroll(rememberScrollState()), Arrangement.spacedBy(12.dp)) {
                 BackTitle(stringResource(R.string.backup_restore)) { page = BackupPage.Main }
-                Text(stringResource(R.string.backup_restore_title, backupDate(b).text()), style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.backup_restore_title, stampWritten(b.str("date")).ifEmpty { b.name }), style = MaterialTheme.typography.titleMedium)
                 Text(stringResource(R.string.backup_restore_text), style = MaterialTheme.typography.bodyLarge, color = c.onSurfaceVariant)
                 Group { SwitchRow(stringResource(R.string.backup_restore_ok), ok, enabled = !busy) { ok = it } }
                 Hint(stringResource(R.string.backup_restore_tip))

@@ -48,7 +48,6 @@ import app.mealie.client.data.RecipeSummary
 import app.mealie.client.data.Sort
 import app.mealie.client.data.Store
 import app.mealie.client.data.day
-import app.mealie.client.data.friendly
 import app.mealie.client.data.id
 import app.mealie.client.data.json
 import app.mealie.client.data.moment
@@ -56,6 +55,7 @@ import app.mealie.client.data.readable
 import app.mealie.client.data.rememberSaveAs
 import app.mealie.client.data.str
 import app.mealie.client.data.txt
+import app.mealie.client.data.written
 import app.mealie.client.ui.LocalApp
 import app.mealie.client.ui.LocalNav
 import app.mealie.client.ui.LocalTray
@@ -219,7 +219,7 @@ fun ExportsScreen() {
             val name = stringResource(R.string.exports_file, x.str("filename").take(8))
             GroupLine(i == 0, i == l.lastIndex, onClick = { save(name) { app.api.download(path(x.id), it) } }) {
                 Icon(Ic.FileArchive, null, Modifier.size(22.dp), MaterialTheme.colorScheme.onSurfaceVariant)
-                Lines(stringResource(R.string.exports_row, x.str("size")), moment(x.str("expires"))?.day()?.friendly()?.let { stringResource(R.string.exports_until, it.text()) })
+                Lines(stringResource(R.string.exports_row, x.str("size")), moment(x.str("expires"))?.day()?.written()?.let { stringResource(R.string.exports_until, it) })
                 Icon(Ic.Share, stringResource(R.string.action_share), pressIcon { app.scope.launch { runCatching { app.api.download(path(x.id), Files.temp(ctx, name)) }.onSuccess { Files.share(ctx, it) }.onFailure(app.store::fail) } }.size(20.dp), MaterialTheme.colorScheme.primary)
             }
         }

@@ -1,5 +1,6 @@
 package app.mealie.client.ui.screens
 
+import app.mealie.client.data.stampWritten
 import app.mealie.client.ui.motion.written
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -216,7 +217,7 @@ private fun EventTray(e: JsonObject, onChange: () -> Unit) {
     var photo by remember { mutableStateOf<android.net.Uri?>(null) }
     var busy by remember { mutableStateOf(false) }
     var sure by remember { mutableStateOf(false) }
-    if (sure) Confirm(stringResource(R.string.timeline_delete_title), stringResource(R.string.timeline_delete_text, e.str("subject"), stamp(e.str("timestamp")).text()), stringResource(R.string.action_delete), back = { sure = false }) {
+    if (sure) Confirm(stringResource(R.string.timeline_delete_title), stringResource(R.string.timeline_delete_text, e.str("subject"), stampWritten(e.str("timestamp"))), stringResource(R.string.action_delete), back = { sure = false }) {
         app.api.call("DELETE", "recipes/timeline/events/${e.id}"); tray.close(); onChange()
     } else Column(Modifier.padding(24.dp).verticalScroll(rememberScrollState()), Arrangement.spacedBy(12.dp)) {
         TrayTitle(stringResource(R.string.timeline_edit))

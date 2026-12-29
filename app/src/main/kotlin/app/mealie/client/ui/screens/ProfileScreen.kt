@@ -34,7 +34,6 @@ import app.mealie.client.data.Quantities
 import app.mealie.client.data.Txt
 import app.mealie.client.data.copyText
 import app.mealie.client.data.day
-import app.mealie.client.data.friendly
 import app.mealie.client.data.int
 import app.mealie.client.data.json
 import app.mealie.client.data.list
@@ -46,6 +45,7 @@ import app.mealie.client.data.shareText
 import app.mealie.client.data.str
 import app.mealie.client.data.txt
 import app.mealie.client.data.with
+import app.mealie.client.data.written
 import app.mealie.client.ui.LocalApp
 import app.mealie.client.ui.LocalNav
 import app.mealie.client.ui.LocalTray
@@ -216,7 +216,7 @@ fun TokensScreen() {
                 tray.confirm(a.rect, txt(R.string.tokens_delete_title, t.name), txt(R.string.tokens_delete_text), txt(R.string.action_delete)) { app.api.call("DELETE", "users/api-tokens/${t.int("id")}"); load.reload() }
             } }) {
                 Icon(if (here) Ic.Smartphone else Ic.KeyRound, null, Modifier.size(22.dp), c.onSurfaceVariant)
-                Lines(t.name, moment(t.str("createdAt"))?.day()?.friendly()?.let { stringResource(if (here) R.string.tokens_since_here else R.string.tokens_since, it.text()) })
+                Lines(t.name, moment(t.str("createdAt"))?.day()?.written()?.let { stringResource(if (here) R.string.tokens_since_here else R.string.tokens_since, it) })
                 if (!here) Icon(Ic.Trash, stringResource(R.string.action_delete), Modifier.size(19.dp), c.error)
             }
         }

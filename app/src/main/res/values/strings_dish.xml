@@ -62,7 +62,7 @@
 
     <!-- Cooking mode: one step per page in large type. -->
     <!-- Spoken label of the x. -->
-    <string name="cook_close">Leave cooking mode</string>
+    <string name="cook_close">Leave cook mode</string>
     <!-- Spoken label of the button that opens the list. -->
     <string name="cook_all_ingredients">All ingredients</string>
     <!-- Spoken label of the arrow. -->
