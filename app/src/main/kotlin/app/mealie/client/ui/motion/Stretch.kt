@@ -29,7 +29,6 @@ class Stretch(
     private val extent: Float,
     private val atTop: () -> Boolean,
     private val back: DirectNavigationEventInput,
-    private val onThreshold: () -> Unit,
 ) : NestedScrollConnection {
     var value by mutableFloatStateOf(0f)
         private set
@@ -45,9 +44,6 @@ class Stretch(
 
     /** The back animation is running along with the finger. */
     private var closing = false
-
-    /** The finger is beyond the point from which letting go closes the page. */
-    private var past = false
 
     override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
         if (source == NestedScrollSource.UserInput) {
@@ -91,7 +87,6 @@ class Stretch(
         pull = to.coerceAtLeast(0f)
         if (!closing && pull > 0f) {
             closing = true
-            past = false
             back.backStarted(NavigationEvent(progress = 0f))
         }
         // The springs of the back animation start off quadratically; the square root turns that
@@ -101,11 +96,6 @@ class Stretch(
             back.backProgressed(
                 NavigationEvent(progress = 0.115f * sqrt((pull / extent).coerceIn(0f, 1f)))
             )
-        val now = pull > extent * THRESHOLD
-        if (now != past) {
-            past = now
-            onThreshold()
-        }
     }
 
     override suspend fun onPreFling(available: Velocity): Velocity {

@@ -83,7 +83,6 @@ fun BooksScreen() {
             if (fromIndex >= 0 && toIndex >= 0 && isOwn(books[toIndex])) {
                 books.add(toIndex, books.removeAt(fromIndex))
                 load.show(books)
-                haptics.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
             }
         }
     fun saveOrder() {

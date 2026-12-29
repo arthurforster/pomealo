@@ -57,15 +57,13 @@ class FruitPhysics(count: Int, private val random: Random = Random.Default) {
     val bodies = List(count) { Body() }
     val drops = ArrayList<Drop>()
 
-    /** Moves on by [seconds] and reports the hardest collision in dp per second. */
-    fun advance(seconds: Float): Float {
+    /** Moves on by [seconds]. */
+    fun advance(seconds: Float) {
         // After a pause do not catch up, just carry on.
         val total = seconds.coerceIn(0f, 0.05f)
         val steps = (total / STEP).toInt() + 1
-        var hit = 0f
-        repeat(steps) { hit = maxOf(hit, step(total / steps)) }
+        repeat(steps) { step(total / steps) }
         moveDrops(total)
-        return hit
     }
 
     private fun moveDrops(seconds: Float) {
@@ -78,8 +76,8 @@ class FruitPhysics(count: Int, private val random: Random = Random.Default) {
         drops.removeAll { it.age > DROP_LIFE }
     }
 
-    private fun step(dt: Float): Float {
-        val hit = collide(dt)
+    private fun step(dt: Float) {
+        collide(dt)
         for (b in bodies) {
             if (b.held) {
                 b.vx += spring(b.fingerX - b.homeX - b.dx, b.vx, HOLD, 0.8f) * dt
@@ -98,12 +96,10 @@ class FruitPhysics(count: Int, private val random: Random = Random.Default) {
                 spring((if (b.held) 0.05f else 0f) - b.squash, b.squashSpeed, 340f, 0.24f) * dt
             b.squash = (b.squash + b.squashSpeed * dt).coerceIn(-0.22f, 0.22f)
         }
-        return hit
     }
 
     /** Pushes overlapping fruit apart, small ones more than big ones and held ones not at all. */
-    private fun collide(dt: Float): Float {
-        var strongest = 0f
+    private fun collide(dt: Float) {
         for (i in bodies.indices) for (j in i + 1 until bodies.size) {
             val a = bodies[i]
             val b = bodies[j]
@@ -133,9 +129,7 @@ class FruitPhysics(count: Int, private val random: Random = Random.Default) {
             b.vx += ux * push * (1f - shareA) * 2f
             b.vy += uy * push * (1f - shareA) * 2f
             b.spin += roll * (1f - shareA)
-            strongest = maxOf(strongest, closing)
         }
-        return strongest
     }
 
     /** The topmost fruit under the finger. */

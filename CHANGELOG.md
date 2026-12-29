@@ -2,6 +2,11 @@
 
 What changed in each version of Pomealo, newest first. Version numbers follow the pattern major.minor.patch: large rebuilds, new features, improvements.
 
+## 1.2.1 – 2026-12-29
+
+### Changed
+- Far less vibration: tapping, sliding and scrolling through pages and pickers stay silent. The phone still vibrates when you pick something up with a long press, when a pull refreshes, when a swipe is far enough to delete, when you finish cooking, when signing in fails and when a timer rings
+
 ## 1.2.0 – 2026-12-29
 
 Pomealo now speaks 22 languages.

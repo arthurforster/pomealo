@@ -28,11 +28,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
@@ -63,7 +61,6 @@ fun Wheel(
     onChange: (Int) -> Unit,
 ) {
     val state = rememberLazyListState(value)
-    val haptics = LocalHapticFeedback.current
     val change by rememberUpdatedState(onChange)
     LaunchedEffect(state) {
         snapshotFlow {
@@ -75,7 +72,6 @@ fun Wheel(
             .drop(1)
             .collect {
                 change(it)
-                haptics.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
             }
     }
     Box(modifier.height(Line * 5).nestedScroll(Keep)) {

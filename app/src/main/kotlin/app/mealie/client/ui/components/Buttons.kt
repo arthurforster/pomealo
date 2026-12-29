@@ -35,8 +35,6 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -182,14 +180,12 @@ fun HeartButton(
 ) {
     val burst = remember { Animatable(1f) }
     val pop = remember { Animatable(1f) }
-    val haptics = LocalHapticFeedback.current
     var last by remember { mutableStateOf(on) }
     val c = MaterialTheme.colorScheme
     LaunchedEffect(on) {
         if (on == last) return@LaunchedEffect
         last = on
         if (on) {
-            haptics.performHapticFeedback(HapticFeedbackType.Confirm)
             pop.snapTo(0.35f)
             burst.snapTo(0f)
             coroutineScope {
@@ -205,7 +201,7 @@ fun HeartButton(
     val words = stringResource(if (on) R.string.favorite_remove else R.string.favorite_add)
     Box(
         modifier
-            .pressable(scale = 0.84f, haptic = null, onClick = onClick)
+            .pressable(scale = 0.84f, onClick = onClick)
             .semantics { contentDescription = words }
             .size(size)
             .glass(CircleShape)

@@ -27,9 +27,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.GraphicsLayerScope
 import androidx.compose.ui.graphics.TransformOrigin
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.navigation3.ui.LocalNavAnimatedContentScope
@@ -166,7 +164,6 @@ internal fun rememberDishMotion(route: Route.Dish, hero: Dp, list: LazyListState
     val heroPx = with(LocalDensity.current) { hero.toPx() }
 
     // Pulling at the very top closes the recipe; momentum past the start zooms into the photo.
-    val haptics = LocalHapticFeedback.current
     val dispatcher = LocalNavigationEventDispatcherOwner.current?.navigationEventDispatcher
     val back = remember { DirectNavigationEventInput() }
     DisposableEffect(dispatcher) {
@@ -175,9 +172,7 @@ internal fun rememberDishMotion(route: Route.Dish, hero: Dp, list: LazyListState
     }
     val stretch =
         remember(heroPx) {
-            Stretch(heroPx, { !list.canScrollBackward }, back) {
-                haptics.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate)
-            }
+            Stretch(heroPx, { !list.canScrollBackward }, back)
         }
 
     // The text waits until the photo is on its way, then rises. Coming back from cook mode,

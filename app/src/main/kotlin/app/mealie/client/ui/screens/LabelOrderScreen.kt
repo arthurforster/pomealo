@@ -50,7 +50,6 @@ fun LabelOrderScreen(listId: String) {
             if (fromIndex >= 0 && toIndex >= 0) {
                 places.add(toIndex, places.removeAt(fromIndex))
                 load.show(places)
-                haptics.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
             }
         }
     fun save(places: List<LabelPlace>) {

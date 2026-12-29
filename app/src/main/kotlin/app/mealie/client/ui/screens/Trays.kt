@@ -35,7 +35,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -123,7 +122,7 @@ fun DayPicker(
                     label = "fg",
                 )
             Column(
-                Modifier.pressable(scale = 0.9f, haptic = HapticFeedbackType.SegmentTick) {
+                Modifier.pressable(scale = 0.9f) {
                         onSelect(day)
                     }
                     .width(58.dp)

@@ -37,7 +37,6 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalResources
@@ -101,7 +100,7 @@ fun Chip(
         )
     Row(
         modifier
-            .pressable(scale = 0.92f, haptic = HapticFeedbackType.SegmentTick, onClick = onClick)
+            .pressable(scale = 0.92f, onClick = onClick)
             // The selected chip lifts off the background as a white pill.
             .then(
                 if (card || t < 0.02f) Modifier

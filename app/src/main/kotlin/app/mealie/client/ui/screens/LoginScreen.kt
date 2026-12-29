@@ -109,7 +109,6 @@ fun LoginScreen() {
                     val base = form.base
                     if (base == null) {
                         form.connect(app, context, homeAccess)
-                        haptics.performHapticFeedback(HapticFeedbackType.Confirm)
                     } else form.send(app, base, context, homeAccess)
                 }
                     .onFailure { e ->

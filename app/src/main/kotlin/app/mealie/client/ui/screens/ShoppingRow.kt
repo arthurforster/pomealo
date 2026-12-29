@@ -90,12 +90,12 @@ private class SwipeToRemove {
             return shown.coerceIn(0f, 1f)
         }
 
-    fun drag(by: Float, onArmedChange: () -> Unit) {
+    fun drag(by: Float, onArmed: () -> Unit) {
         slide.to((slide.value + by).coerceAtMost(0f))
         val now = slide.value < -width * SWIPE_SHARE
         if (now != armed) {
             armed = now
-            onArmedChange()
+            if (now) onArmed()
         }
     }
 
@@ -156,7 +156,6 @@ internal fun ShoppingRow(
                 .divider(!last, 53.dp)
                 .pressable(
                     scale = 0.985f,
-                    haptic = HapticFeedbackType.Confirm,
                     onLongClick = {
                         if (!item.isDraft) tray.open(anchor.rect) { ItemTray(item, vm) }
                     },

@@ -19,9 +19,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -44,7 +42,6 @@ fun Stars(
 ) {
     var preview by remember { mutableStateOf<Int?>(null) }
     val shown = preview?.toDouble() ?: value
-    val haptics = LocalHapticFeedback.current
     val rate by rememberUpdatedState(onRate)
     fun starAt(x: Float, width: Int): Int {
         val fromStart = if (ahead > 0) x else width - x
@@ -55,7 +52,6 @@ fun Stars(
         else
             Modifier.pointerInput(Unit) {
                     detectTapGestures { tap ->
-                        haptics.performHapticFeedback(HapticFeedbackType.Confirm)
                         rate?.invoke(starAt(tap.x, this.size.width))
                     }
                 }
@@ -65,15 +61,11 @@ fun Stars(
                         onDragEnd = {
                             preview?.let { rate?.invoke(it) }
                             preview = null
-                            haptics.performHapticFeedback(HapticFeedbackType.Confirm)
                         },
                         onDragCancel = { preview = null },
                     ) { change, _ ->
                         val star = starAt(change.position.x, this.size.width)
-                        if (star != preview) {
-                            preview = star
-                            haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
-                        }
+                        preview = star
                     }
                 }
     val words = stringResource(R.string.rating_stars, value.roundToInt())

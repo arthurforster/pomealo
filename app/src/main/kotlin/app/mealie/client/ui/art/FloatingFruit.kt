@@ -15,12 +15,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.MotionDurationScale
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.hapticfeedback.HapticFeedback
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.dp
 import app.mealie.client.ui.motion.Springs
 import app.mealie.client.ui.motion.lerp
@@ -64,7 +61,6 @@ private fun spots() =
 fun FloatingFruit(step: Float, modifier: Modifier) {
     val spots = remember { spots() }
     val physics = remember { FruitPhysics(spots.size) }
-    val haptics = LocalHapticFeedback.current
     val order = remember { Animatable(step) }
     val open = remember { Animatable(0f) }
     var frame by remember { mutableLongStateOf(0L) }
@@ -78,7 +74,6 @@ fun FloatingFruit(step: Float, modifier: Modifier) {
         val calm = coroutineContext[MotionDurationScale]?.scaleFactor == 0f
         var last = 0L
         var nextFidget = 2.6f
-        var quietUntil = 0f
         while (true) withInfiniteAnimationFrameNanos { now ->
             val passed = if (last == 0L) 0f else (now - last) / 1e9f
             last = now
@@ -87,16 +82,12 @@ fun FloatingFruit(step: Float, modifier: Modifier) {
                 physics.fidget()
                 nextFidget = clock[0] + 2.8f + Random.nextFloat() * 2.6f
             }
-            val hit = physics.advance(passed)
-            if (hit > 260f && now / 1e9f > quietUntil && physics.bodies.any { it.held }) {
-                haptics.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
-                quietUntil = now / 1e9f + 0.12f
-            }
+            physics.advance(passed)
             frame = now
         }
     }
 
-    Canvas(modifier.pointerInput(Unit) { grabFruit(physics, spots, haptics) }) {
+    Canvas(modifier.pointerInput(Unit) { grabFruit(physics, spots) }) {
         frame // Reading is enough: every new step of the simulation redraws without recomposing.
         spots.forEachIndexed { i, spot ->
             drawFruit(i, spot, physics.bodies[i], clock[0], order.value, open.value)
@@ -109,7 +100,6 @@ fun FloatingFruit(step: Float, modifier: Modifier) {
 private suspend fun PointerInputScope.grabFruit(
     physics: FruitPhysics,
     spots: List<Spot>,
-    haptics: HapticFeedback,
 ) = awaitEachGesture {
     val down = awaitFirstDown()
     fun dp(p: Offset) = p / density
@@ -120,7 +110,6 @@ private suspend fun PointerInputScope.grabFruit(
     body.fingerX = body.x
     body.fingerY = body.y
     body.held = true
-    haptics.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate)
     var moved = false
     var lifted = false
     try {
@@ -143,7 +132,6 @@ private suspend fun PointerInputScope.grabFruit(
     }
     if (lifted && !moved) {
         physics.poke(index, start.x, start.y, spots[index].rolls)
-        haptics.performHapticFeedback(HapticFeedbackType.Confirm)
     }
 }
 

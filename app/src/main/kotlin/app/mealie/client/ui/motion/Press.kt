@@ -22,10 +22,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -36,6 +34,7 @@ import kotlinx.coroutines.launch
 /**
  * A button that gives way and lights up: a soft glow appears under the finger and follows it, the
  * surface leans a little towards it and springs back on release. Runs entirely in the draw phase.
+ * Taps stay silent; only a long press vibrates, which `combinedClickable` does by itself.
  *
  * @param corner corner radius of the glow; by default a pill for small areas, the card radius for
  *   large ones.
@@ -45,7 +44,6 @@ import kotlinx.coroutines.launch
 fun Modifier.pressable(
     enabled: Boolean = true,
     scale: Float = 0.955f,
-    haptic: HapticFeedbackType? = HapticFeedbackType.ContextClick,
     role: Role? = Role.Button,
     label: String? = null,
     corner: Dp? = null,
@@ -55,7 +53,6 @@ fun Modifier.pressable(
 ): Modifier = composed {
     val source = remember { MutableInteractionSource() }
     val press = rememberPress(source)
-    val haptics = LocalHapticFeedback.current
     val glow =
         if (light != Color.Unspecified) light
         else if (LocalDark.current) Color.White.copy(alpha = 0.17f)
@@ -122,17 +119,8 @@ fun Modifier.pressable(
             enabled = enabled,
             role = role,
             onClickLabel = label,
-            onLongClick =
-                onLongClick?.let {
-                    {
-                        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                        it()
-                    }
-                },
-            onClick = {
-                haptic?.let(haptics::performHapticFeedback)
-                onClick()
-            },
+            onLongClick = onLongClick,
+            onClick = onClick,
         )
 }
 

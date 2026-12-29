@@ -31,7 +31,7 @@ Stand: `[ ]` offen, `[~]` gebaut, noch nicht geprüft, `[x]` gebaut und mit der 
 ## Offen
 - [x] App-Symbol flach, ohne Verläufe
 - [x] Danke-Knopf unter „Mehr“ zu ko-fi.com/arthurforster, schaltet nichts frei; dazu der Sponsor-Knopf auf GitHub
-- [ ] Repo öffentlich stellen (umbenannt ist es, macht Arthur selbst). Auf main liegt 1.2.0
+- [ ] Repo öffentlich stellen (umbenannt ist es, macht Arthur selbst). Auf main liegt 1.2.1
 - [x] Aufräumrunde vor dem Veröffentlichen, sobald die Arbeit des Agenten übernommen ist:
   - [x] App auf Englisch (Hauptsprache) und Deutsch, mit Prüfprogramm und Begriffsliste für weitere Sprachen, auch für Schrift von rechts nach links
   - [x] Danach viele weitere Sprachen: Französisch, Spanisch, Italienisch, Portugiesisch (Brasilien), Niederländisch, Polnisch, Tschechisch, Schwedisch, Dänisch, Norwegisch, Russisch, Ukrainisch, Türkisch, Arabisch, Hindi, Indonesisch, Chinesisch (vereinfacht und traditionell), Japanisch, Koreanisch
@@ -59,3 +59,5 @@ Stand: `[ ]` offen, `[~]` gebaut, noch nicht geprüft, `[x]` gebaut und mit der 
 - [x] Textwechsel: ganzes Wort nach oben raus, neues von unten rein, Breite gleitet mit; Zahlen bleiben wie sie sind
 - [x] Leere Seiten: Symbol nicht mehr animieren, wenn man die Seite öffnet
 - [x] Planer: Gericht auf einen anderen Tag ziehen ließ die App hängen; es landet jetzt genau auf seinem Platz
+- [~] Viel weniger Vibration: Tippen und Blättern sind still, spürbar bleiben nur wenige Momente
+- [x] README mit Screenshots und Symbol, auf Englisch und Deutsch

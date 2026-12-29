@@ -101,7 +101,6 @@ import app.mealie.client.ui.theme.NumberStyle
 import app.mealie.client.ui.theme.aura
 import kotlin.math.absoluteValue
 import kotlin.math.sin
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /** Cook mode: one step per page, large text, timers, and the screen stays on. */
@@ -138,7 +137,6 @@ private fun Cooking(recipe: Recipe, scale: Double) {
     // The last page is the finish.
     val pager = rememberPagerState { steps.size + 1 }
     val scope = rememberCoroutineScope()
-    val haptics = LocalHapticFeedback.current
     val slosh = rememberSlosh(true)
     var party by remember { mutableIntStateOf(0) }
     fun goTo(page: Int) {
@@ -152,14 +150,6 @@ private fun Cooking(recipe: Recipe, scale: Double) {
             .collect { position ->
                 slosh.kick((position - last) * 7f)
                 last = position
-            }
-    }
-    LaunchedEffect(pager) {
-        var first = true
-        snapshotFlow { pager.currentPage }
-            .collect {
-                if (!first) haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
-                first = false
             }
     }
 
@@ -411,7 +401,7 @@ private fun Finish(recipe: Recipe, done: Boolean, onDone: () -> Unit) {
 }
 
 /**
- * Fires after being held down: colour flows in and the haptic ticks close up until it is full. For
+ * Fires after being held down: colour flows in until it is full, and one vibration confirms it. For
  * screen readers it is an ordinary button named [label].
  */
 @Composable
@@ -427,14 +417,6 @@ private fun HoldButton(label: String, onDone: () -> Unit) {
         haptics.performHapticFeedback(HapticFeedbackType.Confirm)
         finish()
     }
-    suspend fun tick() {
-        var gap = 130L
-        while (true) {
-            haptics.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
-            delay(gap)
-            gap = (gap * 0.86f).toLong().coerceAtLeast(28)
-        }
-    }
     Box(
         Modifier.semantics {
                 onClick(label) {
@@ -446,9 +428,7 @@ private fun HoldButton(label: String, onDone: () -> Unit) {
                 awaitEachGesture {
                     awaitFirstDown()
                     val filling = scope.launch { fill() }
-                    val ticking = scope.launch { tick() }
                     waitForUpOrCancellation()
-                    ticking.cancel()
                     if (hold.value < 1f) {
                         filling.cancel()
                         scope.launch { hold.animateTo(0f, Springs.bouncy()) }

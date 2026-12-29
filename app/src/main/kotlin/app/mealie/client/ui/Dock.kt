@@ -42,11 +42,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.scale
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -159,7 +157,6 @@ private fun TabBar(
 ) {
     val dark = LocalDark.current
     val tone = if (dark) Color.White.copy(alpha = 0.13f) else Color(0xFF14171C).copy(alpha = 0.075f)
-    val haptics = LocalHapticFeedback.current
     val current by rememberUpdatedState(tab)
     val open by rememberUpdatedState(onTab)
     Row(
@@ -184,8 +181,6 @@ private fun TabBar(
                     onDragCancel = { marker.finger = null },
                 ) { change, _ ->
                     val to = slot(change.position.x)
-                    if (marker.finger?.roundToInt() != to.roundToInt())
-                        haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
                     marker.finger = to
                 }
             }
@@ -319,7 +314,6 @@ private fun DockItem(t: Tab, current: Tab, onTab: (Tab) -> Unit, modifier: Modif
             .fillMaxHeight()
             .pressable(
                 scale = 0.9f,
-                haptic = HapticFeedbackType.SegmentTick,
                 light = Color.Transparent,
             ) {
                 if (on) {

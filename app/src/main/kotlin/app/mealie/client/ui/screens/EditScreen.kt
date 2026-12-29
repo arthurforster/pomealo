@@ -93,7 +93,6 @@ fun EditScreen(route: Route.Edit) {
     val app = LocalApp.current
     val nav = LocalNav.current
     val tray = LocalTray.current
-    val haptics = LocalHapticFeedback.current
     val background = MaterialTheme.colorScheme.background
     val vm = viewModel(key = "edit-${route.slug}") { EditVm(app.store, route.slug) }
     val list = rememberLazyListState()
@@ -111,8 +110,7 @@ fun EditScreen(route: Route.Edit) {
                 lines.add(target, lines.removeAt(source))
                 return true
             }
-            if (move(vm.ingredients) || move(vm.steps))
-                haptics.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
+            if (!move(vm.ingredients)) move(vm.steps)
         }
 
     val glass = rememberHazeState()

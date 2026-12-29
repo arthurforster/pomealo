@@ -47,6 +47,7 @@ Translated to other environments:
 - In with `snappy`, back with `bouncy`. Even a very short tap visibly sinks in first.
 - A soft glow appears under the finger and follows it (15 % in light mode, 17 % in dark mode). The surface leans at most 2 to 5 dp towards it.
 - The system's default ripple is off everywhere. In the dock the glow is off as well; there the marker responds.
+- Vibration is the exception. Taps, page changes and pickers stay silent. The phone only speaks up when the finger could not know otherwise: picked up after a long press, pulled or swiped far enough, finished, failed.
 
 ### List edges · `motion/Overshoot.kt`
 - Dragging past the edge: the content follows at 52 % and gives less and less, with a soft limit at 36 % of the area. Formula: `distance · 0.52 · (1 − t)²`, `t = displacement / (0.36 · height)`.
@@ -62,7 +63,7 @@ Translated to other environments:
 
 ### Dragging down closes the page · `motion/Stretch.kt`
 - If the finger starts at the very top, it pulls the page shut, and the back animation runs along to the same degree.
-- Closes from 24 % of the photo height or with a momentum above 1800 px/s, otherwise springs back. A short vibration when crossing the threshold.
+- Closes from 24 % of the photo height or with a momentum above 1800 px/s, otherwise springs back.
 - If the list only reaches the top with momentum, just the photo stretches. Never show an empty area.
 
 ### Windows · `components/Tray.kt`

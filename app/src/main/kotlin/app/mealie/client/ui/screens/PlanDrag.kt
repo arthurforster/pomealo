@@ -126,7 +126,6 @@ internal class PlanDrag(
         val hit = vm.monday.plusDays(nearest.toLong())
         if (hit != over) {
             over = hit
-            haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
         }
     }
 
@@ -165,7 +164,6 @@ internal class PlanDrag(
             target != null && (target.toString() != card.entry.date || card.entry.endDate != null)
         ) {
             vm.move(card.entry, target)
-            haptics.performHapticFeedback(HapticFeedbackType.Confirm)
         }
         landing = scope.launch {
             launch { lift.animateTo(0f, Springs.smooth()) }

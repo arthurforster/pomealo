@@ -28,7 +28,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -185,7 +184,6 @@ private fun ColorDot(hex: String, selected: Boolean, onPick: () -> Unit) {
         Modifier.size(38.dp)
             .pressable(
                 corner = 19.dp,
-                haptic = HapticFeedbackType.SegmentTick,
                 label = stringResource(R.string.label_color),
                 onClick = onPick,
             )

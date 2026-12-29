@@ -47,7 +47,6 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInParent
@@ -410,7 +409,7 @@ private fun WeekStripDay(
         )
     Column(
         modifier
-            .pressable(scale = 0.88f, haptic = HapticFeedbackType.SegmentTick, onClick = onClick)
+            .pressable(scale = 0.88f, onClick = onClick)
             .drawBehind {
                 if (!isToday && lit > 0f)
                     drawRoundRect(

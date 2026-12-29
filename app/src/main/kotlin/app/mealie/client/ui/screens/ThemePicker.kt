@@ -25,7 +25,6 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -94,7 +93,7 @@ private fun RowScope.ThemeOption(mode: ThemeMode, selected: Boolean) {
         Modifier.weight(1f)
             .fillMaxSize()
             .anchor(anchor)
-            .pressable(scale = 0.92f, haptic = HapticFeedbackType.SegmentTick) {
+            .pressable(scale = 0.92f) {
                 switch.request?.invoke(mode, anchor.rect.center)
             }
             .padding(horizontal = 10.dp),

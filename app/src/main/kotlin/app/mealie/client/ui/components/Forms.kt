@@ -31,7 +31,6 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -84,7 +83,6 @@ fun GroupLine(
                 if (onClick != null)
                     Modifier.pressable(
                         scale = 0.985f,
-                        haptic = HapticFeedbackType.ContextClick,
                         onClick = onClick,
                     )
                 else Modifier
