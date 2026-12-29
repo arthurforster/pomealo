@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="login_canceled">로그인을 취소했어요</string>
+    <string name="login_wrong_link">이메일에 있는 링크가 아니에요. 링크 전체를 복사해서 여기에 붙여넣으세요.</string>
+    <string name="login_error_address">%1$s(%2$s)</string>
+    <string name="login_address_title">Mealie가\n어디에 있나요?</string>
+    <string name="login_address_text">브라우저에서 Mealie를 열 때 쓰는 주소를 입력하거나 초대 링크를 붙여넣으세요.</string>
+    <string name="login_address_hint">mealie.example.com</string>
+    <string name="login_welcome">만나서\n반가워요</string>
+    <string name="login_user">이메일 또는 사용자 이름</string>
+    <string name="login_api_token">API 토큰</string>
+    <string name="login_password">비밀번호</string>
+    <string name="login_show_password">비밀번호 보기</string>
+    <string name="login_open_settings">설정 열기</string>
+    <string name="login_connect">연결</string>
+    <string name="login_connecting">연결 중</string>
+    <string name="login_sign_in">로그인</string>
+    <string name="login_signing_in">로그인 중</string>
+    <string name="login_oidc_later">앱에서 ‘%1$s’ 로그인은 Mealie %2$s 버전부터 쓸 수 있어요. 그때까지는 비밀번호나 API 토큰을 사용하세요.</string>
+    <string name="login_oidc">%1$s 계정으로 계속</string>
+    <string name="login_forgot">비밀번호를 잊으셨나요?</string>
+    <string name="login_new_account">새 계정 만들기</string>
+    <string name="login_use_password">비밀번호로 로그인</string>
+    <string name="login_use_token">API 토큰으로 로그인</string>
+
+    <string name="register_title">함께 요리해요</string>
+    <string name="register_invited">초대를 받으셨네요. 계정만 만들면 바로 시작할 수 있어요.</string>
+    <string name="register_text">계정을 만들고 우리 집(가구)을 등록하세요.</string>
+    <string name="register_name">이름</string>
+    <string name="register_user">사용자 이름</string>
+    <string name="register_mail">이메일</string>
+    <string name="register_home">우리 집(가구) 이름</string>
+    <string name="register_seed">식품과 단위를 채워서 시작</string>
+    <string name="register_button">계정 만들기</string>
+
+    <string name="forgot_title">비밀번호를\n잊으셨나요?</string>
+    <string name="forgot_text">새 비밀번호를 정할 수 있는 링크를 Mealie가 보내 드려요.</string>
+    <string name="forgot_mail">이메일</string>
+    <string name="forgot_button">링크 보내기</string>
+    <string name="reset_title">새 비밀번호</string>
+    <string name="reset_text">받은편지함을 확인하세요. 이메일의 링크를 복사해서 여기에 붙여넣으세요.</string>
+    <string name="reset_text_link">비밀번호를 정하면 바로 로그인돼요.</string>
+    <string name="reset_link">이메일의 링크</string>
+    <string name="reset_button">비밀번호 저장</string>
+    <string name="login_back">로그인으로 돌아가기</string>
+</resources>

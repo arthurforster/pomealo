@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="create_link">링크 또는 동영상</string>
+    <string name="create_photo">사진</string>
+    <string name="create_document">문서</string>
+    <string name="create_ai_hint">AI에게 남길 메모(선택)</string>
+    <string name="create_text">레시피 텍스트</string>
+    <string name="create_text_hint">레시피를 여기에 붙여넣으세요. 정리되어 있지 않아도 Mealie가 재료와 단계를 골라내요.</string>
+    <string name="create_blank">나만의 레시피</string>
+    <string name="create_blank_hint">요리 이름이 무엇인가요?</string>
+    <string name="create_links">여러 링크</string>
+    <string name="create_links_hint">한 줄에 링크 하나씩</string>
+    <string name="create_code">HTML 또는 JSON</string>
+    <string name="create_code_hint">페이지 소스 또는 JSON 형식의 레시피</string>
+
+    <string name="import_reading_archive">보관 파일 읽는 중</string>
+    <string name="import_reading_code">소스 읽는 중</string>
+    <string name="import_opening_page">페이지 여는 중</string>
+    <string name="import_preparing_photos">사진 준비 중</string>
+    <string name="import_preparing">레시피 준비 중</string>
+
+    <string name="import_failed_generic">레시피를 만들지 못했어요</string>
+    <string name="import_file_unreadable">파일을 열지 못했어요. 먼저 휴대전화에 저장한 다음 여기에서 선택하세요.</string>
+    <string name="import_connection_lost">연결이 끊겼어요. 서버에서는 Mealie가 계속 작업 중이니 곧 목록에 레시피가 나타날 거예요.</string>
+
+    <string name="create_ai_later">사진, 텍스트, 문서 읽기는 Mealie %1$s 버전부터 지원해요. 서버를 업데이트하면 여기에서도 쓸 수 있어요.</string>
+    <string name="create_title">새 레시피</string>
+    <string name="create_tile_link">링크</string>
+    <string name="create_tile_link_sub">웹사이트의 레시피</string>
+    <string name="create_tile_photo">사진</string>
+    <string name="create_tile_photo_sub">요리책, 손글씨 메모</string>
+    <string name="create_tile_video">링크, 동영상</string>
+    <string name="create_tile_video_sub">웹사이트, TikTok</string>
+    <string name="create_tile_text">텍스트</string>
+    <string name="create_tile_text_sub">레시피 붙여넣기</string>
+    <string name="create_tile_document">문서</string>
+    <string name="create_tile_document_sub">PDF, Word, 텍스트</string>
+    <string name="create_write">직접 쓰기</string>
+    <string name="create_more">다른 방법</string>
+    <string name="create_more_sub">여러 링크, 소스 코드, Mealie 보관 파일</string>
+    <string name="create_ai_setup">AI 설정</string>
+    <string name="create_ai_setup_sub">Mealie가 사진, 텍스트, 동영상을 읽으려면 제공업체가 필요해요</string>
+    <string name="create_many_links">여러 링크 한꺼번에</string>
+    <string name="create_many_links_sub">Mealie가 백그라운드에서 하나씩 가져와요</string>
+    <string name="create_code_row">HTML 또는 JSON</string>
+    <string name="create_code_row_sub">링크로 가져올 수 없는 페이지에 사용</string>
+    <string name="create_archive">Mealie 보관 파일</string>
+    <string name="create_archive_sub">zip 파일에 담긴 레시피 하나</string>
+    <string name="create_file_unreadable">파일을 열지 못했어요</string>
+    <plurals name="create_fetching">
+        <item quantity="other">Mealie가 레시피 %1$d개를 가져오고 있어요</item>
+    </plurals>
+    <string name="create_take_photo">사진 찍기</string>
+    <string name="create_gallery">갤러리</string>
+    <string name="create_choose_file">파일 선택</string>
+    <string name="create_paste">붙여넣기</string>
+    <string name="create_link_ai">레시피 사이트, YouTube, TikTok, Instagram을 지원해요. 구조화된 데이터가 없으면 AI가 도와줘요.</string>
+    <string name="create_link_plain">대부분의 레시피 사이트에서 작동해요. Mealie가 동영상을 읽으려면 AI 제공업체가 필요해요.</string>
+    <string name="create_translate">한국어로 번역</string>
+    <string name="create_translate_to">한국어</string>
+    <string name="create_with_tags">태그 만들기</string>
+    <string name="create_button">레시피 만들기</string>
+    <string name="create_button_fetch">레시피 가져오기</string>
+    <string name="create_button_fetch_none">레시피 가져오기</string>
+    <plurals name="create_button_fetch_many">
+        <item quantity="other">레시피 %1$d개 가져오기</item>
+    </plurals>
+    <string name="create_button_ai">레시피 만들기</string>
+    <string name="create_needs_provider">이 기능을 쓰려면 Mealie에 AI 제공업체가 필요해요. 지금 설정하세요.</string>
+    <string name="create_wait">계속 둘러봐도 돼요. 다 되면 바로 알려 드릴게요.</string>
+    <string name="create_background">백그라운드에서 계속</string>
+    <string name="create_done_counts">%1$s, %2$s</string>
+    <plurals name="create_done_ingredients">
+        <item quantity="other">재료 %1$d개</item>
+    </plurals>
+    <plurals name="create_done_steps">
+        <item quantity="other">%1$d단계</item>
+    </plurals>
+    <string name="create_view">레시피 보기</string>
+    <string name="create_another">하나 더 만들기</string>
+    <string name="create_failed">잘 안 됐어요</string>
+    <string name="create_try_again">다시 시도</string>
+    <string name="create_file">파일</string>
+
+    <string name="migrate_paprika">Paprika에서 레시피를 내보낸 다음 파일 확장자를 .zip으로 바꾸세요.</string>
+    <string name="migrate_tandoor">Tandoor에서 레시피를 ‘Default’ 형식으로 내보내세요.</string>
+    <string name="migrate_copymethat">Copy Me That에서 레시피를 HTML로 내보내세요. zip 파일을 받게 돼요.</string>
+    <string name="migrate_plantoeat">Plan to Eat에서 레시피를 내보내세요.</string>
+    <string name="migrate_recipekeeper">Recipe Keeper에서 레시피를 zip으로 내보내세요.</string>
+    <string name="migrate_myrecipebox">My Recipe Box에서 레시피를 CSV로 내보내세요.</string>
+    <string name="migrate_nextcloud">Nextcloud의 레시피 폴더를 zip으로 다운로드하세요.</string>
+    <string name="migrate_cookn">요리책이나 메뉴를 ‘Cook\'n’ 형식으로 내보낸 다음 파일 확장자를 .zip으로 바꾸세요.</string>
+    <string name="migrate_chowdown">저장소를 zip으로 다운로드하세요.</string>
+    <string name="migrate_mealie_alpha">이전 Mealie에서 레시피를 zip으로 내보내세요.</string>
+    <string name="migrate_name_nextcloud">Nextcloud Cookbook</string>
+    <string name="migrate_name_mealie_alpha">Mealie(버전 1 이전)</string>
+    <string name="migrate_choose_zip">zip 파일 선택</string>
+    <string name="migrate_choose_csv">CSV 파일 선택</string>
+    <string name="migrate_choose_any">zip, CSV 또는 텍스트 파일 선택</string>
+    <string name="migrate_title">레시피 옮기기</string>
+    <string name="migrate_text">다른 프로그램에 모아 둔 레시피를 가져오세요. 이미 Mealie에 있는 내용은 바뀌지 않아요.</string>
+    <string name="migrate_afterwards">옮긴 다음</string>
+    <string name="migrate_reports">보고서</string>
+    <string name="migrate_reports_sub">잘된 것과 안된 것</string>
+    <string name="migrate_exports">내보낸 파일</string>
+    <string name="migrate_exports_sub">‘레시피 관리’에서 만든 zip 파일</string>
+    <string name="migrate_from">%1$s에서 옮기기</string>
+    <string name="migrate_tag">새 레시피에 표시하기</string>
+    <string name="migrate_tag_sub">모두 전용 태그가 붙어서 나중에 쉽게 찾을 수 있어요</string>
+    <string name="migrate_busy">옮기는 중이에요. 시간이 걸릴 수 있어요</string>
+    <string name="migrate_start">옮기기</string>
+
+    <string name="report_links">여러 링크</string>
+    <string name="report_migration">데이터 이전</string>
+    <string name="report_restore">복원</string>
+    <string name="report_backup">백업</string>
+    <string name="report_other">보고서</string>
+
+    <string name="report_running">진행 중</string>
+    <string name="report_success">모두 성공</string>
+    <string name="report_partial">일부 성공</string>
+    <string name="report_failed">실패</string>
+    <string name="reports_title">보고서</string>
+    <string name="reports_empty">아직 보고서가 없어요</string>
+    <string name="reports_empty_text">레시피를 가져오고 나면 잘된 것과 안된 것을 여기에서 볼 수 있어요.</string>
+    <string name="report_line">%1$s · %2$s</string>
+    <string name="report_delete">보고서 삭제</string>
+    <string name="report_delete_title">보고서를 삭제할까요?</string>
+    <string name="report_delete_text">%1$s 보고서만 사라져요. 가져온 내용은 모두 그대로 남아요.</string>
+    <plurals name="report_done">
+        <item quantity="other">%1$d개 완료</item>
+    </plurals>
+    <string name="report_done_and_failed">%1$d개 완료, %2$d개 실패</string>
+    <string name="report_server_works">이 페이지를 나가도 Mealie가 서버에서 계속 작업해요.</string>
+    <string name="report_entry_ok">성공</string>
+    <string name="report_entry_failed">실패</string>
+</resources>

@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_greeting">आज क्या बन रहा है?</string>
+    <string name="home_greeting_named">%1$s, आज क्या बन रहा है?</string>
+    <plurals name="home_recipes_waiting">
+        <item quantity="one">%1$d रेसिपी आपके इंतज़ार में है।</item>
+        <item quantity="other">%1$d रेसिपी आपके इंतज़ार में हैं।</item>
+    </plurals>
+    <string name="home_filter">फ़िल्टर</string>
+    <string name="home_favorites">पसंदीदा</string>
+    <string name="home_your_favorites">आपकी पसंदीदा रेसिपी</string>
+    <string name="home_selection">चुनी हुई रेसिपी</string>
+    <string name="home_filter_empty">कोई रेसिपी इन फ़िल्टर से मेल नहीं खाती।</string>
+    <string name="home_filter_clear">फ़िल्टर हटाएं</string>
+    <string name="home_empty">अभी कोई रेसिपी नहीं है</string>
+    <string name="home_empty_text">प्लस पर टैप करें और अपनी पहली डिश जोड़ें, जैसे किसी फ़ोटो या लिंक से।</string>
+    <string name="home_today">आज</string>
+    <string name="home_cookbooks">कुकबुक</string>
+    <plurals name="recipes_count">
+        <item quantity="one">%1$d रेसिपी</item>
+        <item quantity="other">%1$d रेसिपी</item>
+    </plurals>
+    <string name="sort_newest">सबसे नई पहले</string>
+    <string name="sort_name">नाम के क्रम में</string>
+    <string name="sort_rating">सबसे अच्छी रेटिंग</string>
+    <string name="sort_last_made">हाल में बनाई गई</string>
+    <string name="sort_random">कुछ भी चलेगा</string>
+    <string name="search_title">खोज</string>
+    <string name="search_hint">डिश, सामग्री, टैग</string>
+    <string name="search_latest">नई रेसिपी</string>
+    <plurals name="search_hits">
+        <item quantity="one">%1$d नतीजा</item>
+        <item quantity="other">%1$d नतीजे</item>
+    </plurals>
+    <string name="search_none">कोई नतीजा नहीं</string>
+    <string name="search_none_text">कोई सामग्री या छोटा शब्द आज़माएं।</string>
+    <string name="book_empty">अभी खाली है</string>
+    <string name="book_empty_text">फ़िलहाल कोई रेसिपी इस कुकबुक की शर्तों से मेल नहीं खाती।</string>
+    <string name="filter_title">फ़िल्टर करें</string>
+    <string name="filter_reset">रीसेट करें</string>
+    <string name="filter_sort">क्रम</string>
+    <string name="filter_time">समय</string>
+    <string name="filter_up_to_minutes">%1$d मिनट तक</string>
+    <string name="filter_rating">रेटिंग</string>
+    <string name="filter_stars_from">%1$d+</string>
+    <string name="filter_category">कैटगरी</string>
+    <string name="filter_tags">टैग</string>
+    <plurals name="filter_show">
+        <item quantity="one">%1$d रेसिपी दिखाएं</item>
+        <item quantity="other">%1$d रेसिपी दिखाएं</item>
+    </plurals>
+    <string name="filter_show_plain">रेसिपी दिखाएं</string>
+    <string name="manage_title">रेसिपी मैनेज करें</string>
+    <string name="manage_select">चुनें</string>
+    <string name="manage_select_none">चुनाव हटाएं</string>
+    <string name="manage_select_all">सभी चुनें</string>
+    <string name="manage_change">बदलें</string>
+    <string name="manage_empty_text">इस चुनाव में कोई रेसिपी नहीं है।</string>
+    <plurals name="manage_selected">
+        <item quantity="one">%1$d चुनी गई</item>
+        <item quantity="other">%1$d चुनी गईं</item>
+    </plurals>
+    <string name="bulk_sort">कैटगरी और टैग जोड़ें</string>
+    <string name="bulk_settings">सेटिंग</string>
+    <string name="bulk_export">एक्सपोर्ट करें</string>
+    <string name="bulk_export_sub">सब कुछ एक ही zip फ़ाइल में</string>
+    <plurals name="bulk_delete_title">
+        <item quantity="one">%1$d रेसिपी मिटाएं?</item>
+        <item quantity="other">%1$d रेसिपी मिटाएं?</item>
+    </plurals>
+    <string name="bulk_delete_text">%1$s। इसे वापस नहीं लाया जा सकता।</string>
+    <string name="bulk_sort_title">कैटगरी और टैग जोड़ें</string>
+    <string name="bulk_sort_text">ये जोड़ दिए जाएंगे। रेसिपी में जो पहले से है, वह बना रहेगा।</string>
+    <plurals name="bulk_apply">
+        <item quantity="one">%1$d रेसिपी पर लागू करें</item>
+        <item quantity="other">%1$d रेसिपी पर लागू करें</item>
+    </plurals>
+    <plurals name="bulk_sorted">
+        <item quantity="one">%1$d रेसिपी अपडेट हुई</item>
+        <item quantity="other">%1$d रेसिपी अपडेट हुईं</item>
+    </plurals>
+    <string name="bulk_settings_text">ये सभी चुनी हुई रेसिपी पर लागू होंगी और उनकी मौजूदा सेटिंग बदल देंगी।</string>
+    <string name="bulk_settings_done">सेटिंग लागू हो गईं</string>
+    <string name="exports_title">एक्सपोर्ट</string>
+    <string name="exports_delete_all">सभी मिटाएं</string>
+    <string name="exports_delete_title">सभी एक्सपोर्ट मिटाएं?</string>
+    <string name="exports_delete_text">सिर्फ़ zip फ़ाइलें हटेंगी, आपकी रेसिपी बनी रहेंगी।</string>
+    <string name="exports_empty">कोई एक्सपोर्ट नहीं है</string>
+    <string name="exports_empty_text">“रेसिपी मैनेज करें” में जाकर चुनें कि क्या साथ ले जाना है।</string>
+    <string name="exports_text">Mealie ये फ़ाइलें कुछ ही समय तक रखता है। सेव करने के लिए किसी एक पर टैप करें।</string>
+    <string name="exports_row">रेसिपी · %1$s</string>
+    <string name="exports_until">%1$s तक उपलब्ध</string>
+    <string name="exports_file">recipes-%1$s.zip</string>
+    <string name="finder_title">घर में क्या-क्या है?</string>
+    <string name="finder_add">सामग्री जोड़ें</string>
+    <plurals name="finder_results">
+        <item quantity="one">%1$d आइडिया</item>
+        <item quantity="other">%1$d आइडिया</item>
+    </plurals>
+    <string name="finder_searching">खोज जारी है</string>
+    <string name="finder_less">कम</string>
+    <string name="finder_more">ज़्यादा</string>
+    <string name="finder_missing_none">सब मौजूद</string>
+    <plurals name="finder_missing">
+        <item quantity="one">%1$d की कमी</item>
+        <item quantity="other">%1$d की कमी</item>
+    </plurals>
+    <string name="finder_start">बची चीज़ों से नई डिश</string>
+    <string name="finder_start_text">फ़्रिज में जो है, उसे चुनें। जिन रेसिपी में सबसे कम चीज़ें कम पड़ती हैं, Mealie उन्हें सबसे ऊपर रखेगा।</string>
+    <string name="finder_none">अभी कुछ नहीं मिला</string>
+    <string name="finder_none_text">थोड़ी और सामग्री कम रहने दें या दूसरी सामग्री जोड़ें।</string>
+    <string name="finder_have_all">सब कुछ मौजूद है</string>
+    <string name="finder_lacks">कमी है: %1$s</string>
+    <plurals name="finder_lacks_more">
+        <item quantity="one">%1$d और</item>
+        <item quantity="other">%1$d और</item>
+    </plurals>
+    <string name="sorting_hint">कैटगरी या टैग (ज़रूरी नहीं)</string>
+    <string name="timeline_title">टाइमलाइन</string>
+    <string name="timeline_add">पकाने का रिकॉर्ड जोड़ें</string>
+    <string name="timeline_all">सभी</string>
+    <string name="timeline_made">पकाया गया</string>
+    <string name="timeline_changes">बदलाव</string>
+    <string name="timeline_empty">अभी तक कुछ नहीं हुआ</string>
+    <string name="timeline_empty_text">पकाने के बाद लिखें कि कैसा बना, नोट और फ़ोटो के साथ।</string>
+    <string name="timeline_delete_title">एंट्री मिटाएं?</string>
+    <string name="timeline_delete_text">“%1$s” (%2$s) टाइमलाइन से हट जाएगा।</string>
+    <string name="timeline_edit">एंट्री में बदलाव करें</string>
+    <string name="timeline_delete">एंट्री मिटाएं</string>
+    <string name="timeline_cooked">%1$s ने यह बनाया</string>
+    <string name="timeline_cooked_someone">किसी ने यह बनाया</string>
+</resources>

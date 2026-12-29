@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="create_link">Посилання або відео</string>
+    <string name="create_photo">Фото</string>
+    <string name="create_document">Документ</string>
+    <string name="create_ai_hint">Підказка для ШІ (необов’язково)</string>
+    <string name="create_text">Текст рецепта</string>
+    <string name="create_text_hint">Вставте сюди рецепт у будь-якому вигляді. Mealie знайде в ньому інгредієнти й кроки.</string>
+    <string name="create_blank">Власний рецепт</string>
+    <string name="create_blank_hint">Як називається ваша страва?</string>
+    <string name="create_links">Багато посилань</string>
+    <string name="create_links_hint">По одному посиланню в рядку</string>
+    <string name="create_code">HTML або JSON</string>
+    <string name="create_code_hint">Вихідний код сторінки або рецепт у форматі JSON</string>
+
+    <string name="import_reading_archive">Читаємо архів</string>
+    <string name="import_reading_code">Читаємо вихідний код</string>
+    <string name="import_opening_page">Відкриваємо сторінку</string>
+    <string name="import_preparing_photos">Готуємо фото</string>
+    <string name="import_preparing">Готуємо рецепт</string>
+
+    <string name="import_failed_generic">Не вдалося створити рецепт</string>
+    <string name="import_file_unreadable">Не вдалося відкрити файл. Спершу збережіть його на телефон, а потім виберіть тут.</string>
+    <string name="import_connection_lost">З’єднання перервалося. Mealie працює далі на сервері, і рецепт скоро з’явиться у списку.</string>
+
+    <string name="create_ai_later">Mealie читає фото, тексти й документи, починаючи з версії %1$s. Оновіть сервер, і тут це теж запрацює.</string>
+    <string name="create_title">Новий рецепт</string>
+    <string name="create_tile_link">Посилання</string>
+    <string name="create_tile_link_sub">Рецепт із сайту</string>
+    <string name="create_tile_photo">Фото</string>
+    <string name="create_tile_photo_sub">Книга, папірець</string>
+    <string name="create_tile_video">Посилання, відео</string>
+    <string name="create_tile_video_sub">Сайт, TikTok</string>
+    <string name="create_tile_text">Текст</string>
+    <string name="create_tile_text_sub">Вставити рецепт</string>
+    <string name="create_tile_document">Документ</string>
+    <string name="create_tile_document_sub">PDF, Word, текст</string>
+    <string name="create_write">Написати самостійно</string>
+    <string name="create_more">Інші способи</string>
+    <string name="create_more_sub">Багато посилань, вихідний код, архів Mealie</string>
+    <string name="create_ai_setup">Налаштувати ШІ</string>
+    <string name="create_ai_setup_sub">Для фото, текстів і відео Mealie потрібен постачальник</string>
+    <string name="create_many_links">Багато посилань одразу</string>
+    <string name="create_many_links_sub">Mealie завантажить їх по черзі у фоні</string>
+    <string name="create_code_row">HTML або JSON</string>
+    <string name="create_code_row_sub">Якщо сторінка не завантажується за посиланням</string>
+    <string name="create_archive">Архів Mealie</string>
+    <string name="create_archive_sub">Один рецепт у zip-файлі</string>
+    <string name="create_file_unreadable">Не вдалося відкрити файл</string>
+    <plurals name="create_fetching">
+        <item quantity="one">Mealie завантажує %1$d рецепт</item>
+        <item quantity="few">Mealie завантажує %1$d рецепти</item>
+        <item quantity="many">Mealie завантажує %1$d рецептів</item>
+        <item quantity="other">Mealie завантажує %1$d рецепта</item>
+    </plurals>
+    <string name="create_take_photo">Зробити фото</string>
+    <string name="create_gallery">Галерея</string>
+    <string name="create_choose_file">Вибрати файл</string>
+    <string name="create_paste">Вставити</string>
+    <string name="create_link_ai">Сайти з рецептами, YouTube, TikTok та Instagram. Якщо структурованих даних немає, допоможе ШІ.</string>
+    <string name="create_link_plain">Працює з більшістю сайтів із рецептами. Для відео Mealie потрібен постачальник ШІ.</string>
+    <string name="create_translate">Українською</string>
+    <string name="create_translate_to">українська</string>
+    <string name="create_with_tags">Створити мітки</string>
+    <string name="create_button">Створити рецепт</string>
+    <string name="create_button_fetch">Завантажити рецепт</string>
+    <string name="create_button_fetch_none">Завантажити рецепти</string>
+    <plurals name="create_button_fetch_many">
+        <item quantity="one">Завантажити %1$d рецепт</item>
+        <item quantity="few">Завантажити %1$d рецепти</item>
+        <item quantity="many">Завантажити %1$d рецептів</item>
+        <item quantity="other">Завантажити %1$d рецепта</item>
+    </plurals>
+    <string name="create_button_ai">Створити рецепт</string>
+    <string name="create_needs_provider">Для цього вашому Mealie потрібен постачальник ШІ. Налаштувати зараз.</string>
+    <string name="create_wait">Можна далі гортати рецепти. Ми повідомимо, щойно все буде готово.</string>
+    <string name="create_background">Залишити у фоні</string>
+    <string name="create_done_counts">%1$s, %2$s</string>
+    <plurals name="create_done_ingredients">
+        <item quantity="one">%1$d інгредієнт</item>
+        <item quantity="few">%1$d інгредієнти</item>
+        <item quantity="many">%1$d інгредієнтів</item>
+        <item quantity="other">%1$d інгредієнта</item>
+    </plurals>
+    <plurals name="create_done_steps">
+        <item quantity="one">%1$d крок</item>
+        <item quantity="few">%1$d кроки</item>
+        <item quantity="many">%1$d кроків</item>
+        <item quantity="other">%1$d кроку</item>
+    </plurals>
+    <string name="create_view">Переглянути рецепт</string>
+    <string name="create_another">Ще один</string>
+    <string name="create_failed">Не вийшло</string>
+    <string name="create_try_again">Спробувати ще раз</string>
+    <string name="create_file">Файл</string>
+
+    <string name="migrate_paprika">Експортуйте рецепти в Paprika і змініть розширення файлу на .zip.</string>
+    <string name="migrate_tandoor">Експортуйте рецепти в Tandoor у форматі «Default».</string>
+    <string name="migrate_copymethat">Експортуйте там рецепти в HTML. Ви отримаєте zip-файл.</string>
+    <string name="migrate_plantoeat">Експортуйте там свої рецепти.</string>
+    <string name="migrate_recipekeeper">Експортуйте там рецепти в zip-файл.</string>
+    <string name="migrate_myrecipebox">Експортуйте там рецепти в CSV.</string>
+    <string name="migrate_nextcloud">Завантажте папку з рецептами з Nextcloud як zip-файл.</string>
+    <string name="migrate_cookn">Експортуйте кулінарну книгу або меню у форматі «Cook\'n» і змініть розширення файлу на .zip.</string>
+    <string name="migrate_chowdown">Завантажте репозиторій як zip-файл.</string>
+    <string name="migrate_mealie_alpha">Експортуйте рецепти зі старої інсталяції в zip-файл.</string>
+    <string name="migrate_name_nextcloud">Nextcloud Cookbook</string>
+    <string name="migrate_name_mealie_alpha">Mealie до версії 1</string>
+    <string name="migrate_choose_zip">Вибрати zip-файл</string>
+    <string name="migrate_choose_csv">Вибрати CSV-файл</string>
+    <string name="migrate_choose_any">Вибрати zip, CSV або текстовий файл</string>
+    <string name="migrate_title">Перенести рецепти</string>
+    <string name="migrate_text">Перенесіть свою колекцію з іншої програми. Усе, що вже є в Mealie, залишиться без змін.</string>
+    <string name="migrate_afterwards">Що далі</string>
+    <string name="migrate_reports">Звіти</string>
+    <string name="migrate_reports_sub">Що вдалося, а що ні</string>
+    <string name="migrate_exports">Експорт</string>
+    <string name="migrate_exports_sub">Zip-файли з розділу «Керування рецептами»</string>
+    <string name="migrate_from">З %1$s</string>
+    <string name="migrate_tag">Позначити нові рецепти</string>
+    <string name="migrate_tag_sub">Усі отримають окрему мітку, за якою їх легко знайти</string>
+    <string name="migrate_busy">Переносимо, це може тривати довго</string>
+    <string name="migrate_start">Перенести</string>
+
+    <string name="report_links">Багато посилань</string>
+    <string name="report_migration">Перенесення даних</string>
+    <string name="report_restore">Відновлення</string>
+    <string name="report_backup">Резервна копія</string>
+    <string name="report_other">Звіт</string>
+
+    <string name="report_running">Ще виконується</string>
+    <string name="report_success">Усе вдалося</string>
+    <string name="report_partial">Вдалося частково</string>
+    <string name="report_failed">Не вдалося</string>
+    <string name="reports_title">Звіти</string>
+    <string name="reports_empty">Звітів ще немає</string>
+    <string name="reports_empty_text">Після імпорту тут буде видно, що вдалося, а що ні.</string>
+    <string name="report_line">%1$s · %2$s</string>
+    <string name="report_delete">Видалити звіт</string>
+    <string name="report_delete_title">Видалити звіт?</string>
+    <string name="report_delete_text">Зникне лише звіт від %1$s. Усе імпортоване залишиться.</string>
+    <plurals name="report_done">
+        <item quantity="one">Готово: %1$d</item>
+        <item quantity="few">Готово: %1$d</item>
+        <item quantity="many">Готово: %1$d</item>
+        <item quantity="other">Готово: %1$d</item>
+    </plurals>
+    <string name="report_done_and_failed">Готово: %1$d, не вдалося: %2$d</string>
+    <string name="report_server_works">Mealie працюватиме на сервері далі, навіть якщо ви закриєте цю сторінку.</string>
+    <string name="report_entry_ok">Вдалося</string>
+    <string name="report_entry_failed">Не вдалося</string>
+</resources>

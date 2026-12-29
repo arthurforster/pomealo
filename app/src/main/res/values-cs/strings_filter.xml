@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="filter_field_category">Kategorie</string>
+    <string name="filter_field_tag">Štítek</string>
+    <string name="filter_field_food">Ingredience</string>
+    <string name="filter_field_food_label">Popisek potraviny</string>
+    <string name="filter_field_tool">Kuchyňský nástroj</string>
+    <string name="filter_field_household">Domácnost</string>
+    <string name="filter_field_owner">Vlastník</string>
+    <string name="filter_field_favorite">Kdo má v oblíbených</string>
+    <string name="filter_field_rating">Hodnocení</string>
+    <string name="filter_field_time">Celková doba</string>
+    <string name="filter_field_last_made">Naposledy uvařeno</string>
+    <string name="filter_field_created">Vytvořeno</string>
+    <string name="filter_field_updated">Změněno</string>
+    <string name="filter_op_any_of">alespoň jedno</string>
+    <string name="filter_op_none_of">žádné z nich</string>
+    <string name="filter_op_all_of">všechny</string>
+    <string name="filter_op_longer_ago">před více než</string>
+    <string name="filter_op_in_last">za posledních</string>
+    <string name="filter_op_never">nikdy</string>
+    <string name="filter_op_ever">alespoň jednou</string>
+    <string name="filter_op_from">od</string>
+    <string name="filter_op_until">do</string>
+    <string name="filter_op_on">dne</string>
+    <string name="filter_op_not_on">jindy než</string>
+    <string name="filter_op_after">později než</string>
+    <string name="filter_op_before">dříve než</string>
+    <string name="filter_op_at_least">alespoň</string>
+    <string name="filter_op_at_most">nejvýše</string>
+    <string name="filter_op_exactly">přesně</string>
+    <string name="filter_op_not">jiné než</string>
+    <string name="filter_op_more">více než</string>
+    <string name="filter_op_less">méně než</string>
+    <string name="filter_op_unset">neuvedeno</string>
+    <string name="filter_op_set">uvedeno</string>
+    <string name="filter_line_any_of">alespoň jedno z (%1$s)</string>
+    <string name="filter_line_none_of">žádné z (%1$s)</string>
+    <string name="filter_line_all_of">všechny z (%1$s)</string>
+    <plurals name="filter_line_longer_ago">
+        <item quantity="one">před více než %1$d dnem</item>
+        <item quantity="few">před více než %1$d dny</item>
+        <item quantity="other">před více než %1$d dny</item>
+    </plurals>
+    <plurals name="filter_line_in_last">
+        <item quantity="one">za poslední %1$d den</item>
+        <item quantity="few">za poslední %1$d dny</item>
+        <item quantity="other">za posledních %1$d dní</item>
+    </plurals>
+    <string name="filter_line_from">od %1$s</string>
+    <string name="filter_line_until">do %1$s</string>
+    <string name="filter_line_on">dne %1$s</string>
+    <string name="filter_line_not_on">jindy než %1$s</string>
+    <string name="filter_line_after">později než %1$s</string>
+    <string name="filter_line_before">dříve než %1$s</string>
+    <string name="filter_line_at_least">alespoň %1$s</string>
+    <string name="filter_line_at_most">nejvýše %1$s</string>
+    <string name="filter_line_exactly">přesně %1$s</string>
+    <string name="filter_line_not">jiné než %1$s</string>
+    <string name="filter_line_more">více než %1$s</string>
+    <string name="filter_line_less">méně než %1$s</string>
+    <plurals name="filter_stars">
+        <item quantity="one">%1$s hvězdička</item>
+        <item quantity="few">%1$s hvězdičky</item>
+        <item quantity="other">%1$s hvězdiček</item>
+    </plurals>
+    <string name="filter_or">nebo</string>
+    <string name="filter_and">a</string>
+    <string name="filter_custom">Vlastní podmínka</string>
+    <string name="filter_remove">Odebrat podmínku</string>
+    <string name="filter_add">Podmínka</string>
+    <string name="filter_bad">Tomuto filtru Mealie nerozumí.</string>
+    <plurals name="filter_matches_all">
+        <item quantity="one">Bez podmínky vyhovuje ten jediný recept.</item>
+        <item quantity="few">Bez podmínky vyhovují všechny %1$d recepty.</item>
+        <item quantity="other">Bez podmínky vyhovuje všech %1$d receptů.</item>
+    </plurals>
+    <plurals name="filter_matches">
+        <item quantity="one">Vyhovuje %1$d recept.</item>
+        <item quantity="few">Vyhovují %1$d recepty.</item>
+        <item quantity="other">Vyhovuje %1$d receptů.</item>
+    </plurals>
+    <string name="filter_as_rules">Jednotlivě</string>
+    <string name="filter_as_text">Jako text</string>
+    <string name="filter_not_splittable">Tento text nejde rozdělit na podmínky</string>
+    <string name="filter_hint_stars">Hvězdičky od 0 do 5</string>
+    <string name="filter_hint_time">Například 30 min nebo 1 h 15 min</string>
+    <string name="filter_hint_days">Počet dní</string>
+    <string name="filter_hint_date">Den, měsíc a rok, například %1$s</string>
+</resources>

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="plan_week_title">Тиждень %1$d</string>
+    <string name="plan_today">Сьогодні</string>
+    <string name="plan_to_current">До поточного тижня</string>
+    <string name="plan_previous">Попередній тиждень</string>
+    <string name="plan_next">Наступний тиждень</string>
+    <string name="plan_whole_week_card">Будь-коли цього тижня</string>
+    <string name="plan_roll">Випадкова страва</string>
+    <string name="plan_add">Додати страву</string>
+    <string name="plan_to_shopping">Увесь тиждень до списку покупок</string>
+    <string name="plan_scaled">Кількість ×%1$s</string>
+    <string name="plan_options">Дії</string>
+
+    <string name="plan_entry_note">Нотатка</string>
+    <string name="plan_whole_week">Увесь тиждень</string>
+    <string name="plan_amount">Кількість</string>
+    <string name="plan_amount_sub">Враховується і у списку покупок</string>
+    <string name="plan_less">Менше</string>
+    <string name="plan_more">Більше</string>
+    <string name="plan_note_title_hint">Вечеря в ресторані</string>
+    <string name="plan_note_text_hint">Столик на сьому</string>
+    <string name="plan_move_up">Вище</string>
+    <string name="plan_move_down">Нижче</string>
+    <string name="plan_reroll">Кинути кубик ще раз</string>
+    <string name="plan_roll_recipe">Вибрати випадковий рецепт</string>
+    <string name="plan_entry_to_shopping">Додати до списку покупок</string>
+    <string name="plan_remove">Прибрати з плану</string>
+
+    <string name="plan_roll_title">Що вибере кубик?</string>
+    <string name="plan_roll_today">Випадковий рецепт на сьогодні</string>
+    <string name="plan_roll_tomorrow">Випадковий рецепт на завтра</string>
+    <string name="plan_roll_on">Випадковий рецепт (%1$s)</string>
+    <string name="plan_roll_rules">Правила для кубика</string>
+
+    <string name="plan_pick_title">%1$s, %2$s</string>
+    <string name="plan_pick_title_week">%1$s, цього тижня</string>
+    <string name="plan_by_rules">За вашими правилами</string>
+    <string name="plan_pick_hint">Рецепт або нотатка</string>
+    <string name="plan_pick_note">Записати «%1$s»</string>
+
+    <string name="rules_title">Правила меню</string>
+    <string name="rules_new">Нове правило</string>
+    <string name="rules_empty">Правил ще немає</string>
+    <string name="rules_empty_text">Наприклад, у понеділок увечері лише рецепти до 30 хвилин. Кубик у плані меню це враховуватиме.</string>
+    <string name="rules_create">Створити правило</string>
+    <string name="rules_hint">Якщо підходить кілька правил, діють усі разом.</string>
+    <string name="rules_all_recipes">Усі рецепти</string>
+    <string name="rules_when">%1$s, %2$s</string>
+    <string name="rules_any_meal_inline">будь-який прийом їжі</string>
+    <string name="rules_and">%1$s і %2$s</string>
+    <string name="rules_or">%1$s або %2$s</string>
+    <string name="rules_condition">%1$s — %2$s</string>
+    <string name="rule_title">Правило</string>
+    <string name="rule_day">День</string>
+    <string name="rule_every_day">Щодня</string>
+    <string name="rule_meal">Прийом їжі</string>
+    <string name="rule_any_meal">Будь-який прийом їжі</string>
+    <string name="rule_recipes">Які рецепти підходять</string>
+    <string name="rule_delete">Видалити правило</string>
+    <string name="rule_delete_title">Видалити правило?</string>
+    <string name="rule_delete_text">Правило «%1$s». Ваші рецепти залишаться.</string>
+    <string name="discard_title">Відхилити зміни?</string>
+    <string name="discard_action">Відхилити</string>
+
+    <string name="ical_title">Підписка на календар</string>
+    <string name="ical_off">План меню в календарі</string>
+    <string name="ical_off_text">Mealie створить секретне посилання. Підпишіться на нього в застосунку календаря, і актуальний план завжди буде поруч із вашими справами.</string>
+    <string name="ical_off_ask">Попросіть того, хто керує вашою сім’єю, увімкнути підписку.</string>
+    <string name="ical_turn_on">Увімкнути</string>
+    <string name="ical_what">Що потрапить до календаря</string>
+    <string name="ical_notes">Нотатки з плану</string>
+    <string name="ical_times">Час</string>
+    <string name="ical_all_day">Увесь день</string>
+    <string name="ical_duration">Тривалість у хвилинах</string>
+    <string name="ical_name">Назва в календарі</string>
+    <string name="ical_name_hint">${type} — це прийом їжі, ${title} — страва.</string>
+    <string name="ical_subscribe">Підписатися в календарі</string>
+    <string name="ical_no_app">Відповідного застосунку не знайдено. Посилання скопійовано.</string>
+    <string name="ical_copy">Копіювати посилання</string>
+    <string name="ical_copied">Посилання скопійовано</string>
+    <string name="ical_share">Поділитися посиланням</string>
+    <string name="ical_google">Google Календар приймає нові підписки лише на комп’ютері: «Інші календарі», потім «За URL-адресою». Якщо щось тут зміните, підпишіться на посилання знову.</string>
+    <string name="ical_new_link">Створити нове посилання</string>
+    <string name="ical_new_link_title">Створити нове посилання?</string>
+    <string name="ical_new_link_text">Поточне посилання перестане працювати. Усім доведеться підписатися на нове.</string>
+    <string name="ical_new_link_action">Створити</string>
+    <string name="ical_turn_off">Вимкнути підписку</string>
+    <string name="ical_turn_off_title">Вимкнути підписку?</string>
+    <string name="ical_turn_off_text">Календарі, які використовують це посилання, більше нічого не отримають.</string>
+    <string name="ical_turn_off_action">Вимкнути</string>
+
+    <string name="order_title">Порядок</string>
+    <string name="order_empty">Відділів ще немає</string>
+    <string name="order_empty_text">Спершу створіть відділи, а потім розташуйте їх тут так, як у вашому магазині.</string>
+    <string name="order_text">Розташуйте відділи в тому порядку, у якому ви йдете магазином. Він діє лише для цього списку.</string>
+    <string name="order_move">Перемістити</string>
+</resources>

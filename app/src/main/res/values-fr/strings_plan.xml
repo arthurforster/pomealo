@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="plan_week_title">Semaine %1$d</string>
+    <string name="plan_today">Aujourd’hui</string>
+    <string name="plan_to_current">Aller à la semaine en cours</string>
+    <string name="plan_previous">Semaine précédente</string>
+    <string name="plan_next">Semaine suivante</string>
+    <string name="plan_whole_week_card">Dans la semaine</string>
+    <string name="plan_roll">Plat au hasard</string>
+    <string name="plan_add">Ajouter un plat</string>
+    <string name="plan_to_shopping">Ajouter la semaine aux courses</string>
+    <string name="plan_scaled">Quantité × %1$s</string>
+    <string name="plan_options">Options</string>
+
+    <string name="plan_entry_note">Note</string>
+    <string name="plan_whole_week">Toute la semaine</string>
+    <string name="plan_amount">Quantité</string>
+    <string name="plan_amount_sub">Vaut aussi pour la liste de courses</string>
+    <string name="plan_less">Moins</string>
+    <string name="plan_more">Plus</string>
+    <string name="plan_note_title_hint">Restaurant</string>
+    <string name="plan_note_text_hint">Table réservée à 20 h</string>
+    <string name="plan_move_up">Monter</string>
+    <string name="plan_move_down">Descendre</string>
+    <string name="plan_reroll">Relancer le dé</string>
+    <string name="plan_roll_recipe">Tirer une recette au sort</string>
+    <string name="plan_entry_to_shopping">Ajouter à la liste de courses</string>
+    <string name="plan_remove">Retirer du menu</string>
+
+    <string name="plan_roll_title">Que tire-t-on au sort ?</string>
+    <string name="plan_roll_today">Une recette au hasard pour aujourd’hui</string>
+    <string name="plan_roll_tomorrow">Une recette au hasard pour demain</string>
+    <string name="plan_roll_on">Une recette au hasard pour %1$s</string>
+    <string name="plan_roll_rules">Règles pour le dé</string>
+
+    <string name="plan_pick_title">%1$s, %2$s</string>
+    <string name="plan_pick_title_week">%1$s, cette semaine</string>
+    <string name="plan_by_rules">Selon vos règles</string>
+    <string name="plan_pick_hint">Recette ou note</string>
+    <string name="plan_pick_note">Noter « %1$s »</string>
+
+    <string name="rules_title">Règles du menu</string>
+    <string name="rules_new">Nouvelle règle</string>
+    <string name="rules_empty">Pas encore de règles</string>
+    <string name="rules_empty_text">Par exemple : le lundi soir, seulement des recettes de moins de 30 minutes. Le dé des menus s’y tiendra.</string>
+    <string name="rules_create">Créer une règle</string>
+    <string name="rules_hint">Si plusieurs règles correspondent, elles s’appliquent toutes.</string>
+    <string name="rules_all_recipes">Toutes les recettes</string>
+    <string name="rules_when">%1$s, %2$s</string>
+    <string name="rules_any_meal_inline">tous les repas</string>
+    <string name="rules_and">%1$s et %2$s</string>
+    <string name="rules_or">%1$s ou %2$s</string>
+    <string name="rules_condition">%1$s : %2$s</string>
+    <string name="rule_title">Règle</string>
+    <string name="rule_day">Jour</string>
+    <string name="rule_every_day">Tous les jours</string>
+    <string name="rule_meal">Repas</string>
+    <string name="rule_any_meal">Tous les repas</string>
+    <string name="rule_recipes">Recettes possibles</string>
+    <string name="rule_delete">Supprimer la règle</string>
+    <string name="rule_delete_title">Supprimer la règle ?</string>
+    <string name="rule_delete_text">La règle « %1$s ». Vos recettes restent.</string>
+    <string name="discard_title">Abandonner les modifications ?</string>
+    <string name="discard_action">Abandonner</string>
+
+    <string name="ical_title">Abonnement au calendrier</string>
+    <string name="ical_off">Votre menu dans le calendrier</string>
+    <string name="ical_off_text">Mealie crée un lien secret. Ajoutez-le comme abonnement dans votre application de calendrier : le menu reste ainsi toujours à jour à côté de vos rendez-vous.</string>
+    <string name="ical_off_ask">Demandez à une personne qui gère votre foyer d’activer l’abonnement.</string>
+    <string name="ical_turn_on">Activer</string>
+    <string name="ical_what">Ce qui va dans le calendrier</string>
+    <string name="ical_notes">Notes du menu</string>
+    <string name="ical_times">Horaires</string>
+    <string name="ical_all_day">Toute la journée</string>
+    <string name="ical_duration">Durée en minutes</string>
+    <string name="ical_name">Titre dans le calendrier</string>
+    <string name="ical_name_hint">${type} correspond au repas, ${title} au plat.</string>
+    <string name="ical_subscribe">S’abonner dans le calendrier</string>
+    <string name="ical_no_app">Aucune application trouvée pour cela. Le lien a été copié.</string>
+    <string name="ical_copy">Copier le lien</string>
+    <string name="ical_copied">Lien copié</string>
+    <string name="ical_share">Partager le lien</string>
+    <string name="ical_google">Google Agenda n’accepte les nouveaux abonnements que sur un ordinateur, sous « Autres agendas » puis « À partir de l’URL ». Après une modification ici, abonnez-vous de nouveau au lien.</string>
+    <string name="ical_new_link">Créer un nouveau lien</string>
+    <string name="ical_new_link_title">Créer un nouveau lien ?</string>
+    <string name="ical_new_link_text">Le lien actuel ne fonctionnera plus. Tout le monde devra s’abonner au nouveau.</string>
+    <string name="ical_new_link_action">Créer</string>
+    <string name="ical_turn_off">Désactiver l’abonnement</string>
+    <string name="ical_turn_off_title">Désactiver l’abonnement ?</string>
+    <string name="ical_turn_off_text">Les calendriers qui utilisent ce lien ne recevront plus rien.</string>
+    <string name="ical_turn_off_action">Désactiver</string>
+
+    <string name="order_title">Ordre</string>
+    <string name="order_empty">Pas encore de rayons</string>
+    <string name="order_empty_text">Créez d’abord des rayons, puis rangez-les ici comme dans votre magasin.</string>
+    <string name="order_text">Faites glisser les rayons dans l’ordre où vous parcourez le magasin. Cet ordre ne vaut que pour cette liste.</string>
+    <string name="order_move">Déplacer</string>
+</resources>

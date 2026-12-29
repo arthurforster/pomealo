@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="person_name">Ім’я</string>
+    <string name="person_username">Ім’я користувача</string>
+    <string name="person_email">Електронна пошта</string>
+    <string name="password_at_least">Щонайменше 8 символів.</string>
+
+    <string name="profile_title">Профіль</string>
+    <string name="profile_photo">Ваше фото</string>
+    <string name="profile_photo_gallery">З галереї</string>
+    <string name="profile_photo_camera">Зробити фото</string>
+    <string name="profile_change_photo">Змінити фото</string>
+    <string name="profile_recipes">Ваші рецепти</string>
+    <string name="profile_favorites">Улюблені рецепти</string>
+    <string name="profile_created">Створені вами</string>
+    <string name="profile_security">Безпека</string>
+    <string name="profile_password">Змінити пароль</string>
+    <string name="profile_tokens">Пристрої та ключі API</string>
+    <string name="password_new">Новий пароль</string>
+    <string name="password_again">Ще раз</string>
+    <string name="password_mismatch">Паролі поки не збігаються.</string>
+    <string name="password_changed">Пароль змінено</string>
+    <string name="password_current">Поточний пароль</string>
+    <string name="password_change">Змінити</string>
+    <string name="password_after">У браузері доведеться увійти знову. Тут, у застосунку, вхід збережеться.</string>
+
+    <string name="tokens_title">Пристрої та ключі</string>
+    <string name="tokens_new">Новий ключ</string>
+    <string name="tokens_empty">Ключів немає</string>
+    <string name="tokens_empty_text">З ключем до Mealie можуть підключатися інші програми, наприклад Home Assistant.</string>
+    <string name="tokens_hint">Той, хто має ключ, може робити все від вашого імені. Видаляйте непотрібні.</string>
+    <string name="tokens_delete_title">Видалити «%1$s»?</string>
+    <string name="tokens_delete_text">Пристрій або програма з цим ключем одразу втратить доступ.</string>
+    <string name="tokens_since_here">Цей телефон, вхід %1$s</string>
+    <string name="tokens_since">Створено %1$s</string>
+    <string name="tokens_name_hint">Для чого? Наприклад, Home Assistant</string>
+    <string name="tokens_create">Створити</string>
+    <string name="tokens_copy_now">Скопіюйте зараз</string>
+    <string name="tokens_copy_text">Mealie показує ключ лише один раз.</string>
+    <string name="tokens_copy">Копіювати</string>
+    <string name="tokens_copied">Ключ скопійовано</string>
+
+    <string name="right_organize">Упорядковувати</string>
+    <string name="right_organize_sub">Змінювати категорії, мітки, продукти й одиниці виміру</string>
+    <string name="right_invite">Запрошувати</string>
+    <string name="right_invite_sub">Додавати нових людей до сім’ї</string>
+    <string name="right_household">Керувати сім’єю</string>
+    <string name="right_household_sub">Налаштування, сповіщення та вебхуки</string>
+    <string name="right_group">Керувати групою</string>
+    <string name="right_group_sub">Права учасників і постачальники ШІ</string>
+
+    <string name="members_title">Учасники</string>
+    <string name="members_all_rights">Усі права</string>
+    <string name="members_no_rights">Готує разом з усіма</string>
+    <string name="members_self">Ваші права може змінити лише хтось інший.</string>
+    <string name="members_admin">Адміністраторам завжди можна все.</string>
+    <string name="members_need_group">Права може змінювати той, хто керує групою.</string>
+
+    <string name="invite_title">Запросити</string>
+    <string name="invite_sent">Запрошення надіслано</string>
+    <string name="invite_no_mail">Mealie не може надсилати листи. Поділіться посиланням самі.</string>
+    <string name="invite_household">Сім’я</string>
+    <string name="invite_valid_for">На скількох людей</string>
+    <string name="invite_less">Менше</string>
+    <string name="invite_more">Більше</string>
+    <string name="invite_create_link">Створити посилання</string>
+    <string name="invite_ready">Ваше запрошення</string>
+    <string name="invite_text">Той, хто відкриє посилання, створить обліковий запис і одразу зможе готувати з вами. У Pomealo його можна вставити й у поле адреси.</string>
+    <string name="invite_mail_hint">Або поштою на адресу…</string>
+
+    <string name="house_week">Тиждень</string>
+    <string name="house_week_start">Перший день</string>
+    <string name="house_week_start_title">Перший день тижня</string>
+    <string name="house_visibility">Видимість</string>
+    <string name="house_private">Приватна сім’я</string>
+    <string name="house_private_sub">Без входу нічого не видно. Посилання, якими ви ділитеся, однаково працюють.</string>
+    <string name="house_lock">Захистити рецепти від інших</string>
+    <string name="house_lock_sub">Інші сім’ї зможуть переглядати ваші рецепти, але не змінювати</string>
+    <string name="house_new_recipes">Нові рецепти за умовчанням</string>
+    <string name="house_new_public">Публічний доступ</string>
+    <string name="house_new_nutrition">З харчовою цінністю</string>
+    <string name="house_new_assets">З файлами</string>
+    <string name="house_new_landscape">У горизонтальній орієнтації</string>
+    <string name="house_new_landscape_sub">Лише для браузера</string>
+    <string name="house_new_comments">Без коментарів</string>
+
+    <string name="group_page_title">Група</string>
+    <string name="group_page_text">Група об’єднує кілька сімей. У них спільні рецепти, категорії та продукти.</string>
+    <string name="group_page_private_sub">Без входу нічого не видно, навіть публічних рецептів</string>
+    <string name="group_page_storage">Сховище та ШІ</string>
+    <string name="group_page_used">Зайнято місця</string>
+    <string name="group_page_ai">Постачальники ШІ</string>
+    <string name="group_page_prompts">Вказівки для ШІ</string>
+    <string name="group_page_prompts_sub">Що Mealie каже ШІ в кожному завданні</string>
+    <string name="group_private">Приватна група</string>
+    <string name="mealie_news">Новини Mealie</string>
+    <string name="mealie_news_sub">Повідомлення про нові версії у браузері</string>
+    <plurals name="people_count">
+        <item quantity="one">%1$d людина</item>
+        <item quantity="few">%1$d людини</item>
+        <item quantity="many">%1$d людей</item>
+        <item quantity="other">%1$d людини</item>
+    </plurals>
+    <plurals name="households_count">
+        <item quantity="one">%1$d сім’я</item>
+        <item quantity="few">%1$d сім’ї</item>
+        <item quantity="many">%1$d сімей</item>
+        <item quantity="other">%1$d сім’ї</item>
+    </plurals>
+    <string name="person_is_you">%1$s (ви)</string>
+    <string name="two_facts">%1$s · %2$s</string>
+
+    <string name="households_title">Сім’ї</string>
+    <string name="households_new">Нова сім’я</string>
+    <string name="households_name">Назва</string>
+    <string name="households_group">Група</string>
+    <string name="households_hint">Сім’ї однієї групи мають спільні рецепти. Плани меню та списки покупок у кожної свої.</string>
+    <string name="households_one">Сім’я</string>
+    <string name="households_delete">Видалити сім’ю</string>
+    <string name="households_delete_title">Видалити «%1$s»?</string>
+    <string name="households_delete_text">Разом із нею зникнуть плани меню, списки покупок і кулінарні книги.</string>
+    <plurals name="households_not_empty">
+        <item quantity="one">Тут ще живе %1$d людина. Видалити можна лише сім’ю без учасників.</item>
+        <item quantity="few">Тут ще живуть %1$d людини. Видалити можна лише сім’ю без учасників.</item>
+        <item quantity="many">Тут ще живуть %1$d людей. Видалити можна лише сім’ю без учасників.</item>
+        <item quantity="other">Тут ще живуть %1$d людини. Видалити можна лише сім’ю без учасників.</item>
+    </plurals>
+    <string name="groups_title">Групи</string>
+    <string name="groups_new">Нова група</string>
+    <string name="groups_hint">Група — це окремий світ: її рецепти, категорії та продукти бачать лише її сім’ї.</string>
+    <string name="groups_delete_text">Усі рецепти, сім’ї, категорії та продукти цієї групи зникнуть.</string>
+    <string name="groups_private_sub">Без входу нічого не видно</string>
+    <string name="groups_delete">Видалити групу</string>
+    <string name="groups_not_empty">Видалити групу можна, лише коли в ній нікого не залишиться.</string>
+
+    <string name="users_title">Користувачі</string>
+    <string name="users_invite">Запросити за посиланням</string>
+    <string name="users_invitations">Невикористані запрошення</string>
+    <string name="users_unlock">Розблокувати облікові записи</string>
+    <string name="users_unlock_sub">Якщо надто часто вводити неправильний пароль, обліковий запис тимчасово блокується</string>
+    <string name="users_unlocked_none">Заблокованих не було</string>
+    <plurals name="users_unlocked">
+        <item quantity="one">Розблоковано облікових записів: %1$d</item>
+        <item quantity="few">Розблоковано облікових записів: %1$d</item>
+        <item quantity="many">Розблоковано облікових записів: %1$d</item>
+        <item quantity="other">Розблоковано облікових записів: %1$d</item>
+    </plurals>
+    <string name="users_new">Новий користувач</string>
+    <string name="users_admin">Адміністратор</string>
+    <string name="users_no_invitations">Зараз невикористаних запрошень немає.</string>
+    <string name="users_invitation">Запрошення</string>
+    <plurals name="users_invitation_left">
+        <item quantity="one">Ще для %1$d людини</item>
+        <item quantity="few">Ще для %1$d людей</item>
+        <item quantity="many">Ще для %1$d людей</item>
+        <item quantity="other">Ще для %1$d людини</item>
+    </plurals>
+    <string name="users_one">Користувач</string>
+    <string name="users_created">Користувача створено</string>
+    <string name="users_password">Пароль</string>
+    <string name="users_password_hint">Щонайменше 8 символів</string>
+    <string name="users_household">Сім’я</string>
+    <string name="users_choose">Вибрати</string>
+    <string name="users_sign_in_by">Вхід через</string>
+    <string name="users_rights">Права</string>
+    <string name="users_admin_self">У себе ці права забрати не можна</string>
+    <string name="users_admin_sub">Можна все, зокрема керувати користувачами та резервними копіями</string>
+    <string name="users_account">Обліковий запис</string>
+    <string name="users_reset">Скинути пароль</string>
+    <string name="users_reset_sub">Створює посилання, щоб задати новий пароль</string>
+    <string name="users_reset_title">Посилання для скидання</string>
+    <string name="users_reset_text">Надішліть його лише цій людині: %1$s. З ним будь-хто може задати новий пароль, у браузері або в Pomealo.</string>
+    <string name="users_delete">Видалити обліковий запис</string>
+    <string name="users_delete_title">Видалити обліковий запис «%1$s»?</string>
+    <string name="users_delete_text">Рецепти перейдуть до когось іншого з групи. Списки покупок, записи в плані меню та коментарі цієї людини теж буде видалено.</string>
+</resources>

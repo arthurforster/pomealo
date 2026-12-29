@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_greeting">Wat eten we vandaag?</string>
+    <string name="home_greeting_named">Wat eten we vandaag, %1$s?</string>
+    <plurals name="home_recipes_waiting">
+        <item quantity="one">%1$d recept wacht op je.</item>
+        <item quantity="other">%1$d recepten wachten op je.</item>
+    </plurals>
+    <string name="home_filter">Filter</string>
+    <string name="home_favorites">Favorieten</string>
+    <string name="home_your_favorites">Je favorieten</string>
+    <string name="home_selection">Selectie</string>
+    <string name="home_filter_empty">Geen recept past bij deze filters.</string>
+    <string name="home_filter_clear">Filters wissen</string>
+    <string name="home_empty">Nog geen recepten</string>
+    <string name="home_empty_text">Tik op het plusje en haal je eerste gerecht binnen, bijvoorbeeld van een foto of een link.</string>
+    <string name="home_today">Vandaag</string>
+    <string name="home_cookbooks">Kookboeken</string>
+    <plurals name="recipes_count">
+        <item quantity="one">%1$d recept</item>
+        <item quantity="other">%1$d recepten</item>
+    </plurals>
+    <string name="sort_newest">Nieuwste eerst</string>
+    <string name="sort_name">A tot Z</string>
+    <string name="sort_rating">Best beoordeeld</string>
+    <string name="sort_last_made">Laatst gemaakt</string>
+    <string name="sort_random">Verras me</string>
+    <string name="search_title">Zoeken</string>
+    <string name="search_hint">Gerecht, ingrediënt, tag</string>
+    <string name="search_latest">Nieuwste recepten</string>
+    <plurals name="search_hits">
+        <item quantity="one">%1$d resultaat</item>
+        <item quantity="other">%1$d resultaten</item>
+    </plurals>
+    <string name="search_none">Geen resultaten</string>
+    <string name="search_none_text">Probeer een ingrediënt of een korter woord.</string>
+    <string name="book_empty">Nog leeg</string>
+    <string name="book_empty_text">Op dit moment past geen recept bij de regels van dit kookboek.</string>
+    <string name="filter_title">Filteren</string>
+    <string name="filter_reset">Wissen</string>
+    <string name="filter_sort">Sorteren op</string>
+    <string name="filter_time">Tijd</string>
+    <string name="filter_up_to_minutes">tot %1$d min</string>
+    <string name="filter_rating">Beoordeling</string>
+    <string name="filter_stars_from">%1$d+</string>
+    <string name="filter_category">Categorie</string>
+    <string name="filter_tags">Tags</string>
+    <plurals name="filter_show">
+        <item quantity="one">%1$d recept tonen</item>
+        <item quantity="other">%1$d recepten tonen</item>
+    </plurals>
+    <string name="filter_show_plain">Recepten tonen</string>
+    <string name="manage_title">Recepten beheren</string>
+    <string name="manage_select">Selecteren</string>
+    <string name="manage_select_none">Selectie wissen</string>
+    <string name="manage_select_all">Alles selecteren</string>
+    <string name="manage_change">Wijzigen</string>
+    <string name="manage_empty_text">Er zijn geen recepten voor deze selectie.</string>
+    <plurals name="manage_selected">
+        <item quantity="one">%1$d geselecteerd</item>
+        <item quantity="other">%1$d geselecteerd</item>
+    </plurals>
+    <string name="bulk_sort">Categorieën en tags toevoegen</string>
+    <string name="bulk_settings">Instellingen</string>
+    <string name="bulk_export">Exporteren</string>
+    <string name="bulk_export_sub">Alles samen in één zipbestand</string>
+    <plurals name="bulk_delete_title">
+        <item quantity="one">%1$d recept verwijderen?</item>
+        <item quantity="other">%1$d recepten verwijderen?</item>
+    </plurals>
+    <string name="bulk_delete_text">%1$s. Dit kun je niet ongedaan maken.</string>
+    <string name="bulk_sort_title">Indelen</string>
+    <string name="bulk_sort_text">Deze komen erbij. Wat de recepten al hebben, blijft.</string>
+    <plurals name="bulk_apply">
+        <item quantity="one">Toepassen op %1$d recept</item>
+        <item quantity="other">Toepassen op %1$d recepten</item>
+    </plurals>
+    <plurals name="bulk_sorted">
+        <item quantity="one">%1$d recept ingedeeld</item>
+        <item quantity="other">%1$d recepten ingedeeld</item>
+    </plurals>
+    <string name="bulk_settings_text">Geldt straks voor alle geselecteerde recepten en vervangt hun huidige instellingen.</string>
+    <string name="bulk_settings_done">Instellingen toegepast</string>
+    <string name="exports_title">Exports</string>
+    <string name="exports_delete_all">Alles verwijderen</string>
+    <string name="exports_delete_title">Alle exports verwijderen?</string>
+    <string name="exports_delete_text">Alleen de zipbestanden verdwijnen, je recepten blijven.</string>
+    <string name="exports_empty">Geen exports</string>
+    <string name="exports_empty_text">Kies onder “Recepten beheren” wat je wilt meenemen.</string>
+    <string name="exports_text">Mealie bewaart de bestanden maar kort. Tik op een bestand om het op te slaan.</string>
+    <string name="exports_row">Recepten · %1$s</string>
+    <string name="exports_until">Beschikbaar tot %1$s</string>
+    <string name="exports_file">recepten-%1$s.zip</string>
+    <string name="finder_title">Wat heb je in huis?</string>
+    <string name="finder_add">Ingrediënt toevoegen</string>
+    <plurals name="finder_results">
+        <item quantity="one">%1$d idee</item>
+        <item quantity="other">%1$d ideeën</item>
+    </plurals>
+    <string name="finder_searching">Zoeken…</string>
+    <string name="finder_less">Minder</string>
+    <string name="finder_more">Meer</string>
+    <string name="finder_missing_none">alles in huis</string>
+    <plurals name="finder_missing">
+        <item quantity="one">%1$d ontbreekt</item>
+        <item quantity="other">%1$d ontbreken</item>
+    </plurals>
+    <string name="finder_start">Van restjes naar recepten</string>
+    <string name="finder_start_text">Kies wat er in je koelkast ligt. Mealie sorteert je recepten op hoe weinig er nog ontbreekt.</string>
+    <string name="finder_none">Nog niets gevonden</string>
+    <string name="finder_none_text">Laat wat meer ingrediënten ontbreken of voeg er andere toe.</string>
+    <string name="finder_have_all">Je hebt alles in huis</string>
+    <string name="finder_lacks">Ontbreekt: %1$s</string>
+    <plurals name="finder_lacks_more">
+        <item quantity="one">nog %1$d</item>
+        <item quantity="other">nog %1$d</item>
+    </plurals>
+    <string name="sorting_hint">Indelen (optioneel)</string>
+    <string name="timeline_title">Tijdlijn</string>
+    <string name="timeline_add">Vastleggen als gemaakt</string>
+    <string name="timeline_all">Alles</string>
+    <string name="timeline_made">Gemaakt</string>
+    <string name="timeline_changes">Wijzigingen</string>
+    <string name="timeline_empty">Er is nog niets gebeurd</string>
+    <string name="timeline_empty_text">Leg na het koken vast hoe het ging. Met een notitie en een foto.</string>
+    <string name="timeline_delete_title">Item verwijderen?</string>
+    <string name="timeline_delete_text">“%1$s” van %2$s verdwijnt uit de tijdlijn.</string>
+    <string name="timeline_edit">Item bewerken</string>
+    <string name="timeline_delete">Item verwijderen</string>
+    <string name="timeline_cooked">%1$s heeft dit gemaakt</string>
+    <string name="timeline_cooked_someone">Iemand heeft dit gemaakt</string>
+</resources>

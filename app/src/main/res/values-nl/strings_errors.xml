@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_address">Dit is geen geldig serveradres</string>
+    <string name="error_invitation_expired">Deze uitnodiging is niet meer geldig. Vraag om een nieuwe.</string>
+    <string name="error_link_expired">Deze link is niet meer geldig. Vraag een nieuwe aan.</string>
+    <string name="error_401">Inloggen mislukt of sessie verlopen</string>
+    <string name="error_403">Je hebt hier geen rechten voor</string>
+    <string name="error_404">Niet gevonden</string>
+    <string name="error_413">Het bestand is te groot voor je server</string>
+    <string name="error_422">Er ontbreekt iets of een waarde klopt niet. Kijk de velden nog even na.</string>
+    <string name="error_429">Te veel pogingen, wacht even</string>
+    <string name="error_500">De server heeft een probleem (%1$d)</string>
+    <string name="error_code">Fout %1$d</string>
+    <string name="error_unknown_host">Server niet gevonden. Klopt het adres en ben je online?</string>
+    <string name="error_timeout">De server reageert niet</string>
+    <string name="error_ssl">Beveiligde verbinding mislukt</string>
+    <string name="error_no_connection">De server is niet bereikbaar</string>
+    <string name="error_interrupted">Verbinding verbroken</string>
+    <string name="error_unexpected">Onverwachte fout</string>
+    <string name="error_signed_out">Je server herkent deze login niet meer</string>
+    <string name="error_home_network">Je Mealie staat in je thuisnetwerk. Sta “Apparaten in de buurt” toe, zodat de app er verbinding mee kan maken.</string>
+    <string name="error_server_too_old">Je Mealie draait nog op versie %1$s. Pomealo heeft minstens %2$s nodig.</string>
+</resources>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shopping_title">शॉपिंग</string>
+    <string name="shopping_all_done">सब कार्ट में है</string>
+    <plurals name="shopping_left">
+        <item quantity="one">%1$d चीज़ बाकी</item>
+        <item quantity="other">%1$d चीज़ें बाकी</item>
+    </plurals>
+    <string name="shopping_unnamed">लिस्ट</string>
+    <string name="shopping_new_list">नई लिस्ट</string>
+    <string name="shopping_hint">जैसे: 500 ग्राम आटा, 2 नींबू</string>
+    <string name="shopping_add">जोड़ें</string>
+    <string name="shopping_edit_label">लेबल बदलें</string>
+    <string name="label_color">रंग</string>
+    <string name="shopping_no_list">अभी कोई लिस्ट नहीं है</string>
+    <string name="shopping_no_list_text">एक लिस्ट बनाएं, फिर आप रेसिपी से सीधे सामग्री जोड़ सकते हैं।</string>
+    <string name="shopping_empty">कुछ नहीं खरीदना है</string>
+    <string name="shopping_empty_text">ऊपर कुछ लिखें या किसी रेसिपी से सामग्री जोड़ें।</string>
+    <string name="shopping_just_added">अभी जोड़ा गया</string>
+    <string name="shopping_other">अन्य</string>
+    <string name="shopping_in_cart">कार्ट में (%1$d)</string>
+    <string name="shopping_tidy">साफ़ करें</string>
+    <string name="shopping_tip">किसी चीज़ में बदलाव करने के लिए उसे दबाकर रखें।</string>
+    <string name="shopping_name_hint">सब्ज़ी मंडी, मेडिकल स्टोर …</string>
+    <string name="shopping_create">बनाएं</string>
+    <string name="list_remove_done">खरीदी हुई चीज़ें हटाएं</string>
+    <string name="list_check_all">सभी पर टिक करें</string>
+    <string name="list_uncheck_all">सभी से टिक हटाएं</string>
+    <string name="list_recipes">इस लिस्ट की रेसिपी</string>
+    <string name="list_share">टेक्स्ट के रूप में शेयर करें</string>
+    <string name="list_rename">नाम बदलें</string>
+    <string name="list_order">लेबल का क्रम</string>
+    <string name="list_labels">लेबल</string>
+    <string name="list_delete">लिस्ट मिटाएं</string>
+    <string name="list_delete_title">“%1$s” मिटाएं?</string>
+    <plurals name="list_delete_left">
+        <item quantity="one">इसमें अब भी %1$d चीज़ बाकी है।</item>
+        <item quantity="other">इसमें अब भी %1$d चीज़ें बाकी हैं।</item>
+    </plurals>
+    <string name="list_recipes_empty">लिस्ट में अब कोई रेसिपी नहीं है।</string>
+    <string name="list_recipe_less">एक कम करें</string>
+    <string name="list_recipe_more">एक और जोड़ें</string>
+    <string name="item_amount">मात्रा</string>
+    <string name="item_unit">यूनिट</string>
+    <string name="item_unit_none">कोई नहीं</string>
+    <string name="item_unit_clear">कोई यूनिट नहीं</string>
+    <string name="item_food">फ़ूड आइटम</string>
+    <string name="item_food_none">कोई नहीं</string>
+    <string name="item_text">टेक्स्ट</string>
+    <string name="item_note">नोट</string>
+    <string name="item_label">लेबल</string>
+    <string name="item_remember">%1$s के लिए याद रखें</string>
+    <string name="item_remember_sub">हमेशा इसी लेबल में दिखेगा</string>
+    <string name="item_remove">लिस्ट से हटाएं</string>
+    <string name="label_new">नया लेबल</string>
+    <string name="label_hint">मसाले, ड्रिंक्स …</string>
+    <string name="label_taken">यह लेबल पहले से मौजूद है।</string>
+    <string name="label_save">सेव करें</string>
+    <string name="label_delete">लेबल मिटाएं</string>
+    <string name="label_delete_sure">सच में मिटाएं?</string>
+    <string name="label_delete_text">फ़ूड आइटम बने रहेंगे और “अन्य” में दिखेंगे।</string>
+</resources>

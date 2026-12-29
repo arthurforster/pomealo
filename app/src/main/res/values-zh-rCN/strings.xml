@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language_tag">zh-CN</string>
+
+    <string name="action_cancel">取消</string>
+    <string name="action_delete">删除</string>
+    <string name="action_save">保存</string>
+    <string name="action_search">搜索</string>
+    <string name="action_back">返回</string>
+    <string name="action_retry">重试</string>
+    <string name="action_apply">应用</string>
+    <string name="action_continue">继续</string>
+    <string name="join_sentences">%1$s%2$s</string>
+    <string name="action_share">分享</string>
+    <string name="action_clear_input">清空</string>
+    <string name="action_more">更多</string>
+    <string name="action_edit">编辑</string>
+    <string name="action_remove">移除</string>
+    <string name="action_create">创建</string>
+    <string name="action_send">发送</string>
+    <string name="action_copy_link">复制链接</string>
+    <string name="action_share_link">分享链接</string>
+    <string name="action_open_recipe">打开食谱</string>
+    <string name="message_saved">已保存</string>
+    <string name="message_link_copied">链接已复制</string>
+
+    <string name="choose_search_or_create">搜索或新建</string>
+    <string name="choose_create">新建“%1$s”</string>
+    <string name="choose_selected">已选择</string>
+    <string name="choose_nothing_found">没有找到。</string>
+    <string name="choose_nothing_yet">暂时没有可选的内容。</string>
+
+    <string name="state_not_loaded">加载失败</string>
+    <string name="state_offline">没有网络连接</string>
+    <string name="state_nothing_found">没有找到</string>
+
+    <string name="word_on">开</string>
+    <string name="word_off">关</string>
+    <string name="word_name">名称</string>
+    <string name="word_note">备注</string>
+    <string name="word_title">标题</string>
+    <string name="word_description">描述</string>
+    <string name="word_categories">分类</string>
+    <string name="word_tags">标签</string>
+    <string name="servings">份量</string>
+    <plurals name="recipe_list_and_more">
+        <item quantity="other">另外 %1$d 项</item>
+    </plurals>
+
+    <string name="duration_days">%1$d 天</string>
+    <string name="duration_hours">%1$d 小时</string>
+    <string name="duration_minutes">%1$d 分钟</string>
+    <string name="duration_seconds">%1$d 秒</string>
+
+    <string name="date_today">今天</string>
+    <string name="date_yesterday">昨天</string>
+    <string name="date_tomorrow">明天</string>
+
+    <string name="file_saving">正在保存</string>
+    <string name="file_saved">已保存</string>
+    <string name="file_no_app">这部手机上没有文件管理应用</string>
+    <string name="file_no_camera">没有找到相机应用</string>
+</resources>

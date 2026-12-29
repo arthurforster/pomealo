@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="login_canceled">Anulowano logowanie</string>
+    <string name="login_wrong_link">To nie jest link z e-maila. Skopiuj go w całości i wklej tutaj.</string>
+    <string name="login_error_address">%1$s (%2$s)</string>
+    <string name="login_address_title">Gdzie działa\nTwoje Mealie?</string>
+    <string name="login_address_text">Wpisz adres, pod którym otwierasz Mealie w przeglądarce, albo wklej zaproszenie.</string>
+    <string name="login_address_hint">mealie.example.com</string>
+    <string name="login_welcome">Miło Cię\nwidzieć</string>
+    <string name="login_user">E-mail lub nazwa użytkownika</string>
+    <string name="login_api_token">Token API</string>
+    <string name="login_password">Hasło</string>
+    <string name="login_show_password">Pokaż hasło</string>
+    <string name="login_open_settings">Otwórz ustawienia</string>
+    <string name="login_connect">Połącz</string>
+    <string name="login_connecting">Łączenie</string>
+    <string name="login_sign_in">Zaloguj się</string>
+    <string name="login_signing_in">Logowanie</string>
+    <string name="login_oidc_later">„%1$s” działa w aplikacji od Mealie %2$s. Do tego czasu użyj hasła lub tokena API.</string>
+    <string name="login_oidc">Dalej przez %1$s</string>
+    <string name="login_forgot">Nie pamiętasz hasła?</string>
+    <string name="login_new_account">Utwórz nowe konto</string>
+    <string name="login_use_password">Zaloguj się hasłem</string>
+    <string name="login_use_token">Zaloguj się tokenem API</string>
+    <string name="register_title">Gotuj razem z nami</string>
+    <string name="register_invited">Masz zaproszenie. Załóż konto i zaczynamy.</string>
+    <string name="register_text">Załóż konto i swoje gospodarstwo domowe.</string>
+    <string name="register_name">Twoje imię</string>
+    <string name="register_user">Nazwa użytkownika</string>
+    <string name="register_mail">E-mail</string>
+    <string name="register_home">Nazwa gospodarstwa domowego</string>
+    <string name="register_seed">Zacznij z produktami i jednostkami</string>
+    <string name="register_button">Utwórz konto</string>
+    <string name="forgot_title">Nie pamiętasz\nhasła?</string>
+    <string name="forgot_text">Mealie wyśle Ci link do ustawienia nowego.</string>
+    <string name="forgot_mail">Twój e-mail</string>
+    <string name="forgot_button">Wyślij link</string>
+    <string name="reset_title">Nowe hasło</string>
+    <string name="reset_text">Zajrzyj do skrzynki. Skopiuj link z e-maila i wklej go tutaj.</string>
+    <string name="reset_text_link">Potem od razu zalogujemy Cię w aplikacji.</string>
+    <string name="reset_link">Link z e-maila</string>
+    <string name="reset_button">Zapisz hasło</string>
+    <string name="login_back">Wróć do logowania</string>
+</resources>

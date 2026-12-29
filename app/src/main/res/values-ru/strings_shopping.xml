@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shopping_title">Покупки</string>
+    <string name="shopping_all_done">Всё в корзине</string>
+    <plurals name="shopping_left">
+        <item quantity="one">Ещё %1$d покупка</item>
+        <item quantity="few">Ещё %1$d покупки</item>
+        <item quantity="many">Ещё %1$d покупок</item>
+        <item quantity="other">Ещё %1$d покупки</item>
+    </plurals>
+    <string name="shopping_unnamed">Список</string>
+    <string name="shopping_new_list">Новый список</string>
+    <string name="shopping_hint">Например: 500 г муки, 2 лимона</string>
+    <string name="shopping_add">Добавить</string>
+    <string name="shopping_edit_label">Изменить метку</string>
+    <string name="label_color">Цвет</string>
+    <string name="shopping_no_list">Списков пока нет</string>
+    <string name="shopping_no_list_text">Создайте список, и сможете добавлять в него ингредиенты прямо из рецептов.</string>
+    <string name="shopping_empty">Покупать нечего</string>
+    <string name="shopping_empty_text">Введите что-нибудь выше или добавьте ингредиенты из рецепта.</string>
+    <string name="shopping_just_added">Только что добавлено</string>
+    <string name="shopping_other">Прочее</string>
+    <string name="shopping_in_cart">В корзине (%1$d)</string>
+    <string name="shopping_tidy">Убрать</string>
+    <string name="shopping_tip">Чтобы изменить покупку, нажмите на неё и удерживайте.</string>
+
+    <string name="shopping_name_hint">Рынок, аптека…</string>
+    <string name="shopping_create">Создать</string>
+
+    <string name="list_remove_done">Убрать купленное</string>
+    <string name="list_check_all">Отметить всё</string>
+    <string name="list_uncheck_all">Снять все отметки</string>
+    <string name="list_recipes">Рецепты в этом списке</string>
+    <string name="list_share">Поделиться текстом</string>
+    <string name="list_rename">Переименовать</string>
+    <string name="list_order">Порядок меток</string>
+    <string name="list_labels">Метки покупок</string>
+    <string name="list_delete">Удалить список</string>
+    <string name="list_delete_title">Удалить «%1$s»?</string>
+    <plurals name="list_delete_left">
+        <item quantity="one">В нём ещё %1$d покупка.</item>
+        <item quantity="few">В нём ещё %1$d покупки.</item>
+        <item quantity="many">В нём ещё %1$d покупок.</item>
+        <item quantity="other">В нём ещё %1$d покупки.</item>
+    </plurals>
+    <string name="list_recipes_empty">Рецептов в списке больше нет.</string>
+    <string name="list_recipe_less">На один меньше</string>
+    <string name="list_recipe_more">Ещё один</string>
+
+    <string name="item_amount">Количество</string>
+    <string name="item_unit">Единица измерения</string>
+    <string name="item_unit_none">Нет</string>
+    <string name="item_unit_clear">Без единицы</string>
+    <string name="item_food">Продукт</string>
+    <string name="item_food_none">Нет</string>
+    <string name="item_text">Текст</string>
+    <string name="item_note">Заметка</string>
+    <string name="item_label">Метка</string>
+    <string name="item_remember">Запомнить для «%1$s»</string>
+    <string name="item_remember_sub">Всегда будет под этой меткой</string>
+    <string name="item_remove">Убрать из списка</string>
+
+    <string name="label_new">Новая метка</string>
+    <string name="label_hint">Выпечка, напитки…</string>
+    <string name="label_taken">Такая метка уже есть.</string>
+    <string name="label_save">Сохранить</string>
+    <string name="label_delete">Удалить метку</string>
+    <string name="label_delete_sure">Точно удалить?</string>
+    <string name="label_delete_text">Продукты останутся и попадут в «Прочее».</string>
+</resources>

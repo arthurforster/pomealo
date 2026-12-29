@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shopping_title">Nákup</string>
+    <string name="shopping_all_done">Vše v košíku</string>
+    <plurals name="shopping_left">
+        <item quantity="one">Ještě %1$d věc</item>
+        <item quantity="few">Ještě %1$d věci</item>
+        <item quantity="other">Ještě %1$d věcí</item>
+    </plurals>
+    <string name="shopping_unnamed">Seznam</string>
+    <string name="shopping_new_list">Nový seznam</string>
+    <string name="shopping_hint">Například: 500 g mouky, 2 citrony</string>
+    <string name="shopping_add">Přidat</string>
+    <string name="shopping_edit_label">Upravit popisek</string>
+    <string name="label_color">Barva</string>
+    <string name="shopping_no_list">Zatím žádný seznam</string>
+    <string name="shopping_no_list_text">Vytvořte seznam a pak na něj přidávejte ingredience rovnou z receptů.</string>
+    <string name="shopping_empty">Není co kupovat</string>
+    <string name="shopping_empty_text">Napište něco nahoru nebo přidejte ingredience z receptu.</string>
+    <string name="shopping_just_added">Právě přidáno</string>
+    <string name="shopping_other">Ostatní</string>
+    <string name="shopping_in_cart">V košíku (%1$d)</string>
+    <string name="shopping_tidy">Vyprázdnit</string>
+    <string name="shopping_tip">Podržením položku upravíte.</string>
+    <string name="shopping_name_hint">Farmářský trh, drogerie…</string>
+    <string name="shopping_create">Vytvořit</string>
+    <string name="list_remove_done">Odebrat odškrtnuté</string>
+    <string name="list_check_all">Odškrtnout vše</string>
+    <string name="list_uncheck_all">Vrátit vše na seznam</string>
+    <string name="list_recipes">Recepty na tomto seznamu</string>
+    <string name="list_share">Sdílet jako text</string>
+    <string name="list_rename">Přejmenovat</string>
+    <string name="list_order">Pořadí popisků</string>
+    <string name="list_labels">Popisky</string>
+    <string name="list_delete">Smazat seznam</string>
+    <string name="list_delete_title">Smazat „%1$s“?</string>
+    <plurals name="list_delete_left">
+        <item quantity="one">Je na něm ještě %1$d položka.</item>
+        <item quantity="few">Jsou na něm ještě %1$d položky.</item>
+        <item quantity="other">Je na něm ještě %1$d položek.</item>
+    </plurals>
+    <string name="list_recipes_empty">Na seznamu už nejsou žádné recepty.</string>
+    <string name="list_recipe_less">O jeden méně</string>
+    <string name="list_recipe_more">O jeden více</string>
+    <string name="item_amount">Množství</string>
+    <string name="item_unit">Jednotka</string>
+    <string name="item_unit_none">Žádná</string>
+    <string name="item_unit_clear">Bez jednotky</string>
+    <string name="item_food">Potravina</string>
+    <string name="item_food_none">Žádná</string>
+    <string name="item_text">Text</string>
+    <string name="item_note">Poznámka</string>
+    <string name="item_label">Popisek</string>
+    <string name="item_remember">Zapamatovat pro: %1$s</string>
+    <string name="item_remember_sub">Vždy pod tímto popiskem</string>
+    <string name="item_remove">Odebrat ze seznamu</string>
+    <string name="label_new">Nový popisek</string>
+    <string name="label_hint">Na pečení, nápoje…</string>
+    <string name="label_taken">Tento popisek už existuje.</string>
+    <string name="label_save">Uložit</string>
+    <string name="label_delete">Smazat popisek</string>
+    <string name="label_delete_sure">Opravdu smazat?</string>
+    <string name="label_delete_text">Potraviny zůstanou a najdete je pod „Ostatní“.</string>
+</resources>

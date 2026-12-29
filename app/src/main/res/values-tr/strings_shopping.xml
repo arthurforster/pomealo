@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shopping_title">Alışveriş</string>
+    <string name="shopping_all_done">Hepsi sepette</string>
+    <plurals name="shopping_left">
+        <item quantity="one">%1$d ürün kaldı</item>
+        <item quantity="other">%1$d ürün kaldı</item>
+    </plurals>
+    <string name="shopping_unnamed">Liste</string>
+    <string name="shopping_new_list">Yeni liste</string>
+    <string name="shopping_hint">Örneğin: 500 g un, 2 limon</string>
+    <string name="shopping_add">Ekle</string>
+    <string name="shopping_edit_label">Reyonu düzenle</string>
+    <string name="label_color">Renk</string>
+    <string name="shopping_no_list">Henüz liste yok</string>
+    <string name="shopping_no_list_text">Bir liste oluştur, sonra malzemeleri doğrudan tariflerden ekleyebilirsin.</string>
+    <string name="shopping_empty">Alınacak bir şey yok</string>
+    <string name="shopping_empty_text">Yukarıya bir şey yaz veya bir tariften malzeme ekle.</string>
+    <string name="shopping_just_added">Az önce eklendi</string>
+    <string name="shopping_other">Diğer</string>
+    <string name="shopping_in_cart">Sepette (%1$d)</string>
+    <string name="shopping_tidy">Temizle</string>
+    <string name="shopping_tip">Düzenlemek için bir ürünü basılı tut.</string>
+    <string name="shopping_name_hint">Pazar, eczane…</string>
+    <string name="shopping_create">Oluştur</string>
+    <string name="list_remove_done">İşaretli ürünleri kaldır</string>
+    <string name="list_check_all">Tümünü işaretle</string>
+    <string name="list_uncheck_all">Tüm işaretleri kaldır</string>
+    <string name="list_recipes">Bu listedeki tarifler</string>
+    <string name="list_share">Metin olarak paylaş</string>
+    <string name="list_rename">Yeniden adlandır</string>
+    <string name="list_order">Reyon sıralaması</string>
+    <string name="list_labels">Reyonlar</string>
+    <string name="list_delete">Listeyi sil</string>
+    <string name="list_delete_title">“%1$s” silinsin mi?</string>
+    <plurals name="list_delete_left">
+        <item quantity="one">İçinde hâlâ %1$d ürün var.</item>
+        <item quantity="other">İçinde hâlâ %1$d ürün var.</item>
+    </plurals>
+    <string name="list_recipes_empty">Listede artık tarif yok.</string>
+    <string name="list_recipe_less">Bir eksilt</string>
+    <string name="list_recipe_more">Bir artır</string>
+    <string name="item_amount">Miktar</string>
+    <string name="item_unit">Birim</string>
+    <string name="item_unit_none">Yok</string>
+    <string name="item_unit_clear">Birim yok</string>
+    <string name="item_food">Gıda</string>
+    <string name="item_food_none">Yok</string>
+    <string name="item_text">Metin</string>
+    <string name="item_note">Not</string>
+    <string name="item_label">Reyon</string>
+    <string name="item_remember">%1$s için hatırla</string>
+    <string name="item_remember_sub">Bundan sonra hep bu reyonda görünür</string>
+    <string name="item_remove">Listeden kaldır</string>
+    <string name="label_new">Yeni reyon</string>
+    <string name="label_hint">Manav, içecekler…</string>
+    <string name="label_taken">Bu reyon zaten var.</string>
+    <string name="label_save">Kaydet</string>
+    <string name="label_delete">Reyonu sil</string>
+    <string name="label_delete_sure">Gerçekten silinsin mi?</string>
+    <string name="label_delete_text">Gıdalar kalır ve “Diğer” altında listelenir.</string>
+</resources>

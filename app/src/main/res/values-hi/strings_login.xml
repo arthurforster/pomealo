@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="login_canceled">साइन इन रद्द किया गया</string>
+    <string name="login_wrong_link">यह ईमेल वाला लिंक नहीं है। पूरा लिंक कॉपी करके यहां चिपकाएं।</string>
+    <string name="login_error_address">%1$s (%2$s)</string>
+    <string name="login_address_title">आपका Mealie\nकहां है?</string>
+    <string name="login_address_text">वह पता डालें जिससे आप ब्राउज़र में Mealie खोलते हैं, या अपना न्योता चिपकाएं।</string>
+    <string name="login_address_hint">mealie.example.com</string>
+    <string name="login_welcome">आपका\nस्वागत है</string>
+    <string name="login_user">ईमेल या यूज़रनेम</string>
+    <string name="login_api_token">API टोकन</string>
+    <string name="login_password">पासवर्ड</string>
+    <string name="login_show_password">पासवर्ड दिखाएं</string>
+    <string name="login_open_settings">सेटिंग खोलें</string>
+    <string name="login_connect">कनेक्ट करें</string>
+    <string name="login_connecting">कनेक्ट हो रहा है</string>
+    <string name="login_sign_in">साइन इन करें</string>
+    <string name="login_signing_in">साइन इन हो रहा है</string>
+    <string name="login_oidc_later">ऐप में “%1$s” से साइन इन के लिए Mealie %2$s या उससे नया वर्शन चाहिए। तब तक पासवर्ड या API टोकन इस्तेमाल करें।</string>
+    <string name="login_oidc">%1$s से जारी रखें</string>
+    <string name="login_forgot">पासवर्ड भूल गए?</string>
+    <string name="login_new_account">नया खाता बनाएं</string>
+    <string name="login_use_password">पासवर्ड से साइन इन करें</string>
+    <string name="login_use_token">API टोकन से साइन इन करें</string>
+    <string name="register_title">आइए, साथ पकाएं</string>
+    <string name="register_invited">आपके लिए न्योता आया है। खाता बनाएं और शुरू हो जाएं।</string>
+    <string name="register_text">अपना खाता बनाएं और अपने घर को नाम दें।</string>
+    <string name="register_name">आपका नाम</string>
+    <string name="register_user">यूज़रनेम</string>
+    <string name="register_mail">ईमेल</string>
+    <string name="register_home">आपके घर का नाम</string>
+    <string name="register_seed">तैयार फ़ूड आइटम और यूनिट के साथ शुरू करें</string>
+    <string name="register_button">खाता बनाएं</string>
+    <string name="forgot_title">पासवर्ड\nभूल गए?</string>
+    <string name="forgot_text">नया पासवर्ड चुनने के लिए Mealie आपको एक लिंक भेजेगा।</string>
+    <string name="forgot_mail">आपका ईमेल</string>
+    <string name="forgot_button">लिंक भेजें</string>
+    <string name="reset_title">नया पासवर्ड</string>
+    <string name="reset_text">अपना इनबॉक्स देखें। ईमेल से लिंक कॉपी करके यहां चिपकाएं।</string>
+    <string name="reset_text_link">इसके बाद आप सीधे साइन इन हो जाएंगे।</string>
+    <string name="reset_link">ईमेल वाला लिंक</string>
+    <string name="reset_button">पासवर्ड सेव करें</string>
+    <string name="login_back">साइन इन पर वापस जाएं</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_address">Это не похоже на адрес сервера</string>
+    <string name="error_invitation_expired">Приглашение больше не действует. Попросите новое.</string>
+    <string name="error_link_expired">Ссылка больше не действует. Запросите новую.</string>
+    <string name="error_401">Войти не удалось или срок входа истёк</string>
+    <string name="error_403">У вас нет на это прав</string>
+    <string name="error_404">Не найдено</string>
+    <string name="error_413">Файл слишком большой для вашего сервера</string>
+    <string name="error_422">Какое-то значение пропущено или не подходит. Проверьте поля ещё раз.</string>
+    <string name="error_429">Слишком много попыток, немного подождите</string>
+    <string name="error_500">У сервера неполадки (%1$d)</string>
+    <string name="error_code">Ошибка %1$d</string>
+    <string name="error_unknown_host">Сервер не найден. Верен ли адрес, есть ли интернет?</string>
+    <string name="error_timeout">Сервер не отвечает</string>
+    <string name="error_ssl">Не удалось установить защищённое соединение</string>
+    <string name="error_no_connection">Нет связи с сервером</string>
+    <string name="error_interrupted">Соединение прервано</string>
+    <string name="error_unexpected">Непредвиденная ошибка</string>
+    <string name="error_signed_out">Сервер больше не принимает этот вход</string>
+    <string name="error_home_network">Ваш Mealie в домашней сети. Разрешите доступ «Устройства поблизости», чтобы приложение могло к нему подключиться.</string>
+    <string name="error_server_too_old">У вас всё ещё Mealie версии %1$s. Для Pomealo нужна версия не ниже %2$s.</string>
+</resources>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="login_canceled">Вход отменён</string>
+    <string name="login_wrong_link">Это не ссылка из письма. Скопируйте её целиком и вставьте сюда.</string>
+    <string name="login_error_address">%1$s (%2$s)</string>
+    <string name="login_address_title">Где живёт\nваш Mealie?</string>
+    <string name="login_address_text">Введите адрес, по которому вы открываете Mealie в браузере, или вставьте приглашение.</string>
+    <string name="login_address_hint">mealie.example.com</string>
+    <string name="login_welcome">Рады\nвас видеть</string>
+    <string name="login_user">Почта или имя пользователя</string>
+    <string name="login_api_token">API-токен</string>
+    <string name="login_password">Пароль</string>
+    <string name="login_show_password">Показать пароль</string>
+    <string name="login_open_settings">Открыть настройки</string>
+    <string name="login_connect">Подключиться</string>
+    <string name="login_connecting">Подключаемся</string>
+    <string name="login_sign_in">Войти</string>
+    <string name="login_signing_in">Входим</string>
+    <string name="login_oidc_later">«%1$s» работает в приложении начиная с Mealie %2$s. А пока войдите с паролем или API-токеном.</string>
+    <string name="login_oidc">Продолжить через %1$s</string>
+    <string name="login_forgot">Забыли пароль?</string>
+    <string name="login_new_account">Создать аккаунт</string>
+    <string name="login_use_password">Войти с паролем</string>
+    <string name="login_use_token">Войти с API-токеном</string>
+
+    <string name="register_title">Готовьте с нами</string>
+    <string name="register_invited">Вас пригласили. Создайте аккаунт — и вперёд.</string>
+    <string name="register_text">Создайте аккаунт и своё домохозяйство.</string>
+    <string name="register_name">Ваше имя</string>
+    <string name="register_user">Имя пользователя</string>
+    <string name="register_mail">Эл. почта</string>
+    <string name="register_home">Название вашего домохозяйства</string>
+    <string name="register_seed">Сразу добавить продукты и единицы измерения</string>
+    <string name="register_button">Создать аккаунт</string>
+
+    <string name="forgot_title">Забыли\nпароль?</string>
+    <string name="forgot_text">Mealie пришлёт вам ссылку, чтобы задать новый.</string>
+    <string name="forgot_mail">Ваша почта</string>
+    <string name="forgot_button">Отправить ссылку</string>
+    <string name="reset_title">Новый пароль</string>
+    <string name="reset_text">Проверьте почту. Скопируйте ссылку из письма и вставьте её сюда.</string>
+    <string name="reset_text_link">После этого вы сразу войдёте.</string>
+    <string name="reset_link">Ссылка из письма</string>
+    <string name="reset_button">Сохранить пароль</string>
+    <string name="login_back">Вернуться ко входу</string>
+</resources>

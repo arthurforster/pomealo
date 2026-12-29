@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language_tag">nl</string>
+    <string name="action_cancel">Annuleren</string>
+    <string name="action_delete">Verwijderen</string>
+    <string name="action_save">Opslaan</string>
+    <string name="action_search">Zoeken</string>
+    <string name="action_back">Terug</string>
+    <string name="action_retry">Opnieuw proberen</string>
+    <string name="action_apply">Toepassen</string>
+    <string name="action_continue">Doorgaan</string>
+    <string name="join_sentences">%1$s %2$s</string>
+    <string name="action_share">Delen</string>
+    <string name="action_clear_input">Wissen</string>
+    <string name="action_more">Meer</string>
+    <string name="action_edit">Bewerken</string>
+    <string name="action_remove">Weghalen</string>
+    <string name="action_create">Aanmaken</string>
+    <string name="action_send">Versturen</string>
+    <string name="action_copy_link">Link kopiëren</string>
+    <string name="action_share_link">Link delen</string>
+    <string name="action_open_recipe">Recept openen</string>
+    <string name="message_saved">Opgeslagen</string>
+    <string name="message_link_copied">Link gekopieerd</string>
+    <string name="choose_search_or_create">Zoeken of aanmaken</string>
+    <string name="choose_create">“%1$s” aanmaken</string>
+    <string name="choose_selected">Geselecteerd</string>
+    <string name="choose_nothing_found">Niets gevonden.</string>
+    <string name="choose_nothing_yet">Er valt hier nog niets te kiezen.</string>
+    <string name="state_not_loaded">Laden mislukt</string>
+    <string name="state_offline">Geen verbinding</string>
+    <string name="state_nothing_found">Niets gevonden</string>
+    <string name="word_on">Aan</string>
+    <string name="word_off">Uit</string>
+    <string name="word_name">Naam</string>
+    <string name="word_note">Notitie</string>
+    <string name="word_title">Titel</string>
+    <string name="word_description">Beschrijving</string>
+    <string name="word_categories">Categorieën</string>
+    <string name="word_tags">Tags</string>
+    <string name="servings">Porties</string>
+    <plurals name="recipe_list_and_more">
+        <item quantity="one">nog %1$d</item>
+        <item quantity="other">nog %1$d</item>
+    </plurals>
+    <string name="duration_days">%1$d d</string>
+    <string name="duration_hours">%1$d uur</string>
+    <string name="duration_minutes">%1$d min</string>
+    <string name="duration_seconds">%1$d sec</string>
+    <string name="date_today">Vandaag</string>
+    <string name="date_yesterday">Gisteren</string>
+    <string name="date_tomorrow">Morgen</string>
+    <string name="file_saving">Opslaan…</string>
+    <string name="file_saved">Opgeslagen</string>
+    <string name="file_no_app">Er staat geen bestandsapp op deze telefoon</string>
+    <string name="file_no_camera">Geen camera-app gevonden</string>
+</resources>

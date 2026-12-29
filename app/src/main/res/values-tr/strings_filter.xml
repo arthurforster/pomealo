@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="filter_field_category">Kategori</string>
+    <string name="filter_field_tag">Etiket</string>
+    <string name="filter_field_food">Malzeme</string>
+    <string name="filter_field_food_label">Malzemenin reyonu</string>
+    <string name="filter_field_tool">Mutfak aracı</string>
+    <string name="filter_field_household">Hane</string>
+    <string name="filter_field_owner">Sahibi</string>
+    <string name="filter_field_favorite">Favorilerine ekleyen</string>
+    <string name="filter_field_rating">Puan</string>
+    <string name="filter_field_time">Toplam süre</string>
+    <string name="filter_field_last_made">Son yapılış</string>
+    <string name="filter_field_created">Oluşturulma</string>
+    <string name="filter_field_updated">Değiştirilme</string>
+    <string name="filter_op_any_of">herhangi biri</string>
+    <string name="filter_op_none_of">hiçbiri</string>
+    <string name="filter_op_all_of">hepsi</string>
+    <string name="filter_op_longer_ago">… günden daha önce</string>
+    <string name="filter_op_in_last">son … gün içinde</string>
+    <string name="filter_op_never">hiç</string>
+    <string name="filter_op_ever">en az bir kez</string>
+    <string name="filter_op_from">bu tarihten itibaren</string>
+    <string name="filter_op_until">bu tarihe kadar</string>
+    <string name="filter_op_on">bu tarihte</string>
+    <string name="filter_op_not_on">bu tarih hariç</string>
+    <string name="filter_op_after">bu tarihten sonra</string>
+    <string name="filter_op_before">bu tarihten önce</string>
+    <string name="filter_op_at_least">en az</string>
+    <string name="filter_op_at_most">en fazla</string>
+    <string name="filter_op_exactly">tam</string>
+    <string name="filter_op_not">değil</string>
+    <string name="filter_op_more">üstünde</string>
+    <string name="filter_op_less">altında</string>
+    <string name="filter_op_unset">belirtilmemiş</string>
+    <string name="filter_op_set">belirtilmiş</string>
+    <string name="filter_line_any_of">şunlardan biri: %1$s</string>
+    <string name="filter_line_none_of">şunlardan hiçbiri değil: %1$s</string>
+    <string name="filter_line_all_of">şunların hepsi: %1$s</string>
+    <plurals name="filter_line_longer_ago">
+        <item quantity="one">%1$d günden daha önce</item>
+        <item quantity="other">%1$d günden daha önce</item>
+    </plurals>
+    <plurals name="filter_line_in_last">
+        <item quantity="one">son %1$d gün içinde</item>
+        <item quantity="other">son %1$d gün içinde</item>
+    </plurals>
+    <string name="filter_line_from">%1$s ve sonrası</string>
+    <string name="filter_line_until">%1$s ve öncesi</string>
+    <string name="filter_line_on">%1$s</string>
+    <string name="filter_line_not_on">%1$s hariç</string>
+    <string name="filter_line_after">%1$s sonrası</string>
+    <string name="filter_line_before">%1$s öncesi</string>
+    <string name="filter_line_at_least">en az %1$s</string>
+    <string name="filter_line_at_most">en fazla %1$s</string>
+    <string name="filter_line_exactly">tam %1$s</string>
+    <string name="filter_line_not">%1$s değil</string>
+    <string name="filter_line_more">%1$s üstünde</string>
+    <string name="filter_line_less">%1$s altında</string>
+    <plurals name="filter_stars">
+        <item quantity="one">%1$s yıldız</item>
+        <item quantity="other">%1$s yıldız</item>
+    </plurals>
+    <string name="filter_or">veya</string>
+    <string name="filter_and">ve</string>
+    <string name="filter_custom">Özel koşul</string>
+    <string name="filter_remove">Koşulu kaldır</string>
+    <string name="filter_add">Koşul</string>
+    <string name="filter_bad">Mealie bu filtreyi anlamıyor.</string>
+    <plurals name="filter_matches_all">
+        <item quantity="one">Koşul yoksa o tek tarif uyar.</item>
+        <item quantity="other">Koşul yoksa %1$d tarifin hepsi uyar.</item>
+    </plurals>
+    <plurals name="filter_matches">
+        <item quantity="one">%1$d tarif uyuyor.</item>
+        <item quantity="other">%1$d tarif uyuyor.</item>
+    </plurals>
+    <string name="filter_as_rules">Tek tek</string>
+    <string name="filter_as_text">Metin olarak</string>
+    <string name="filter_not_splittable">Bu metin koşullara ayrılamıyor</string>
+    <string name="filter_hint_stars">0 ile 5 arası yıldız</string>
+    <string name="filter_hint_time">Örneğin 30 dk veya 1 sa 15 dk</string>
+    <string name="filter_hint_days">Gün sayısı</string>
+    <string name="filter_hint_date">Gün, ay ve yıl, örneğin %1$s</string>
+</resources>

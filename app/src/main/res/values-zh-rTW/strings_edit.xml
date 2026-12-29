@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutrient_calories">熱量</string>
+    <string name="nutrient_carbohydrates">碳水化合物</string>
+    <string name="nutrient_sugar">其中糖分</string>
+    <string name="nutrient_protein">蛋白質</string>
+    <string name="nutrient_fat">脂肪</string>
+    <string name="nutrient_saturated_fat">其中飽和脂肪</string>
+    <string name="nutrient_unsaturated_fat">其中不飽和脂肪</string>
+    <string name="nutrient_trans_fat">其中反式脂肪</string>
+    <string name="nutrient_fiber">膳食纖維</string>
+    <string name="nutrient_cholesterol">膽固醇</string>
+    <string name="nutrient_sodium">鈉</string>
+    <string name="nutrient_kcal">大卡</string>
+    <string name="nutrient_gram">公克</string>
+    <string name="nutrient_milligram">毫克</string>
+    <string name="nutrient_field">%1$s（%2$s）</string>
+
+    <string name="edit_no_photo_at_link">已儲存，但那個連結裡沒有可用的照片</string>
+    <string name="edit_photo_failed">已儲存，但照片除外：%1$s</string>
+    <string name="edit_not_loaded">無法載入食譜</string>
+    <string name="edit_change_photo">更換照片</string>
+
+    <string name="edit_name">名稱</string>
+    <string name="edit_servings">份量</string>
+    <string name="edit_total_time">總時間</string>
+    <string name="edit_total_time_hint">45 分鐘</string>
+    <string name="edit_prep_time">準備時間</string>
+    <string name="edit_prep_time_hint">15 分鐘</string>
+    <string name="edit_cook_time">烹飪時間</string>
+    <string name="edit_cook_time_hint">30 分鐘</string>
+    <string name="edit_yield_amount">產出量（數量）</string>
+    <string name="edit_yield_what">產出量（說明）</string>
+    <string name="edit_yield_what_hint">條麵包</string>
+    <string name="edit_organize">分類、標籤、工具</string>
+    <string name="edit_ingredients">食材</string>
+    <string name="edit_ingredient_hint">2 杯麵粉</string>
+    <string name="edit_add_ingredient">食材</string>
+    <string name="edit_steps">做法</string>
+    <string name="edit_step_title">小標題</string>
+    <string name="edit_step">步驟 %1$d</string>
+    <string name="edit_add_step">步驟</string>
+    <string name="edit_notes">備註</string>
+    <string name="edit_note_hint">小訣竅、變化做法、保存方式……</string>
+    <string name="edit_note_remove">移除備註</string>
+    <string name="edit_add_note">備註</string>
+    <string name="edit_assets">附件</string>
+    <string name="edit_uploading">正在上傳</string>
+    <string name="edit_add_file">檔案</string>
+    <string name="edit_more_details">更多資訊</string>
+    <string name="edit_link">原食譜連結</string>
+    <string name="edit_nutrition">每份營養成分</string>
+    <plurals name="edit_nutrition_count">
+        <item quantity="other">已填 %1$d 項</item>
+    </plurals>
+    <string name="edit_nutrition_hint">只有在「設定」中開啟「顯示營養成分」，食譜才會顯示這些數值。</string>
+    <string name="edit_settings">設定</string>
+    <string name="edit_owner">擁有者</string>
+    <string name="edit_owner_title">這道食譜屬於誰？</string>
+    <string name="edit_extra_key">欄位</string>
+    <string name="edit_extra_value">值</string>
+    <string name="edit_extra_remove">移除欄位</string>
+    <string name="edit_extra_add">供 API 使用的額外欄位</string>
+    <string name="edit_close">關閉</string>
+    <string name="edit_move">移動</string>
+    <string name="edit_line_more">這一行的更多選項</string>
+    <string name="edit_keep_editing">繼續編輯</string>
+
+    <string name="section_name">段落名稱</string>
+    <string name="section_remove">移除段落</string>
+    <string name="section_before">在上方開始新段落</string>
+    <string name="step_image_remove">移除圖片</string>
+
+    <string name="setting_public">公開</string>
+    <string name="setting_public_sub">群組和家庭都公開時，不必登入就能查看</string>
+    <string name="setting_nutrition">顯示營養成分</string>
+    <string name="setting_assets">顯示附件</string>
+    <string name="setting_landscape">橫向檢視</string>
+    <string name="setting_landscape_sub">在瀏覽器中使用寬版版面</string>
+    <string name="setting_comments_off">關閉留言</string>
+    <string name="setting_locked">已鎖定</string>
+    <string name="setting_locked_sub">只有你和管理員可以修改這道食譜</string>
+
+    <string name="edit_photo_title">照片</string>
+    <string name="edit_photo_gallery">從相簿選擇</string>
+    <string name="edit_photo_camera">相機</string>
+    <string name="edit_photo_from_link">從連結取得</string>
+    <string name="edit_photo_keep">保留目前的照片</string>
+    <string name="edit_photo_remove">移除照片</string>
+    <string name="edit_photo_remove_sub">儲存時才會刪除</string>
+    <string name="edit_photo_link_title">從連結加入照片</string>
+    <string name="edit_photo_link_hint">連結必須直接指向圖片。</string>
+
+    <string name="ingredient_title">食材</string>
+    <string name="ingredient_amount">數量</string>
+    <string name="ingredient_unit">單位</string>
+    <string name="ingredient_unit_none">無</string>
+    <string name="ingredient_unit_clear">無單位</string>
+    <string name="ingredient_food">食材</string>
+    <string name="ingredient_food_none">無</string>
+    <string name="ingredient_recipe">其他食譜</string>
+    <string name="ingredient_recipe_sub">例如基礎麵團</string>
+    <string name="ingredient_recipe_none">不使用食譜</string>
+    <string name="ingredient_or">或%1$s</string>
+    <string name="ingredient_or_other">其他</string>
+    <string name="ingredient_or_note">相關備註</string>
+    <string name="ingredient_or_remove">移除替代食材</string>
+    <string name="ingredient_alternative">替代食材</string>
+    <string name="ingredient_note_hint">切碎</string>
+    <string name="ingredient_original">原文：%1$s</string>
+    <string name="ingredient_below">在下方新增食材</string>
+    <string name="ingredient_remove">移除食材</string>
+    <string name="pick_recipe_hint">搜尋食譜</string>
+    <string name="pick_recipe_failed">食譜沒有載入成功，請檢查網路連線。</string>
+
+    <string name="step_title">步驟 %1$d</string>
+    <string name="step_link_ingredients">連結食材</string>
+    <string name="step_link_notes">連結備註</string>
+    <string name="step_duration">所需時間</string>
+    <string name="step_add_image">附上圖片</string>
+    <string name="step_title_remove">移除小標題</string>
+    <string name="step_title_add">小標題</string>
+    <string name="step_below">在下方新增步驟</string>
+    <string name="step_merge">與步驟 %1$d 合併</string>
+    <string name="step_to_top">移到最前面</string>
+    <string name="step_to_bottom">移到最後面</string>
+    <string name="step_remove">移除步驟</string>
+    <string name="step_ingredients">食材</string>
+    <string name="step_from_text">從文字中辨識</string>
+    <string name="step_notes">備註</string>
+    <string name="step_duration_example">10 分鐘</string>
+    <string name="step_duration_hint">烹飪模式會據此提供計時器。留空表示沒有固定時間。</string>
+
+    <string name="organize_title">整理</string>
+    <string name="organize_tools">工具</string>
+</resources>

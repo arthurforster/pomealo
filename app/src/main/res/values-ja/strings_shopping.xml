@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shopping_title">買い物</string>
+    <string name="shopping_all_done">全部カゴに入りました</string>
+    <plurals name="shopping_left">
+        <item quantity="other">残り%1$d点</item>
+    </plurals>
+    <string name="shopping_unnamed">リスト</string>
+    <string name="shopping_new_list">新しいリスト</string>
+    <string name="shopping_hint">例：500g 小麦粉、2個 レモン</string>
+    <string name="shopping_add">追加</string>
+    <string name="shopping_edit_label">ラベルを編集</string>
+    <string name="label_color">色</string>
+    <string name="shopping_no_list">リストはまだありません</string>
+    <string name="shopping_no_list_text">リストを作ると、レシピから材料を直接追加できます。</string>
+    <string name="shopping_empty">買うものはありません</string>
+    <string name="shopping_empty_text">上の欄に入力するか、レシピから材料を追加しましょう。</string>
+    <string name="shopping_just_added">追加したばかり</string>
+    <string name="shopping_other">その他</string>
+    <string name="shopping_in_cart">カゴの中（%1$d）</string>
+    <string name="shopping_tidy">片付ける</string>
+    <string name="shopping_tip">長押しすると編集できます。</string>
+
+    <string name="shopping_name_hint">スーパー、ドラッグストア…</string>
+    <string name="shopping_create">作成</string>
+
+    <string name="list_remove_done">チェック済みを削除</string>
+    <string name="list_check_all">すべてチェック</string>
+    <string name="list_uncheck_all">すべてのチェックを外す</string>
+    <string name="list_recipes">このリストのレシピ</string>
+    <string name="list_share">テキストで共有</string>
+    <string name="list_rename">名前を変更</string>
+    <string name="list_order">ラベルの並び順</string>
+    <string name="list_labels">ラベル</string>
+    <string name="list_delete">リストを削除</string>
+    <string name="list_delete_title">「%1$s」を削除しますか？</string>
+    <plurals name="list_delete_left">
+        <item quantity="other">まだ%1$d点残っています。</item>
+    </plurals>
+    <string name="list_recipes_empty">リストにレシピはもうありません。</string>
+    <string name="list_recipe_less">1回分減らす</string>
+    <string name="list_recipe_more">1回分増やす</string>
+
+    <string name="item_amount">数量</string>
+    <string name="item_unit">単位</string>
+    <string name="item_unit_none">なし</string>
+    <string name="item_unit_clear">単位なし</string>
+    <string name="item_food">食材</string>
+    <string name="item_food_none">なし</string>
+    <string name="item_text">テキスト</string>
+    <string name="item_note">メモ</string>
+    <string name="item_label">ラベル</string>
+    <string name="item_remember">「%1$s」に常に適用</string>
+    <string name="item_remember_sub">次回からこのラベルに入ります</string>
+    <string name="item_remove">リストから外す</string>
+
+    <string name="label_new">新しいラベル</string>
+    <string name="label_hint">製菓材料、飲み物…</string>
+    <string name="label_taken">このラベルはすでにあります。</string>
+    <string name="label_save">保存</string>
+    <string name="label_delete">ラベルを削除</string>
+    <string name="label_delete_sure">本当に削除しますか？</string>
+    <string name="label_delete_text">食材は残り、「その他」に表示されます。</string>
+</resources>

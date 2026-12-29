@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="plan_week_title">第 %1$d 周</string>
+    <string name="plan_today">今天</string>
+    <string name="plan_to_current">回到本周</string>
+    <string name="plan_previous">上一周</string>
+    <string name="plan_next">下一周</string>
+    <string name="plan_whole_week_card">这周找一天</string>
+    <string name="plan_roll">随机来一道菜</string>
+    <string name="plan_add">添加菜品</string>
+    <string name="plan_to_shopping">把本周食材加入购物清单</string>
+    <string name="plan_scaled">%1$s 倍用量</string>
+    <string name="plan_options">选项</string>
+
+    <string name="plan_entry_note">备注</string>
+    <string name="plan_whole_week">整周</string>
+    <string name="plan_amount">倍数</string>
+    <string name="plan_amount_sub">也适用于购物清单</string>
+    <string name="plan_less">减少</string>
+    <string name="plan_more">增加</string>
+    <string name="plan_note_title_hint">出去吃</string>
+    <string name="plan_note_text_hint">订了七点的位子</string>
+    <string name="plan_move_up">上移</string>
+    <string name="plan_move_down">下移</string>
+    <string name="plan_reroll">随机换一道</string>
+    <string name="plan_roll_recipe">随机选个食谱</string>
+    <string name="plan_entry_to_shopping">加入购物清单</string>
+    <string name="plan_remove">从饮食计划移除</string>
+
+    <string name="plan_roll_title">让骰子选什么？</string>
+    <string name="plan_roll_today">为今天随机选个食谱</string>
+    <string name="plan_roll_tomorrow">为明天随机选个食谱</string>
+    <string name="plan_roll_on">为%1$s随机选个食谱</string>
+    <string name="plan_roll_rules">骰子的规则</string>
+
+    <string name="plan_pick_title">%1$s，%2$s</string>
+    <string name="plan_pick_title_week">%1$s，这周</string>
+    <string name="plan_by_rules">按你的规则</string>
+    <string name="plan_pick_hint">食谱或备注</string>
+    <string name="plan_pick_note">记下“%1$s”</string>
+
+    <string name="rules_title">饮食计划规则</string>
+    <string name="rules_new">新建规则</string>
+    <string name="rules_empty">还没有规则</string>
+    <string name="rules_empty_text">例如：周一晚上只选 30 分钟以内的食谱。饮食计划里的骰子就会照办。</string>
+    <string name="rules_create">创建规则</string>
+    <string name="rules_hint">如果有多条规则符合，它们会同时生效。</string>
+    <string name="rules_all_recipes">所有食谱</string>
+    <string name="rules_when">%1$s，%2$s</string>
+    <string name="rules_any_meal_inline">任意一餐</string>
+    <string name="rules_and">%1$s，且%2$s</string>
+    <string name="rules_or">%1$s，或%2$s</string>
+    <string name="rules_condition">%1$s %2$s</string>
+    <string name="rule_title">规则</string>
+    <string name="rule_day">星期</string>
+    <string name="rule_every_day">每天</string>
+    <string name="rule_meal">餐次</string>
+    <string name="rule_any_meal">任意一餐</string>
+    <string name="rule_recipes">可选的食谱</string>
+    <string name="rule_delete">删除规则</string>
+    <string name="rule_delete_title">删除规则？</string>
+    <string name="rule_delete_text">规则“%1$s”将被删除，你的食谱会保留。</string>
+    <string name="discard_title">放弃更改？</string>
+    <string name="discard_action">放弃</string>
+
+    <string name="ical_title">日历订阅</string>
+    <string name="ical_off">在日历里查看饮食计划</string>
+    <string name="ical_off_text">Mealie 会创建一个私密链接。在日历应用中订阅它，最新的计划就会一直显示在你的日程旁边。</string>
+    <string name="ical_off_ask">请管理你家庭的人开启订阅。</string>
+    <string name="ical_turn_on">开启</string>
+    <string name="ical_what">日历里显示什么</string>
+    <string name="ical_notes">计划里的备注</string>
+    <string name="ical_times">时间</string>
+    <string name="ical_all_day">全天</string>
+    <string name="ical_duration">时长（分钟）</string>
+    <string name="ical_name">日历中的标题</string>
+    <string name="ical_name_hint">${type} 是餐次，${title} 是菜名。</string>
+    <string name="ical_subscribe">在日历中订阅</string>
+    <string name="ical_no_app">没有找到合适的应用，链接已复制。</string>
+    <string name="ical_copy">复制链接</string>
+    <string name="ical_copied">链接已复制</string>
+    <string name="ical_share">分享链接</string>
+    <string name="ical_google">Google 日历只能在电脑上添加新订阅，在“其他日历”下选择“通过网址添加”。在这里做了更改后，请重新订阅链接。</string>
+    <string name="ical_new_link">创建新链接</string>
+    <string name="ical_new_link_title">创建新链接？</string>
+    <string name="ical_new_link_text">当前链接将失效，所有人都需要订阅新链接。</string>
+    <string name="ical_new_link_action">创建</string>
+    <string name="ical_turn_off">关闭订阅</string>
+    <string name="ical_turn_off_title">关闭订阅？</string>
+    <string name="ical_turn_off_text">使用此链接的日历将不再收到任何内容。</string>
+    <string name="ical_turn_off_action">关闭</string>
+
+    <string name="order_title">排列顺序</string>
+    <string name="order_empty">还没有购物分类</string>
+    <string name="order_empty_text">先创建购物分类，然后就可以在这里按商店的货架顺序排列。</string>
+    <string name="order_text">把购物分类拖成你逛商店的顺序。只对这个清单生效。</string>
+    <string name="order_move">移动</string>
+</resources>

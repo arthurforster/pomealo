@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shopping_title">Courses</string>
+    <string name="shopping_all_done">Tout est dans le panier</string>
+    <plurals name="shopping_left">
+        <item quantity="one">Encore %1$d article</item>
+        <item quantity="other">Encore %1$d articles</item>
+    </plurals>
+    <string name="shopping_unnamed">Liste</string>
+    <string name="shopping_new_list">Nouvelle liste</string>
+    <string name="shopping_hint">Par exemple : 500 g de farine, 2 citrons</string>
+    <string name="shopping_add">Ajouter</string>
+    <string name="shopping_edit_label">Modifier le rayon</string>
+    <string name="label_color">Couleur</string>
+    <string name="shopping_no_list">Pas encore de liste</string>
+    <string name="shopping_no_list_text">Créez une liste, puis ajoutez-y des ingrédients directement depuis les recettes.</string>
+    <string name="shopping_empty">Rien à acheter</string>
+    <string name="shopping_empty_text">Saisissez quelque chose en haut ou ajoutez les ingrédients d’une recette.</string>
+    <string name="shopping_just_added">Ajoutés à l’instant</string>
+    <string name="shopping_other">Divers</string>
+    <string name="shopping_in_cart">Dans le panier (%1$d)</string>
+    <string name="shopping_tidy">Vider</string>
+    <string name="shopping_tip">Maintenez un article appuyé pour le modifier.</string>
+
+    <string name="shopping_name_hint">Marché, pharmacie…</string>
+    <string name="shopping_create">Créer</string>
+
+    <string name="list_remove_done">Retirer les articles cochés</string>
+    <string name="list_check_all">Tout cocher</string>
+    <string name="list_uncheck_all">Tout décocher</string>
+    <string name="list_recipes">Recettes de cette liste</string>
+    <string name="list_share">Partager en texte</string>
+    <string name="list_rename">Renommer</string>
+    <string name="list_order">Ordre des rayons</string>
+    <string name="list_labels">Rayons</string>
+    <string name="list_delete">Supprimer la liste</string>
+    <string name="list_delete_title">Supprimer « %1$s » ?</string>
+    <plurals name="list_delete_left">
+        <item quantity="one">Il y a encore %1$d article dessus.</item>
+        <item quantity="other">Il y a encore %1$d articles dessus.</item>
+    </plurals>
+    <string name="list_recipes_empty">Plus aucune recette sur la liste.</string>
+    <string name="list_recipe_less">Une fois de moins</string>
+    <string name="list_recipe_more">Une fois de plus</string>
+
+    <string name="item_amount">Quantité</string>
+    <string name="item_unit">Unité</string>
+    <string name="item_unit_none">Aucune</string>
+    <string name="item_unit_clear">Aucune unité</string>
+    <string name="item_food">Aliment</string>
+    <string name="item_food_none">Aucun</string>
+    <string name="item_text">Texte</string>
+    <string name="item_note">Note</string>
+    <string name="item_label">Rayon</string>
+    <string name="item_remember">Retenir pour %1$s</string>
+    <string name="item_remember_sub">Sera toujours dans ce rayon</string>
+    <string name="item_remove">Retirer de la liste</string>
+
+    <string name="label_new">Nouveau rayon</string>
+    <string name="label_hint">Boulangerie, boissons…</string>
+    <string name="label_taken">Ce rayon existe déjà.</string>
+    <string name="label_save">Enregistrer</string>
+    <string name="label_delete">Supprimer le rayon</string>
+    <string name="label_delete_sure">Vraiment supprimer ?</string>
+    <string name="label_delete_text">Les aliments restent et passent dans Divers.</string>
+</resources>

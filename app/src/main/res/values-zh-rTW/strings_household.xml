@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="person_name">姓名</string>
+    <string name="person_username">使用者名稱</string>
+    <string name="person_email">電子郵件</string>
+    <string name="password_at_least">至少 8 個字元。</string>
+
+    <string name="profile_title">個人資料</string>
+    <string name="profile_photo">你的照片</string>
+    <string name="profile_photo_gallery">從相簿選擇</string>
+    <string name="profile_photo_camera">拍照</string>
+    <string name="profile_change_photo">更換照片</string>
+    <string name="profile_recipes">你的食譜</string>
+    <string name="profile_favorites">最愛的食譜</string>
+    <string name="profile_created">你建立的食譜</string>
+    <string name="profile_security">安全性</string>
+    <string name="profile_password">變更密碼</string>
+    <string name="profile_tokens">裝置和 API 金鑰</string>
+    <string name="password_new">新密碼</string>
+    <string name="password_again">再輸入一次</string>
+    <string name="password_mismatch">兩次輸入的密碼還不一致。</string>
+    <string name="password_changed">密碼已變更</string>
+    <string name="password_current">目前密碼</string>
+    <string name="password_change">變更</string>
+    <string name="password_after">你需要在瀏覽器中重新登入，應用程式裡會維持登入狀態。</string>
+
+    <string name="tokens_title">裝置和金鑰</string>
+    <string name="tokens_new">新增金鑰</string>
+    <string name="tokens_empty">沒有金鑰</string>
+    <string name="tokens_empty_text">有了金鑰，其他程式就能存取 Mealie，例如 Home Assistant。</string>
+    <string name="tokens_hint">拿到金鑰的人可以用你的名義做任何事。不再需要的請刪除。</string>
+    <string name="tokens_delete_title">要刪除「%1$s」嗎？</string>
+    <string name="tokens_delete_text">使用這組金鑰的裝置或程式會立即失去存取權。</string>
+    <string name="tokens_since_here">這支手機，自%1$s起</string>
+    <string name="tokens_since">自%1$s起</string>
+    <string name="tokens_name_hint">用在哪裡？例如 Home Assistant</string>
+    <string name="tokens_create">建立</string>
+    <string name="tokens_copy_now">請立即複製</string>
+    <string name="tokens_copy_text">這組金鑰 Mealie 只會顯示這一次。</string>
+    <string name="tokens_copy">複製</string>
+    <string name="tokens_copied">已複製金鑰</string>
+
+    <string name="right_organize">整理</string>
+    <string name="right_organize_sub">修改分類、標籤、食材和單位</string>
+    <string name="right_invite">邀請</string>
+    <string name="right_invite_sub">讓新成員加入家庭</string>
+    <string name="right_household">管理家庭</string>
+    <string name="right_household_sub">設定、通知和 Webhook</string>
+    <string name="right_group">管理群組</string>
+    <string name="right_group_sub">成員權限和 AI 提供者</string>
+
+    <string name="members_title">成員</string>
+    <string name="members_all_rights">擁有所有權限</string>
+    <string name="members_no_rights">一起下廚</string>
+    <string name="members_self">你自己的權限只能由別人變更。</string>
+    <string name="members_admin">管理員一律擁有所有權限。</string>
+    <string name="members_need_group">管理群組的人可以變更權限。</string>
+
+    <string name="invite_title">邀請</string>
+    <string name="invite_sent">邀請已寄出</string>
+    <string name="invite_no_mail">Mealie 無法寄送電子郵件，請自行分享連結。</string>
+    <string name="invite_household">家庭</string>
+    <string name="invite_valid_for">可使用人數</string>
+    <string name="invite_less">減少</string>
+    <string name="invite_more">增加</string>
+    <string name="invite_create_link">建立連結</string>
+    <string name="invite_ready">你的邀請</string>
+    <string name="invite_text">開啟連結的人可以建立帳號，和你一起下廚。在 Pomealo 中，也可以把連結貼到網址欄位。</string>
+    <string name="invite_mail_hint">或寄到電子郵件……</string>
+
+    <string name="house_week">每週</string>
+    <string name="house_week_start">起始日</string>
+    <string name="house_week_start_title">一週從哪天開始</string>
+    <string name="house_visibility">瀏覽權限</string>
+    <string name="house_private">私人家庭</string>
+    <string name="house_private_sub">未登入就什麼都看不到，分享連結仍然有效。</string>
+    <string name="house_lock">防止他人修改食譜</string>
+    <string name="house_lock_sub">其他家庭可以查看你們的食譜，但不能修改</string>
+    <string name="house_new_recipes">新食譜預設</string>
+    <string name="house_new_public">公開</string>
+    <string name="house_new_nutrition">顯示營養成分</string>
+    <string name="house_new_assets">顯示附件</string>
+    <string name="house_new_landscape">使用橫向檢視</string>
+    <string name="house_new_landscape_sub">僅適用於瀏覽器</string>
+    <string name="house_new_comments">關閉留言</string>
+
+    <string name="group_page_title">群組</string>
+    <string name="group_page_text">群組把幾個家庭連在一起，共用食譜、分類和食材。</string>
+    <string name="group_page_private_sub">未登入就什麼都看不到，公開的食譜也一樣</string>
+    <string name="group_page_storage">儲存空間和 AI</string>
+    <string name="group_page_used">已用空間</string>
+    <string name="group_page_ai">AI 提供者</string>
+    <string name="group_page_prompts">AI 提示詞</string>
+    <string name="group_page_prompts_sub">Mealie 在每項工作中告訴 AI 什麼</string>
+    <string name="group_private">私人群組</string>
+    <string name="mealie_news">Mealie 新消息</string>
+    <string name="mealie_news_sub">在瀏覽器中顯示新版本提示</string>
+    <plurals name="people_count">
+        <item quantity="other">%1$d 人</item>
+    </plurals>
+    <plurals name="households_count">
+        <item quantity="other">%1$d 個家庭</item>
+    </plurals>
+    <string name="person_is_you">%1$s（你）</string>
+    <string name="two_facts">%1$s · %2$s</string>
+
+    <string name="households_title">家庭</string>
+    <string name="households_new">新增家庭</string>
+    <string name="households_name">名稱</string>
+    <string name="households_group">群組</string>
+    <string name="households_hint">同一群組裡的家庭共用食譜，用餐計畫和購物清單則各自獨立。</string>
+    <string name="households_one">家庭</string>
+    <string name="households_delete">刪除家庭</string>
+    <string name="households_delete_title">要刪除「%1$s」嗎？</string>
+    <string name="households_delete_text">這個家庭的用餐計畫、購物清單和食譜書也會一併消失。</string>
+    <plurals name="households_not_empty">
+        <item quantity="other">這裡還有 %1$d 人。只能刪除沒有成員的家庭。</item>
+    </plurals>
+    <string name="groups_title">群組</string>
+    <string name="groups_new">新增群組</string>
+    <string name="groups_hint">群組自成一個小世界：只有其中的家庭能看到它的食譜、分類和食材。</string>
+    <string name="groups_delete_text">這個群組的所有食譜、家庭、分類和食材都會消失。</string>
+    <string name="groups_private_sub">未登入就什麼都看不到</string>
+    <string name="groups_delete">刪除群組</string>
+    <string name="groups_not_empty">群組裡沒有人時才能刪除。</string>
+
+    <string name="users_title">使用者</string>
+    <string name="users_invite">用連結邀請</string>
+    <string name="users_invitations">尚未使用的邀請</string>
+    <string name="users_unlock">解鎖帳號</string>
+    <string name="users_unlock_sub">多次輸錯密碼後，帳號會暫時鎖定</string>
+    <string name="users_unlocked_none">沒有帳號被鎖定</string>
+    <plurals name="users_unlocked">
+        <item quantity="other">已解鎖 %1$d 個帳號</item>
+    </plurals>
+    <string name="users_new">新增使用者</string>
+    <string name="users_admin">管理員</string>
+    <string name="users_no_invitations">目前沒有尚未使用的邀請。</string>
+    <string name="users_invitation">邀請</string>
+    <plurals name="users_invitation_left">
+        <item quantity="other">還可供 %1$d 人使用</item>
+    </plurals>
+    <string name="users_one">使用者</string>
+    <string name="users_created">使用者已建立</string>
+    <string name="users_password">密碼</string>
+    <string name="users_password_hint">至少 8 個字元</string>
+    <string name="users_household">家庭</string>
+    <string name="users_choose">選擇</string>
+    <string name="users_sign_in_by">登入方式</string>
+    <string name="users_rights">權限</string>
+    <string name="users_admin_self">你不能取消自己的管理員身分</string>
+    <string name="users_admin_sub">擁有所有權限，包括管理使用者和備份</string>
+    <string name="users_account">帳號</string>
+    <string name="users_reset">重設密碼</string>
+    <string name="users_reset_sub">建立用來設定新密碼的連結</string>
+    <string name="users_reset_title">重設連結</string>
+    <string name="users_reset_text">請只傳給 %1$s。拿到連結的人都可以在瀏覽器或 Pomealo 中設定新密碼。</string>
+    <string name="users_delete">刪除帳號</string>
+    <string name="users_delete_title">要刪除 %1$s 的帳號嗎？</string>
+    <string name="users_delete_text">食譜會轉給群組裡的其他人。這個人的購物清單、用餐計畫項目和留言也會一併刪除。</string>
+</resources>

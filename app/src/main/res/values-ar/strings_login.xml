@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="login_canceled">تم إلغاء تسجيل الدخول</string>
+    <string name="login_wrong_link">هذا ليس الرابط الوارد في الرسالة. انسخه كاملًا والصقه هنا.</string>
+    <string name="login_error_address">%1$s (\u200e%2$s\u200e)</string>
+    <string name="login_address_title">أين خادم\nMealie لديك؟</string>
+    <string name="login_address_text">أدخل العنوان الذي يُفتح به Mealie في المتصفح، أو الصق دعوتك.</string>
+    <string name="login_address_hint">mealie.example.com</string>
+    <string name="login_welcome">سعداء\nبرؤيتك</string>
+    <string name="login_user">البريد الإلكتروني أو اسم المستخدم</string>
+    <string name="login_api_token">رمز API</string>
+    <string name="login_password">كلمة المرور</string>
+    <string name="login_show_password">إظهار كلمة المرور</string>
+    <string name="login_open_settings">فتح الإعدادات</string>
+    <string name="login_connect">اتصال</string>
+    <string name="login_connecting">جارٍ الاتصال</string>
+    <string name="login_sign_in">تسجيل الدخول</string>
+    <string name="login_signing_in">جارٍ تسجيل الدخول</string>
+    <string name="login_oidc_later">الدخول عبر «%1$s» متاح في التطبيق بدءًا من Mealie %2$s. حتى ذلك الحين، استخدم كلمة المرور أو رمز API.</string>
+    <string name="login_oidc">المتابعة باستخدام %1$s</string>
+    <string name="login_forgot">نسيت كلمة المرور؟</string>
+    <string name="login_new_account">إنشاء حساب جديد</string>
+    <string name="login_use_password">الدخول بكلمة المرور</string>
+    <string name="login_use_token">الدخول برمز API</string>
+    <string name="register_title">لنطبخ معًا</string>
+    <string name="register_invited">وصلتك دعوة. أنشئ حسابًا وابدأ على الفور.</string>
+    <string name="register_text">أنشئ حسابك ومنزلك.</string>
+    <string name="register_name">اسمك</string>
+    <string name="register_user">اسم المستخدم</string>
+    <string name="register_mail">البريد الإلكتروني</string>
+    <string name="register_home">اسم منزلك</string>
+    <string name="register_seed">البدء بأطعمة ووحدات جاهزة</string>
+    <string name="register_button">إنشاء الحساب</string>
+    <string name="forgot_title">نسيت\nكلمة المرور؟</string>
+    <string name="forgot_text">سيرسل إليك Mealie رابطًا لاختيار كلمة مرور جديدة.</string>
+    <string name="forgot_mail">بريدك الإلكتروني</string>
+    <string name="forgot_button">إرسال الرابط</string>
+    <string name="reset_title">كلمة مرور جديدة</string>
+    <string name="reset_text">تفقّد بريدك الوارد. انسخ الرابط من الرسالة والصقه هنا.</string>
+    <string name="reset_text_link">بعدها يتم تسجيل دخولك مباشرةً.</string>
+    <string name="reset_link">الرابط من الرسالة</string>
+    <string name="reset_button">حفظ كلمة المرور</string>
+    <string name="login_back">العودة إلى تسجيل الدخول</string>
+</resources>

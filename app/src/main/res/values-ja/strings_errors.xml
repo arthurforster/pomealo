@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_address">有効なサーバーアドレスではありません</string>
+    <string name="error_invitation_expired">この招待は無効になりました。新しい招待を送ってもらってください。</string>
+    <string name="error_link_expired">このリンクは無効になりました。新しいリンクをリクエストしてください。</string>
+    <string name="error_401">ログインに失敗したか、有効期限が切れました</string>
+    <string name="error_403">この操作の権限がありません</string>
+    <string name="error_404">見つかりませんでした</string>
+    <string name="error_413">ファイルが大きすぎて、サーバーで受け付けられません</string>
+    <string name="error_422">未入力の項目や正しくない値があります。もう一度確認してください。</string>
+    <string name="error_429">試行回数が多すぎます。少し待ってからお試しください</string>
+    <string name="error_500">サーバーで問題が発生しています（%1$d）</string>
+    <string name="error_code">エラー %1$d</string>
+    <string name="error_unknown_host">サーバーが見つかりません。アドレスとインターネット接続を確認してください。</string>
+    <string name="error_timeout">サーバーが応答しません</string>
+    <string name="error_ssl">安全な接続を確立できませんでした</string>
+    <string name="error_no_connection">サーバーに接続できません</string>
+    <string name="error_interrupted">接続が中断されました</string>
+    <string name="error_unexpected">予期しないエラーが発生しました</string>
+    <string name="error_signed_out">このログインはサーバーで無効になりました</string>
+    <string name="error_home_network">お使いのMealieは自宅のネットワーク内にあります。アプリから接続できるように「付近のデバイス」を許可してください。</string>
+    <string name="error_server_too_old">お使いのMealieはバージョン%1$sです。Pomealoには%2$s以降が必要です。</string>
+</resources>

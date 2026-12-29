@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_address">Tohle není platná adresa serveru</string>
+    <string name="error_invitation_expired">Tato pozvánka už neplatí. Požádejte o novou.</string>
+    <string name="error_link_expired">Tento odkaz už neplatí. Vyžádejte si nový.</string>
+    <string name="error_401">Přihlášení se nezdařilo nebo vypršelo</string>
+    <string name="error_403">K tomu nemáte oprávnění</string>
+    <string name="error_404">Nenalezeno</string>
+    <string name="error_413">Soubor je pro váš server příliš velký</string>
+    <string name="error_422">Některá hodnota chybí nebo nesedí. Projděte prosím pole ještě jednou.</string>
+    <string name="error_429">Příliš mnoho pokusů, chvilku prosím počkejte</string>
+    <string name="error_500">Server má potíže (%1$d)</string>
+    <string name="error_code">Chyba %1$d</string>
+    <string name="error_unknown_host">Server se nenašel. Je adresa správná a jste online?</string>
+    <string name="error_timeout">Server neodpovídá</string>
+    <string name="error_ssl">Zabezpečené připojení se nezdařilo</string>
+    <string name="error_no_connection">Server není dostupný</string>
+    <string name="error_interrupted">Připojení se přerušilo</string>
+    <string name="error_unexpected">Neočekávaná chyba</string>
+    <string name="error_signed_out">Váš server už toto přihlášení nezná</string>
+    <string name="error_home_network">Vaše Mealie běží v domácí síti. Povolte „Zařízení v okolí“, aby se k němu aplikace mohla připojit.</string>
+    <string name="error_server_too_old">Vaše Mealie má zatím verzi %1$s. Pomealo potřebuje alespoň %2$s.</string>
+</resources>

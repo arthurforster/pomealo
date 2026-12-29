@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_greeting">今日は何を作りますか？</string>
+    <string name="home_greeting_named">%1$sさん、今日は何を作りますか？</string>
+    <plurals name="home_recipes_waiting">
+        <item quantity="other">%1$d件のレシピが待っています。</item>
+    </plurals>
+    <string name="home_filter">フィルター</string>
+    <string name="home_favorites">お気に入り</string>
+    <string name="home_your_favorites">あなたのお気に入り</string>
+    <string name="home_selection">絞り込み</string>
+    <string name="home_filter_empty">このフィルターに合うレシピはありません。</string>
+    <string name="home_filter_clear">フィルターを解除</string>
+    <string name="home_empty">レシピはまだありません</string>
+    <string name="home_empty_text">プラスボタンをタップして、写真やリンクから最初の料理を追加しましょう。</string>
+    <string name="home_today">今日</string>
+    <string name="home_cookbooks">料理本</string>
+    <plurals name="recipes_count">
+        <item quantity="other">レシピ%1$d件</item>
+    </plurals>
+
+    <string name="sort_newest">新しい順</string>
+    <string name="sort_name">名前順</string>
+    <string name="sort_rating">評価の高い順</string>
+    <string name="sort_last_made">最近作った順</string>
+    <string name="sort_random">おまかせ</string>
+
+    <string name="search_title">検索</string>
+    <string name="search_hint">料理、材料、タグ</string>
+    <string name="search_latest">新着レシピ</string>
+    <plurals name="search_hits">
+        <item quantity="other">%1$d件見つかりました</item>
+    </plurals>
+    <string name="search_none">見つかりませんでした</string>
+    <string name="search_none_text">材料や短い言葉で試してみてください。</string>
+    <string name="book_empty">まだ空です</string>
+    <string name="book_empty_text">この料理本の条件に合うレシピは、今のところありません。</string>
+
+    <string name="filter_title">フィルター</string>
+    <string name="filter_reset">リセット</string>
+    <string name="filter_sort">並べ替え</string>
+    <string name="filter_time">時間</string>
+    <string name="filter_up_to_minutes">%1$d分以内</string>
+    <string name="filter_rating">評価</string>
+    <string name="filter_stars_from">%1$d+</string>
+    <string name="filter_category">カテゴリ</string>
+    <string name="filter_tags">タグ</string>
+    <plurals name="filter_show">
+        <item quantity="other">レシピ%1$d件を表示</item>
+    </plurals>
+    <string name="filter_show_plain">レシピを表示</string>
+
+    <string name="manage_title">レシピの管理</string>
+    <string name="manage_select">選択</string>
+    <string name="manage_select_none">選択を解除</string>
+    <string name="manage_select_all">すべて選択</string>
+    <string name="manage_change">変更</string>
+    <string name="manage_empty_text">この条件に合うレシピはありません。</string>
+    <plurals name="manage_selected">
+        <item quantity="other">%1$d件選択中</item>
+    </plurals>
+
+    <string name="bulk_sort">カテゴリとタグを追加</string>
+    <string name="bulk_settings">設定</string>
+    <string name="bulk_export">エクスポート</string>
+    <string name="bulk_export_sub">すべてを1つのzipファイルに</string>
+    <plurals name="bulk_delete_title">
+        <item quantity="other">レシピ%1$d件を削除しますか？</item>
+    </plurals>
+    <string name="bulk_delete_text">%1$s。この操作は元に戻せません。</string>
+    <string name="bulk_sort_title">分類</string>
+    <string name="bulk_sort_text">選んだものが追加されます。すでに付いているものはそのまま残ります。</string>
+    <plurals name="bulk_apply">
+        <item quantity="other">レシピ%1$d件に適用</item>
+    </plurals>
+    <plurals name="bulk_sorted">
+        <item quantity="other">レシピ%1$d件を分類しました</item>
+    </plurals>
+    <string name="bulk_settings_text">選択したすべてのレシピに適用され、現在の設定は置き換えられます。</string>
+    <string name="bulk_settings_done">設定を適用しました</string>
+
+    <string name="exports_title">エクスポート</string>
+    <string name="exports_delete_all">すべて削除</string>
+    <string name="exports_delete_title">エクスポートをすべて削除しますか？</string>
+    <string name="exports_delete_text">消えるのはzipファイルだけです。レシピは残ります。</string>
+    <string name="exports_empty">エクスポートはありません</string>
+    <string name="exports_empty_text">「レシピの管理」で、書き出すレシピを選んでください。</string>
+    <string name="exports_text">Mealieがファイルを保管するのは短い間だけです。タップして保存してください。</string>
+    <string name="exports_row">レシピ · %1$s</string>
+    <string name="exports_until">%1$sまで利用可能</string>
+    <string name="exports_file">recipes-%1$s.zip</string>
+
+    <string name="finder_title">家に何がありますか？</string>
+    <string name="finder_add">材料を追加</string>
+    <plurals name="finder_results">
+        <item quantity="other">%1$d件のアイデア</item>
+    </plurals>
+    <string name="finder_searching">検索中</string>
+    <string name="finder_less">減らす</string>
+    <string name="finder_more">増やす</string>
+    <string name="finder_missing_none">不足なし</string>
+    <plurals name="finder_missing">
+        <item quantity="other">不足%1$d品</item>
+    </plurals>
+    <string name="finder_start">残り物がごちそうに</string>
+    <string name="finder_start_text">冷蔵庫にあるものを選んでください。足りない材料が少ない順に、Mealieがレシピを並べます。</string>
+    <string name="finder_none">まだ見つかりません</string>
+    <string name="finder_none_text">足りない材料の数を増やすか、別の材料を追加してみてください。</string>
+    <string name="finder_have_all">材料がそろっています</string>
+    <string name="finder_lacks">不足：%1$s</string>
+    <plurals name="finder_lacks_more">
+        <item quantity="other">他%1$d品</item>
+    </plurals>
+
+    <string name="sorting_hint">分類（任意）</string>
+
+    <string name="timeline_title">タイムライン</string>
+    <string name="timeline_add">作ったことを記録</string>
+    <string name="timeline_all">すべて</string>
+    <string name="timeline_made">作った料理</string>
+    <string name="timeline_changes">変更</string>
+    <string name="timeline_empty">まだ何もありません</string>
+    <string name="timeline_empty_text">料理のあとに、感想をメモと写真で残しましょう。</string>
+    <string name="timeline_delete_title">記録を削除しますか？</string>
+    <string name="timeline_delete_text">「%1$s」（%2$s）がタイムラインから消えます。</string>
+    <string name="timeline_edit">記録を編集</string>
+    <string name="timeline_delete">記録を削除</string>
+    <string name="timeline_cooked">%1$sさんがこれを作りました</string>
+    <string name="timeline_cooked_someone">誰かがこれを作りました</string>
+</resources>

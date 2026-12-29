@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shopping_title">購物</string>
+    <string name="shopping_all_done">都買齊了</string>
+    <plurals name="shopping_left">
+        <item quantity="other">還差 %1$d 樣</item>
+    </plurals>
+    <string name="shopping_unnamed">清單</string>
+    <string name="shopping_new_list">新增清單</string>
+    <string name="shopping_hint">例如：500 公克麵粉，2 顆檸檬</string>
+    <string name="shopping_add">加入</string>
+    <string name="shopping_edit_label">編輯食材標籤</string>
+    <string name="label_color">顏色</string>
+    <string name="shopping_no_list">還沒有清單</string>
+    <string name="shopping_no_list_text">建立清單後，就能直接從食譜加入食材。</string>
+    <string name="shopping_empty">沒有要買的東西</string>
+    <string name="shopping_empty_text">在上方輸入，或從食譜加入食材。</string>
+    <string name="shopping_just_added">剛剛加入</string>
+    <string name="shopping_other">其他</string>
+    <string name="shopping_in_cart">已放入購物車（%1$d）</string>
+    <string name="shopping_tidy">清空</string>
+    <string name="shopping_tip">長按項目即可編輯。</string>
+
+    <string name="shopping_name_hint">菜市場、藥妝店……</string>
+    <string name="shopping_create">建立</string>
+
+    <string name="list_remove_done">移除已勾選的項目</string>
+    <string name="list_check_all">全部勾選</string>
+    <string name="list_uncheck_all">取消全部勾選</string>
+    <string name="list_recipes">這份清單中的食譜</string>
+    <string name="list_share">以文字分享</string>
+    <string name="list_rename">重新命名</string>
+    <string name="list_order">食材標籤順序</string>
+    <string name="list_labels">食材標籤</string>
+    <string name="list_delete">刪除清單</string>
+    <string name="list_delete_title">要刪除「%1$s」嗎？</string>
+    <plurals name="list_delete_left">
+        <item quantity="other">上面還有 %1$d 個項目。</item>
+    </plurals>
+    <string name="list_recipes_empty">清單上已經沒有食譜了。</string>
+    <string name="list_recipe_less">減少一次</string>
+    <string name="list_recipe_more">增加一次</string>
+
+    <string name="item_amount">數量</string>
+    <string name="item_unit">單位</string>
+    <string name="item_unit_none">無</string>
+    <string name="item_unit_clear">無單位</string>
+    <string name="item_food">食材</string>
+    <string name="item_food_none">無</string>
+    <string name="item_text">文字</string>
+    <string name="item_note">備註</string>
+    <string name="item_label">食材標籤</string>
+    <string name="item_remember">記住「%1$s」的食材標籤</string>
+    <string name="item_remember_sub">以後一律歸到這個食材標籤</string>
+    <string name="item_remove">從清單移除</string>
+
+    <string name="label_new">新增食材標籤</string>
+    <string name="label_hint">烘焙、飲品……</string>
+    <string name="label_taken">這個食材標籤已經存在。</string>
+    <string name="label_save">儲存</string>
+    <string name="label_delete">刪除食材標籤</string>
+    <string name="label_delete_sure">確定要刪除嗎？</string>
+    <string name="label_delete_text">食材會保留，並歸到「其他」底下。</string>
+</resources>

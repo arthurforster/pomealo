@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_recipes">الوصفات</string>
+    <string name="tab_plan">المخطط</string>
+    <string name="tab_shopping">التسوق</string>
+    <string name="tab_more">المزيد</string>
+    <string name="dock_create">إضافة وصفة</string>
+    <string name="island_import_done">الوصفة جاهزة</string>
+    <string name="island_import_failed">تعذّر الاستيراد</string>
+    <string name="timer_finished">انتهى</string>
+    <string name="timer_channel_running">المؤقتات الجارية</string>
+    <string name="timer_channel_done">انتهاء المؤقت</string>
+    <string name="timer_done_named">%1$s: انتهى الوقت</string>
+    <string name="share_label">حفظ في Pomealo</string>
+    <string name="favorite_remove">إزالة من المفضلة</string>
+    <string name="favorite_add">إضافة إلى المفضلة</string>
+    <string name="rating_stars">%1$d من 5 نجوم</string>
+</resources>

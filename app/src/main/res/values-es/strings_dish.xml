@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dish_not_loaded">No se pudo cargar la receta</string>
+    <string name="dish_to_shopping">Añadir a la lista de compras</string>
+    <string name="dish_steps">Instrucciones</string>
+    <string name="dish_timeline">Cronología</string>
+    <string name="dish_last_made">Última vez: %1$s</string>
+    <string name="dish_never_made">Aún sin cocinar</string>
+    <string name="dish_plan">Añadir al plan de comidas</string>
+    <string name="dish_cook">Cocinar ahora</string>
+
+    <string name="dish_time_prep">%1$s de preparación</string>
+    <string name="dish_time_cook">%1$s de cocción</string>
+    <string name="dish_time_total">%1$s en total</string>
+
+    <string name="dish_you_need">Necesitas</string>
+    <string name="dish_ingredients">Ingredientes</string>
+    <string name="dish_fewer">Menos</string>
+    <string name="dish_more_servings">Más</string>
+    <string name="dish_substitute">o bien %1$s</string>
+    <string name="dish_assets">Adjuntos</string>
+    <string name="dish_step">Paso %1$d</string>
+
+    <string name="nutrition_per_serving">Por porción</string>
+    <string name="nutrition_carbs_short">Carbohidratos</string>
+    <string name="nutrition_protein_short">Proteínas</string>
+    <string name="nutrition_fat_short">Grasas</string>
+    <string name="nutrition_kcal">kcal</string>
+    <string name="nutrition_grams">%1$s g</string>
+    <string name="dish_source">Original en %1$s</string>
+    <string name="dish_source_site">Original en la web</string>
+
+    <string name="cook_close">Salir del modo cocina</string>
+    <string name="cook_all_ingredients">Todos los ingredientes</string>
+    <string name="cook_previous">Paso anterior</string>
+    <string name="cook_next">Siguiente paso</string>
+    <string name="cook_almost">Ya casi está</string>
+    <string name="cook_to_recipe">Volver a la receta</string>
+    <string name="cook_step">Paso %1$d</string>
+    <string name="cook_ingredients">Ingredientes</string>
+
+    <string name="cook_timer_label">Temporizador</string>
+    <string name="cook_timer_start">Toca para iniciar</string>
+    <string name="cook_timer_stop">Toca para parar</string>
+    <string name="cook_timer_paused">En pausa</string>
+    <string name="cook_timer_pause">Toca para pausar</string>
+    <string name="timer_add_minute">+1 min</string>
+
+    <string name="cook_enjoy">¡Buen provecho!</string>
+    <string name="cook_all_done">¿Todo listo?</string>
+    <string name="cook_how_was_it">¿Qué tal quedó?</string>
+    <string name="cook_hold">Mantén presionado el botón para terminar el plato.</string>
+    <string name="cook_finish">Terminar el plato</string>
+
+    <string name="comments_title">Comentarios</string>
+    <string name="comments_title_count">Comentarios (%1$d)</string>
+    <string name="comments_change">Editar comentario</string>
+    <string name="comments_hint">Comparte un consejo o cómo te fue</string>
+    <string name="comments_send">Enviar</string>
+    <string name="comments_delete_title">¿Eliminar el comentario?</string>
+    <string name="comments_quote">“%1$s”</string>
+    <string name="comments_edit">Comentario</string>
+    <string name="comments_edit_hint">Consejo o experiencia</string>
+
+    <string name="menu_made">Lo hice</string>
+    <string name="menu_made_sub">Regístralo con una nota y una foto</string>
+    <string name="menu_timeline">Cronología</string>
+    <string name="menu_share_link">Compartir enlace</string>
+    <string name="menu_export">Imprimir y exportar</string>
+    <string name="menu_duplicate">Duplicar</string>
+
+    <string name="copy_name">%1$s (copia)</string>
+    <string name="copy_hint">Nombre de la copia</string>
+    <string name="copy_create">Crear copia</string>
+    <string name="copy_done">Copia creada</string>
+
+    <string name="dish_delete_title">¿Eliminar la receta?</string>
+    <string name="dish_delete_text">“%1$s” desaparecerá para todo el mundo, con su foto, comentarios y cronología. Esto no se puede deshacer.</string>
+    <string name="dish_deleted">Receta eliminada</string>
+
+    <string name="share_delete_title">¿Eliminar el enlace?</string>
+    <string name="share_delete_text">Quien tenga el enlace ya no podrá ver “%1$s”.</string>
+    <string name="share_text">Cualquiera que tenga el enlace puede ver la receta sin iniciar sesión hasta que caduque.</string>
+    <string name="share_day">1 día</string>
+    <string name="share_week">1 semana</string>
+    <string name="share_month">1 mes</string>
+    <string name="share_year">1 año</string>
+    <string name="share_create">Crear enlace</string>
+    <string name="share_active">Enlaces activos</string>
+    <string name="share_expired">Caducado</string>
+    <string name="share_until">Válido hasta el %1$s</string>
+    <string name="share_created">Creado el %1$s</string>
+    <string name="share_delete">Eliminar enlace</string>
+
+    <string name="export_title">Exportar</string>
+    <string name="export_archive">Archivo de Mealie</string>
+    <string name="export_photo">Con foto</string>
+    <string name="export_archive_text">Con foto y adjuntos. Se puede volver a importar en cualquier Mealie.</string>
+    <string name="export_json_text">Todos los datos como texto, por ejemplo para tus propios scripts.</string>
+    <string name="export_print">Imprimir</string>
+    <string name="export_save">Guardar</string>
+
+    <string name="made_today">Lo hice hoy</string>
+    <string name="made_yesterday">Lo hice ayer</string>
+    <string name="made_on">Lo hice el %1$s</string>
+    <string name="made_note">¿Qué tal quedó? (opcional)</string>
+    <string name="made_also">Registrar también “%1$s”</string>
+    <string name="made_save">Registrar</string>
+    <string name="made_part_of">Para %1$s</string>
+    <string name="made_done">Registrado, ¡buen provecho!</string>
+
+    <string name="photo_remove">Quitar foto</string>
+    <string name="photo_camera">Cámara</string>
+    <string name="photo_gallery">Galería</string>
+
+    <string name="to_list_done">Los ingredientes están en la lista</string>
+    <string name="to_list_title">¿En qué lista?</string>
+    <string name="to_list_unnamed">Lista</string>
+    <string name="to_list_adding">Añadiendo</string>
+    <string name="to_list_new">Crear una lista nueva</string>
+    <string name="to_list_default_name">Compras</string>
+    <string name="to_list_choose">Elegir ingredientes</string>
+    <string name="to_list_need">¿Qué necesitas?</string>
+    <string name="to_list_ingredient">Ingrediente</string>
+    <plurals name="to_list_done_many">
+        <item quantity="one">Ingredientes de %1$d receta añadidos</item>
+        <item quantity="other">Ingredientes de %1$d recetas añadidos</item>
+    </plurals>
+    <plurals name="to_list_picked">
+        <item quantity="one">%2$d de %1$d ingrediente</item>
+        <item quantity="other">%2$d de %1$d ingredientes</item>
+    </plurals>
+
+    <string name="to_plan_today">Cocinar hoy</string>
+    <string name="to_plan_tomorrow">Cocinar mañana</string>
+    <string name="to_plan_on">Cocinar el %1$s</string>
+    <string name="to_plan_add">Añadir al plan</string>
+    <string name="to_plan_done">En el plan: %1$s, %2$s</string>
+
+    <plurals name="timers_title">
+        <item quantity="one">Temporizador</item>
+        <item quantity="other">%1$d temporizadores</item>
+    </plurals>
+    <string name="timers_resume">Reanudar</string>
+    <string name="timers_pause">Pausar</string>
+    <string name="timers_remove">Quitar temporizador</string>
+
+    <string name="meal_breakfast">Desayuno</string>
+    <string name="meal_lunch">Almuerzo</string>
+    <string name="meal_dinner">Cena</string>
+    <string name="meal_side">Guarnición</string>
+    <string name="meal_snack">Snack</string>
+    <string name="meal_drink">Bebida</string>
+    <string name="meal_dessert">Postre</string>
+</resources>

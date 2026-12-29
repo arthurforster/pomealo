@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_address">Serveradressen är inte giltig</string>
+    <string name="error_invitation_expired">Inbjudan gäller inte längre. Be om en ny.</string>
+    <string name="error_link_expired">Länken gäller inte längre. Begär en ny.</string>
+    <string name="error_401">Inloggningen misslyckades eller har gått ut</string>
+    <string name="error_403">Du har inte behörighet till det här</string>
+    <string name="error_404">Hittades inte</string>
+    <string name="error_413">Filen är för stor för din server</string>
+    <string name="error_422">Ett värde saknas eller stämmer inte. Kolla igenom fälten igen.</string>
+    <string name="error_429">För många försök, vänta en stund</string>
+    <string name="error_500">Servern har problem (%1$d)</string>
+    <string name="error_code">Fel %1$d</string>
+    <string name="error_unknown_host">Servern hittades inte. Stämmer adressen och är du online?</string>
+    <string name="error_timeout">Servern svarar inte</string>
+    <string name="error_ssl">Den säkra anslutningen misslyckades</string>
+    <string name="error_no_connection">Det går inte att nå servern</string>
+    <string name="error_interrupted">Anslutningen bröts</string>
+    <string name="error_unexpected">Oväntat fel</string>
+    <string name="error_signed_out">Servern känner inte längre igen inloggningen</string>
+    <string name="error_home_network">Din Mealie finns på hemmanätverket. Tillåt ”Enheter i närheten” så att appen når den.</string>
+    <string name="error_server_too_old">Din Mealie har fortfarande version %1$s. Pomealo behöver minst %2$s.</string>
+</resources>

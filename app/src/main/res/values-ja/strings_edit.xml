@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutrient_calories">カロリー</string>
+    <string name="nutrient_carbohydrates">炭水化物</string>
+    <string name="nutrient_sugar">うち糖類</string>
+    <string name="nutrient_protein">タンパク質</string>
+    <string name="nutrient_fat">脂質</string>
+    <string name="nutrient_saturated_fat">うち飽和脂肪酸</string>
+    <string name="nutrient_unsaturated_fat">うち不飽和脂肪酸</string>
+    <string name="nutrient_trans_fat">うちトランス脂肪酸</string>
+    <string name="nutrient_fiber">食物繊維</string>
+    <string name="nutrient_cholesterol">コレステロール</string>
+    <string name="nutrient_sodium">ナトリウム</string>
+    <string name="nutrient_kcal">kcal</string>
+    <string name="nutrient_gram">g</string>
+    <string name="nutrient_milligram">mg</string>
+    <string name="nutrient_field">%1$s（%2$s）</string>
+
+    <string name="edit_no_photo_at_link">保存しましたが、リンク先に写真が見つかりませんでした</string>
+    <string name="edit_photo_failed">写真以外を保存しました：%1$s</string>
+    <string name="edit_not_loaded">レシピを読み込めませんでした</string>
+    <string name="edit_change_photo">写真を変更</string>
+
+    <string name="edit_name">名前</string>
+    <string name="edit_servings">分量（人前）</string>
+    <string name="edit_total_time">合計時間</string>
+    <string name="edit_total_time_hint">45分</string>
+    <string name="edit_prep_time">準備時間</string>
+    <string name="edit_prep_time_hint">15分</string>
+    <string name="edit_cook_time">調理時間</string>
+    <string name="edit_cook_time_hint">30分</string>
+    <string name="edit_yield_amount">できあがり（量）</string>
+    <string name="edit_yield_what">できあがり（単位）</string>
+    <string name="edit_yield_what_hint">個</string>
+    <string name="edit_organize">カテゴリ、タグ、調理器具</string>
+    <string name="edit_ingredients">材料</string>
+    <string name="edit_ingredient_hint">200g 小麦粉</string>
+    <string name="edit_add_ingredient">材料</string>
+    <string name="edit_steps">作り方</string>
+    <string name="edit_step_title">短い見出し</string>
+    <string name="edit_step">ステップ%1$d</string>
+    <string name="edit_add_step">ステップ</string>
+    <string name="edit_notes">メモ</string>
+    <string name="edit_note_hint">コツ、アレンジ、保存方法…</string>
+    <string name="edit_note_remove">メモを削除</string>
+    <string name="edit_add_note">メモ</string>
+    <string name="edit_assets">添付ファイル</string>
+    <string name="edit_uploading">アップロード中</string>
+    <string name="edit_add_file">ファイル</string>
+    <string name="edit_more_details">その他の情報</string>
+    <string name="edit_link">元のリンク</string>
+    <string name="edit_nutrition">栄養情報（1人前あたり）</string>
+    <plurals name="edit_nutrition_count">
+        <item quantity="other">%1$d項目</item>
+    </plurals>
+    <string name="edit_nutrition_hint">「設定」で「栄養情報を表示」をオンにすると、レシピに表示されます。</string>
+    <string name="edit_settings">設定</string>
+    <string name="edit_owner">所有者</string>
+    <string name="edit_owner_title">このレシピの所有者は？</string>
+    <string name="edit_extra_key">フィールド</string>
+    <string name="edit_extra_value">値</string>
+    <string name="edit_extra_remove">フィールドを削除</string>
+    <string name="edit_extra_add">API用の追加フィールド</string>
+    <string name="edit_close">閉じる</string>
+    <string name="edit_move">移動</string>
+    <string name="edit_line_more">この行のその他の操作</string>
+    <string name="edit_keep_editing">編集を続ける</string>
+
+    <string name="section_name">セクション名</string>
+    <string name="section_remove">セクションを削除</string>
+    <string name="section_before">この上にセクションを追加</string>
+    <string name="step_image_remove">画像を削除</string>
+
+    <string name="setting_public">公開</string>
+    <string name="setting_public_sub">グループと世帯が公開なら、ログインなしで見られます</string>
+    <string name="setting_nutrition">栄養情報を表示</string>
+    <string name="setting_assets">添付ファイルを表示</string>
+    <string name="setting_landscape">横向き表示</string>
+    <string name="setting_landscape_sub">ブラウザで横長に表示</string>
+    <string name="setting_comments_off">コメントを無効にする</string>
+    <string name="setting_locked">ロック</string>
+    <string name="setting_locked_sub">あなたと管理者だけがレシピを変更できます</string>
+
+    <string name="edit_photo_title">写真</string>
+    <string name="edit_photo_gallery">ギャラリーから選ぶ</string>
+    <string name="edit_photo_camera">カメラ</string>
+    <string name="edit_photo_from_link">リンクから取り込む</string>
+    <string name="edit_photo_keep">今の写真のままにする</string>
+    <string name="edit_photo_remove">写真を削除</string>
+    <string name="edit_photo_remove_sub">保存すると削除されます</string>
+    <string name="edit_photo_link_title">リンクの写真</string>
+    <string name="edit_photo_link_hint">画像に直接つながるリンクを入力してください。</string>
+
+    <string name="ingredient_title">材料</string>
+    <string name="ingredient_amount">分量</string>
+    <string name="ingredient_unit">単位</string>
+    <string name="ingredient_unit_none">なし</string>
+    <string name="ingredient_unit_clear">単位なし</string>
+    <string name="ingredient_food">食材</string>
+    <string name="ingredient_food_none">なし</string>
+    <string name="ingredient_recipe">別のレシピ</string>
+    <string name="ingredient_recipe_sub">基本の生地など</string>
+    <string name="ingredient_recipe_none">レシピなし</string>
+    <string name="ingredient_or">または%1$s</string>
+    <string name="ingredient_or_other">別のもの</string>
+    <string name="ingredient_or_note">補足メモ</string>
+    <string name="ingredient_or_remove">代用品を削除</string>
+    <string name="ingredient_alternative">代用品</string>
+    <string name="ingredient_note_hint">みじん切り</string>
+    <string name="ingredient_original">元の表記：%1$s</string>
+    <string name="ingredient_below">下に材料を追加</string>
+    <string name="ingredient_remove">材料を削除</string>
+    <string name="pick_recipe_hint">レシピを検索</string>
+    <string name="pick_recipe_failed">レシピを読み込めませんでした。接続を確認してください。</string>
+
+    <string name="step_title">ステップ%1$d</string>
+    <string name="step_link_ingredients">材料をリンク</string>
+    <string name="step_link_notes">メモをリンク</string>
+    <string name="step_duration">所要時間</string>
+    <string name="step_add_image">画像を添付</string>
+    <string name="step_title_remove">見出しを削除</string>
+    <string name="step_title_add">短い見出し</string>
+    <string name="step_below">下にステップを追加</string>
+    <string name="step_merge">ステップ%1$dと統合</string>
+    <string name="step_to_top">一番上に移動</string>
+    <string name="step_to_bottom">一番下に移動</string>
+    <string name="step_remove">ステップを削除</string>
+    <string name="step_ingredients">材料</string>
+    <string name="step_from_text">文章から検出</string>
+    <string name="step_notes">メモ</string>
+    <string name="step_duration_example">10分</string>
+    <string name="step_duration_hint">調理モードでこの時間のタイマーを使えます。決まった時間がなければ空欄にしてください。</string>
+
+    <string name="organize_title">整理</string>
+    <string name="organize_tools">調理器具</string>
+</resources>

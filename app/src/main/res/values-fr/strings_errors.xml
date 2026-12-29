@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_address">Adresse de serveur non valide</string>
+    <string name="error_invitation_expired">Cette invitation n’est plus valable. Demandez-en une nouvelle.</string>
+    <string name="error_link_expired">Ce lien n’est plus valable. Demandez-en un nouveau.</string>
+    <string name="error_401">Connexion refusée ou expirée</string>
+    <string name="error_403">Vous n’avez pas l’autorisation nécessaire</string>
+    <string name="error_404">Introuvable</string>
+    <string name="error_413">Le fichier est trop volumineux pour votre serveur</string>
+    <string name="error_422">Une valeur manque ou ne convient pas. Vérifiez à nouveau les champs.</string>
+    <string name="error_429">Trop de tentatives, patientez un instant</string>
+    <string name="error_500">Le serveur rencontre un problème (%1$d)</string>
+    <string name="error_code">Erreur %1$d</string>
+    <string name="error_unknown_host">Serveur introuvable. L’adresse est-elle correcte, avez-vous du réseau ?</string>
+    <string name="error_timeout">Le serveur ne répond pas</string>
+    <string name="error_ssl">Échec de la connexion sécurisée</string>
+    <string name="error_no_connection">Impossible de joindre le serveur</string>
+    <string name="error_interrupted">Connexion interrompue</string>
+    <string name="error_unexpected">Erreur inattendue</string>
+    <string name="error_signed_out">Votre serveur ne reconnaît plus cette connexion</string>
+    <string name="error_home_network">Votre Mealie est sur votre réseau domestique. Autorisez « Appareils à proximité » pour que l’application puisse le joindre.</string>
+    <string name="error_server_too_old">Votre Mealie est encore en version %1$s. Pomealo a besoin au minimum de la %2$s.</string>
+</resources>

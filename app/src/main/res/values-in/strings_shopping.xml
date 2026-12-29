@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shopping_title">Belanja</string>
+    <string name="shopping_all_done">Semua di keranjang</string>
+    <plurals name="shopping_left">
+        <item quantity="other">Tinggal %1$d barang</item>
+    </plurals>
+    <string name="shopping_unnamed">Daftar</string>
+    <string name="shopping_new_list">Daftar baru</string>
+    <string name="shopping_hint">Misalnya: 500 g tepung, 2 lemon</string>
+    <string name="shopping_add">Tambah</string>
+    <string name="shopping_edit_label">Edit label</string>
+    <string name="label_color">Warna</string>
+    <string name="shopping_no_list">Belum ada daftar</string>
+    <string name="shopping_no_list_text">Buat daftar, lalu kamu bisa menambahkan bahan langsung dari resep.</string>
+    <string name="shopping_empty">Tidak ada yang perlu dibeli</string>
+    <string name="shopping_empty_text">Ketik sesuatu di atas atau tambahkan bahan dari resep.</string>
+    <string name="shopping_just_added">Baru ditambahkan</string>
+    <string name="shopping_other">Lainnya</string>
+    <string name="shopping_in_cart">Di keranjang (%1$d)</string>
+    <string name="shopping_tidy">Bersihkan</string>
+    <string name="shopping_tip">Tekan lama sebuah barang untuk mengeditnya.</string>
+    <string name="shopping_name_hint">Pasar, apotek…</string>
+    <string name="shopping_create">Buat</string>
+    <string name="list_remove_done">Hapus barang yang dicentang</string>
+    <string name="list_check_all">Centang semua</string>
+    <string name="list_uncheck_all">Hapus semua centang</string>
+    <string name="list_recipes">Resep di daftar ini</string>
+    <string name="list_share">Bagikan sebagai teks</string>
+    <string name="list_rename">Ganti nama</string>
+    <string name="list_order">Urutan label</string>
+    <string name="list_labels">Label</string>
+    <string name="list_delete">Hapus daftar</string>
+    <string name="list_delete_title">Hapus “%1$s”?</string>
+    <plurals name="list_delete_left">
+        <item quantity="other">Masih ada %1$d barang di dalamnya.</item>
+    </plurals>
+    <string name="list_recipes_empty">Tidak ada resep lagi di daftar.</string>
+    <string name="list_recipe_less">Kurangi satu</string>
+    <string name="list_recipe_more">Tambah satu</string>
+    <string name="item_amount">Jumlah</string>
+    <string name="item_unit">Satuan</string>
+    <string name="item_unit_none">Tidak ada</string>
+    <string name="item_unit_clear">Tanpa satuan</string>
+    <string name="item_food">Bahan makanan</string>
+    <string name="item_food_none">Tidak ada</string>
+    <string name="item_text">Teks</string>
+    <string name="item_note">Catatan</string>
+    <string name="item_label">Label</string>
+    <string name="item_remember">Ingat untuk %1$s</string>
+    <string name="item_remember_sub">Selanjutnya selalu masuk ke label ini</string>
+    <string name="item_remove">Hapus dari daftar</string>
+    <string name="label_new">Label baru</string>
+    <string name="label_hint">Bahan kue, minuman…</string>
+    <string name="label_taken">Label ini sudah ada.</string>
+    <string name="label_save">Simpan</string>
+    <string name="label_delete">Hapus label</string>
+    <string name="label_delete_sure">Yakin mau dihapus?</string>
+    <string name="label_delete_text">Bahan makanannya tetap ada dan masuk ke “Lainnya”.</string>
+</resources>

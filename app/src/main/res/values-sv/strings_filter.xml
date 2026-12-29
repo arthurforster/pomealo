@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="filter_field_category">Kategori</string>
+    <string name="filter_field_tag">Tagg</string>
+    <string name="filter_field_food">Ingrediens</string>
+    <string name="filter_field_food_label">Livsmedlets etikett</string>
+    <string name="filter_field_tool">Redskap</string>
+    <string name="filter_field_household">Hushåll</string>
+    <string name="filter_field_owner">Ägare</string>
+    <string name="filter_field_favorite">Favorit hos</string>
+    <string name="filter_field_rating">Betyg</string>
+    <string name="filter_field_time">Total tid</string>
+    <string name="filter_field_last_made">Senast lagat</string>
+    <string name="filter_field_created">Skapat</string>
+    <string name="filter_field_updated">Ändrat</string>
+    <string name="filter_op_any_of">någon av dem</string>
+    <string name="filter_op_none_of">ingen av dem</string>
+    <string name="filter_op_all_of">alla</string>
+    <string name="filter_op_longer_ago">längre sedan än</string>
+    <string name="filter_op_in_last">under de senaste</string>
+    <string name="filter_op_never">aldrig</string>
+    <string name="filter_op_ever">någon gång</string>
+    <string name="filter_op_from">från och med</string>
+    <string name="filter_op_until">till och med</string>
+    <string name="filter_op_on">den</string>
+    <string name="filter_op_not_on">inte den</string>
+    <string name="filter_op_after">efter</string>
+    <string name="filter_op_before">före</string>
+    <string name="filter_op_at_least">minst</string>
+    <string name="filter_op_at_most">högst</string>
+    <string name="filter_op_exactly">exakt</string>
+    <string name="filter_op_not">inte</string>
+    <string name="filter_op_more">mer än</string>
+    <string name="filter_op_less">mindre än</string>
+    <string name="filter_op_unset">saknas</string>
+    <string name="filter_op_set">finns</string>
+    <string name="filter_line_any_of">någon av %1$s</string>
+    <string name="filter_line_none_of">ingen av %1$s</string>
+    <string name="filter_line_all_of">alla av %1$s</string>
+    <plurals name="filter_line_longer_ago">
+        <item quantity="one">för mer än %1$d dag sedan</item>
+        <item quantity="other">för mer än %1$d dagar sedan</item>
+    </plurals>
+    <plurals name="filter_line_in_last">
+        <item quantity="one">under den senaste dagen</item>
+        <item quantity="other">under de senaste %1$d dagarna</item>
+    </plurals>
+    <string name="filter_line_from">från och med %1$s</string>
+    <string name="filter_line_until">till och med %1$s</string>
+    <string name="filter_line_on">den %1$s</string>
+    <string name="filter_line_not_on">inte den %1$s</string>
+    <string name="filter_line_after">efter %1$s</string>
+    <string name="filter_line_before">före %1$s</string>
+    <string name="filter_line_at_least">minst %1$s</string>
+    <string name="filter_line_at_most">högst %1$s</string>
+    <string name="filter_line_exactly">exakt %1$s</string>
+    <string name="filter_line_not">inte %1$s</string>
+    <string name="filter_line_more">mer än %1$s</string>
+    <string name="filter_line_less">mindre än %1$s</string>
+    <plurals name="filter_stars">
+        <item quantity="one">%1$s stjärna</item>
+        <item quantity="other">%1$s stjärnor</item>
+    </plurals>
+    <string name="filter_or">eller</string>
+    <string name="filter_and">och</string>
+    <string name="filter_custom">Eget villkor</string>
+    <string name="filter_remove">Ta bort villkor</string>
+    <string name="filter_add">Villkor</string>
+    <string name="filter_bad">Mealie förstår inte det här filtret.</string>
+    <plurals name="filter_matches_all">
+        <item quantity="one">Utan villkor matchar det enda receptet.</item>
+        <item quantity="other">Utan villkor matchar alla %1$d recept.</item>
+    </plurals>
+    <plurals name="filter_matches">
+        <item quantity="one">%1$d recept matchar.</item>
+        <item quantity="other">%1$d recept matchar.</item>
+    </plurals>
+    <string name="filter_as_rules">Var för sig</string>
+    <string name="filter_as_text">Som text</string>
+    <string name="filter_not_splittable">Texten går inte att dela upp i villkor</string>
+    <string name="filter_hint_stars">Stjärnor från 0 till 5</string>
+    <string name="filter_hint_time">Till exempel 30 min eller 1 tim 15 min</string>
+    <string name="filter_hint_days">Antal dagar</string>
+    <string name="filter_hint_date">År, månad och dag, till exempel %1$s</string>
+</resources>

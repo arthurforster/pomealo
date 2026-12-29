@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_recipes">Resep</string>
+    <string name="tab_plan">Rencana</string>
+    <string name="tab_shopping">Belanja</string>
+    <string name="tab_more">Lainnya</string>
+    <string name="dock_create">Tambah resep</string>
+    <string name="island_import_done">Resep sudah siap</string>
+    <string name="island_import_failed">Impor tidak berhasil</string>
+    <string name="timer_finished">Selesai</string>
+    <string name="timer_channel_running">Timer berjalan</string>
+    <string name="timer_channel_done">Timer selesai</string>
+    <string name="timer_done_named">%1$s selesai</string>
+    <string name="share_label">Simpan ke Pomealo</string>
+    <string name="favorite_remove">Hapus dari favorit</string>
+    <string name="favorite_add">Tambah ke favorit</string>
+    <string name="rating_stars">%1$d dari 5 bintang</string>
+</resources>

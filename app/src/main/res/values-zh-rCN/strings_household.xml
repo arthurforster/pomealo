@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="person_name">姓名</string>
+    <string name="person_username">用户名</string>
+    <string name="person_email">邮箱</string>
+    <string name="password_at_least">至少 8 个字符。</string>
+
+    <string name="profile_title">个人资料</string>
+    <string name="profile_photo">你的照片</string>
+    <string name="profile_photo_gallery">从相册选择</string>
+    <string name="profile_photo_camera">拍照</string>
+    <string name="profile_change_photo">更换照片</string>
+    <string name="profile_recipes">你的食谱</string>
+    <string name="profile_favorites">收藏的食谱</string>
+    <string name="profile_created">你创建的食谱</string>
+    <string name="profile_security">安全</string>
+    <string name="profile_password">更改密码</string>
+    <string name="profile_tokens">设备和 API 令牌</string>
+    <string name="password_new">新密码</string>
+    <string name="password_again">再输入一次</string>
+    <string name="password_mismatch">两次输入的密码还不一致。</string>
+    <string name="password_changed">密码已更改</string>
+    <string name="password_current">当前密码</string>
+    <string name="password_change">更改</string>
+    <string name="password_after">你需要在浏览器中重新登录，应用里会保持登录状态。</string>
+
+    <string name="tokens_title">设备和令牌</string>
+    <string name="tokens_new">新建令牌</string>
+    <string name="tokens_empty">没有令牌</string>
+    <string name="tokens_empty_text">有了令牌，其他程序就能访问 Mealie，例如 Home Assistant。</string>
+    <string name="tokens_hint">拿到令牌的人可以用你的名义做任何事。不再需要的请删除。</string>
+    <string name="tokens_delete_title">删除“%1$s”？</string>
+    <string name="tokens_delete_text">使用这个令牌的设备或程序会立即失去访问权限。</string>
+    <string name="tokens_since_here">这部手机，自%1$s起</string>
+    <string name="tokens_since">自%1$s起</string>
+    <string name="tokens_name_hint">用在哪里？例如 Home Assistant</string>
+    <string name="tokens_create">创建</string>
+    <string name="tokens_copy_now">请立即复制</string>
+    <string name="tokens_copy_text">这个令牌 Mealie 只会显示这一次。</string>
+    <string name="tokens_copy">复制</string>
+    <string name="tokens_copied">令牌已复制</string>
+
+    <string name="right_organize">整理</string>
+    <string name="right_organize_sub">修改分类、标签、食品和单位</string>
+    <string name="right_invite">邀请</string>
+    <string name="right_invite_sub">让新成员加入家庭</string>
+    <string name="right_household">管理家庭</string>
+    <string name="right_household_sub">设置、通知和 Webhook</string>
+    <string name="right_group">管理群组</string>
+    <string name="right_group_sub">成员权限和 AI 提供者</string>
+
+    <string name="members_title">成员</string>
+    <string name="members_all_rights">拥有全部权限</string>
+    <string name="members_no_rights">一起做饭</string>
+    <string name="members_self">你自己的权限只能由别人修改。</string>
+    <string name="members_admin">管理员始终拥有全部权限。</string>
+    <string name="members_need_group">管理群组的人可以修改权限。</string>
+
+    <string name="invite_title">邀请</string>
+    <string name="invite_sent">邀请已发送</string>
+    <string name="invite_no_mail">Mealie 无法发送邮件，请自行分享链接。</string>
+    <string name="invite_household">家庭</string>
+    <string name="invite_valid_for">可用人数</string>
+    <string name="invite_less">减少</string>
+    <string name="invite_more">增加</string>
+    <string name="invite_create_link">创建链接</string>
+    <string name="invite_ready">你的邀请</string>
+    <string name="invite_text">打开链接的人可以创建账号，和你一起做饭。在 Pomealo 中，也可以把链接粘贴到地址栏。</string>
+    <string name="invite_mail_hint">或发送到邮箱……</string>
+
+    <string name="house_week">每周</string>
+    <string name="house_week_start">起始日</string>
+    <string name="house_week_start_title">一周从哪天开始</string>
+    <string name="house_visibility">可见性</string>
+    <string name="house_private">私人家庭</string>
+    <string name="house_private_sub">不登录就什么都看不到，分享链接仍然有效。</string>
+    <string name="house_lock">防止他人修改食谱</string>
+    <string name="house_lock_sub">其他家庭可以查看你们的食谱，但不能修改</string>
+    <string name="house_new_recipes">新食谱默认</string>
+    <string name="house_new_public">公开</string>
+    <string name="house_new_nutrition">显示营养成分</string>
+    <string name="house_new_assets">显示附件</string>
+    <string name="house_new_landscape">使用横向视图</string>
+    <string name="house_new_landscape_sub">仅适用于浏览器</string>
+    <string name="house_new_comments">关闭评论</string>
+
+    <string name="group_page_title">群组</string>
+    <string name="group_page_text">群组把几个家庭连在一起，共用食谱、分类和食品。</string>
+    <string name="group_page_private_sub">不登录就什么都看不到，公开的食谱也一样</string>
+    <string name="group_page_storage">存储空间和 AI</string>
+    <string name="group_page_used">已用空间</string>
+    <string name="group_page_ai">AI 提供者</string>
+    <string name="group_page_prompts">AI 提示词</string>
+    <string name="group_page_prompts_sub">Mealie 在每个任务中告诉 AI 什么</string>
+    <string name="group_private">私人群组</string>
+    <string name="mealie_news">Mealie 新消息</string>
+    <string name="mealie_news_sub">在浏览器中显示新版本提示</string>
+    <plurals name="people_count">
+        <item quantity="other">%1$d 人</item>
+    </plurals>
+    <plurals name="households_count">
+        <item quantity="other">%1$d 个家庭</item>
+    </plurals>
+    <string name="person_is_you">%1$s（你）</string>
+    <string name="two_facts">%1$s · %2$s</string>
+
+    <string name="households_title">家庭</string>
+    <string name="households_new">新建家庭</string>
+    <string name="households_name">名称</string>
+    <string name="households_group">群组</string>
+    <string name="households_hint">同一群组里的家庭共用食谱，饮食计划和购物清单则各自独立。</string>
+    <string name="households_one">家庭</string>
+    <string name="households_delete">删除家庭</string>
+    <string name="households_delete_title">删除“%1$s”？</string>
+    <string name="households_delete_text">这个家庭的饮食计划、购物清单和食谱合集也会一并丢失。</string>
+    <plurals name="households_not_empty">
+        <item quantity="other">这里还有 %1$d 人。只能删除没有成员的家庭。</item>
+    </plurals>
+    <string name="groups_title">群组</string>
+    <string name="groups_new">新建群组</string>
+    <string name="groups_hint">群组自成一个小世界：只有其中的家庭能看到它的食谱、分类和食品。</string>
+    <string name="groups_delete_text">这个群组的所有食谱、家庭、分类和食品都会丢失。</string>
+    <string name="groups_private_sub">不登录就什么都看不到</string>
+    <string name="groups_delete">删除群组</string>
+    <string name="groups_not_empty">群组里没有人时才能删除。</string>
+
+    <string name="users_title">用户</string>
+    <string name="users_invite">通过链接邀请</string>
+    <string name="users_invitations">未使用的邀请</string>
+    <string name="users_unlock">解锁账号</string>
+    <string name="users_unlock_sub">多次输错密码后，账号会被暂时锁定</string>
+    <string name="users_unlocked_none">没有账号被锁定</string>
+    <plurals name="users_unlocked">
+        <item quantity="other">已解锁 %1$d 个账号</item>
+    </plurals>
+    <string name="users_new">新建用户</string>
+    <string name="users_admin">管理员</string>
+    <string name="users_no_invitations">目前没有未使用的邀请。</string>
+    <string name="users_invitation">邀请</string>
+    <plurals name="users_invitation_left">
+        <item quantity="other">还可供 %1$d 人使用</item>
+    </plurals>
+    <string name="users_one">用户</string>
+    <string name="users_created">用户已创建</string>
+    <string name="users_password">密码</string>
+    <string name="users_password_hint">至少 8 个字符</string>
+    <string name="users_household">家庭</string>
+    <string name="users_choose">选择</string>
+    <string name="users_sign_in_by">登录方式</string>
+    <string name="users_rights">权限</string>
+    <string name="users_admin_self">你不能取消自己的管理员身份</string>
+    <string name="users_admin_sub">拥有全部权限，包括管理用户和备份</string>
+    <string name="users_account">账号</string>
+    <string name="users_reset">重置密码</string>
+    <string name="users_reset_sub">创建用于设置新密码的链接</string>
+    <string name="users_reset_title">重置链接</string>
+    <string name="users_reset_text">请只发给 %1$s。拿到链接的人都可以在浏览器或 Pomealo 中设置新密码。</string>
+    <string name="users_delete">删除账号</string>
+    <string name="users_delete_title">删除 %1$s 的账号？</string>
+    <string name="users_delete_text">食谱会转给群组里的其他人。此人的购物清单、饮食计划条目和评论也会一并删除。</string>
+</resources>

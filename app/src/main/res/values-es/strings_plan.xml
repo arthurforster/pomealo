@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="plan_week_title">Semana %1$d</string>
+    <string name="plan_today">Hoy</string>
+    <string name="plan_to_current">Ir a la semana actual</string>
+    <string name="plan_previous">Semana anterior</string>
+    <string name="plan_next">Semana siguiente</string>
+    <string name="plan_whole_week_card">En algún momento de esta semana</string>
+    <string name="plan_roll">Plato al azar</string>
+    <string name="plan_add">Añadir un plato</string>
+    <string name="plan_to_shopping">Añadir la semana a la lista de compras</string>
+    <string name="plan_scaled">Cantidad ×%1$s</string>
+    <string name="plan_options">Opciones</string>
+
+    <string name="plan_entry_note">Nota</string>
+    <string name="plan_whole_week">Toda la semana</string>
+    <string name="plan_amount">Cantidad</string>
+    <string name="plan_amount_sub">También cuenta para la lista de compras</string>
+    <string name="plan_less">Menos</string>
+    <string name="plan_more">Más</string>
+    <string name="plan_note_title_hint">Comer fuera</string>
+    <string name="plan_note_text_hint">Mesa a las ocho</string>
+    <string name="plan_move_up">Mover hacia arriba</string>
+    <string name="plan_move_down">Mover hacia abajo</string>
+    <string name="plan_reroll">Tirar otra vez el dado</string>
+    <string name="plan_roll_recipe">Elegir una receta al azar</string>
+    <string name="plan_entry_to_shopping">Añadir a la lista de compras</string>
+    <string name="plan_remove">Quitar del plan de comidas</string>
+
+    <string name="plan_roll_title">¿Qué elige el dado?</string>
+    <string name="plan_roll_today">Una receta al azar para hoy</string>
+    <string name="plan_roll_tomorrow">Una receta al azar para mañana</string>
+    <string name="plan_roll_on">Una receta al azar para el %1$s</string>
+    <string name="plan_roll_rules">Reglas para el dado</string>
+
+    <string name="plan_pick_title">%1$s, %2$s</string>
+    <string name="plan_pick_title_week">%1$s, esta semana</string>
+    <string name="plan_by_rules">Según tus reglas</string>
+    <string name="plan_pick_hint">Receta o nota</string>
+    <string name="plan_pick_note">Anotar “%1$s”</string>
+
+    <string name="rules_title">Reglas del plan de comidas</string>
+    <string name="rules_new">Nueva regla</string>
+    <string name="rules_empty">Aún no hay reglas</string>
+    <string name="rules_empty_text">Por ejemplo: los lunes por la noche, solo recetas de menos de 30 minutos. El dado del plan de comidas las respetará.</string>
+    <string name="rules_create">Crear regla</string>
+    <string name="rules_hint">Si coinciden varias reglas, se aplican todas.</string>
+    <string name="rules_all_recipes">Todas las recetas</string>
+    <string name="rules_when">%1$s, %2$s</string>
+    <string name="rules_any_meal_inline">cualquier comida</string>
+    <string name="rules_and">%1$s y además %2$s</string>
+    <string name="rules_or">%1$s o %2$s</string>
+    <string name="rules_condition">%1$s: %2$s</string>
+    <string name="rule_title">Regla</string>
+    <string name="rule_day">Día</string>
+    <string name="rule_every_day">Todos los días</string>
+    <string name="rule_meal">Comida</string>
+    <string name="rule_any_meal">Cualquier comida</string>
+    <string name="rule_recipes">Estas recetas pueden salir</string>
+    <string name="rule_delete">Eliminar regla</string>
+    <string name="rule_delete_title">¿Eliminar la regla?</string>
+    <string name="rule_delete_text">La regla “%1$s”. Tus recetas se conservan.</string>
+    <string name="discard_title">¿Descartar los cambios?</string>
+    <string name="discard_action">Descartar</string>
+
+    <string name="ical_title">Suscripción al calendario</string>
+    <string name="ical_off">Tu plan de comidas en el calendario</string>
+    <string name="ical_off_text">Mealie crea un enlace secreto. Suscríbete a él en tu app de calendario y tendrás el plan siempre al día junto a tus citas.</string>
+    <string name="ical_off_ask">Pide a alguien que administre tu casa que active la suscripción.</string>
+    <string name="ical_turn_on">Activar</string>
+    <string name="ical_what">Qué va al calendario</string>
+    <string name="ical_notes">Notas del plan</string>
+    <string name="ical_times">Horas</string>
+    <string name="ical_all_day">Todo el día</string>
+    <string name="ical_duration">Duración en minutos</string>
+    <string name="ical_name">Título en el calendario</string>
+    <string name="ical_name_hint">${type} es la comida, ${title} el plato.</string>
+    <string name="ical_subscribe">Suscribirse en el calendario</string>
+    <string name="ical_no_app">No se encontró ninguna app para esto. El enlace está copiado.</string>
+    <string name="ical_copy">Copiar enlace</string>
+    <string name="ical_copied">Enlace copiado</string>
+    <string name="ical_share">Compartir enlace</string>
+    <string name="ical_google">Google Calendar solo acepta suscripciones nuevas en su versión de escritorio, en “Otros calendarios” y “Desde URL”. Si cambias algo aquí, vuelve a suscribirte al enlace.</string>
+    <string name="ical_new_link">Crear un enlace nuevo</string>
+    <string name="ical_new_link_title">¿Crear un enlace nuevo?</string>
+    <string name="ical_new_link_text">El enlace actual dejará de funcionar. Todos tendrán que suscribirse al nuevo.</string>
+    <string name="ical_new_link_action">Crear</string>
+    <string name="ical_turn_off">Desactivar suscripción</string>
+    <string name="ical_turn_off_title">¿Desactivar la suscripción?</string>
+    <string name="ical_turn_off_text">Los calendarios que usan el enlace dejarán de recibir novedades.</string>
+    <string name="ical_turn_off_action">Desactivar</string>
+
+    <string name="order_title">Orden</string>
+    <string name="order_empty">Aún no hay etiquetas</string>
+    <string name="order_empty_text">Crea primero etiquetas de compra y luego podrás ordenarlas aquí como los pasillos de tu tienda.</string>
+    <string name="order_text">Arrastra las etiquetas al orden en que recorres la tienda. Solo vale para esta lista.</string>
+    <string name="order_move">Mover</string>
+</resources>

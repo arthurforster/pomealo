@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_greeting">Mau masak apa hari ini?</string>
+    <string name="home_greeting_named">Mau masak apa hari ini, %1$s?</string>
+    <plurals name="home_recipes_waiting">
+        <item quantity="other">%1$d resep sudah menunggu.</item>
+    </plurals>
+    <string name="home_filter">Filter</string>
+    <string name="home_favorites">Favorit</string>
+    <string name="home_your_favorites">Favoritmu</string>
+    <string name="home_selection">Pilihan</string>
+    <string name="home_filter_empty">Tidak ada resep yang cocok dengan filter ini.</string>
+    <string name="home_filter_clear">Hapus filter</string>
+    <string name="home_empty">Belum ada resep</string>
+    <string name="home_empty_text">Ketuk tombol plus dan tambahkan masakan pertamamu, misalnya dari foto atau link.</string>
+    <string name="home_today">Hari ini</string>
+    <string name="home_cookbooks">Buku resep</string>
+    <plurals name="recipes_count">
+        <item quantity="other">%1$d resep</item>
+    </plurals>
+    <string name="sort_newest">Terbaru dulu</string>
+    <string name="sort_name">A sampai Z</string>
+    <string name="sort_rating">Rating tertinggi</string>
+    <string name="sort_last_made">Terakhir dimasak</string>
+    <string name="sort_random">Kejutkan aku</string>
+    <string name="search_title">Pencarian</string>
+    <string name="search_hint">Masakan, bahan, tag</string>
+    <string name="search_latest">Resep terbaru</string>
+    <plurals name="search_hits">
+        <item quantity="other">%1$d hasil</item>
+    </plurals>
+    <string name="search_none">Tidak ada hasil</string>
+    <string name="search_none_text">Coba satu bahan atau kata yang lebih pendek.</string>
+    <string name="book_empty">Masih kosong</string>
+    <string name="book_empty_text">Saat ini tidak ada resep yang cocok dengan aturan buku resep ini.</string>
+    <string name="filter_title">Filter</string>
+    <string name="filter_reset">Reset</string>
+    <string name="filter_sort">Urutkan</string>
+    <string name="filter_time">Durasi</string>
+    <string name="filter_up_to_minutes">maks. %1$d mnt</string>
+    <string name="filter_rating">Rating</string>
+    <string name="filter_stars_from">%1$d+</string>
+    <string name="filter_category">Kategori</string>
+    <string name="filter_tags">Tag</string>
+    <plurals name="filter_show">
+        <item quantity="other">Tampilkan %1$d resep</item>
+    </plurals>
+    <string name="filter_show_plain">Tampilkan resep</string>
+    <string name="manage_title">Kelola resep</string>
+    <string name="manage_select">Pilih</string>
+    <string name="manage_select_none">Kosongkan pilihan</string>
+    <string name="manage_select_all">Pilih semua</string>
+    <string name="manage_change">Ubah</string>
+    <string name="manage_empty_text">Tidak ada resep untuk pilihan ini.</string>
+    <plurals name="manage_selected">
+        <item quantity="other">%1$d dipilih</item>
+    </plurals>
+    <string name="bulk_sort">Tambah kategori dan tag</string>
+    <string name="bulk_settings">Pengaturan</string>
+    <string name="bulk_export">Ekspor</string>
+    <string name="bulk_export_sub">Semuanya dalam satu file zip</string>
+    <plurals name="bulk_delete_title">
+        <item quantity="other">Hapus %1$d resep?</item>
+    </plurals>
+    <string name="bulk_delete_text">%1$s. Tindakan ini tidak bisa dibatalkan.</string>
+    <string name="bulk_sort_title">Kelompokkan</string>
+    <string name="bulk_sort_text">Ini akan ditambahkan. Yang sudah ada di resep tetap ada.</string>
+    <plurals name="bulk_apply">
+        <item quantity="other">Terapkan ke %1$d resep</item>
+    </plurals>
+    <plurals name="bulk_sorted">
+        <item quantity="other">%1$d resep dikelompokkan</item>
+    </plurals>
+    <string name="bulk_settings_text">Akan berlaku untuk semua resep yang dipilih dan menggantikan pengaturannya saat ini.</string>
+    <string name="bulk_settings_done">Pengaturan diterapkan</string>
+    <string name="exports_title">Ekspor</string>
+    <string name="exports_delete_all">Hapus semua</string>
+    <string name="exports_delete_title">Hapus semua ekspor?</string>
+    <string name="exports_delete_text">Hanya file zip yang dihapus, resepmu tetap ada.</string>
+    <string name="exports_empty">Tidak ada ekspor</string>
+    <string name="exports_empty_text">Pilih yang mau kamu bawa di “Kelola resep”.</string>
+    <string name="exports_text">Mealie hanya menyimpan file ini sebentar. Ketuk salah satu untuk menyimpannya.</string>
+    <string name="exports_row">Resep · %1$s</string>
+    <string name="exports_until">Tersedia sampai %1$s</string>
+    <string name="exports_file">resep-%1$s.zip</string>
+    <string name="finder_title">Kamu punya apa?</string>
+    <string name="finder_add">Tambah bahan</string>
+    <plurals name="finder_results">
+        <item quantity="other">%1$d ide</item>
+    </plurals>
+    <string name="finder_searching">Mencari</string>
+    <string name="finder_less">Kurangi</string>
+    <string name="finder_more">Tambah</string>
+    <string name="finder_missing_none">lengkap</string>
+    <plurals name="finder_missing">
+        <item quantity="other">kurang %1$d</item>
+    </plurals>
+    <string name="finder_start">Sisa bahan jadi masakan</string>
+    <string name="finder_start_text">Pilih isi kulkasmu. Mealie mengurutkan resepmu mulai dari yang paling sedikit bahan kurangnya.</string>
+    <string name="finder_none">Belum ada yang cocok</string>
+    <string name="finder_none_text">Izinkan beberapa bahan lagi yang kurang atau tambah bahan lain.</string>
+    <string name="finder_have_all">Semua bahan ada</string>
+    <string name="finder_lacks">Kurang: %1$s</string>
+    <plurals name="finder_lacks_more">
+        <item quantity="other">%1$d lainnya</item>
+    </plurals>
+    <string name="sorting_hint">Kelompokkan (opsional)</string>
+    <string name="timeline_title">Riwayat</string>
+    <string name="timeline_add">Catat sudah dimasak</string>
+    <string name="timeline_all">Semua</string>
+    <string name="timeline_made">Dimasak</string>
+    <string name="timeline_changes">Perubahan</string>
+    <string name="timeline_empty">Belum ada kejadian</string>
+    <string name="timeline_empty_text">Setelah memasak, simpan ceritanya di sini. Lengkap dengan catatan dan foto.</string>
+    <string name="timeline_delete_title">Hapus entri?</string>
+    <string name="timeline_delete_text">“%1$s” (%2$s) akan hilang dari riwayat.</string>
+    <string name="timeline_edit">Edit entri</string>
+    <string name="timeline_delete">Hapus entri</string>
+    <string name="timeline_cooked">%1$s memasak ini</string>
+    <string name="timeline_cooked_someone">Seseorang memasak ini</string>
+</resources>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shopping_title">Boodschappen</string>
+    <string name="shopping_all_done">Alles ligt in je mandje</string>
+    <plurals name="shopping_left">
+        <item quantity="one">Nog %1$d te gaan</item>
+        <item quantity="other">Nog %1$d te gaan</item>
+    </plurals>
+    <string name="shopping_unnamed">Lijst</string>
+    <string name="shopping_new_list">Nieuwe lijst</string>
+    <string name="shopping_hint">Bijvoorbeeld: 500 g bloem, 2 citroenen</string>
+    <string name="shopping_add">Toevoegen</string>
+    <string name="shopping_edit_label">Label bewerken</string>
+    <string name="label_color">Kleur</string>
+    <string name="shopping_no_list">Nog geen lijst</string>
+    <string name="shopping_no_list_text">Maak een lijst, dan kun je ingrediënten rechtstreeks uit recepten toevoegen.</string>
+    <string name="shopping_empty">Geen boodschappen</string>
+    <string name="shopping_empty_text">Typ hierboven iets of voeg ingrediënten uit een recept toe.</string>
+    <string name="shopping_just_added">Net toegevoegd</string>
+    <string name="shopping_other">Overig</string>
+    <string name="shopping_in_cart">In je mandje (%1$d)</string>
+    <string name="shopping_tidy">Opruimen</string>
+    <string name="shopping_tip">Houd een product ingedrukt om het te bewerken.</string>
+    <string name="shopping_name_hint">Markt, drogist …</string>
+    <string name="shopping_create">Aanmaken</string>
+    <string name="list_remove_done">Afgevinkte producten weghalen</string>
+    <string name="list_check_all">Alles afvinken</string>
+    <string name="list_uncheck_all">Alle vinkjes weghalen</string>
+    <string name="list_recipes">Recepten op deze lijst</string>
+    <string name="list_share">Delen als tekst</string>
+    <string name="list_rename">Naam wijzigen</string>
+    <string name="list_order">Volgorde van labels</string>
+    <string name="list_labels">Labels</string>
+    <string name="list_delete">Lijst verwijderen</string>
+    <string name="list_delete_title">“%1$s” verwijderen?</string>
+    <plurals name="list_delete_left">
+        <item quantity="one">Er staat nog %1$d product op.</item>
+        <item quantity="other">Er staan nog %1$d producten op.</item>
+    </plurals>
+    <string name="list_recipes_empty">Er staan geen recepten meer op de lijst.</string>
+    <string name="list_recipe_less">Eén minder</string>
+    <string name="list_recipe_more">Eén meer</string>
+    <string name="item_amount">Hoeveelheid</string>
+    <string name="item_unit">Eenheid</string>
+    <string name="item_unit_none">Geen</string>
+    <string name="item_unit_clear">Geen eenheid</string>
+    <string name="item_food">Levensmiddel</string>
+    <string name="item_food_none">Geen</string>
+    <string name="item_text">Tekst</string>
+    <string name="item_note">Notitie</string>
+    <string name="item_label">Label</string>
+    <string name="item_remember">Onthouden voor %1$s</string>
+    <string name="item_remember_sub">Komt voortaan altijd onder dit label</string>
+    <string name="item_remove">Van de lijst halen</string>
+    <string name="label_new">Nieuw label</string>
+    <string name="label_hint">Bakken, dranken …</string>
+    <string name="label_taken">Dit label bestaat al.</string>
+    <string name="label_save">Opslaan</string>
+    <string name="label_delete">Label verwijderen</string>
+    <string name="label_delete_sure">Echt verwijderen?</string>
+    <string name="label_delete_text">De levensmiddelen blijven en komen onder Overig te staan.</string>
+</resources>

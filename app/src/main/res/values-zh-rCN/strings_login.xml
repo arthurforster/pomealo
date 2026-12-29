@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="login_canceled">已取消登录</string>
+    <string name="login_wrong_link">这不是邮件里的链接。请完整复制后粘贴到这里。</string>
+    <string name="login_error_address">%1$s（%2$s）</string>
+    <string name="login_address_title">你的 Mealie\n在哪里？</string>
+    <string name="login_address_text">输入你在浏览器中打开 Mealie 时用的地址，或者粘贴收到的邀请。</string>
+    <string name="login_address_hint">mealie.example.com</string>
+    <string name="login_welcome">很高兴\n见到你</string>
+    <string name="login_user">邮箱或用户名</string>
+    <string name="login_api_token">API 令牌</string>
+    <string name="login_password">密码</string>
+    <string name="login_show_password">显示密码</string>
+    <string name="login_open_settings">打开设置</string>
+    <string name="login_connect">连接</string>
+    <string name="login_connecting">正在连接</string>
+    <string name="login_sign_in">登录</string>
+    <string name="login_signing_in">正在登录</string>
+    <string name="login_oidc_later">“%1$s”要到 Mealie %2$s 才能在应用中使用。在那之前，请使用密码或 API 令牌登录。</string>
+    <string name="login_oidc">使用 %1$s 继续</string>
+    <string name="login_forgot">忘记密码？</string>
+    <string name="login_new_account">创建新账号</string>
+    <string name="login_use_password">使用密码登录</string>
+    <string name="login_use_token">使用 API 令牌登录</string>
+
+    <string name="register_title">来一起做饭吧</string>
+    <string name="register_invited">你收到了邀请。创建账号，马上开始。</string>
+    <string name="register_text">创建账号和你的家庭。</string>
+    <string name="register_name">你的名字</string>
+    <string name="register_user">用户名</string>
+    <string name="register_mail">邮箱</string>
+    <string name="register_home">家庭名称</string>
+    <string name="register_seed">预先添加食品和单位</string>
+    <string name="register_button">创建账号</string>
+
+    <string name="forgot_title">忘记\n密码了？</string>
+    <string name="forgot_text">Mealie 会给你发一个链接，用来设置新密码。</string>
+    <string name="forgot_mail">你的邮箱</string>
+    <string name="forgot_button">发送链接</string>
+    <string name="reset_title">新密码</string>
+    <string name="reset_text">查看你的收件箱，复制邮件里的链接并粘贴到这里。</string>
+    <string name="reset_text_link">完成后会自动登录。</string>
+    <string name="reset_link">邮件里的链接</string>
+    <string name="reset_button">保存密码</string>
+    <string name="login_back">返回登录</string>
+</resources>

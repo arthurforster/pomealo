@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_address">Geçerli bir sunucu adresi değil</string>
+    <string name="error_invitation_expired">Bu davet artık geçerli değil. Yeni bir tane iste.</string>
+    <string name="error_link_expired">Bu bağlantı artık geçerli değil. Yenisini iste.</string>
+    <string name="error_401">Giriş başarısız veya oturumun süresi doldu</string>
+    <string name="error_403">Bunun için iznin yok</string>
+    <string name="error_404">Bulunamadı</string>
+    <string name="error_413">Dosya sunucun için çok büyük</string>
+    <string name="error_422">Bir değer eksik veya uymuyor. Alanları bir daha gözden geçir.</string>
+    <string name="error_429">Çok fazla deneme yapıldı, lütfen biraz bekle</string>
+    <string name="error_500">Sunucuda bir sorun var (%1$d)</string>
+    <string name="error_code">Hata %1$d</string>
+    <string name="error_unknown_host">Sunucu bulunamadı. Adres doğru mu, internete bağlı mısın?</string>
+    <string name="error_timeout">Sunucu yanıt vermiyor</string>
+    <string name="error_ssl">Güvenli bağlantı kurulamadı</string>
+    <string name="error_no_connection">Sunucuya ulaşılamıyor</string>
+    <string name="error_interrupted">Bağlantı kesildi</string>
+    <string name="error_unexpected">Beklenmeyen hata</string>
+    <string name="error_signed_out">Sunucun bu oturumu artık tanımıyor</string>
+    <string name="error_home_network">Mealie sunucun ev ağında. Uygulamanın ona ulaşabilmesi için “Yakındaki cihazlar” iznini ver.</string>
+    <string name="error_server_too_old">Mealie sunucun hâlâ %1$s sürümünde. Pomealo için en az %2$s gerekir.</string>
+</resources>

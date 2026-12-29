@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="filter_field_category">Kategori</string>
+    <string name="filter_field_tag">Tag</string>
+    <string name="filter_field_food">Bahan</string>
+    <string name="filter_field_food_label">Label bahan</string>
+    <string name="filter_field_tool">Alat masak</string>
+    <string name="filter_field_household">Rumah tangga</string>
+    <string name="filter_field_owner">Milik</string>
+    <string name="filter_field_favorite">Favorit dari</string>
+    <string name="filter_field_rating">Rating</string>
+    <string name="filter_field_time">Waktu total</string>
+    <string name="filter_field_last_made">Terakhir dimasak</string>
+    <string name="filter_field_created">Dibuat</string>
+    <string name="filter_field_updated">Diubah</string>
+    <string name="filter_op_any_of">salah satu</string>
+    <string name="filter_op_none_of">tidak satu pun</string>
+    <string name="filter_op_all_of">semuanya</string>
+    <string name="filter_op_longer_ago">lebih dari … hari lalu</string>
+    <string name="filter_op_in_last">dalam … hari terakhir</string>
+    <string name="filter_op_never">belum pernah</string>
+    <string name="filter_op_ever">pernah</string>
+    <string name="filter_op_from">mulai</string>
+    <string name="filter_op_until">sampai</string>
+    <string name="filter_op_on">pada</string>
+    <string name="filter_op_not_on">bukan pada</string>
+    <string name="filter_op_after">setelah</string>
+    <string name="filter_op_before">sebelum</string>
+    <string name="filter_op_at_least">minimal</string>
+    <string name="filter_op_at_most">maksimal</string>
+    <string name="filter_op_exactly">tepat</string>
+    <string name="filter_op_not">bukan</string>
+    <string name="filter_op_more">lebih dari</string>
+    <string name="filter_op_less">kurang dari</string>
+    <string name="filter_op_unset">belum diisi</string>
+    <string name="filter_op_set">sudah diisi</string>
+    <string name="filter_line_any_of">salah satu dari %1$s</string>
+    <string name="filter_line_none_of">tidak satu pun dari %1$s</string>
+    <string name="filter_line_all_of">semua dari %1$s</string>
+    <plurals name="filter_line_longer_ago">
+        <item quantity="other">lebih dari %1$d hari lalu</item>
+    </plurals>
+    <plurals name="filter_line_in_last">
+        <item quantity="other">dalam %1$d hari terakhir</item>
+    </plurals>
+    <string name="filter_line_from">mulai %1$s</string>
+    <string name="filter_line_until">sampai %1$s</string>
+    <string name="filter_line_on">pada %1$s</string>
+    <string name="filter_line_not_on">bukan pada %1$s</string>
+    <string name="filter_line_after">setelah %1$s</string>
+    <string name="filter_line_before">sebelum %1$s</string>
+    <string name="filter_line_at_least">minimal %1$s</string>
+    <string name="filter_line_at_most">maksimal %1$s</string>
+    <string name="filter_line_exactly">tepat %1$s</string>
+    <string name="filter_line_not">bukan %1$s</string>
+    <string name="filter_line_more">lebih dari %1$s</string>
+    <string name="filter_line_less">kurang dari %1$s</string>
+    <plurals name="filter_stars">
+        <item quantity="other">%1$s bintang</item>
+    </plurals>
+    <string name="filter_or">atau</string>
+    <string name="filter_and">dan</string>
+    <string name="filter_custom">Syarat khusus</string>
+    <string name="filter_remove">Hapus syarat</string>
+    <string name="filter_add">Syarat</string>
+    <string name="filter_bad">Mealie tidak memahami filter ini.</string>
+    <plurals name="filter_matches_all">
+        <item quantity="other">Tanpa syarat, semua resep cocok (%1$d).</item>
+    </plurals>
+    <plurals name="filter_matches">
+        <item quantity="other">%1$d resep cocok.</item>
+    </plurals>
+    <string name="filter_as_rules">Satu per satu</string>
+    <string name="filter_as_text">Sebagai teks</string>
+    <string name="filter_not_splittable">Teks ini tidak bisa dipecah menjadi syarat</string>
+    <string name="filter_hint_stars">Bintang dari 0 sampai 5</string>
+    <string name="filter_hint_time">Misalnya 30 mnt atau 1 jam 15 mnt</string>
+    <string name="filter_hint_days">Jumlah hari</string>
+    <string name="filter_hint_date">Tanggal, bulan, dan tahun, misalnya %1$s</string>
+</resources>

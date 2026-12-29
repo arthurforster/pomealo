@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_greeting">今天做什么菜？</string>
+    <string name="home_greeting_named">%1$s，今天做什么菜？</string>
+    <plurals name="home_recipes_waiting">
+        <item quantity="other">有 %1$d 个食谱等着你。</item>
+    </plurals>
+    <string name="home_filter">筛选</string>
+    <string name="home_favorites">收藏夹</string>
+    <string name="home_your_favorites">你的收藏夹</string>
+    <string name="home_selection">筛选结果</string>
+    <string name="home_filter_empty">没有食谱符合这些筛选条件。</string>
+    <string name="home_filter_clear">清除筛选条件</string>
+    <string name="home_empty">还没有食谱</string>
+    <string name="home_empty_text">点按加号，添加你的第一道菜，例如通过照片或链接。</string>
+    <string name="home_today">今天</string>
+    <string name="home_cookbooks">食谱合集</string>
+    <plurals name="recipes_count">
+        <item quantity="other">%1$d 个食谱</item>
+    </plurals>
+
+    <string name="sort_newest">最新添加</string>
+    <string name="sort_name">按名称</string>
+    <string name="sort_rating">评分最高</string>
+    <string name="sort_last_made">最近做过</string>
+    <string name="sort_random">给我惊喜</string>
+
+    <string name="search_title">搜索</string>
+    <string name="search_hint">菜名、食材、标签</string>
+    <string name="search_latest">最新食谱</string>
+    <plurals name="search_hits">
+        <item quantity="other">%1$d 个结果</item>
+    </plurals>
+    <string name="search_none">没有结果</string>
+    <string name="search_none_text">试试某种食材，或者更短的词。</string>
+    <string name="book_empty">还是空的</string>
+    <string name="book_empty_text">目前没有食谱符合这个食谱合集的规则。</string>
+
+    <string name="filter_title">筛选</string>
+    <string name="filter_reset">重置</string>
+    <string name="filter_sort">排序方式</string>
+    <string name="filter_time">时间</string>
+    <string name="filter_up_to_minutes">%1$d 分钟以内</string>
+    <string name="filter_rating">评分</string>
+    <string name="filter_stars_from">%1$d+</string>
+    <string name="filter_category">分类</string>
+    <string name="filter_tags">标签</string>
+    <plurals name="filter_show">
+        <item quantity="other">显示 %1$d 个食谱</item>
+    </plurals>
+    <string name="filter_show_plain">显示食谱</string>
+
+    <string name="manage_title">管理食谱</string>
+    <string name="manage_select">选择</string>
+    <string name="manage_select_none">取消选择</string>
+    <string name="manage_select_all">全选</string>
+    <string name="manage_change">更改</string>
+    <string name="manage_empty_text">没有符合筛选条件的食谱。</string>
+    <plurals name="manage_selected">
+        <item quantity="other">已选 %1$d 个</item>
+    </plurals>
+
+    <string name="bulk_sort">添加分类和标签</string>
+    <string name="bulk_settings">设置</string>
+    <string name="bulk_export">导出</string>
+    <string name="bulk_export_sub">全部打包成一个 zip 文件</string>
+    <plurals name="bulk_delete_title">
+        <item quantity="other">删除 %1$d 个食谱？</item>
+    </plurals>
+    <string name="bulk_delete_text">%1$s。此操作无法撤销。</string>
+    <string name="bulk_sort_title">整理归类</string>
+    <string name="bulk_sort_text">所选分类和标签会添加进去，食谱已有的会保留。</string>
+    <plurals name="bulk_apply">
+        <item quantity="other">应用到 %1$d 个食谱</item>
+    </plurals>
+    <plurals name="bulk_sorted">
+        <item quantity="other">已归类 %1$d 个食谱</item>
+    </plurals>
+    <string name="bulk_settings_text">将应用到所有选中的食谱，并取代它们当前的设置。</string>
+    <string name="bulk_settings_done">设置已应用</string>
+
+    <string name="exports_title">导出文件</string>
+    <string name="exports_delete_all">全部删除</string>
+    <string name="exports_delete_title">删除所有导出文件？</string>
+    <string name="exports_delete_text">只会删除 zip 文件，你的食谱会保留。</string>
+    <string name="exports_empty">没有导出文件</string>
+    <string name="exports_empty_text">在“管理食谱”中选择要带走的内容。</string>
+    <string name="exports_text">Mealie 只会短暂保留这些文件。点按即可保存。</string>
+    <string name="exports_row">食谱 · %1$s</string>
+    <string name="exports_until">保留到%1$s</string>
+    <string name="exports_file">recipes-%1$s.zip</string>
+
+    <string name="finder_title">家里有什么？</string>
+    <string name="finder_add">添加食材</string>
+    <plurals name="finder_results">
+        <item quantity="other">%1$d 个灵感</item>
+    </plurals>
+    <string name="finder_searching">正在搜索</string>
+    <string name="finder_less">减少</string>
+    <string name="finder_more">增加</string>
+    <string name="finder_missing_none">什么都不缺</string>
+    <plurals name="finder_missing">
+        <item quantity="other">可缺 %1$d 种</item>
+    </plurals>
+    <string name="finder_start">剩余食材变美味</string>
+    <string name="finder_start_text">选出冰箱里有的食材，Mealie 会把缺得最少的食谱排在前面。</string>
+    <string name="finder_none">还没有合适的</string>
+    <string name="finder_none_text">允许多缺几种食材，或者再添加一些。</string>
+    <string name="finder_have_all">食材齐全</string>
+    <string name="finder_lacks">还缺：%1$s</string>
+    <plurals name="finder_lacks_more">
+        <item quantity="other">另外 %1$d 种</item>
+    </plurals>
+
+    <string name="sorting_hint">添加分类或标签（可选）</string>
+
+    <string name="timeline_title">时间轴</string>
+    <string name="timeline_add">记录做过这道菜</string>
+    <string name="timeline_all">全部</string>
+    <string name="timeline_made">做过的菜</string>
+    <string name="timeline_changes">更改</string>
+    <string name="timeline_empty">还没有动态</string>
+    <string name="timeline_empty_text">做完菜后，用备注和照片记下心得。</string>
+    <string name="timeline_delete_title">删除条目？</string>
+    <string name="timeline_delete_text">“%1$s”（%2$s）将从时间轴中消失。</string>
+    <string name="timeline_edit">编辑条目</string>
+    <string name="timeline_delete">删除条目</string>
+    <string name="timeline_cooked">%1$s 做了这道菜</string>
+    <string name="timeline_cooked_someone">有人做了这道菜</string>
+</resources>

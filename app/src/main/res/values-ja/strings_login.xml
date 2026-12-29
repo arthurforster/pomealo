@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="login_canceled">ログインをキャンセルしました</string>
+    <string name="login_wrong_link">メールに記載されたリンクではありません。リンク全体をコピーして貼り付けてください。</string>
+    <string name="login_error_address">%1$s（%2$s）</string>
+    <string name="login_address_title">あなたのMealieは\nどこですか？</string>
+    <string name="login_address_text">ブラウザでMealieを開くときのアドレスを入力するか、招待リンクを貼り付けてください。</string>
+    <string name="login_address_hint">mealie.example.com</string>
+    <string name="login_welcome">お待ちして\nいました</string>
+    <string name="login_user">メールアドレスまたはユーザー名</string>
+    <string name="login_api_token">APIトークン</string>
+    <string name="login_password">パスワード</string>
+    <string name="login_show_password">パスワードを表示</string>
+    <string name="login_open_settings">設定を開く</string>
+    <string name="login_connect">接続</string>
+    <string name="login_connecting">接続中</string>
+    <string name="login_sign_in">ログイン</string>
+    <string name="login_signing_in">ログイン中</string>
+    <string name="login_oidc_later">アプリで「%1$s」を使うには、Mealie %2$s以降が必要です。それまでは、パスワードかAPIトークンでログインしてください。</string>
+    <string name="login_oidc">%1$sで続ける</string>
+    <string name="login_forgot">パスワードをお忘れですか？</string>
+    <string name="login_new_account">新しいアカウントを作成</string>
+    <string name="login_use_password">パスワードでログイン</string>
+    <string name="login_use_token">APIトークンでログイン</string>
+
+    <string name="register_title">一緒に料理しましょう</string>
+    <string name="register_invited">招待が届いています。アカウントを作って、さっそく始めましょう。</string>
+    <string name="register_text">アカウントと世帯を作成しましょう。</string>
+    <string name="register_name">あなたの名前</string>
+    <string name="register_user">ユーザー名</string>
+    <string name="register_mail">メールアドレス</string>
+    <string name="register_home">世帯の名前</string>
+    <string name="register_seed">食材と単位を最初から用意する</string>
+    <string name="register_button">アカウントを作成</string>
+
+    <string name="forgot_title">パスワードを\nお忘れですか？</string>
+    <string name="forgot_text">新しいパスワードを設定するためのリンクをMealieからお送りします。</string>
+    <string name="forgot_mail">メールアドレス</string>
+    <string name="forgot_button">リンクを送信</string>
+    <string name="reset_title">新しいパスワード</string>
+    <string name="reset_text">受信トレイを確認し、メールのリンクをコピーしてここに貼り付けてください。</string>
+    <string name="reset_text_link">設定すると、そのままログインできます。</string>
+    <string name="reset_link">メールのリンク</string>
+    <string name="reset_button">パスワードを保存</string>
+    <string name="login_back">ログインに戻る</string>
+</resources>

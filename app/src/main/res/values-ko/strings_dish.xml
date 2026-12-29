@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dish_not_loaded">레시피를 불러오지 못했어요</string>
+    <string name="dish_to_shopping">장보기 목록에 추가</string>
+    <string name="dish_steps">만드는 법</string>
+    <string name="dish_timeline">타임라인</string>
+    <string name="dish_last_made">마지막으로 만든 날: %1$s</string>
+    <string name="dish_never_made">아직 만들지 않았어요</string>
+    <string name="dish_plan">식단에 추가</string>
+    <string name="dish_cook">요리 시작</string>
+
+    <string name="dish_time_prep">준비 %1$s</string>
+    <string name="dish_time_cook">요리 %1$s</string>
+    <string name="dish_time_total">총 %1$s</string>
+
+    <string name="dish_you_need">준비하세요</string>
+    <string name="dish_ingredients">재료</string>
+    <string name="dish_fewer">줄이기</string>
+    <string name="dish_more_servings">늘리기</string>
+    <string name="dish_substitute">또는 %1$s</string>
+    <string name="dish_assets">첨부 파일</string>
+    <string name="dish_step">%1$d단계</string>
+
+    <string name="nutrition_per_serving">1인분 기준</string>
+    <string name="nutrition_carbs_short">탄수화물</string>
+    <string name="nutrition_protein_short">단백질</string>
+    <string name="nutrition_fat_short">지방</string>
+    <string name="nutrition_kcal">kcal</string>
+    <string name="nutrition_grams">%1$s g</string>
+    <string name="dish_source">원본: %1$s</string>
+    <string name="dish_source_site">웹사이트에서 원본 보기</string>
+
+    <string name="cook_close">요리 모드 종료</string>
+    <string name="cook_all_ingredients">모든 재료</string>
+    <string name="cook_previous">이전 단계</string>
+    <string name="cook_next">다음 단계</string>
+    <string name="cook_almost">거의 다 됐어요</string>
+    <string name="cook_to_recipe">레시피로 돌아가기</string>
+    <string name="cook_step">%1$d단계</string>
+    <string name="cook_ingredients">재료</string>
+
+    <string name="cook_timer_label">타이머</string>
+    <string name="cook_timer_start">타이머 시작</string>
+    <string name="cook_timer_stop">탭하여 중지</string>
+    <string name="cook_timer_paused">일시중지됨</string>
+    <string name="cook_timer_pause">탭하여 일시중지</string>
+    <string name="timer_add_minute">+1분</string>
+
+    <string name="cook_enjoy">맛있게 드세요!</string>
+    <string name="cook_all_done">다 됐나요?</string>
+    <string name="cook_how_was_it">맛은 어땠나요?</string>
+    <string name="cook_hold">버튼을 길게 누르면 요리가 완료돼요.</string>
+    <string name="cook_finish">요리 완료</string>
+
+    <string name="comments_title">댓글</string>
+    <string name="comments_title_count">댓글(%1$d)</string>
+    <string name="comments_change">댓글 수정</string>
+    <string name="comments_hint">팁이나 후기를 남겨 보세요</string>
+    <string name="comments_send">보내기</string>
+    <string name="comments_delete_title">댓글을 삭제할까요?</string>
+    <string name="comments_quote">“%1$s”</string>
+    <string name="comments_edit">댓글</string>
+    <string name="comments_edit_hint">팁이나 후기</string>
+
+    <string name="menu_made">만들었어요</string>
+    <string name="menu_made_sub">메모와 사진으로 기록하기</string>
+    <string name="menu_timeline">타임라인</string>
+    <string name="menu_share_link">링크 공유</string>
+    <string name="menu_export">인쇄 및 내보내기</string>
+    <string name="menu_duplicate">복제</string>
+
+    <string name="copy_name">%1$s(사본)</string>
+    <string name="copy_hint">사본 이름</string>
+    <string name="copy_create">사본 만들기</string>
+    <string name="copy_done">사본을 만들었어요</string>
+
+    <string name="dish_delete_title">레시피를 삭제할까요?</string>
+    <string name="dish_delete_text">‘%1$s’ 레시피가 사진, 댓글, 타임라인과 함께 모두에게서 사라져요. 되돌릴 수 없어요.</string>
+    <string name="dish_deleted">레시피를 삭제했어요</string>
+
+    <string name="share_delete_title">링크를 삭제할까요?</string>
+    <string name="share_delete_text">이 링크로는 더 이상 ‘%1$s’ 레시피를 볼 수 없어요.</string>
+    <string name="share_text">링크가 만료될 때까지 링크가 있는 사람은 누구나 로그인 없이 레시피를 볼 수 있어요.</string>
+    <string name="share_day">1일</string>
+    <string name="share_week">1주</string>
+    <string name="share_month">1개월</string>
+    <string name="share_year">1년</string>
+    <string name="share_create">링크 만들기</string>
+    <string name="share_active">사용 중인 링크</string>
+    <string name="share_expired">만료됨</string>
+    <string name="share_until">%1$s까지 유효</string>
+    <string name="share_created">만든 날: %1$s</string>
+    <string name="share_delete">링크 삭제</string>
+
+    <string name="export_title">내보내기</string>
+    <string name="export_archive">Mealie 보관 파일</string>
+    <string name="export_photo">사진 포함</string>
+    <string name="export_archive_text">사진과 첨부 파일이 포함돼요. 어느 Mealie에서든 다시 가져올 수 있어요.</string>
+    <string name="export_json_text">모든 정보를 텍스트로 내보내요. 직접 만든 스크립트 등에 쓸 수 있어요.</string>
+    <string name="export_print">인쇄</string>
+    <string name="export_save">저장</string>
+
+    <string name="made_today">오늘 만들었어요</string>
+    <string name="made_yesterday">어제 만들었어요</string>
+    <string name="made_on">%1$s에 만들었어요</string>
+    <string name="made_note">어땠나요? (선택)</string>
+    <string name="made_also">‘%1$s’도 함께 기록</string>
+    <string name="made_save">기록하기</string>
+    <string name="made_part_of">‘%1$s’에 사용</string>
+    <string name="made_done">기록했어요. 맛있게 드세요!</string>
+
+    <string name="photo_remove">사진 삭제</string>
+    <string name="photo_camera">카메라</string>
+    <string name="photo_gallery">갤러리</string>
+
+    <string name="to_list_done">재료를 목록에 추가했어요</string>
+    <string name="to_list_title">어느 목록에 추가할까요?</string>
+    <string name="to_list_unnamed">목록</string>
+    <string name="to_list_adding">추가하는 중</string>
+    <string name="to_list_new">새 목록 만들기</string>
+    <string name="to_list_default_name">장보기</string>
+    <string name="to_list_choose">재료 고르기</string>
+    <string name="to_list_need">무엇이 필요하세요?</string>
+    <string name="to_list_ingredient">재료</string>
+    <plurals name="to_list_done_many">
+        <item quantity="other">레시피 %1$d개의 재료를 추가했어요</item>
+    </plurals>
+    <plurals name="to_list_picked">
+        <item quantity="other">재료 %1$d개 중 %2$d개</item>
+    </plurals>
+
+    <string name="to_plan_today">오늘 요리하기</string>
+    <string name="to_plan_tomorrow">내일 요리하기</string>
+    <string name="to_plan_on">%1$s에 요리하기</string>
+    <string name="to_plan_add">식단에 추가</string>
+    <string name="to_plan_done">식단에 추가했어요: %1$s, %2$s</string>
+
+    <plurals name="timers_title">
+        <item quantity="other">타이머 %1$d개</item>
+    </plurals>
+    <string name="timers_resume">다시 시작</string>
+    <string name="timers_pause">일시중지</string>
+    <string name="timers_remove">타이머 삭제</string>
+
+    <string name="meal_breakfast">아침</string>
+    <string name="meal_lunch">점심</string>
+    <string name="meal_dinner">저녁</string>
+    <string name="meal_side">사이드</string>
+    <string name="meal_snack">간식</string>
+    <string name="meal_drink">음료</string>
+    <string name="meal_dessert">디저트</string>
+</resources>

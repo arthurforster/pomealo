@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="books_title">食譜書</string>
+    <string name="books_new">新增食譜書</string>
+    <string name="books_empty">還沒有食譜書</string>
+    <string name="books_empty_text">食譜書會自動收集所有符合條件的食譜。</string>
+    <string name="books_create">建立食譜書</string>
+    <string name="books_public">公開</string>
+    <string name="books_public_sub">群組和家庭都公開時，不必登入就能查看</string>
+    <string name="books_move">移動</string>
+    <string name="books_others">來自其他家庭</string>
+    <string name="book_title">食譜書</string>
+    <string name="book_name_hint">週日晚餐</string>
+    <string name="book_recipes">收錄這些食譜</string>
+    <string name="book_open">查看食譜書</string>
+    <string name="book_pdf">匯出成 PDF</string>
+    <string name="book_pdf_sub">所有食譜集結成一份文件</string>
+    <string name="book_pdf_busy">Mealie 正在排版，請稍候</string>
+    <string name="book_pdf_save">儲存</string>
+    <string name="book_delete">刪除食譜書</string>
+    <string name="book_delete_title">要刪除「%1$s」嗎？</string>
+    <string name="book_delete_text">裡面的食譜都會保留。</string>
+
+    <string name="data_categories">分類</string>
+    <string name="data_category">分類</string>
+    <string name="data_category_new">新增分類</string>
+    <string name="data_category_hint">湯品、甜點……</string>
+    <string name="data_category_stays">食譜會保留，只是不再屬於這個分類。</string>
+    <string name="data_tags">標籤</string>
+    <string name="data_tag">標籤</string>
+    <string name="data_tag_new">新增標籤</string>
+    <string name="data_tag_hint">快速料理、素食……</string>
+    <string name="data_tag_stays">食譜會保留，只是不再有這個標籤。</string>
+    <string name="data_tools">工具</string>
+    <string name="data_tool">工具</string>
+    <string name="data_tool_new">新增工具</string>
+    <string name="data_tool_hint">烤箱、果汁機……</string>
+    <string name="data_tool_stays">食譜會保留，只是不再列出這項工具。</string>
+    <string name="data_foods">食材</string>
+    <string name="data_food">食材</string>
+    <string name="data_food_new">新增食材</string>
+    <string name="data_food_hint">麵粉、番茄……</string>
+    <string name="data_food_stays">食譜和購物清單裡將不再有它。</string>
+    <string name="data_units">單位</string>
+    <string name="data_unit">單位</string>
+    <string name="data_unit_new">新增單位</string>
+    <string name="data_unit_hint">公克、大匙……</string>
+    <string name="data_unit_stays">食譜和購物清單裡將不再有它。</string>
+    <string name="data_labels">食材標籤</string>
+    <string name="data_label">食材標籤</string>
+    <string name="data_label_new">新增食材標籤</string>
+    <string name="data_label_hint">烘焙、飲品……</string>
+    <string name="data_label_stays">食材會保留，並歸到「其他」底下。</string>
+
+    <string name="seed_foods_sub">常見食材，名稱為繁體中文</string>
+    <string name="seed_foods_text">Mealie 會加入許多常見食材，名稱為繁體中文。已有的內容會保留。</string>
+    <string name="seed_foods_done">食材已載入</string>
+    <string name="seed_units_sub">常用單位，名稱為繁體中文</string>
+    <string name="seed_units_text">Mealie 會加入許多常用單位，名稱為繁體中文。已有的內容會保留。</string>
+    <string name="seed_units_done">單位已載入</string>
+    <string name="seed_title">要載入初始資料嗎？</string>
+    <plurals name="seed_doubles">
+        <item quantity="other">你已經有 %1$d 個項目，因此可能會出現重複。</item>
+    </plurals>
+    <string name="seed_action">載入</string>
+    <string name="seed_row">載入初始資料</string>
+
+    <string name="data_select_stop">結束選取</string>
+    <plurals name="data_selected">
+        <item quantity="other">已選取 %1$d 項</item>
+    </plurals>
+    <string name="data_assign_label">指派食材標籤</string>
+    <plurals name="data_delete_many">
+        <item quantity="other">要刪除 %1$d 個項目嗎？</item>
+    </plurals>
+    <string name="data_empty">這裡還是空的</string>
+    <string name="data_empty_can">輕觸上方的加號，建立第一個項目。</string>
+    <string name="data_empty_cannot">還沒有人在這裡建立過內容。</string>
+    <string name="data_select_many">選取多項</string>
+    <string name="data_unused_delete">刪除未使用的項目</string>
+    <string name="data_unused_none">所有項目都在使用中</string>
+    <plurals name="data_unused_title">
+        <item quantity="other">要刪除 %1$d 個未使用的項目嗎？</item>
+    </plurals>
+    <plurals name="data_unused_text">
+        <item quantity="other">沒有食譜用到：%2$s。</item>
+    </plurals>
+    <plurals name="data_unused_done">
+        <item quantity="other">已移除 %1$d 項</item>
+    </plurals>
+    <plurals name="data_label_for">
+        <item quantity="other">%1$d 種食材的標籤</item>
+    </plurals>
+    <string name="data_label_clear">無食材標籤</string>
+    <plurals name="data_changed">
+        <item quantity="other">已變更 %1$d 項</item>
+    </plurals>
+
+    <string name="data_plural">複數形式</string>
+    <string name="data_abbreviation">縮寫</string>
+    <string name="data_abbreviation_hint">匙</string>
+    <string name="data_abbreviation_plural">複數縮寫</string>
+    <string name="data_shopping_label">食材標籤</string>
+    <string name="data_label_none">無</string>
+    <string name="data_on_hand">家中常備</string>
+    <string name="data_on_hand_sub">不會加到購物清單</string>
+    <string name="data_use_abbreviation">顯示縮寫</string>
+    <string name="data_fraction">以分數顯示</string>
+    <string name="data_fraction_sub">½ 而不是 0.5</string>
+    <string name="data_standard">等於</string>
+    <string name="data_standard_sub">方便 Mealie 換算</string>
+    <string name="data_standard_unset">未設定</string>
+    <string name="data_standard_value">%1$s %2$s</string>
+    <string name="data_standard_of">1 %1$s等於……</string>
+    <string name="data_standard_hint">數量，例如 15</string>
+    <string name="data_done">完成</string>
+    <string name="data_taken">已經有同名的項目了。</string>
+    <string name="data_have_tool">我們家有</string>
+    <string name="data_aliases">別名</string>
+    <string name="data_alias_hint">再加一個別名</string>
+    <string name="data_alias_add">新增</string>
+    <string name="data_substitutes">可以替換成</string>
+    <string name="data_substitute_note">相關備註</string>
+    <string name="data_substitute">替代食材</string>
+    <string name="data_create">建立</string>
+    <plurals name="data_see_recipes">
+        <item quantity="other">查看 %1$d 道食譜</item>
+    </plurals>
+    <string name="data_merge_with">合併到……</string>
+    <string name="data_merge">合併</string>
+    <string name="data_merge_title">確定要合併嗎？</string>
+    <string name="data_merge_text">所有「%1$s」都會變成「%2$s」。之後，「%1$s」就不存在了。</string>
+    <string name="data_delete_title">要刪除「%1$s」嗎？</string>
+    <string name="data_assign_title">食材標籤</string>
+
+    <string name="unit_gram">公克</string>
+    <string name="unit_kilogram">公斤</string>
+    <string name="unit_milliliter">毫升</string>
+    <string name="unit_liter">公升</string>
+    <string name="unit_ounce">盎司</string>
+    <string name="unit_pound">磅</string>
+    <string name="unit_fluid_ounce">液量盎司</string>
+    <string name="unit_cup">杯</string>
+</resources>

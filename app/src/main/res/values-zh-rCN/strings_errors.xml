@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_address">服务器地址无效</string>
+    <string name="error_invitation_expired">这个邀请已失效，请对方重新发一个。</string>
+    <string name="error_link_expired">这个链接已失效，请重新获取。</string>
+    <string name="error_401">登录失败或已过期</string>
+    <string name="error_403">你没有权限进行此操作</string>
+    <string name="error_404">未找到</string>
+    <string name="error_413">文件太大，你的服务器无法接收</string>
+    <string name="error_422">有内容漏填或填写有误，请再检查一遍。</string>
+    <string name="error_429">尝试次数过多，请稍等片刻</string>
+    <string name="error_500">服务器出了点问题（%1$d）</string>
+    <string name="error_code">错误 %1$d</string>
+    <string name="error_unknown_host">找不到服务器。地址对吗？网络连上了吗？</string>
+    <string name="error_timeout">服务器没有响应</string>
+    <string name="error_ssl">无法建立安全连接</string>
+    <string name="error_no_connection">无法连接到服务器</string>
+    <string name="error_interrupted">连接中断</string>
+    <string name="error_unexpected">发生意外错误</string>
+    <string name="error_signed_out">你的服务器不再认可这次登录，请重新登录</string>
+    <string name="error_home_network">你的 Mealie 在家庭网络中。请允许“附近的设备”权限，应用才能连接到它。</string>
+    <string name="error_server_too_old">你的 Mealie 版本还是 %1$s，Pomealo 至少需要 %2$s。</string>
+</resources>

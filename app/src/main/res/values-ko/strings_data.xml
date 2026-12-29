@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="books_title">요리책</string>
+    <string name="books_new">새 요리책</string>
+    <string name="books_empty">아직 요리책이 없어요</string>
+    <string name="books_empty_text">요리책은 조건에 맞는 레시피를 모두 알아서 모아 줘요.</string>
+    <string name="books_create">요리책 만들기</string>
+    <string name="books_public">공개</string>
+    <string name="books_public_sub">그룹과 가구가 공개 상태면 로그인 없이 볼 수 있어요</string>
+    <string name="books_move">이동</string>
+    <string name="books_others">다른 가구의 요리책</string>
+    <string name="book_title">요리책</string>
+    <string name="book_name_hint">일요일 저녁 메뉴</string>
+    <string name="book_recipes">이 요리책에 들어갈 레시피</string>
+    <string name="book_open">요리책 보기</string>
+    <string name="book_pdf">PDF로 만들기</string>
+    <string name="book_pdf_sub">모든 레시피를 문서 하나로</string>
+    <string name="book_pdf_busy">Mealie가 페이지를 만들고 있어요. 잠시만 기다려 주세요</string>
+    <string name="book_pdf_save">저장</string>
+    <string name="book_delete">요리책 삭제</string>
+    <string name="book_delete_title">‘%1$s’ 삭제할까요?</string>
+    <string name="book_delete_text">안에 있는 레시피는 모두 그대로 남아요.</string>
+
+    <string name="data_categories">카테고리</string>
+    <string name="data_category">카테고리</string>
+    <string name="data_category_new">새 카테고리</string>
+    <string name="data_category_hint">수프, 디저트…</string>
+    <string name="data_category_stays">레시피는 그대로 남고 이 카테고리만 빠져요.</string>
+    <string name="data_tags">태그</string>
+    <string name="data_tag">태그</string>
+    <string name="data_tag_new">새 태그</string>
+    <string name="data_tag_hint">초간단, 채식…</string>
+    <string name="data_tag_stays">레시피는 그대로 남고 이 태그만 빠져요.</string>
+    <string name="data_tools">도구</string>
+    <string name="data_tool">도구</string>
+    <string name="data_tool_new">새 도구</string>
+    <string name="data_tool_hint">오븐, 블렌더…</string>
+    <string name="data_tool_stays">레시피는 그대로 남고 이 도구만 빠져요.</string>
+    <string name="data_foods">식품</string>
+    <string name="data_food">식품</string>
+    <string name="data_food_new">새 식품</string>
+    <string name="data_food_hint">밀가루, 토마토…</string>
+    <string name="data_food_stays">레시피와 장보기 목록에서도 사라져요.</string>
+    <string name="data_units">단위</string>
+    <string name="data_unit">단위</string>
+    <string name="data_unit_new">새 단위</string>
+    <string name="data_unit_hint">그램, 큰술…</string>
+    <string name="data_unit_stays">레시피와 장보기 목록에서도 사라져요.</string>
+    <string name="data_labels">라벨</string>
+    <string name="data_label">라벨</string>
+    <string name="data_label_new">새 라벨</string>
+    <string name="data_label_hint">베이킹, 음료…</string>
+    <string name="data_label_stays">식품은 그대로 남고 ‘기타’에 표시돼요.</string>
+
+    <string name="seed_foods_sub">흔히 쓰는 식품을 한 번에 추가</string>
+    <string name="seed_foods_text">Mealie가 흔히 쓰는 식품을 한 번에 추가해요. 이름이 영어인 식품도 있어요. 이미 있는 식품은 그대로 남아요.</string>
+    <string name="seed_foods_done">식품을 불러왔어요</string>
+    <string name="seed_units_sub">흔히 쓰는 단위를 한 번에 추가</string>
+    <string name="seed_units_text">Mealie가 흔히 쓰는 단위를 한 번에 추가해요. 이름이 영어인 단위도 있어요. 이미 있는 단위는 그대로 남아요.</string>
+    <string name="seed_units_done">단위를 불러왔어요</string>
+    <string name="seed_title">기본 데이터를 불러올까요?</string>
+    <plurals name="seed_doubles">
+        <item quantity="other">이미 %1$d개 항목이 있어서 중복될 수 있어요.</item>
+    </plurals>
+    <string name="seed_action">불러오기</string>
+    <string name="seed_row">기본 데이터 불러오기</string>
+
+    <string name="data_select_stop">선택 끝내기</string>
+    <plurals name="data_selected">
+        <item quantity="other">%1$d개 선택됨</item>
+    </plurals>
+    <string name="data_assign_label">라벨 지정</string>
+    <plurals name="data_delete_many">
+        <item quantity="other">%1$d개 항목을 삭제할까요?</item>
+    </plurals>
+    <string name="data_empty">아직 아무것도 없어요</string>
+    <string name="data_empty_can">위쪽의 더하기 버튼으로 첫 항목을 만들어 보세요.</string>
+    <string name="data_empty_cannot">아직 아무도 항목을 만들지 않았어요.</string>
+    <string name="data_select_many">여러 개 선택</string>
+    <string name="data_unused_delete">사용하지 않는 항목 삭제</string>
+    <string name="data_unused_none">모두 사용 중이에요</string>
+    <plurals name="data_unused_title">
+        <item quantity="other">사용하지 않는 항목 %1$d개를 삭제할까요?</item>
+    </plurals>
+    <plurals name="data_unused_text">
+        <item quantity="other">어느 레시피에도 쓰이지 않아요: %2$s</item>
+    </plurals>
+    <plurals name="data_unused_done">
+        <item quantity="other">%1$d개 삭제했어요</item>
+    </plurals>
+    <plurals name="data_label_for">
+        <item quantity="other">식품 %1$d개의 라벨</item>
+    </plurals>
+    <string name="data_label_clear">라벨 없음</string>
+    <plurals name="data_changed">
+        <item quantity="other">%1$d개 변경했어요</item>
+    </plurals>
+
+    <string name="data_plural">복수형</string>
+    <string name="data_abbreviation">약어</string>
+    <string name="data_abbreviation_hint">T</string>
+    <string name="data_abbreviation_plural">약어 복수형</string>
+    <string name="data_shopping_label">장보기 라벨</string>
+    <string name="data_label_none">없음</string>
+    <string name="data_on_hand">항상 집에 있음</string>
+    <string name="data_on_hand_sub">장보기 목록에 들어가지 않아요</string>
+    <string name="data_use_abbreviation">약어로 표시</string>
+    <string name="data_fraction">분수로 표시</string>
+    <string name="data_fraction_sub">0.5 대신 ½</string>
+    <string name="data_standard">환산</string>
+    <string name="data_standard_sub">Mealie가 단위를 환산할 수 있게 해 줘요</string>
+    <string name="data_standard_unset">설정 안 됨</string>
+    <string name="data_standard_value">%1$s %2$s</string>
+    <string name="data_standard_of">1 %1$s = …</string>
+    <string name="data_standard_hint">양, 예: 15</string>
+    <string name="data_done">완료</string>
+    <string name="data_taken">이미 있어요.</string>
+    <string name="data_have_tool">우리 집에 있음</string>
+    <string name="data_aliases">별칭</string>
+    <string name="data_alias_hint">다른 이름</string>
+    <string name="data_alias_add">추가</string>
+    <string name="data_substitutes">대신 쓸 수 있는 식품</string>
+    <string name="data_substitute_note">관련 메모</string>
+    <string name="data_substitute">대체 식품</string>
+    <string name="data_create">만들기</string>
+    <plurals name="data_see_recipes">
+        <item quantity="other">레시피 %1$d개 보기</item>
+    </plurals>
+    <string name="data_merge_with">다른 항목과 병합…</string>
+    <string name="data_merge">병합</string>
+    <string name="data_merge_title">병합할까요?</string>
+    <string name="data_merge_text">‘%1$s’ 항목이 모두 ‘%2$s’ 항목으로 바뀌어요. 그 후 ‘%1$s’ 항목은 사라져요.</string>
+    <string name="data_delete_title">‘%1$s’ 삭제할까요?</string>
+    <string name="data_assign_title">라벨</string>
+
+    <string name="unit_gram">그램</string>
+    <string name="unit_kilogram">킬로그램</string>
+    <string name="unit_milliliter">밀리리터</string>
+    <string name="unit_liter">리터</string>
+    <string name="unit_ounce">온스</string>
+    <string name="unit_pound">파운드</string>
+    <string name="unit_fluid_ounce">액량 온스</string>
+    <string name="unit_cup">컵(미국)</string>
+</resources>

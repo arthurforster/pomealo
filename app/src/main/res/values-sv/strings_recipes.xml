@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_greeting">Vad lagar du idag?</string>
+    <string name="home_greeting_named">Vad lagar du idag, %1$s?</string>
+    <plurals name="home_recipes_waiting">
+        <item quantity="one">%1$d recept väntar.</item>
+        <item quantity="other">%1$d recept väntar.</item>
+    </plurals>
+    <string name="home_filter">Filter</string>
+    <string name="home_favorites">Favoriter</string>
+    <string name="home_your_favorites">Dina favoriter</string>
+    <string name="home_selection">Urval</string>
+    <string name="home_filter_empty">Inget recept matchar de här filtren.</string>
+    <string name="home_filter_clear">Rensa filter</string>
+    <string name="home_empty">Inga recept än</string>
+    <string name="home_empty_text">Tryck på plustecknet och hämta din första rätt, till exempel från ett foto eller en länk.</string>
+    <string name="home_today">Idag</string>
+    <string name="home_cookbooks">Kokböcker</string>
+    <plurals name="recipes_count">
+        <item quantity="one">%1$d recept</item>
+        <item quantity="other">%1$d recept</item>
+    </plurals>
+    <string name="sort_newest">Nyast först</string>
+    <string name="sort_name">A till Ö</string>
+    <string name="sort_rating">Högst betyg</string>
+    <string name="sort_last_made">Senast lagat</string>
+    <string name="sort_random">Överraska mig</string>
+    <string name="search_title">Sök</string>
+    <string name="search_hint">Rätt, ingrediens, tagg</string>
+    <string name="search_latest">Senaste recepten</string>
+    <plurals name="search_hits">
+        <item quantity="one">%1$d träff</item>
+        <item quantity="other">%1$d träffar</item>
+    </plurals>
+    <string name="search_none">Inga träffar</string>
+    <string name="search_none_text">Testa en ingrediens eller ett kortare ord.</string>
+    <string name="book_empty">Tom än så länge</string>
+    <string name="book_empty_text">Inget recept matchar kokbokens regler just nu.</string>
+    <string name="filter_title">Filtrera</string>
+    <string name="filter_reset">Nollställ</string>
+    <string name="filter_sort">Sortera efter</string>
+    <string name="filter_time">Tid</string>
+    <string name="filter_up_to_minutes">upp till %1$d min</string>
+    <string name="filter_rating">Betyg</string>
+    <string name="filter_stars_from">%1$d+</string>
+    <string name="filter_category">Kategori</string>
+    <string name="filter_tags">Taggar</string>
+    <plurals name="filter_show">
+        <item quantity="one">Visa %1$d recept</item>
+        <item quantity="other">Visa %1$d recept</item>
+    </plurals>
+    <string name="filter_show_plain">Visa recept</string>
+    <string name="manage_title">Hantera recept</string>
+    <string name="manage_select">Välj</string>
+    <string name="manage_select_none">Rensa urval</string>
+    <string name="manage_select_all">Välj alla</string>
+    <string name="manage_change">Ändra</string>
+    <string name="manage_empty_text">Det finns inga recept för det här urvalet.</string>
+    <plurals name="manage_selected">
+        <item quantity="one">%1$d valt</item>
+        <item quantity="other">%1$d valda</item>
+    </plurals>
+    <string name="bulk_sort">Lägg till kategorier och taggar</string>
+    <string name="bulk_settings">Inställningar</string>
+    <string name="bulk_export">Exportera</string>
+    <string name="bulk_export_sub">Allt tillsammans i en zip-fil</string>
+    <plurals name="bulk_delete_title">
+        <item quantity="one">Radera %1$d recept?</item>
+        <item quantity="other">Radera %1$d recept?</item>
+    </plurals>
+    <string name="bulk_delete_text">%1$s. Det går inte att ångra.</string>
+    <string name="bulk_sort_title">Kategorisera</string>
+    <string name="bulk_sort_text">De här läggs till. Det recepten redan har blir kvar.</string>
+    <plurals name="bulk_apply">
+        <item quantity="one">Använd på %1$d recept</item>
+        <item quantity="other">Använd på %1$d recept</item>
+    </plurals>
+    <plurals name="bulk_sorted">
+        <item quantity="one">%1$d recept har kategoriserats</item>
+        <item quantity="other">%1$d recept har kategoriserats</item>
+    </plurals>
+    <string name="bulk_settings_text">Gäller sedan för alla valda recept och ersätter deras nuvarande inställningar.</string>
+    <string name="bulk_settings_done">Inställningarna har ändrats</string>
+    <string name="exports_title">Exporter</string>
+    <string name="exports_delete_all">Radera alla</string>
+    <string name="exports_delete_title">Radera alla exporter?</string>
+    <string name="exports_delete_text">Bara zip-filerna försvinner, dina recept finns kvar.</string>
+    <string name="exports_empty">Inga exporter</string>
+    <string name="exports_empty_text">Välj vad du vill ta med dig under ”Hantera recept”.</string>
+    <string name="exports_text">Mealie sparar filerna bara en kort tid. Tryck på en för att ladda ner den.</string>
+    <string name="exports_row">Recept · %1$s</string>
+    <string name="exports_until">Tillgänglig till %1$s</string>
+    <string name="exports_file">recept-%1$s.zip</string>
+    <string name="finder_title">Vad har du hemma?</string>
+    <string name="finder_add">Lägg till en ingrediens</string>
+    <plurals name="finder_results">
+        <item quantity="one">%1$d idé</item>
+        <item quantity="other">%1$d idéer</item>
+    </plurals>
+    <string name="finder_searching">Söker</string>
+    <string name="finder_less">Färre</string>
+    <string name="finder_more">Fler</string>
+    <string name="finder_missing_none">inget saknas</string>
+    <plurals name="finder_missing">
+        <item quantity="one">%1$d saknas</item>
+        <item quantity="other">%1$d saknas</item>
+    </plurals>
+    <string name="finder_start">Rester blir recept</string>
+    <string name="finder_start_text">Välj det du har i kylen. Mealie sorterar dina recept efter hur lite som saknas.</string>
+    <string name="finder_none">Inget än</string>
+    <string name="finder_none_text">Tillåt att lite fler ingredienser saknas eller lägg till andra.</string>
+    <string name="finder_have_all">Du har allt</string>
+    <string name="finder_lacks">Saknas: %1$s</string>
+    <plurals name="finder_lacks_more">
+        <item quantity="one">%1$d till</item>
+        <item quantity="other">%1$d till</item>
+    </plurals>
+    <string name="sorting_hint">Kategorisera (valfritt)</string>
+    <string name="timeline_title">Tidslinje</string>
+    <string name="timeline_add">Markera som lagat</string>
+    <string name="timeline_all">Allt</string>
+    <string name="timeline_made">Lagat</string>
+    <string name="timeline_changes">Ändringar</string>
+    <string name="timeline_empty">Inget har hänt än</string>
+    <string name="timeline_empty_text">Skriv hur det gick när du har lagat något. Med en anteckning och ett foto.</string>
+    <string name="timeline_delete_title">Radera posten?</string>
+    <string name="timeline_delete_text">”%1$s” (%2$s) försvinner från tidslinjen.</string>
+    <string name="timeline_edit">Redigera post</string>
+    <string name="timeline_delete">Radera post</string>
+    <string name="timeline_cooked">%1$s har lagat det här</string>
+    <string name="timeline_cooked_someone">Någon har lagat det här</string>
+</resources>

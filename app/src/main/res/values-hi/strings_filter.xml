@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="filter_field_category">कैटगरी</string>
+    <string name="filter_field_tag">टैग</string>
+    <string name="filter_field_food">सामग्री</string>
+    <string name="filter_field_food_label">सामग्री का लेबल</string>
+    <string name="filter_field_tool">किचन टूल</string>
+    <string name="filter_field_household">घर</string>
+    <string name="filter_field_owner">मालिक</string>
+    <string name="filter_field_favorite">इनकी पसंदीदा</string>
+    <string name="filter_field_rating">रेटिंग</string>
+    <string name="filter_field_time">कुल समय</string>
+    <string name="filter_field_last_made">पिछली बार बनाया</string>
+    <string name="filter_field_created">जोड़ने की तारीख</string>
+    <string name="filter_field_updated">बदलने की तारीख</string>
+    <string name="filter_op_any_of">इनमें से कोई भी</string>
+    <string name="filter_op_none_of">इनमें से कोई नहीं</string>
+    <string name="filter_op_all_of">ये सभी</string>
+    <string name="filter_op_longer_ago">इतने दिन से पहले</string>
+    <string name="filter_op_in_last">पिछले इतने दिनों में</string>
+    <string name="filter_op_never">कभी नहीं</string>
+    <string name="filter_op_ever">कम से कम एक बार</string>
+    <string name="filter_op_from">इस दिन से</string>
+    <string name="filter_op_until">इस दिन तक</string>
+    <string name="filter_op_on">इस दिन</string>
+    <string name="filter_op_not_on">इस दिन नहीं</string>
+    <string name="filter_op_after">इसके बाद</string>
+    <string name="filter_op_before">इससे पहले</string>
+    <string name="filter_op_at_least">कम से कम</string>
+    <string name="filter_op_at_most">ज़्यादा से ज़्यादा</string>
+    <string name="filter_op_exactly">ठीक इतना</string>
+    <string name="filter_op_not">यह नहीं</string>
+    <string name="filter_op_more">इससे ज़्यादा</string>
+    <string name="filter_op_less">इससे कम</string>
+    <string name="filter_op_unset">सेट नहीं</string>
+    <string name="filter_op_set">सेट है</string>
+    <string name="filter_line_any_of">%1$s में से कोई भी</string>
+    <string name="filter_line_none_of">%1$s में से कोई नहीं</string>
+    <string name="filter_line_all_of">%1$s, ये सभी</string>
+    <plurals name="filter_line_longer_ago">
+        <item quantity="one">%1$d दिन से ज़्यादा पहले</item>
+        <item quantity="other">%1$d दिन से ज़्यादा पहले</item>
+    </plurals>
+    <plurals name="filter_line_in_last">
+        <item quantity="one">पिछले %1$d दिन में</item>
+        <item quantity="other">पिछले %1$d दिनों में</item>
+    </plurals>
+    <string name="filter_line_from">%1$s से</string>
+    <string name="filter_line_until">%1$s तक</string>
+    <string name="filter_line_on">%1$s को</string>
+    <string name="filter_line_not_on">%1$s को नहीं</string>
+    <string name="filter_line_after">%1$s के बाद</string>
+    <string name="filter_line_before">%1$s से पहले</string>
+    <string name="filter_line_at_least">कम से कम %1$s</string>
+    <string name="filter_line_at_most">ज़्यादा से ज़्यादा %1$s</string>
+    <string name="filter_line_exactly">ठीक %1$s</string>
+    <string name="filter_line_not">%1$s नहीं</string>
+    <string name="filter_line_more">%1$s से ज़्यादा</string>
+    <string name="filter_line_less">%1$s से कम</string>
+    <plurals name="filter_stars">
+        <item quantity="one">%1$s स्टार</item>
+        <item quantity="other">%1$s स्टार</item>
+    </plurals>
+    <string name="filter_or">या</string>
+    <string name="filter_and">और</string>
+    <string name="filter_custom">अपनी शर्त</string>
+    <string name="filter_remove">शर्त हटाएं</string>
+    <string name="filter_add">शर्त</string>
+    <string name="filter_bad">Mealie को यह फ़िल्टर समझ नहीं आया।</string>
+    <plurals name="filter_matches_all">
+        <item quantity="one">कोई शर्त न हो, तो %1$d रेसिपी दिखेगी।</item>
+        <item quantity="other">कोई शर्त न हो, तो सभी %1$d रेसिपी दिखेंगी।</item>
+    </plurals>
+    <plurals name="filter_matches">
+        <item quantity="one">%1$d रेसिपी मेल खाती है।</item>
+        <item quantity="other">%1$d रेसिपी मेल खाती हैं।</item>
+    </plurals>
+    <string name="filter_as_rules">एक-एक करके</string>
+    <string name="filter_as_text">टेक्स्ट में</string>
+    <string name="filter_not_splittable">इस टेक्स्ट को शर्तों में नहीं बांटा जा सकता</string>
+    <string name="filter_hint_stars">0 से 5 तक स्टार</string>
+    <string name="filter_hint_time">जैसे 30 मिनट या 1 घं॰ 15 मिनट</string>
+    <string name="filter_hint_days">दिनों की संख्या</string>
+    <string name="filter_hint_date">दिन, महीना और साल, जैसे %1$s</string>
+</resources>

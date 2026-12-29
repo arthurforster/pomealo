@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_greeting">Hva står på menyen i dag?</string>
+    <string name="home_greeting_named">Hva står på menyen i dag, %1$s?</string>
+    <plurals name="home_recipes_waiting">
+        <item quantity="one">%1$d oppskrift venter.</item>
+        <item quantity="other">%1$d oppskrifter venter.</item>
+    </plurals>
+    <string name="home_filter">Filter</string>
+    <string name="home_favorites">Favoritter</string>
+    <string name="home_your_favorites">Favorittene dine</string>
+    <string name="home_selection">Utvalg</string>
+    <string name="home_filter_empty">Ingen oppskrifter passer til disse filtrene.</string>
+    <string name="home_filter_clear">Fjern filtre</string>
+    <string name="home_empty">Ingen oppskrifter ennå</string>
+    <string name="home_empty_text">Trykk på plusstegnet og hent din første rett, for eksempel fra et bilde eller en lenke.</string>
+    <string name="home_today">I dag</string>
+    <string name="home_cookbooks">Kokebøker</string>
+    <plurals name="recipes_count">
+        <item quantity="one">%1$d oppskrift</item>
+        <item quantity="other">%1$d oppskrifter</item>
+    </plurals>
+    <string name="sort_newest">Nyeste først</string>
+    <string name="sort_name">A til Å</string>
+    <string name="sort_rating">Best vurdert</string>
+    <string name="sort_last_made">Sist laget</string>
+    <string name="sort_random">Overrask meg</string>
+    <string name="search_title">Søk</string>
+    <string name="search_hint">Rett, ingrediens, emneord</string>
+    <string name="search_latest">Nyeste oppskrifter</string>
+    <plurals name="search_hits">
+        <item quantity="one">%1$d treff</item>
+        <item quantity="other">%1$d treff</item>
+    </plurals>
+    <string name="search_none">Ingen treff</string>
+    <string name="search_none_text">Prøv med en ingrediens eller et kortere ord.</string>
+    <string name="book_empty">Fortsatt tom</string>
+    <string name="book_empty_text">Ingen oppskrifter passer til reglene for denne kokeboken akkurat nå.</string>
+    <string name="filter_title">Filtrer</string>
+    <string name="filter_reset">Nullstill</string>
+    <string name="filter_sort">Sorter etter</string>
+    <string name="filter_time">Tid</string>
+    <string name="filter_up_to_minutes">opptil %1$d min</string>
+    <string name="filter_rating">Vurdering</string>
+    <string name="filter_stars_from">%1$d+</string>
+    <string name="filter_category">Kategori</string>
+    <string name="filter_tags">Emneord</string>
+    <plurals name="filter_show">
+        <item quantity="one">Vis %1$d oppskrift</item>
+        <item quantity="other">Vis %1$d oppskrifter</item>
+    </plurals>
+    <string name="filter_show_plain">Vis oppskrifter</string>
+    <string name="manage_title">Administrer oppskrifter</string>
+    <string name="manage_select">Velg</string>
+    <string name="manage_select_none">Fjern valg</string>
+    <string name="manage_select_all">Velg alle</string>
+    <string name="manage_change">Endre</string>
+    <string name="manage_empty_text">Det er ingen oppskrifter i dette utvalget.</string>
+    <plurals name="manage_selected">
+        <item quantity="one">%1$d valgt</item>
+        <item quantity="other">%1$d valgt</item>
+    </plurals>
+    <string name="bulk_sort">Legg til kategorier og emneord</string>
+    <string name="bulk_settings">Innstillinger</string>
+    <string name="bulk_export">Eksporter</string>
+    <string name="bulk_export_sub">Alt samlet i én zip-fil</string>
+    <plurals name="bulk_delete_title">
+        <item quantity="one">Vil du slette %1$d oppskrift?</item>
+        <item quantity="other">Vil du slette %1$d oppskrifter?</item>
+    </plurals>
+    <string name="bulk_delete_text">%1$s. Dette kan ikke angres.</string>
+    <string name="bulk_sort_title">Kategoriser</string>
+    <string name="bulk_sort_text">Disse blir lagt til. Det oppskriftene allerede har, blir værende.</string>
+    <plurals name="bulk_apply">
+        <item quantity="one">Bruk på %1$d oppskrift</item>
+        <item quantity="other">Bruk på %1$d oppskrifter</item>
+    </plurals>
+    <plurals name="bulk_sorted">
+        <item quantity="one">%1$d oppskrift er kategorisert</item>
+        <item quantity="other">%1$d oppskrifter er kategorisert</item>
+    </plurals>
+    <string name="bulk_settings_text">Gjelder for alle valgte oppskrifter og erstatter de nåværende innstillingene deres.</string>
+    <string name="bulk_settings_done">Innstillingene er tatt i bruk</string>
+    <string name="exports_title">Eksporterte filer</string>
+    <string name="exports_delete_all">Slett alle</string>
+    <string name="exports_delete_title">Vil du slette alle eksporterte filer?</string>
+    <string name="exports_delete_text">Bare zip-filene forsvinner, oppskriftene dine blir værende.</string>
+    <string name="exports_empty">Ingen eksporterte filer</string>
+    <string name="exports_empty_text">Velg hva du vil ta med deg, under «Administrer oppskrifter».</string>
+    <string name="exports_text">Mealie beholder filene bare en kort stund. Trykk på en for å lagre den.</string>
+    <string name="exports_row">Oppskrifter · %1$s</string>
+    <string name="exports_until">Utløper %1$s</string>
+    <string name="exports_file">oppskrifter-%1$s.zip</string>
+    <string name="finder_title">Hva har du?</string>
+    <string name="finder_add">Legg til en ingrediens</string>
+    <plurals name="finder_results">
+        <item quantity="one">%1$d idé</item>
+        <item quantity="other">%1$d ideer</item>
+    </plurals>
+    <string name="finder_searching">Søker</string>
+    <string name="finder_less">Færre</string>
+    <string name="finder_more">Flere</string>
+    <string name="finder_missing_none">ingenting mangler</string>
+    <plurals name="finder_missing">
+        <item quantity="one">%1$d mangler</item>
+        <item quantity="other">%1$d mangler</item>
+    </plurals>
+    <string name="finder_start">Rester blir til oppskrifter</string>
+    <string name="finder_start_text">Velg det du har i kjøleskapet. Mealie sorterer oppskriftene dine etter hvor lite som mangler.</string>
+    <string name="finder_none">Ingenting ennå</string>
+    <string name="finder_none_text">Tillat noen flere manglende ingredienser, eller legg til andre.</string>
+    <string name="finder_have_all">Du har alt</string>
+    <string name="finder_lacks">Mangler: %1$s</string>
+    <plurals name="finder_lacks_more">
+        <item quantity="one">%1$d til</item>
+        <item quantity="other">%1$d til</item>
+    </plurals>
+    <string name="sorting_hint">Kategoriser (valgfritt)</string>
+    <string name="timeline_title">Tidslinje</string>
+    <string name="timeline_add">Registrer som laget</string>
+    <string name="timeline_all">Alt</string>
+    <string name="timeline_made">Laget</string>
+    <string name="timeline_changes">Endringer</string>
+    <string name="timeline_empty">Ingenting har skjedd ennå</string>
+    <string name="timeline_empty_text">Noter hvordan det gikk når du har laget mat. Med notat og bilde.</string>
+    <string name="timeline_delete_title">Vil du slette hendelsen?</string>
+    <string name="timeline_delete_text">«%1$s» (%2$s) forsvinner fra tidslinjen.</string>
+    <string name="timeline_edit">Rediger hendelse</string>
+    <string name="timeline_delete">Slett hendelse</string>
+    <string name="timeline_cooked">%1$s har laget dette</string>
+    <string name="timeline_cooked_someone">Noen har laget dette</string>
+</resources>

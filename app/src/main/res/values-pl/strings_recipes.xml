@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_greeting">Co dziś gotujesz?</string>
+    <string name="home_greeting_named">Co dziś gotujesz, %1$s?</string>
+    <plurals name="home_recipes_waiting">
+        <item quantity="one">Czeka %1$d przepis.</item>
+        <item quantity="few">Czekają %1$d przepisy.</item>
+        <item quantity="many">Czeka %1$d przepisów.</item>
+        <item quantity="other">Czeka %1$d przepisu.</item>
+    </plurals>
+    <string name="home_filter">Filtr</string>
+    <string name="home_favorites">Ulubione</string>
+    <string name="home_your_favorites">Twoje ulubione</string>
+    <string name="home_selection">Wybór</string>
+    <string name="home_filter_empty">Żaden przepis nie pasuje do tych filtrów.</string>
+    <string name="home_filter_clear">Wyczyść filtry</string>
+    <string name="home_empty">Nie ma jeszcze przepisów</string>
+    <string name="home_empty_text">Dotknij plusa i dodaj pierwsze danie, na przykład ze zdjęcia lub linku.</string>
+    <string name="home_today">Dzisiaj</string>
+    <string name="home_cookbooks">Książki kucharskie</string>
+    <plurals name="recipes_count">
+        <item quantity="one">%1$d przepis</item>
+        <item quantity="few">%1$d przepisy</item>
+        <item quantity="many">%1$d przepisów</item>
+        <item quantity="other">%1$d przepisu</item>
+    </plurals>
+    <string name="sort_newest">Od najnowszych</string>
+    <string name="sort_name">Od A do Z</string>
+    <string name="sort_rating">Najlepiej oceniane</string>
+    <string name="sort_last_made">Ostatnio ugotowane</string>
+    <string name="sort_random">Zaskocz mnie</string>
+    <string name="search_title">Szukaj</string>
+    <string name="search_hint">Danie, składnik, tag</string>
+    <string name="search_latest">Najnowsze przepisy</string>
+    <plurals name="search_hits">
+        <item quantity="one">%1$d wynik</item>
+        <item quantity="few">%1$d wyniki</item>
+        <item quantity="many">%1$d wyników</item>
+        <item quantity="other">%1$d wyniku</item>
+    </plurals>
+    <string name="search_none">Brak wyników</string>
+    <string name="search_none_text">Spróbuj wpisać składnik albo krótsze słowo.</string>
+    <string name="book_empty">Jeszcze pusto</string>
+    <string name="book_empty_text">Na razie żaden przepis nie spełnia warunków tej książki kucharskiej.</string>
+    <string name="filter_title">Filtruj</string>
+    <string name="filter_reset">Resetuj</string>
+    <string name="filter_sort">Sortuj według</string>
+    <string name="filter_time">Czas</string>
+    <string name="filter_up_to_minutes">do %1$d min</string>
+    <string name="filter_rating">Ocena</string>
+    <string name="filter_stars_from">%1$d+</string>
+    <string name="filter_category">Kategoria</string>
+    <string name="filter_tags">Tagi</string>
+    <plurals name="filter_show">
+        <item quantity="one">Pokaż %1$d przepis</item>
+        <item quantity="few">Pokaż %1$d przepisy</item>
+        <item quantity="many">Pokaż %1$d przepisów</item>
+        <item quantity="other">Pokaż %1$d przepisu</item>
+    </plurals>
+    <string name="filter_show_plain">Pokaż przepisy</string>
+    <string name="manage_title">Zarządzaj przepisami</string>
+    <string name="manage_select">Zaznacz</string>
+    <string name="manage_select_none">Wyczyść zaznaczenie</string>
+    <string name="manage_select_all">Zaznacz wszystko</string>
+    <string name="manage_change">Zmień</string>
+    <string name="manage_empty_text">Brak przepisów pasujących do tego wyboru.</string>
+    <plurals name="manage_selected">
+        <item quantity="one">Wybrano: %1$d</item>
+        <item quantity="few">Wybrano: %1$d</item>
+        <item quantity="many">Wybrano: %1$d</item>
+        <item quantity="other">Wybrano: %1$d</item>
+    </plurals>
+    <string name="bulk_sort">Dodaj kategorie i tagi</string>
+    <string name="bulk_settings">Ustawienia</string>
+    <string name="bulk_export">Eksportuj</string>
+    <string name="bulk_export_sub">Wszystko razem w jednym pliku zip</string>
+    <plurals name="bulk_delete_title">
+        <item quantity="one">Usunąć %1$d przepis?</item>
+        <item quantity="few">Usunąć %1$d przepisy?</item>
+        <item quantity="many">Usunąć %1$d przepisów?</item>
+        <item quantity="other">Usunąć %1$d przepisu?</item>
+    </plurals>
+    <string name="bulk_delete_text">%1$s. Nie da się tego cofnąć.</string>
+    <string name="bulk_sort_title">Uporządkuj</string>
+    <string name="bulk_sort_text">Te pozycje zostaną dodane. To, co przepisy już mają, zostanie.</string>
+    <plurals name="bulk_apply">
+        <item quantity="one">Zastosuj do %1$d przepisu</item>
+        <item quantity="few">Zastosuj do %1$d przepisów</item>
+        <item quantity="many">Zastosuj do %1$d przepisów</item>
+        <item quantity="other">Zastosuj do %1$d przepisu</item>
+    </plurals>
+    <plurals name="bulk_sorted">
+        <item quantity="one">Uporządkowano %1$d przepis</item>
+        <item quantity="few">Uporządkowano %1$d przepisy</item>
+        <item quantity="many">Uporządkowano %1$d przepisów</item>
+        <item quantity="other">Uporządkowano %1$d przepisu</item>
+    </plurals>
+    <string name="bulk_settings_text">Dotyczy wszystkich wybranych przepisów i zastępuje ich obecne ustawienia.</string>
+    <string name="bulk_settings_done">Zastosowano ustawienia</string>
+    <string name="exports_title">Eksporty</string>
+    <string name="exports_delete_all">Usuń wszystkie</string>
+    <string name="exports_delete_title">Usunąć wszystkie eksporty?</string>
+    <string name="exports_delete_text">Znikną tylko pliki zip, Twoje przepisy zostaną.</string>
+    <string name="exports_empty">Brak eksportów</string>
+    <string name="exports_empty_text">W „Zarządzaj przepisami” wybierz, co chcesz zabrać ze sobą.</string>
+    <string name="exports_text">Mealie przechowuje te pliki tylko przez krótki czas. Dotknij pliku, aby go zapisać.</string>
+    <string name="exports_row">Przepisy · %1$s</string>
+    <string name="exports_until">Dostępne do %1$s</string>
+    <string name="exports_file">przepisy-%1$s.zip</string>
+    <string name="finder_title">Co masz w kuchni?</string>
+    <string name="finder_add">Dodaj składnik</string>
+    <plurals name="finder_results">
+        <item quantity="one">%1$d pomysł</item>
+        <item quantity="few">%1$d pomysły</item>
+        <item quantity="many">%1$d pomysłów</item>
+        <item quantity="other">%1$d pomysłu</item>
+    </plurals>
+    <string name="finder_searching">Szukanie</string>
+    <string name="finder_less">Mniej</string>
+    <string name="finder_more">Więcej</string>
+    <string name="finder_missing_none">bez braków</string>
+    <plurals name="finder_missing">
+        <item quantity="one">brakuje %1$d</item>
+        <item quantity="few">brakuje %1$d</item>
+        <item quantity="many">brakuje %1$d</item>
+        <item quantity="other">brakuje %1$d</item>
+    </plurals>
+    <string name="finder_start">Z resztek powstają przepisy</string>
+    <string name="finder_start_text">Wybierz, co masz w lodówce. Mealie zacznie od przepisów, do których brakuje najmniej.</string>
+    <string name="finder_none">Na razie nic</string>
+    <string name="finder_none_text">Pozwól na więcej brakujących składników albo dodaj inne.</string>
+    <string name="finder_have_all">Masz wszystko</string>
+    <string name="finder_lacks">Brakuje: %1$s</string>
+    <plurals name="finder_lacks_more">
+        <item quantity="one">%1$d inny</item>
+        <item quantity="few">%1$d inne</item>
+        <item quantity="many">%1$d innych</item>
+        <item quantity="other">%1$d innego</item>
+    </plurals>
+    <string name="sorting_hint">Kategorie i tagi (opcjonalnie)</string>
+    <string name="timeline_title">Oś czasu</string>
+    <string name="timeline_add">Zapisz jako ugotowane</string>
+    <string name="timeline_all">Wszystko</string>
+    <string name="timeline_made">Ugotowane</string>
+    <string name="timeline_changes">Zmiany</string>
+    <string name="timeline_empty">Nic się jeszcze nie wydarzyło</string>
+    <string name="timeline_empty_text">Po gotowaniu zapisz, jak wyszło. Z notatką i zdjęciem.</string>
+    <string name="timeline_delete_title">Usunąć wpis?</string>
+    <string name="timeline_delete_text">„%1$s” (%2$s) zniknie z osi czasu.</string>
+    <string name="timeline_edit">Edytuj wpis</string>
+    <string name="timeline_delete">Usuń wpis</string>
+    <string name="timeline_cooked">Ugotowane przez: %1$s</string>
+    <string name="timeline_cooked_someone">Ktoś to ugotował</string>
+</resources>

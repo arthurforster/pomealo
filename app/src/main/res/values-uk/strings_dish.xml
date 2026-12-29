@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dish_not_loaded">Не вдалося завантажити рецепт</string>
+    <string name="dish_to_shopping">Додати до списку покупок</string>
+    <string name="dish_steps">Приготування</string>
+    <string name="dish_timeline">Хронологія</string>
+    <string name="dish_last_made">Востаннє готували: %1$s</string>
+    <string name="dish_never_made">Ще не готували</string>
+    <string name="dish_plan">Додати до плану меню</string>
+    <string name="dish_cook">Почати готувати</string>
+
+    <string name="dish_time_prep">Підготовка %1$s</string>
+    <string name="dish_time_cook">Готування %1$s</string>
+    <string name="dish_time_total">Разом %1$s</string>
+
+    <string name="dish_you_need">Знадобиться</string>
+    <string name="dish_ingredients">Інгредієнти</string>
+    <string name="dish_fewer">Менше</string>
+    <string name="dish_more_servings">Більше</string>
+    <string name="dish_substitute">або %1$s</string>
+    <string name="dish_assets">Файли</string>
+    <string name="dish_step">Крок %1$d</string>
+
+    <string name="nutrition_per_serving">На порцію</string>
+    <string name="nutrition_carbs_short">Вуглеводи</string>
+    <string name="nutrition_protein_short">Білки</string>
+    <string name="nutrition_fat_short">Жири</string>
+    <string name="nutrition_kcal">ккал</string>
+    <string name="nutrition_grams">%1$s г</string>
+    <string name="dish_source">Оригінал на %1$s</string>
+    <string name="dish_source_site">Оригінал на сайті</string>
+
+    <string name="cook_close">Вийти з режиму готування</string>
+    <string name="cook_all_ingredients">Усі інгредієнти</string>
+    <string name="cook_previous">Попередній крок</string>
+    <string name="cook_next">Наступний крок</string>
+    <string name="cook_almost">Майже готово</string>
+    <string name="cook_to_recipe">Назад до рецепта</string>
+    <string name="cook_step">Крок %1$d</string>
+    <string name="cook_ingredients">Інгредієнти</string>
+
+    <string name="cook_timer_label">Таймер</string>
+    <string name="cook_timer_start">Запустити таймер</string>
+    <string name="cook_timer_stop">Торкніться, щоб спинити</string>
+    <string name="cook_timer_paused">На паузі</string>
+    <string name="cook_timer_pause">Торкніться для паузи</string>
+    <string name="timer_add_minute">+1 хв</string>
+
+    <string name="cook_enjoy">Смачного!</string>
+    <string name="cook_all_done">Усе готово?</string>
+    <string name="cook_how_was_it">Чи смачно вийшло?</string>
+    <string name="cook_hold">Утримуйте кнопку, щоб завершити готування.</string>
+    <string name="cook_finish">Завершити готування</string>
+
+    <string name="comments_title">Коментарі</string>
+    <string name="comments_title_count">Коментарі (%1$d)</string>
+    <string name="comments_change">Редагувати коментар</string>
+    <string name="comments_hint">Поділіться порадою чи враженням</string>
+    <string name="comments_send">Надіслати</string>
+    <string name="comments_delete_title">Видалити коментар?</string>
+    <string name="comments_quote">«%1$s»</string>
+    <string name="comments_edit">Коментар</string>
+    <string name="comments_edit_hint">Порада чи враження</string>
+
+    <string name="menu_made">Приготовано</string>
+    <string name="menu_made_sub">Записати з нотаткою і фото</string>
+    <string name="menu_timeline">Хронологія</string>
+    <string name="menu_share_link">Поділитися посиланням</string>
+    <string name="menu_export">Друк та експорт</string>
+    <string name="menu_duplicate">Дублювати</string>
+
+    <string name="copy_name">%1$s (копія)</string>
+    <string name="copy_hint">Назва копії</string>
+    <string name="copy_create">Створити копію</string>
+    <string name="copy_done">Копію створено</string>
+
+    <string name="dish_delete_title">Видалити рецепт?</string>
+    <string name="dish_delete_text">«%1$s» зникне в усіх разом із фото, коментарями та хронологією. Це не можна скасувати.</string>
+    <string name="dish_deleted">Рецепт видалено</string>
+
+    <string name="share_delete_title">Видалити посилання?</string>
+    <string name="share_delete_text">За цим посиланням «%1$s» більше ніхто не побачить.</string>
+    <string name="share_text">За посиланням будь-хто побачить рецепт без входу, доки термін дії посилання не сплине.</string>
+    <string name="share_day">1 день</string>
+    <string name="share_week">1 тиждень</string>
+    <string name="share_month">1 місяць</string>
+    <string name="share_year">1 рік</string>
+    <string name="share_create">Створити посилання</string>
+    <string name="share_active">Активні посилання</string>
+    <string name="share_expired">Термін сплив</string>
+    <string name="share_until">Діє до %1$s</string>
+    <string name="share_created">Створено %1$s</string>
+    <string name="share_delete">Видалити посилання</string>
+
+    <string name="export_title">Експортувати</string>
+    <string name="export_archive">Архів Mealie</string>
+    <string name="export_photo">З фото</string>
+    <string name="export_archive_text">З фото й файлами. Його можна імпортувати в будь-який Mealie.</string>
+    <string name="export_json_text">Усі дані текстом, наприклад для власних скриптів.</string>
+    <string name="export_print">Друкувати</string>
+    <string name="export_save">Зберегти</string>
+
+    <string name="made_today">Приготовано сьогодні</string>
+    <string name="made_yesterday">Приготовано вчора</string>
+    <string name="made_on">Приготовано %1$s</string>
+    <string name="made_note">Як вийшло? (необов’язково)</string>
+    <string name="made_also">Записати й «%1$s»</string>
+    <string name="made_save">Записати</string>
+    <string name="made_part_of">Для страви «%1$s»</string>
+    <string name="made_done">Записано, смачного!</string>
+
+    <string name="photo_remove">Прибрати фото</string>
+    <string name="photo_camera">Камера</string>
+    <string name="photo_gallery">Галерея</string>
+
+    <string name="to_list_done">Інгредієнти вже у списку</string>
+    <string name="to_list_title">До якого списку?</string>
+    <string name="to_list_unnamed">Список</string>
+    <string name="to_list_adding">Додаємо</string>
+    <string name="to_list_new">Створити новий список</string>
+    <string name="to_list_default_name">Покупки</string>
+    <string name="to_list_choose">Вибрати інгредієнти</string>
+    <string name="to_list_need">Що вам потрібно?</string>
+    <string name="to_list_ingredient">Інгредієнт</string>
+    <plurals name="to_list_done_many">
+        <item quantity="one">Додано інгредієнти з %1$d рецепта</item>
+        <item quantity="few">Додано інгредієнти з %1$d рецептів</item>
+        <item quantity="many">Додано інгредієнти з %1$d рецептів</item>
+        <item quantity="other">Додано інгредієнти з %1$d рецепта</item>
+    </plurals>
+    <plurals name="to_list_picked">
+        <item quantity="one">%2$d з %1$d інгредієнта</item>
+        <item quantity="few">%2$d з %1$d інгредієнтів</item>
+        <item quantity="many">%2$d з %1$d інгредієнтів</item>
+        <item quantity="other">%2$d з %1$d інгредієнта</item>
+    </plurals>
+
+    <string name="to_plan_today">Приготувати сьогодні</string>
+    <string name="to_plan_tomorrow">Приготувати завтра</string>
+    <string name="to_plan_on">День готування: %1$s</string>
+    <string name="to_plan_add">Додати до плану</string>
+    <string name="to_plan_done">У плані: %1$s, %2$s</string>
+
+    <plurals name="timers_title">
+        <item quantity="one">%1$d таймер</item>
+        <item quantity="few">%1$d таймери</item>
+        <item quantity="many">%1$d таймерів</item>
+        <item quantity="other">%1$d таймера</item>
+    </plurals>
+    <string name="timers_resume">Продовжити</string>
+    <string name="timers_pause">Пауза</string>
+    <string name="timers_remove">Прибрати таймер</string>
+
+    <string name="meal_breakfast">Сніданок</string>
+    <string name="meal_lunch">Обід</string>
+    <string name="meal_dinner">Вечеря</string>
+    <string name="meal_side">Гарнір</string>
+    <string name="meal_snack">Перекус</string>
+    <string name="meal_drink">Напій</string>
+    <string name="meal_dessert">Десерт</string>
+</resources>

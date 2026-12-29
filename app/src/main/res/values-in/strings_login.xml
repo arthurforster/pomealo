@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="login_canceled">Login dibatalkan</string>
+    <string name="login_wrong_link">Ini bukan link dari email. Salin seluruhnya, lalu tempel di sini.</string>
+    <string name="login_error_address">%1$s (%2$s)</string>
+    <string name="login_address_title">Di mana\nMealie-mu?</string>
+    <string name="login_address_text">Masukkan alamat yang kamu pakai untuk membuka Mealie di browser, atau tempel undanganmu.</string>
+    <string name="login_address_hint">mealie.example.com</string>
+    <string name="login_welcome">Senang bertemu\ndenganmu</string>
+    <string name="login_user">Email atau nama pengguna</string>
+    <string name="login_api_token">Token API</string>
+    <string name="login_password">Kata sandi</string>
+    <string name="login_show_password">Tampilkan kata sandi</string>
+    <string name="login_open_settings">Buka pengaturan</string>
+    <string name="login_connect">Hubungkan</string>
+    <string name="login_connecting">Menghubungkan</string>
+    <string name="login_sign_in">Login</string>
+    <string name="login_signing_in">Sedang login</string>
+    <string name="login_oidc_later">“%1$s” bisa dipakai di aplikasi mulai Mealie %2$s. Sampai saat itu, gunakan kata sandi atau token API.</string>
+    <string name="login_oidc">Lanjutkan dengan %1$s</string>
+    <string name="login_forgot">Lupa kata sandi?</string>
+    <string name="login_new_account">Buat akun baru</string>
+    <string name="login_use_password">Login dengan kata sandi</string>
+    <string name="login_use_token">Login dengan token API</string>
+    <string name="register_title">Yuk, masak bareng</string>
+    <string name="register_invited">Kamu diundang. Buat akun dan langsung mulai.</string>
+    <string name="register_text">Buat akun dan rumah tanggamu.</string>
+    <string name="register_name">Namamu</string>
+    <string name="register_user">Nama pengguna</string>
+    <string name="register_mail">Email</string>
+    <string name="register_home">Nama rumah tanggamu</string>
+    <string name="register_seed">Mulai dengan bahan makanan dan satuan</string>
+    <string name="register_button">Buat akun</string>
+    <string name="forgot_title">Lupa\nkata sandi?</string>
+    <string name="forgot_text">Mealie mengirimkan link untuk memilih kata sandi baru.</string>
+    <string name="forgot_mail">Emailmu</string>
+    <string name="forgot_button">Kirim link</string>
+    <string name="reset_title">Kata sandi baru</string>
+    <string name="reset_text">Cek kotak masukmu. Salin link dari email, lalu tempel di sini.</string>
+    <string name="reset_text_link">Setelah itu kamu langsung login.</string>
+    <string name="reset_link">Link dari email</string>
+    <string name="reset_button">Simpan kata sandi</string>
+    <string name="login_back">Kembali ke login</string>
+</resources>

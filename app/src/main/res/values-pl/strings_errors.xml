@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_address">To nie jest prawidłowy adres serwera</string>
+    <string name="error_invitation_expired">To zaproszenie straciło ważność. Poproś o nowe.</string>
+    <string name="error_link_expired">Ten link stracił ważność. Poproś o nowy.</string>
+    <string name="error_401">Logowanie się nie powiodło lub sesja wygasła</string>
+    <string name="error_403">Nie masz do tego uprawnień</string>
+    <string name="error_404">Nie znaleziono</string>
+    <string name="error_413">Plik jest za duży dla Twojego serwera</string>
+    <string name="error_422">Brakuje jakiejś wartości albo jest nieprawidłowa. Sprawdź pola jeszcze raz.</string>
+    <string name="error_429">Zbyt wiele prób, zaczekaj chwilę</string>
+    <string name="error_500">Serwer ma problem (%1$d)</string>
+    <string name="error_code">Błąd %1$d</string>
+    <string name="error_unknown_host">Nie znaleziono serwera. Czy adres jest poprawny i masz połączenie z internetem?</string>
+    <string name="error_timeout">Serwer nie odpowiada</string>
+    <string name="error_ssl">Nie udało się nawiązać bezpiecznego połączenia</string>
+    <string name="error_no_connection">Brak połączenia z serwerem</string>
+    <string name="error_interrupted">Połączenie przerwane</string>
+    <string name="error_unexpected">Nieoczekiwany błąd</string>
+    <string name="error_signed_out">Twój serwer nie rozpoznaje już tego logowania</string>
+    <string name="error_home_network">Twoje Mealie działa w sieci domowej. Zezwól na „Urządzenia w pobliżu”, aby aplikacja mogła się z nim połączyć.</string>
+    <string name="error_server_too_old">Twoje Mealie ma jeszcze wersję %1$s. Pomealo wymaga co najmniej %2$s.</string>
+</resources>
