@@ -34,7 +34,7 @@ Stand: `[ ]` offen, `[~]` gebaut, noch nicht geprüft, `[x]` gebaut und mit der 
 - [ ] Repo öffentlich stellen (umbenannt ist es). Auf main liegt 1.0.3. Es fehlt noch: Sprachen und Aufräumrunde
 - [ ] Aufräumrunde vor dem Veröffentlichen, sobald die Arbeit des Agenten übernommen ist:
   - [ ] App auf Englisch (Hauptsprache) und Deutsch
-  - [ ] Danach viele weitere Sprachen: Französisch, Spanisch, Italienisch, Portugiesisch (Brasilien), Niederländisch, Polnisch, Tschechisch, Schwedisch, Dänisch, Norwegisch, Russisch, Ukrainisch, Türkisch, Arabisch, Hindi, Indonesisch, Chinesisch (vereinfacht und traditionell), Japanisch, Koreanisch, Türkisch, Arabisch, Hindi, Indonesisch, Chinesisch (beide), Japanisch, Koreanisch
+  - [ ] Danach viele weitere Sprachen: Französisch, Spanisch, Italienisch, Portugiesisch (Brasilien), Niederländisch, Polnisch, Tschechisch, Schwedisch, Dänisch, Norwegisch, Russisch, Ukrainisch, Türkisch, Arabisch, Hindi, Indonesisch, Chinesisch (vereinfacht und traditionell), Japanisch, Koreanisch
   - [ ] Jede Übersetzung unabhängig gegenlesen, mit Bildschirm und Zusammenhang, nicht nur Wort für Wort
   - [ ] Einheitliche Formatierung, große Dateien teilen, Logik von der Oberfläche trennen
   - [ ] Mehr automatische Tests, abgebrochene Ladevorgänge nicht als Fehler behandeln
