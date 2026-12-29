@@ -1,0 +1,167 @@
+package app.mealie.client.ui.components
+
+import androidx.activity.compose.PredictiveBackHandler
+import androidx.compose.animation.core.Animatable
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.draggable
+import androidx.compose.foundation.gestures.rememberDraggableState
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.RoundRect
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Outline
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.Velocity
+import androidx.compose.ui.unit.dp
+import app.mealie.client.ui.motion.Springs
+import app.mealie.client.ui.motion.lerp
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
+
+/**
+ * Eine Schublade, die aus dem Element herauswächst, das sie geöffnet hat, und beim Schließen dorthin zurückkehrt.
+ * Vorbild sind die „Trays" von Family: Der Zusammenhang zwischen Auslöser und Inhalt bleibt sichtbar.
+ */
+@Stable
+class TrayState {
+    class Spec(val origin: Rect?, val tint: Color?, val content: @Composable BoxScope.() -> Unit)
+
+    var spec by mutableStateOf<Spec?>(null); private set
+    var isOpen by mutableStateOf(false); private set
+    var generation by mutableIntStateOf(0); private set
+
+    fun open(origin: Rect? = null, tint: Color? = null, content: @Composable BoxScope.() -> Unit) {
+        spec = Spec(origin, tint, content); isOpen = true; generation++
+    }
+    fun close() { isOpen = false }
+    internal fun cleared() { if (!isOpen) spec = null }
+}
+
+private class MorphShape(private val origin: Rect, private val p: Float, private val from: Float, private val to: Float) : Shape {
+    override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
+        val r = lerp(from, to, p)
+        return Outline.Rounded(
+            RoundRect(lerp(origin.left, 0f, p), lerp(origin.top, 0f, p), lerp(origin.right, size.width, p), lerp(origin.bottom, size.height, p), CornerRadius(r)),
+        )
+    }
+}
+
+@Composable
+fun TrayHost(state: TrayState) {
+    val spec = state.spec ?: return
+    key(state.generation) {
+        val scope = rememberCoroutineScope()
+        val p = remember { Animatable(0f) }
+        val drag = remember { Animatable(0f) }
+        var bounds by remember { mutableStateOf(Rect.Zero) }
+        val surface = MaterialTheme.colorScheme.surfaceContainerLowest
+        val tint = spec.tint ?: surface
+
+        LaunchedEffect(state.isOpen) {
+            if (state.isOpen) p.animateTo(1f, Springs.smooth())
+            else {
+                launch { drag.animateTo(0f, Springs.snappy()) }
+                p.animateTo(0f, Springs.snappy()); state.cleared()
+            }
+        }
+        PredictiveBackHandler(state.isOpen) { events ->
+            try { events.collect { p.snapTo(1f - it.progress * 0.22f) }; state.close() }
+            catch (_: CancellationException) { scope.launch { p.animateTo(1f, Springs.smooth()) } }
+        }
+        fun settle(v: Float) {
+            if (drag.value > bounds.height * 0.28f || v > 1400f) state.close()
+            else scope.launch { drag.animateTo(0f, Springs.smooth(), v) }
+        }
+        fun pull(dy: Float) { scope.launch { drag.snapTo((drag.value + if (drag.value <= 0f && dy < 0f) dy * 0.12f else dy).coerceAtLeast(-28f)) } }
+        val nested = remember {
+            object : NestedScrollConnection {
+                override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
+                    if (drag.value > 0f && available.y < 0f) {
+                        val use = maxOf(available.y, -drag.value); scope.launch { drag.snapTo(drag.value + use) }; return Offset(0f, use)
+                    }
+                    return Offset.Zero
+                }
+                override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset {
+                    if (available.y > 0f && source == NestedScrollSource.UserInput) { pull(available.y); return Offset(0f, available.y) }
+                    return Offset.Zero
+                }
+                override suspend fun onPreFling(available: Velocity): Velocity =
+                    if (drag.value > 0f) { settle(available.y); available } else Velocity.Zero
+            }
+        }
+
+        Box(Modifier.fillMaxSize()) {
+            Box(
+                Modifier.fillMaxSize()
+                    .drawBehind { drawRect(Color(0xFF0A0D09), alpha = 0.52f * p.value.coerceIn(0f, 1f) * (1f - (drag.value / (bounds.height * 1.4f + 1f)).coerceIn(0f, 0.7f))) }
+                    .then(if (state.isOpen) Modifier.pointerInput(Unit) { detectTapGestures { state.close() } } else Modifier),
+            )
+            Box(
+                Modifier.align(Alignment.BottomCenter).statusBarsPadding().imePadding().navigationBarsPadding()
+                    .padding(start = 10.dp, end = 10.dp, bottom = 10.dp, top = 24.dp).widthIn(max = 560.dp).fillMaxWidth()
+                    .onGloballyPositioned { bounds = it.boundsInRoot() }
+                    .graphicsLayer {
+                        val v = p.value
+                        val o = spec.origin?.translate(-bounds.left, -bounds.top)
+                            ?: Rect(size.width * 0.35f, size.height + 40f, size.width * 0.65f, size.height + 140f)
+                        translationY = drag.value * v
+                        clip = true
+                        shape = MorphShape(o, v.coerceIn(0f, 1f), o.minDimension / 2f, 34.dp.toPx())
+                        if (v > 1f) { val s = 1f + (v - 1f) * 0.35f; scaleX = s; scaleY = s }
+                    }
+                    .drawBehind { drawRect(lerp(tint, surface, (p.value * 2.2f).coerceIn(0f, 1f))) }
+                    .nestedScroll(nested)
+                    .draggable(rememberDraggableState { pull(it) }, Orientation.Vertical, onDragStopped = { settle(it) }),
+            ) {
+                CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface) {
+                    Box(
+                        Modifier.fillMaxWidth().heightIn(min = 80.dp).graphicsLayer {
+                            alpha = ((p.value - 0.35f) / 0.5f).coerceIn(0f, 1f)
+                            val s = 0.94f + 0.06f * p.value.coerceIn(0f, 1f); scaleX = s; scaleY = s
+                        },
+                        content = spec.content,
+                    )
+                }
+            }
+        }
+    }
+}

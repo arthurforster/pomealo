@@ -1,0 +1,219 @@
+package app.mealie.client.ui.screens
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
+import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
+import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridItemSpan
+import androidx.compose.foundation.lazy.staggeredgrid.itemsIndexed
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.compose.viewModel
+import app.mealie.client.data.Organizer
+import app.mealie.client.data.RecipeQuery
+import app.mealie.client.data.Sort
+import app.mealie.client.data.Store
+import app.mealie.client.data.readable
+import app.mealie.client.ui.LocalApp
+import app.mealie.client.ui.LocalNav
+import app.mealie.client.ui.LocalTray
+import app.mealie.client.ui.Route
+import app.mealie.client.ui.components.Chip
+import app.mealie.client.ui.components.DishCard
+import app.mealie.client.ui.components.DishRow
+import app.mealie.client.ui.components.Empty
+import app.mealie.client.ui.components.Field
+import app.mealie.client.ui.components.PillButton
+import app.mealie.client.ui.components.RoundButton
+import app.mealie.client.ui.motion.Entrance
+import app.mealie.client.ui.motion.MorphText
+import app.mealie.client.ui.motion.Springs
+import app.mealie.client.ui.motion.enter
+import app.mealie.client.ui.motion.pressable
+import app.mealie.client.ui.sharedContainer
+import app.mealie.client.ui.theme.Ic
+import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.launch
+
+class SearchVm(store: Store) : ViewModel() {
+    val pager = RecipePager(store, viewModelScope)
+    var text by mutableStateOf("")
+    val entrance = Entrance()
+    init {
+        pager.load(RecipeQuery())
+        viewModelScope.launch { snapshotFlow { text.trim() }.drop(1).debounce(220).distinctUntilChanged().collect { pager.load(RecipeQuery(search = it)) } }
+    }
+}
+
+@Composable
+fun SearchScreen() {
+    val app = LocalApp.current
+    val nav = LocalNav.current
+    val c = MaterialTheme.colorScheme
+    val vm = viewModel { SearchVm(app.store) }
+    val focus = remember { FocusRequester() }
+    val fm = LocalFocusManager.current
+    val list = rememberLazyListState()
+    LaunchedEffect(Unit) { if (vm.text.isEmpty()) focus.requestFocus() }
+    LaunchedEffect(list) { snapshotFlow { list.isScrollInProgress }.collect { if (it) fm.clearFocus() } }
+    LaunchedEffect(list) {
+        snapshotFlow { (list.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0) to list.layoutInfo.totalItemsCount }.collect { (l, n) -> if (n > 5 && l > n - 6) vm.pager.more() }
+    }
+    Column(Modifier.fillMaxSize().background(c.background).statusBarsPadding()) {
+        Row(Modifier.padding(16.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
+            RoundButton(Ic.ArrowLeft, "Zurück", size = 56.dp, container = c.surfaceContainerLowest) { nav.back() }
+            Field(
+                vm.text, { vm.text = it }, "Gericht, Zutat, Tag", Modifier.weight(1f).sharedContainer("search", 28.dp).focusRequester(focus), icon = Ic.Search,
+                container = c.surfaceContainerLowest, shape = CircleShape, keyboard = KeyboardOptions(imeAction = ImeAction.Search),
+                trailing = if (vm.text.isEmpty()) null else { { Icon(Ic.X, "Leeren", Modifier.then(pressIcon { vm.text = "" }), c.onSurfaceVariant) } },
+            )
+        }
+        LazyColumn(Modifier.fillMaxSize(), list, PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 60.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            item("count") {
+                MorphText(
+                    if (vm.text.isBlank()) "Neueste Rezepte" else if (vm.pager.loading) "Suche" else if (vm.pager.total == 1) "1 Treffer" else "${vm.pager.total} Treffer",
+                    Modifier.padding(start = 6.dp, bottom = 4.dp), MaterialTheme.typography.titleSmall, c.onSurfaceVariant,
+                )
+            }
+            if (vm.pager.items.isEmpty() && !vm.pager.loading) item("none") {
+                val e = vm.pager.error
+                if (e != null) Empty(Ic.CloudOff, "Keine Verbindung", e.readable()) else Empty(Ic.Search, "Kein Treffer", "Versuch es mit einer Zutat oder einem kürzeren Wort.")
+            }
+            itemsIndexed(vm.pager.items, key = { _, r -> r.id }) { i, r ->
+                DishRow(r, Modifier.animateItem(fadeInSpec = Springs.fade(), placementSpec = Springs.offset, fadeOutSpec = Springs.fade()).enter(vm.entrance, r.id, i, 24.dp), "search")
+            }
+        }
+    }
+}
+
+@Composable
+fun pressIcon(onClick: () -> Unit): Modifier = Modifier.pressable(scale = 0.85f, onClick = onClick)
+
+class BookVm(store: Store, slug: String) : ViewModel() {
+    val pager = RecipePager(store, viewModelScope).also { it.load(RecipeQuery(cookbook = slug, sort = Sort.Name)) }
+    val entrance = Entrance()
+}
+
+@Composable
+fun BookScreen(book: Route.Book) {
+    val app = LocalApp.current
+    val nav = LocalNav.current
+    val c = MaterialTheme.colorScheme
+    val vm = viewModel(key = book.slug) { BookVm(app.store, book.slug) }
+    LazyVerticalStaggeredGrid(
+        StaggeredGridCells.Adaptive(160.dp), Modifier.fillMaxSize().background(c.background),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 60.dp), verticalItemSpacing = 16.dp, horizontalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        item("h", span = StaggeredGridItemSpan.FullLine) {
+            Column(Modifier.statusBarsPadding().padding(top = 12.dp, bottom = 6.dp)) {
+                RoundButton(Ic.ArrowLeft, "Zurück") { nav.back() }
+                Text(book.name, Modifier.padding(top = 22.dp), style = MaterialTheme.typography.displaySmall)
+                if (book.description.isNotBlank()) Text(book.description, Modifier.padding(top = 4.dp), c.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge)
+            }
+        }
+        if (vm.pager.items.isEmpty() && !vm.pager.loading) item("e", span = StaggeredGridItemSpan.FullLine) {
+            Empty(Ic.BookOpen, "Noch leer", vm.pager.error?.readable() ?: "Kein Rezept passt gerade zu den Regeln dieses Kochbuchs.")
+        }
+        itemsIndexed(vm.pager.items, { _, r -> r.id }) { i, r ->
+            if (i == vm.pager.items.lastIndex) LaunchedEffect(r.id) { vm.pager.more() }
+            DishCard(r, "book", Modifier.enter(vm.entrance, r.id, i), ratio(i))
+        }
+    }
+}
+
+@Composable
+fun TrayTitle(text: String, modifier: Modifier = Modifier, trailing: @Composable () -> Unit = {}) {
+    Row(modifier.fillMaxWidth().padding(bottom = 14.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+        MorphText(text, style = MaterialTheme.typography.headlineMedium)
+        trailing()
+    }
+}
+
+@Composable
+fun FilterTray(start: RecipeQuery, store: Store, apply: (RecipeQuery) -> Unit) {
+    val tray = LocalTray.current
+    var q by remember { mutableStateOf(start) }
+    var cats by remember { mutableStateOf<List<Organizer>>(emptyList()) }
+    var tags by remember { mutableStateOf<List<Organizer>>(emptyList()) }
+    val count by produceState<Int?>(null, q) {
+        kotlinx.coroutines.delay(180)
+        value = runCatching { store.api.recipes(q, 1, 1).total }.getOrNull()
+    }
+    LaunchedEffect(Unit) {
+        launch { runCatching { store.api.categories() }.onSuccess { cats = it } }
+        launch { runCatching { store.api.tags() }.onSuccess { l -> tags = l.sortedByDescending { it.recipeCount }.take(40) } }
+    }
+    Column(Modifier.padding(24.dp)) {
+        TrayTitle("Filtern") {
+            if (q.activeFilters > 0) Text("Zurücksetzen", pressIcon { q = RecipeQuery(sort = q.sort) }, MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
+        }
+        Column(Modifier.weight(1f, false).heightIn(max = 460.dp).verticalScroll(rememberScrollState()), Arrangement.spacedBy(10.dp)) {
+            Label("Sortieren")
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Sort.entries.forEach { s -> Chip(s.label, q.sort == s) { q = q.copy(sort = s, seed = System.nanoTime().toString()) } }
+            }
+            Label("Dauer")
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf(15, 30, 45, 60).forEach { m -> Chip("bis $m Min", q.maxMinutes == m) { q = q.copy(maxMinutes = if (q.maxMinutes == m) null else m) } }
+            }
+            Label("Bewertung")
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf(3, 4, 5).forEach { r -> Chip(if (r == 5) "5" else "ab $r", q.minRating == r, icon = Ic.Star) { q = q.copy(minRating = if (q.minRating == r) null else r) } }
+            }
+            if (cats.isNotEmpty()) {
+                Label("Kategorie")
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    cats.forEach { o -> Chip(o.name, o.slug in q.categories) { q = q.copy(categories = if (o.slug in q.categories) q.categories - o.slug else q.categories + o.slug) } }
+                }
+            }
+            if (tags.isNotEmpty()) {
+                Label("Tags")
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    tags.forEach { o -> Chip(o.name, o.slug in q.tags) { q = q.copy(tags = if (o.slug in q.tags) q.tags - o.slug else q.tags + o.slug) } }
+                }
+            }
+        }
+        Row(Modifier.fillMaxWidth().padding(top = 18.dp)) {
+            PillButton(count?.let { if (it == 1) "1 Rezept zeigen" else "$it Rezepte zeigen" } ?: "Rezepte zeigen", Modifier.weight(1f)) { apply(q); tray.close() }
+        }
+    }
+}
+
+@Composable
+fun Label(text: String) = Text(text, Modifier.padding(top = 8.dp), MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.titleSmall)

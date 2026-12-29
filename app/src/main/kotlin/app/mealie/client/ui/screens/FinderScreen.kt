@@ -1,0 +1,121 @@
+package app.mealie.client.ui.screens
+
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.compose.viewModel
+import app.mealie.client.data.Food
+import app.mealie.client.data.Store
+import app.mealie.client.data.SuggestionItem
+import app.mealie.client.ui.LocalApp
+import app.mealie.client.ui.LocalNav
+import app.mealie.client.ui.components.Chip
+import app.mealie.client.ui.components.DishRow
+import app.mealie.client.ui.components.Empty
+import app.mealie.client.ui.components.Field
+import app.mealie.client.ui.components.RoundButton
+import app.mealie.client.ui.motion.Entrance
+import app.mealie.client.ui.motion.MorphText
+import app.mealie.client.ui.motion.Springs
+import app.mealie.client.ui.motion.enter
+import app.mealie.client.ui.theme.Ic
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
+
+class FinderVm(private val store: Store) : ViewModel() {
+    var foods by mutableStateOf<List<Food>>(emptyList()); private set
+    var have by mutableStateOf<List<Food>>(emptyList())
+    var search by mutableStateOf("")
+    var missing by mutableIntStateOf(5)
+    var results by mutableStateOf<List<SuggestionItem>?>(null); private set
+    val entrance = Entrance()
+
+    init {
+        viewModelScope.launch {
+            runCatching { store.api.foods() }.onSuccess { l ->
+                foods = l
+                // In Mealie als „vorrätig" markierte Zutaten sind schon ausgewählt.
+                val home = store.user.value?.householdSlug
+                have = l.filter { home != null && home in it.householdsWithIngredientFood }
+            }.onFailure(store::fail)
+        }
+        viewModelScope.launch {
+            snapshotFlow { have.mapNotNull { it.id } to missing }.collectLatest { (ids, m) ->
+                results = if (ids.isEmpty()) null else runCatching { store.api.suggestions(ids, m) }.getOrElse { if (it is kotlinx.coroutines.CancellationException) throw it; store.fail(it); emptyList() }
+            }
+        }
+    }
+    fun toggle(f: Food) { have = if (have.any { it.id == f.id }) have.filterNot { it.id == f.id } else have + f; search = "" }
+}
+
+@Composable
+fun FinderScreen() {
+    val app = LocalApp.current
+    val nav = LocalNav.current
+    val c = MaterialTheme.colorScheme
+    val vm = viewModel { FinderVm(app.store) }
+    LazyColumn(Modifier.fillMaxSize().background(c.background), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 80.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        item("head") {
+            Column(Modifier.statusBarsPadding().padding(top = 12.dp), Arrangement.spacedBy(14.dp)) {
+                RoundButton(Ic.ArrowLeft, "Zurück") { nav.back() }
+                Text("Was hast du da?", style = MaterialTheme.typography.displaySmall)
+                Field(vm.search, { vm.search = it }, "Zutat hinzufügen", icon = Ic.Salad, container = c.surfaceContainerLowest)
+                FlowRow(Modifier.fillMaxWidth().animateContentSize(Springs.size), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(8.dp)) {
+                    vm.have.forEach { f -> androidx.compose.runtime.key(f.id) { Chip(f.name, true, icon = Ic.X) { vm.toggle(f) } } }
+                    val ids = vm.have.mapTo(HashSet()) { it.id }
+                    vm.foods.asSequence().filter { it.id !in ids && (vm.search.isBlank() || it.name.contains(vm.search.trim(), true)) }
+                        .take(if (vm.search.isBlank()) 12 else 16).forEach { f -> androidx.compose.runtime.key(f.id) { Chip(f.name, false) { vm.toggle(f) } } }
+                }
+                AnimatedVisibility(vm.have.isNotEmpty()) {
+                    Row(Modifier.fillMaxWidth().padding(top = 6.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+                        MorphText(vm.results?.let { if (it.size == 1) "1 Vorschlag" else "${it.size} Vorschläge" } ?: "Suche", style = MaterialTheme.typography.headlineSmall)
+                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                            RoundButton(Ic.Minus, "Weniger", size = 36.dp) { if (vm.missing > 0) vm.missing-- }
+                            MorphText(if (vm.missing == 0) "alles da" else "${vm.missing} fehlen", style = MaterialTheme.typography.titleSmall)
+                            RoundButton(Ic.Plus, "Mehr", size = 36.dp) { if (vm.missing < 15) vm.missing++ }
+                        }
+                    }
+                }
+            }
+        }
+        val res = vm.results
+        if (vm.have.isEmpty()) item("start") { Empty(Ic.Utensils, "Reste werden Rezepte", "Wähle aus, was im Kühlschrank liegt. Mealie sortiert deine Rezepte danach, wie wenig noch fehlt.") }
+        else if (res != null && res.isEmpty()) item("none") { Empty(Ic.Search, "Noch nichts dabei", "Erlaube ein paar fehlende Zutaten mehr oder füge weitere hinzu.") }
+        itemsIndexed(res.orEmpty(), key = { _, s -> s.recipe.id }) { i, s ->
+            Column(Modifier.animateItem(Springs.fade(), Springs.offset, Springs.fade()).enter(vm.entrance, s.recipe.id, i, 24.dp).clip(RoundedCornerShape(26.dp)).background(c.surfaceContainerLowest).padding(8.dp)) {
+                DishRow(s.recipe, source = "finder")
+                Box(Modifier.padding(start = 8.dp, end = 8.dp, bottom = 8.dp)) {
+                    if (s.missingFoods.isEmpty()) Text("Alles da", color = c.primary, style = MaterialTheme.typography.labelLarge)
+                    else Text("Fehlt: " + s.missingFoods.take(5).joinToString(", ") { it.name } + if (s.missingFoods.size > 5) " und ${s.missingFoods.size - 5} mehr" else "", color = c.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+                }
+            }
+        }
+    }
+}

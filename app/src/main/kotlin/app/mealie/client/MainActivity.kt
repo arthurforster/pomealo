@@ -1,0 +1,64 @@
+package app.mealie.client
+
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.core.content.IntentCompat
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import app.mealie.client.ui.Root
+import app.mealie.client.ui.screens.Oidc
+import app.mealie.client.ui.screens.SharedInput
+import kotlinx.coroutines.launch
+
+class MainActivity : ComponentActivity() {
+    private var shared by mutableStateOf<SharedInput?>(null)
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        installSplashScreen().setOnExitAnimationListener { s ->
+            // Das Icon springt kurz an und gibt dann den Blick frei.
+            s.view.animate().alpha(0f).setDuration(260).withEndAction { s.remove() }.start()
+            s.iconView.animate().scaleX(1.5f).scaleY(1.5f).alpha(0f).setDuration(260).start()
+        }
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        if (Build.VERSION.SDK_INT >= 29) window.isNavigationBarContrastEnforced = false
+        useHighestRefreshRate()
+        if (savedInstanceState == null) handle(intent)
+        setContent { Root(application as MealieApp, shared) { shared = null } }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        val app = application as MealieApp
+        app.scope.launch { app.staySignedIn.check() }
+    }
+
+    override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); setIntent(intent); handle(intent) }
+
+    /** Manche Geräte halten Apps ohne diesen Wunsch bei 60 Hz. */
+    private fun useHighestRefreshRate() {
+        val d = if (Build.VERSION.SDK_INT >= 30) display else @Suppress("DEPRECATION") windowManager.defaultDisplay
+        val now = d?.mode ?: return
+        val best = d.supportedModes.filter { it.physicalWidth == now.physicalWidth && it.physicalHeight == now.physicalHeight }.maxByOrNull { it.refreshRate } ?: return
+        if (best.refreshRate > now.refreshRate + 1) window.attributes = window.attributes.apply { preferredDisplayModeId = best.modeId }
+    }
+
+    private fun handle(i: Intent?) {
+        when (i?.action) {
+            Intent.ACTION_VIEW -> i.data?.takeIf { it.scheme == Oidc.SCHEME }?.let { Oidc.finish(application as MealieApp, it) }
+            Intent.ACTION_SEND -> {
+                val uri = IntentCompat.getParcelableExtra(i, Intent.EXTRA_STREAM, Uri::class.java)
+                shared = SharedInput(i.getStringExtra(Intent.EXTRA_TEXT), listOfNotNull(uri))
+            }
+            Intent.ACTION_SEND_MULTIPLE -> shared =
+                SharedInput(i.getStringExtra(Intent.EXTRA_TEXT), IntentCompat.getParcelableArrayListExtra(i, Intent.EXTRA_STREAM, Uri::class.java).orEmpty())
+        }
+    }
+}

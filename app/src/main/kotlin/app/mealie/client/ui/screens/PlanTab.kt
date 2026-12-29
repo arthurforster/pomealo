@@ -1,0 +1,356 @@
+package app.mealie.client.ui.screens
+
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import androidx.compose.foundation.gestures.scrollBy
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.compose.viewModel
+import app.mealie.client.data.MealType
+import app.mealie.client.data.MealieApi
+import app.mealie.client.data.PlanEntry
+import app.mealie.client.data.RecipeQuery
+import app.mealie.client.data.Store
+import app.mealie.client.ui.LocalApp
+import app.mealie.client.ui.LocalNav
+import app.mealie.client.ui.LocalTray
+import app.mealie.client.ui.components.Anchor
+import app.mealie.client.ui.components.Chip
+import app.mealie.client.ui.components.DishImage
+import app.mealie.client.ui.components.DishRow
+import app.mealie.client.ui.components.Field
+import app.mealie.client.ui.components.PillButton
+import app.mealie.client.ui.components.RoundButton
+import app.mealie.client.ui.components.anchor
+import app.mealie.client.ui.motion.MorphText
+import app.mealie.client.ui.motion.Springs
+import app.mealie.client.ui.motion.pressable
+import app.mealie.client.ui.route
+import app.mealie.client.ui.shared
+import app.mealie.client.ui.theme.Ic
+import app.mealie.client.ui.theme.NumberStyle
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import java.time.DayOfWeek
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.time.format.TextStyle
+import java.time.temporal.IsoFields
+import java.time.temporal.TemporalAdjusters
+import java.util.Locale
+import kotlin.math.roundToInt
+
+class PlanVm(val store: Store) : ViewModel() {
+    var monday by mutableStateOf(LocalDate.now().with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))); private set
+    /** Alle geladenen Wochen; der Wechsel zeigt so sofort Inhalt. */
+    val entries = mutableStateMapOf<Int, PlanEntry>()
+    private var job: Job? = null
+
+    init { load(); viewModelScope.launch { store.planChanged.drop(1).collect { load() } } }
+
+    fun week(d: LocalDate) { monday = d; load() }
+    fun of(day: LocalDate): List<PlanEntry> { val s = day.toString(); return entries.values.filter { it.date == s }.sortedWith(compareBy({ it.entryType.ordinal }, { it.id })) }
+
+    fun load() {
+        job?.cancel()
+        val from = monday; val to = monday.plusDays(6)
+        job = viewModelScope.launch {
+            runCatching { store.api.plan(from.minusDays(7).toString(), to.plusDays(7).toString()) }.onSuccess { l ->
+                val range = from.minusDays(7).toString()..to.plusDays(7).toString()
+                val ids = l.mapTo(HashSet()) { it.id }
+                entries.keys.filter { entries[it]!!.date in range && it !in ids }.forEach { entries.remove(it) }
+                l.forEach { entries[it.id] = it }
+            }.onFailure { if (it !is kotlinx.coroutines.CancellationException) store.fail(it) }
+        }
+    }
+
+    fun move(e: PlanEntry, day: LocalDate) {
+        val new = e.copy(date = day.toString())
+        entries[e.id] = new
+        viewModelScope.launch { runCatching { store.api.updatePlan(new) }.onSuccess { store.touchPlan() }.onFailure { entries[e.id] = e; store.fail(it) } }
+    }
+    fun remove(e: PlanEntry) {
+        entries.remove(e.id)
+        viewModelScope.launch { runCatching { store.api.deletePlan(e.id) }.onSuccess { store.touchPlan() }.onFailure { entries[e.id] = e; store.fail(it) } }
+    }
+    fun dice(day: LocalDate, type: MealType = MealType.Dinner) {
+        viewModelScope.launch { runCatching { store.api.randomPlan(day.toString(), type) }.onSuccess { entries[it.id] = it; store.touchPlan() }.onFailure(store::fail) }
+    }
+    /** Neu würfeln: altes Gericht raus, neues rein. */
+    fun reroll(e: PlanEntry) {
+        viewModelScope.launch {
+            runCatching { store.api.randomPlan(e.date, e.entryType) }.onSuccess { entries[it.id] = it; entries.remove(e.id); runCatching { store.api.deletePlan(e.id) }; store.touchPlan() }.onFailure(store::fail)
+        }
+    }
+}
+
+private class Drag(val entry: PlanEntry, val from: Rect)
+
+@Composable
+fun PlanTab() {
+    val app = LocalApp.current
+    val tray = LocalTray.current
+    val c = MaterialTheme.colorScheme
+    val vm = viewModel { PlanVm(app.store) }
+    val list = rememberLazyListState()
+    val scope = rememberCoroutineScope()
+    val haptics = LocalHapticFeedback.current
+    val today = remember { LocalDate.now() }
+
+    // Ziehen und Ablegen: die Karte schwebt über der Liste, Tage öffnen sich darunter.
+    var drag by remember { mutableStateOf<Drag?>(null) }
+    val pos = remember { Animatable(Offset.Zero, Offset.VectorConverter) }
+    val lift = remember { Animatable(0f) }
+    val days = remember { HashMap<LocalDate, Rect>() }
+    var over by remember { mutableStateOf<LocalDate?>(null) }
+    var root by remember { mutableStateOf(Rect.Zero) }
+    val edge = with(LocalDensity.current) { 130.dp.toPx() }
+    val inset = with(LocalDensity.current) { 16.dp.toPx() }
+
+    LaunchedEffect(drag) {
+        while (drag != null && isActive) {
+            val y = pos.value.y + drag!!.from.height / 2
+            val v = when { y < root.top + edge -> -(root.top + edge - y) / edge; y > root.bottom - edge * 1.3f -> (y - root.bottom + edge * 1.3f) / edge; else -> 0f }
+            if (v != 0f) list.scrollBy(v.coerceIn(-1f, 1f) * 18f)
+            delay(8)
+        }
+    }
+
+    Box(Modifier.fillMaxSize().onGloballyPositioned { root = it.boundsInRoot() }) {
+        LazyColumn(Modifier.fillMaxSize(), list, PaddingValues(start = 16.dp, end = 16.dp, bottom = 160.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            item("head") {
+                Column(Modifier.statusBarsPadding().padding(top = 18.dp)) {
+                    Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+                        Column {
+                            Text("Woche ${vm.monday.get(IsoFields.WEEK_OF_WEEK_BASED_YEAR)}", style = MaterialTheme.typography.displayMedium)
+                            MorphText(rangeLabel(vm.monday), style = MaterialTheme.typography.titleMedium, color = c.onSurfaceVariant)
+                        }
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            RoundButton(Ic.ArrowLeft, "Vorige Woche", container = c.surfaceContainerLowest) { vm.week(vm.monday.minusWeeks(1)) }
+                            RoundButton(Ic.ArrowRight, "Nächste Woche", container = c.surfaceContainerLowest) { vm.week(vm.monday.plusWeeks(1)) }
+                        }
+                    }
+                }
+            }
+            item("strip") {
+                AnimatedContent(vm.monday, label = "week", transitionSpec = {
+                    val d = if (targetState > initialState) 1 else -1
+                    (slideInHorizontally(Springs.offset) { d * it } + fadeIn(Springs.fade())) togetherWith (slideOutHorizontally(Springs.offset) { -d * it } + fadeOut(Springs.fade()))
+                }) { m -> WeekStrip(m, today, vm) { i -> scope.launch { list.animateScrollToItem(i + 2, -40) } } }
+            }
+            items(7, key = { "day$it" }) { i ->
+                val day = vm.monday.plusDays(i.toLong())
+                val entries = vm.of(day)
+                val hot = over == day && drag != null
+                val glow by animateFloatAsState(if (hot) 1f else 0f, Springs.smooth(), label = "hot")
+                Column(
+                    Modifier.fillMaxWidth().onGloballyPositioned { days[day] = it.boundsInRoot() }
+                        .graphicsLayer { val s = 1f + 0.018f * glow; scaleX = s; scaleY = s }
+                        .clip(RoundedCornerShape(30.dp)).background(c.surfaceContainerLowest).drawBehind { drawRect(c.primaryContainer, alpha = glow) }.padding(16.dp),
+                    Arrangement.spacedBy(10.dp),
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text(day.dayName(), Modifier.weight(1f), if (day == today) c.primary else c.onSurface, style = MaterialTheme.typography.titleLarge)
+                        RoundButton(Ic.Dices, "Zufälliges Gericht", size = 40.dp) { vm.dice(day) }
+                        val a = remember { Anchor() }
+                        RoundButton(Ic.Plus, "Gericht einplanen", Modifier.anchor(a), size = 40.dp) { tray.open(a.rect) { PickTray(day, vm) } }
+                    }
+                    entries.forEach { e ->
+                        key(e.id) {
+                            PlanRow(
+                                e, hidden = drag?.entry?.id == e.id, vm,
+                                onLift = { r -> drag = Drag(e, r); over = day; haptics.performHapticFeedback(HapticFeedbackType.LongPress); scope.launch { pos.snapTo(r.topLeft); lift.animateTo(1f, Springs.bouncy()) } },
+                                onDrag = { d ->
+                                    scope.launch { pos.snapTo(pos.value + d) }
+                                    val f = drag!!.from; val p = pos.value + Offset(f.width / 2, f.height / 2)
+                                    val hit = (0L..6L).map { vm.monday.plusDays(it) }.firstOrNull { days[it]?.let { r -> p.y in r.top..r.bottom } == true }
+                                    if (hit != null && hit != over) { over = hit; haptics.performHapticFeedback(HapticFeedbackType.SegmentTick) }
+                                },
+                                onDrop = {
+                                    val g = drag; val target = over
+                                    if (g != null) scope.launch {
+                                        val move = target != null && target.toString() != g.entry.date
+                                        val to = if (move) days[target]?.let { Offset(it.left + inset, it.bottom) } ?: g.from.topLeft else g.from.topLeft
+                                        launch { lift.animateTo(0f, Springs.smooth()) }
+                                        if (move) { vm.move(g.entry, target); haptics.performHapticFeedback(HapticFeedbackType.Confirm) }
+                                        over = null
+                                        pos.animateTo(to, Springs.snappy()); drag = null
+                                    }
+                                },
+                            )
+                        }
+                    }
+                }
+            }
+            item("shop") {
+                val ids = (0L..6L).flatMap { vm.of(vm.monday.plusDays(it)) }.mapNotNull { e -> e.recipeId?.let { it to e.recipeScale } }
+                val a = remember { Anchor() }
+                if (ids.isNotEmpty()) PillButton("Woche auf die Einkaufsliste", Modifier.anchor(a).fillMaxWidth(), Ic.ShoppingBasket) { tray.open(a.rect) { ToShoppingTray(ids) } }
+            }
+        }
+        drag?.let { g ->
+            val d = LocalDensity.current
+            Box(
+                Modifier.offset { IntOffset((pos.value.x - root.left).roundToInt(), (pos.value.y - root.top).roundToInt()) }.width(with(d) { g.from.width.toDp() })
+                    .graphicsLayer { val s = 1f + 0.05f * lift.value; scaleX = s; scaleY = s; rotationZ = -2.2f * lift.value }
+                    .shadow(20.dp, RoundedCornerShape(22.dp)).clip(RoundedCornerShape(22.dp)).background(c.surfaceContainerLowest),
+            ) { PlanCard(g.entry, null) }
+        }
+    }
+}
+
+private val Offset.Companion.VectorConverter get() = androidx.compose.animation.core.TwoWayConverter<Offset, androidx.compose.animation.core.AnimationVector2D>(
+    { androidx.compose.animation.core.AnimationVector2D(it.x, it.y) }, { Offset(it.v1, it.v2) },
+)
+
+private fun rangeLabel(m: LocalDate): String {
+    val e = m.plusDays(6); val f = DateTimeFormatter.ofPattern("d. MMMM", Locale.GERMAN)
+    return if (m.month == e.month) "${m.dayOfMonth}. bis ${e.format(f)}" else "${m.format(f)} bis ${e.format(f)}"
+}
+
+/** Wochenleiste: Punkte zeigen, an welchen Tagen etwas geplant ist. */
+@Composable
+private fun WeekStrip(m: LocalDate, today: LocalDate, vm: PlanVm, onDay: (Int) -> Unit) {
+    val c = MaterialTheme.colorScheme
+    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(c.surfaceContainerLowest).padding(6.dp)) {
+        repeat(7) { i ->
+            val d = m.plusDays(i.toLong()); val on = d == today; val n = vm.of(d).size
+            val dot by animateFloatAsState(if (n > 0) 1f else 0f, Springs.bouncy(), label = "dot")
+            Column(
+                Modifier.weight(1f).pressable(scale = 0.88f, haptic = HapticFeedbackType.SegmentTick) { onDay(i) }.clip(RoundedCornerShape(22.dp))
+                    .background(if (on) c.primary else c.surfaceContainerLowest).padding(vertical = 10.dp)
+                    .drawBehind { val col = if (on) c.onPrimary else c.secondary; drawCircle(col, 2.8f.dp.toPx() * dot.coerceAtLeast(0f), Offset(size.width / 2, size.height + 1.dp.toPx())) },
+                Arrangement.spacedBy(2.dp), Alignment.CenterHorizontally,
+            ) {
+                Text(d.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.GERMAN).trimEnd('.'), style = MaterialTheme.typography.labelSmall, color = if (on) c.onPrimary else c.onSurfaceVariant)
+                Text("${d.dayOfMonth}", Modifier.padding(bottom = 6.dp), style = NumberStyle.copy(fontSize = MaterialTheme.typography.titleMedium.fontSize), color = if (on) c.onPrimary else c.onSurface)
+            }
+        }
+    }
+}
+
+@Composable
+private fun PlanRow(e: PlanEntry, hidden: Boolean, vm: PlanVm, onLift: (Rect) -> Unit, onDrag: (Offset) -> Unit, onDrop: () -> Unit) {
+    val nav = LocalNav.current
+    val tray = LocalTray.current
+    var rect by remember { mutableStateOf(Rect.Zero) }
+    val a = remember { Anchor() }
+    val lift by rememberUpdatedState(onLift); val dragBy by rememberUpdatedState(onDrag); val drop by rememberUpdatedState(onDrop)
+    val pop = remember { Animatable(0.7f) }
+    LaunchedEffect(Unit) { pop.animateTo(1f, Springs.bouncy()) }
+    Box(
+        Modifier.onGloballyPositioned { rect = it.boundsInRoot() }.graphicsLayer { alpha = if (hidden) 0.12f else pop.value.coerceIn(0f, 1f); scaleX = pop.value; scaleY = pop.value }
+            .pointerInput(e.id) { detectDragGesturesAfterLongPress({ lift(rect) }, { drop() }, { drop() }) { ch, d -> ch.consume(); dragBy(d) } }
+            .pressable(scale = 0.97f) { e.recipe?.let { nav.go(it.route("plan${e.id}")) } },
+    ) { PlanCard(e, Modifier.anchor(a).then(pressIcon { tray.open(a.rect) { EntryTray(e, vm) } })) }
+}
+
+@Composable
+private fun PlanCard(e: PlanEntry, menu: Modifier?) {
+    val c = MaterialTheme.colorScheme
+    Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
+        val r = e.recipe
+        if (r != null) Box((if (menu != null) Modifier.shared("img-plan${e.id}-${r.id}", 20.dp, 0.dp) else Modifier).size(68.dp).clip(RoundedCornerShape(20.dp))) { DishImage(r.id, r.image, Modifier.fillMaxSize(), MealieApi.ImageSize.Card, r.name) }
+        else Box(Modifier.size(68.dp).clip(RoundedCornerShape(20.dp)).background(c.surfaceContainerHigh), Alignment.Center) { Icon(Ic.Utensils, null, Modifier.size(24.dp), c.onSurfaceVariant) }
+        Column(Modifier.weight(1f)) {
+            Text(e.entryType.label, style = MaterialTheme.typography.labelMedium, color = c.secondary)
+            Text(r?.name ?: e.title.ifBlank { e.text }, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        }
+        if (menu != null) Box(menu.size(40.dp), Alignment.Center) { Icon(Ic.Ellipsis, "Optionen", Modifier.size(20.dp), c.onSurfaceVariant) }
+    }
+}
+
+@Composable
+private fun EntryTray(e: PlanEntry, vm: PlanVm) {
+    val tray = LocalTray.current
+    Column(Modifier.padding(24.dp), Arrangement.spacedBy(6.dp)) {
+        TrayTitle(e.recipe?.name ?: e.title)
+        DayPicker(LocalDate.parse(e.date)) { vm.move(e, it); tray.close() }
+        MenuRow(Ic.Dices, "Neu würfeln", modifier = Modifier.padding(top = 8.dp)) { vm.reroll(e); tray.close() }
+        if (e.recipeId != null) MenuRow(Ic.ShoppingBasket, "Auf die Einkaufsliste") { tray.open { ToShoppingTray(listOf(e.recipeId to e.recipeScale)) } }
+        MenuRow(Ic.Trash, "Aus dem Plan nehmen", MaterialTheme.colorScheme.error) { vm.remove(e); tray.close() }
+    }
+}
+
+/** Rezept oder freie Notiz für einen Tag wählen. */
+@Composable
+private fun PickTray(day: LocalDate, vm: PlanVm) {
+    val tray = LocalTray.current
+    val scope = rememberCoroutineScope()
+    val store = vm.store
+    val pager = remember { RecipePager(store, scope) }
+    var text by remember { mutableStateOf("") }
+    var type by remember { mutableStateOf(MealType.Dinner) }
+    LaunchedEffect(text) { if (text.isNotEmpty()) delay(200); pager.load(RecipeQuery(search = text)) }
+    fun add(id: String?, title: String) {
+        scope.launch { runCatching { store.api.addPlan(day.toString(), type, id, title) }.onSuccess { vm.entries[it.id] = it; store.touchPlan(); tray.close() }.onFailure(store::fail) }
+    }
+    Column(Modifier.padding(24.dp), Arrangement.spacedBy(14.dp)) {
+        MorphText("${type.label}, ${day.dayName()}", style = MaterialTheme.typography.headlineMedium)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { MealType.entries.forEach { t -> Chip(t.label, t == type) { type = t } } }
+        Field(text, { text = it }, "Rezept oder Notiz", icon = Ic.Search)
+        LazyColumn(Modifier.heightIn(max = 330.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            if (text.isNotBlank()) item("note") { MenuRow(Ic.Pencil, "„${text.trim()}“ notieren", modifier = Modifier.animateItem()) { add(null, text.trim()) } }
+            items(pager.items, key = { it.id }) { r -> DishRow(r, Modifier.animateItem(placementSpec = Springs.offset)) { add(r.id, "") } }
+        }
+    }
+}

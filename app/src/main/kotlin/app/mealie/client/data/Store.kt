@@ -1,0 +1,133 @@
+package app.mealie.client.data
+
+import android.content.Context
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlinx.serialization.KSerializer
+import java.io.File
+import java.util.concurrent.ConcurrentHashMap
+
+/** App-weiter Zustand: alles, was mehrere Screens gleichzeitig zeigen, lebt genau einmal hier. */
+class Store(context: Context, val api: MealieApi, val session: SessionStore, private val scope: CoroutineScope) {
+    private val dir = File(context.filesDir, "cache").apply { mkdirs() }
+
+    private val _user = MutableStateFlow<User?>(null)
+    val user: StateFlow<User?> = _user
+
+    private val _favorites = MutableStateFlow<Set<String>>(emptySet())
+    val favorites: StateFlow<Set<String>> = _favorites
+
+    private val _ratings = MutableStateFlow<Map<String, Double>>(emptyMap())
+    val ratings: StateFlow<Map<String, Double>> = _ratings
+
+    private val _ai = MutableStateFlow<AiSettings?>(null)
+    val ai: StateFlow<AiSettings?> = _ai
+
+    /** Zählt hoch, sobald sich Rezepte geändert haben; Listen laden dann leise neu. */
+    private val _recipesChanged = MutableStateFlow(0)
+    val recipesChanged: StateFlow<Int> = _recipesChanged
+    private val _planChanged = MutableStateFlow(0)
+    val planChanged: StateFlow<Int> = _planChanged
+    private val _shoppingChanged = MutableStateFlow(0)
+    val shoppingChanged: StateFlow<Int> = _shoppingChanged
+
+    private val _messages = MutableSharedFlow<String>(extraBufferCapacity = 8)
+    val messages: SharedFlow<String> = _messages
+
+    private val details = ConcurrentHashMap<String, Recipe>()
+
+    fun say(text: String) { _messages.tryEmit(text) }
+    fun fail(e: Throwable) = say(e.readable())
+    fun touchRecipes() = _recipesChanged.update { it + 1 }
+    fun touchPlan() = _planChanged.update { it + 1 }
+    fun touchShopping() = _shoppingChanged.update { it + 1 }
+
+    fun refreshProfile() {
+        scope.launch {
+            _user.value = _user.value ?: read("user", User.serializer())
+            runCatching { api.self() }.onSuccess { _user.value = it; write("user", User.serializer(), it) }
+            runCatching { api.ratings() }.onSuccess { list ->
+                _favorites.value = list.filter { it.isFavorite }.mapTo(HashSet()) { it.recipeId }
+                _ratings.value = list.mapNotNull { r -> r.rating?.takeIf { it > 0 }?.let { r.recipeId to it } }.toMap()
+            }
+        }
+        refreshAi()
+    }
+
+    fun refreshAi() { scope.launch { runCatching { api.aiSettings() }.onSuccess { _ai.value = it } } }
+    fun setAi(s: AiSettings) { _ai.value = s }
+
+    fun toggleFavorite(id: String, slug: String) {
+        val uid = _user.value?.id ?: return
+        val on = id !in _favorites.value
+        _favorites.update { if (on) it + id else it - id }
+        scope.launch {
+            runCatching { api.favorite(uid, slug, on) }.onFailure { e ->
+                _favorites.update { if (on) it - id else it + id }; fail(e)
+            }
+        }
+    }
+
+    fun rate(id: String, slug: String, value: Double) {
+        val uid = _user.value?.id ?: return
+        val old = _ratings.value[id]
+        _ratings.update { it + (id to value) }
+        scope.launch {
+            runCatching { api.rate(uid, slug, value) }.onFailure { e ->
+                _ratings.update { if (old != null) it + (id to old) else it - id }; fail(e)
+            }
+        }
+    }
+
+    fun cachedRecipe(slug: String): Recipe? = details[slug]
+
+    suspend fun recipe(slug: String): Recipe {
+        val r = api.recipe(slug)
+        remember(r)
+        return r
+    }
+
+    fun remember(r: Recipe) {
+        if (details.size > 60) details.keys.take(20).forEach { details.remove(it) }
+        details[r.slug] = r
+    }
+
+    fun forget(slug: String) { details.remove(slug) }
+
+    // Kleiner Platten-Cache, damit die App ohne Wartezeit mit Inhalt startet.
+    suspend fun <T> read(key: String, s: KSerializer<T>): T? = withContext(Dispatchers.IO) {
+        runCatching { MealieJson.decodeFromString(s, File(dir, key).readText()) }.getOrNull()
+    }
+
+    suspend fun <T> write(key: String, s: KSerializer<T>, v: T) = withContext(Dispatchers.IO) {
+        runCatching {
+            val tmp = File(dir, "$key.tmp"); tmp.writeText(MealieJson.encodeToString(s, v)); tmp.renameTo(File(dir, key))
+        }
+        Unit
+    }
+
+    fun signOut() {
+        val base = session.baseUrl; val token = session.token; val id = session.tokenId
+        if (base != null && token != null && id != null) scope.launch { runCatching { api.revokeToken(base, token, id) } }
+        session.signOut()
+        _user.value = null; _favorites.value = emptySet(); _ratings.value = emptyMap(); _ai.value = null
+        details.clear(); dir.listFiles()?.forEach { it.delete() }
+    }
+}
+
+fun Throwable.readable(): String = when (this) {
+    is ApiException -> message ?: "Fehler $code"
+    is java.net.UnknownHostException -> "Server nicht gefunden. Stimmt die Adresse, bist du online?"
+    is java.net.SocketTimeoutException -> "Der Server antwortet nicht"
+    is javax.net.ssl.SSLException -> "Sichere Verbindung fehlgeschlagen"
+    is java.net.ConnectException -> "Keine Verbindung zum Server"
+    is java.io.IOException -> "Verbindung unterbrochen"
+    else -> message ?: "Unerwarteter Fehler"
+}
