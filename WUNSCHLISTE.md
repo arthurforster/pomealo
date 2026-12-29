@@ -12,9 +12,11 @@ Stand: `[ ]` offen, `[~]` gebaut, noch nicht geprüft, `[x]` gebaut und im Emula
 - [x] Einkaufskorb: Umriss und gefüllte Form sind gleich
 - [x] Leiste unten: mit dem Finger darüber gleiten, Symbole bewegen sich sanft
 - [~] Fenster nach unten gewischt: fliegt nicht mehr zu den drei Punkten zurück
+- [~] Fenster nach oben ziehen: gibt überall weich nach und springt beim Loslassen nicht mehr hoch
 - [~] Planer: Würfel fragt nach der Mahlzeit
 - [~] Planer: Entferntes fällt in sich zusammen
 - [~] Planer: Tag in der Leiste antippen lässt ihn aufleuchten, Datum klein neben jedem Tag
+- [~] Planer: Knopf „Heute“ springt zurück in die aktuelle Woche
 - [~] „Rezepte“ nochmal antippen öffnet die Suche mit Tastatur
 - [~] Buttons leuchten sanfter
 - [~] Leiste unten: keine Standard-Welle mehr beim Antippen
@@ -22,4 +24,5 @@ Stand: `[ ]` offen, `[~]` gebaut, noch nicht geprüft, `[x]` gebaut und im Emula
 
 ## Offen
 - [ ] Danke-Knopf für freiwillige Unterstützung (braucht deinen Link)
+- [ ] Name für die App finden (dann auch Symbol, App-Titel und Texte anpassen)
 - [ ] Nie wieder die Weboberfläche: alles, was Mealie im Web kann, auch in der App

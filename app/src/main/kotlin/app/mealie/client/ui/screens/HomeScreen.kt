@@ -14,6 +14,9 @@ import app.mealie.client.ui.theme.CardShape
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import app.mealie.client.ui.motion.Pull
+import app.mealie.client.ui.motion.rememberPull
 import androidx.compose.foundation.layout.BoxScope
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
@@ -52,11 +55,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
-import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -186,25 +184,15 @@ private fun RecipesTab() {
     val ratings by app.store.ratings.collectAsStateWithLifecycle()
     val grid = rememberLazyStaggeredGridState()
     val c = MaterialTheme.colorScheme
-    val pull = rememberPullToRefreshState()
     val filterAnchor = remember { Anchor() }
     val pager = vm.pager
     val q = vm.query
+    val pull = rememberPull(pager.refreshing) { vm.refresh() }
 
     BackHandler(q.activeFilters > 0) { vm.set(RecipeQuery(sort = q.sort)) }
 
     // Antwortet der Server gerade nicht, versucht es die Liste leise weiter.
     LaunchedEffect(pager.error != null) { while (pager.error != null) { delay(12_000); pager.refresh(quiet = true); vm.side() } }
-
-    // Ist der Ring voll, wird sofort aktualisiert, nicht erst beim Loslassen. Danach muss der Finger erst wieder zurück.
-    val haptics = LocalHapticFeedback.current
-    LaunchedEffect(pull) {
-        var ready = true
-        snapshotFlow { pull.distanceFraction }.collect { f ->
-            if (f < 0.1f) ready = true
-            if (ready && f >= 0.98f && !pull.isAnimating && !pager.refreshing) { ready = false; haptics.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate); vm.refresh() }
-        }
-    }
 
     LaunchedEffect(grid) {
         snapshotFlow { (grid.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0) to grid.layoutInfo.totalItemsCount }
@@ -218,16 +206,11 @@ private fun RecipesTab() {
                 .size(46.dp).then(if (q.activeFilters > 0) Modifier.luminous(c.primary, CircleShape) else Modifier.glass(CircleShape)), Alignment.Center,
         ) { Icon(Ic.SlidersHorizontal, "Filter", Modifier.size(20.dp), if (q.activeFilters > 0) c.onPrimary else c.onSurface) }
     }) { top ->
-    PullToRefreshBox(
-        pager.refreshing, { vm.refresh() }, Modifier.fillMaxSize(), pull,
-        indicator = {
-            PullLight(pull, pager.refreshing)
-        },
-    ) {
+    Box(Modifier.fillMaxSize().nestedScroll(pull)) {
         LazyVerticalStaggeredGrid(
             StaggeredGridCells.Adaptive(160.dp), Modifier.fillMaxSize().graphicsLayer {
                 // Der Inhalt gibt beim Ziehen elastisch nach.
-                translationY = pull.distanceFraction.coerceIn(0f, 1.6f) * 46.dp.toPx()
+                translationY = pull.fraction * 46.dp.toPx()
             }, grid,
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = top, bottom = 150.dp),
             verticalItemSpacing = 16.dp, horizontalArrangement = Arrangement.spacedBy(14.dp),
@@ -272,6 +255,7 @@ private fun RecipesTab() {
                 DishCard(r, "grid", Modifier.animateItem(placementSpec = if (vm.arranged) Springs.offset else null).enter(vm.entrance, r.id, i), ratio(i), ratings[r.id] ?: r.rating)
             }
         }
+        PullLight(pull, pager.refreshing)
     }
     }
 }
@@ -335,12 +319,12 @@ private fun Books(books: List<Cookbook>, covers: Map<String, Pair<RecipeSummary?
 
 /** Beim Ziehen füllt sich ein Ring auf einem Glasknopf, beim Laden kreist darin ein Lichtpunkt. */
 @Composable
-fun BoxScope.PullLight(pull: androidx.compose.material3.pulltorefresh.PullToRefreshState, busy: Boolean) {
+fun BoxScope.PullLight(pull: Pull, busy: Boolean) {
     val c = MaterialTheme.colorScheme
     Box(
         Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 72.dp).graphicsLayer {
-            val f = pull.distanceFraction.coerceAtLeast(0f); val s = (f * 1.15f).coerceAtMost(1f)
-            alpha = s; scaleX = 0.5f + 0.5f * s; scaleY = scaleX; translationY = (f.coerceAtMost(1.5f) - 1f) * 26.dp.toPx()
+            val f = pull.fraction; val s = (f * 1.15f).coerceAtMost(1f)
+            alpha = s; scaleX = 0.5f + 0.5f * s; scaleY = scaleX; translationY = (f - 1f) * 26.dp.toPx()
         }.size(44.dp).glass(CircleShape), Alignment.Center,
-    ) { if (busy) Spinner(Modifier.size(21.dp), c.primary) else Spinner(Modifier.size(21.dp), c.primary, progress = { pull.distanceFraction }) }
+    ) { if (busy) Spinner(Modifier.size(21.dp), c.primary) else Spinner(Modifier.size(21.dp), c.primary, progress = { pull.fraction }) }
 }

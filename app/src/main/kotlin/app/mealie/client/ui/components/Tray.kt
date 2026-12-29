@@ -65,6 +65,7 @@ import kotlinx.coroutines.CancellationException
 import app.mealie.client.ui.motion.Slide
 import androidx.compose.animation.core.spring
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import kotlinx.coroutines.launch
 
 /**
@@ -133,23 +134,34 @@ fun TrayHost(state: TrayState, haze: HazeState) {
         }
         fun settle(v: Float) {
             if (drag.value > bounds.height * 0.28f || v > 1400f) { thrown = v; state.close() }
-            else drag.settle(scope, 0f, Springs.smooth(), v)
+            // Nach oben gedehnt geht es direkt zurück: Der Schwung des Fingers würde sie sonst noch ein Stück weiter hochwerfen.
+            else drag.settle(scope, 0f, Springs.smooth(), if (drag.value <= 0f) 0f else v.coerceAtLeast(-900f))
         }
-        fun pull(dy: Float) { drag.to((drag.value + if (drag.value <= 0f && dy < 0f) dy * 0.12f else dy).coerceAtLeast(-28f)) }
+        val give = with(LocalDensity.current) { 64.dp.toPx() }
+        /** Nach unten folgt sie dem Finger, nach oben gibt sie wie Gummi immer weniger nach. */
+        fun pull(dy: Float) {
+            val x = drag.value
+            if (x > 0f && x + dy >= 0f || x == 0f && dy > 0f) { drag.to(x + dy); return }
+            val up = minOf(x, 0f); val slack = 1f + up / give
+            val rest = if (x > 0f) dy + x else dy
+            drag.to((up + rest * 0.5f * slack * slack).coerceIn(-give, 0f))
+        }
         val nested = remember {
             object : NestedScrollConnection {
                 override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
+                    if (source != NestedScrollSource.UserInput) return Offset.Zero
                     if (drag.value > 0f && available.y < 0f) {
                         val use = maxOf(available.y, -drag.value); drag.to(drag.value + use); return Offset(0f, use)
                     }
+                    if (drag.value < 0f && available.y > 0f) { pull(available.y); return Offset(0f, available.y) }
                     return Offset.Zero
                 }
                 override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset {
-                    if (available.y > 0f && source == NestedScrollSource.UserInput) { pull(available.y); return Offset(0f, available.y) }
+                    if (available.y != 0f && source == NestedScrollSource.UserInput) { pull(available.y); return Offset(0f, available.y) }
                     return Offset.Zero
                 }
                 override suspend fun onPreFling(available: Velocity): Velocity =
-                    if (drag.value > 0f) { settle(available.y); available } else Velocity.Zero
+                    if (drag.value != 0f) { settle(available.y); available } else Velocity.Zero
             }
         }
 
