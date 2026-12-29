@@ -286,6 +286,7 @@ class MealieApi(private val session: SessionStore) {
 
     suspend fun comment(recipeId: String, text: String): Comment =
         parse(send("POST", "comments", buildJsonObject { put("recipeId", recipeId); put("text", text) }))
+    suspend fun editComment(id: String, text: String): Comment = parse(send("PUT", "comments/$id", json("id" to id, "text" to text)))
     suspend fun deleteComment(id: String) { send("DELETE", "comments/$id") }
 
     suspend fun categories(): List<Organizer> = get<Page<Organizer>>("organizers/categories", "perPage" to "-1", "orderBy" to "name", "orderDirection" to "asc").items
@@ -381,6 +382,12 @@ class MealieApi(private val session: SessionStore) {
         if (!(session.server supports Feature.AiProviderTest)) AiTestResult(true) else parse(raw(Request.Builder().url(url("groups/ai-providers/providers/test")).post(providerBody(name, baseUrl, key, model).toString().toRequestBody(jsonType)).build(), longHttp))
     suspend fun createAiProvider(name: String, baseUrl: String?, key: String, model: String): AiProviderSummary =
         parse(send("POST", "groups/ai-providers/providers", providerBody(name, baseUrl, key, model)))
+    /** Ohne Schlüssel; den gibt Mealie nie heraus. */
+    suspend fun aiProvider(id: String): JsonObject = one("groups/ai-providers/providers/$id")
+    /** Prüft einen gespeicherten Anbieter mit den Angaben aus [body]. Fehlt dort „apiKey“, gilt der gespeicherte. */
+    suspend fun testAiProvider(id: String, body: JsonObject): AiTestResult =
+        MealieJson.decodeFromJsonElement(AiTestResult.serializer(), callLong("POST", "groups/ai-providers/providers/$id/test", body))
+    suspend fun saveAiProvider(id: String, body: JsonObject) { call("PUT", "groups/ai-providers/providers/$id", body) }
     suspend fun deleteAiProvider(id: String) { send("DELETE", "groups/ai-providers/providers/$id") }
 
     // ---- Essensplan ---------------------------------------------------------------------------

@@ -1,10 +1,35 @@
 {
  "version": "3.33.0",
  "aufrufe": {
+  "DELETE /api/admin/backups/{file_name}": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "SuccessResponse"
+  },
+  "DELETE /api/admin/groups/{item_id}": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "GroupOut"
+  },
+  "DELETE /api/admin/households/{item_id}": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "HouseholdOut"
+  },
+  "DELETE /api/admin/users/{item_id}": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "UserOut-Output"
+  },
   "DELETE /api/comments/{item_id}": {
    "parameter": {},
    "sendet": "leer",
    "bekommt": "SuccessResponse"
+  },
+  "DELETE /api/groups/ai-providers/prompts/{prompt_name}": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "AIPromptsOut"
   },
   "DELETE /api/groups/ai-providers/providers/{provider_id}": {
    "parameter": {},
@@ -16,10 +41,40 @@
    "sendet": "leer",
    "bekommt": "MultiPurposeLabelOut"
   },
+  "DELETE /api/groups/reports/{item_id}": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "beliebig"
+  },
+  "DELETE /api/households/cookbooks/{item_id}": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "CookBookOut"
+  },
+  "DELETE /api/households/events/notifications/{item_id}": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "leer"
+  },
+  "DELETE /api/households/mealplans/ical": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "MealPlanICalTokenOut"
+  },
+  "DELETE /api/households/mealplans/rules/{item_id}": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "PlanRulesOut"
+  },
   "DELETE /api/households/mealplans/{item_id}": {
    "parameter": {},
    "sendet": "leer",
    "bekommt": "PlanEntryOut"
+  },
+  "DELETE /api/households/recipe-actions/{item_id}": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "GroupRecipeActionOut"
   },
   "DELETE /api/households/shopping/items": {
    "parameter": {
@@ -33,10 +88,35 @@
    "sendet": "leer",
    "bekommt": "ShoppingListOut"
   },
+  "DELETE /api/households/webhooks/{item_id}": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "WebhookOut"
+  },
+  "DELETE /api/recipes/bulk-actions/export/purge": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "SuccessResponse"
+  },
+  "DELETE /api/recipes/timeline/events/{item_id}": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "RecipeTimelineEventOut"
+  },
   "DELETE /api/recipes/{slug}": {
    "parameter": {},
    "sendet": "leer",
    "bekommt": "RecipeOut"
+  },
+  "DELETE /api/recipes/{slug}/image": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "beliebig"
+  },
+  "DELETE /api/shared/recipes/{item_id}": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "beliebig"
   },
   "DELETE /api/users/api-tokens/{token_id}": {
    "parameter": {},
@@ -47,6 +127,90 @@
    "parameter": {},
    "sendet": "leer",
    "bekommt": "beliebig"
+  },
+  "GET /api/admin/about": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "AdminAboutInfo"
+  },
+  "GET /api/admin/about/check": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "CheckAppConfig"
+  },
+  "GET /api/admin/about/statistics": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "AppStatistics"
+  },
+  "GET /api/admin/backups": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "AllBackups"
+  },
+  "GET /api/admin/backups/{file_name}": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "FileTokenResponse"
+  },
+  "GET /api/admin/groups": {
+   "parameter": {
+    "orderBy": "string?",
+    "orderByNullPosition": "OrderByNullPosition?",
+    "orderDirection": "OrderDirection",
+    "queryFilter": "string?",
+    "paginationSeed": "string?",
+    "page": "integer",
+    "perPage": "integer"
+   },
+   "sendet": "leer",
+   "bekommt": "GroupPagination"
+  },
+  "GET /api/admin/households": {
+   "parameter": {
+    "orderBy": "string?",
+    "orderByNullPosition": "OrderByNullPosition?",
+    "orderDirection": "OrderDirection",
+    "queryFilter": "string?",
+    "paginationSeed": "string?",
+    "page": "integer",
+    "perPage": "integer"
+   },
+   "sendet": "leer",
+   "bekommt": "HouseholdPagination"
+  },
+  "GET /api/admin/households/{item_id}": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "HouseholdOut"
+  },
+  "GET /api/admin/maintenance": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "MaintenanceSummary"
+  },
+  "GET /api/admin/maintenance/storage": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "MaintenanceStorageDetails"
+  },
+  "GET /api/admin/users": {
+   "parameter": {
+    "orderBy": "string?",
+    "orderByNullPosition": "OrderByNullPosition?",
+    "orderDirection": "OrderDirection",
+    "queryFilter": "string?",
+    "paginationSeed": "string?",
+    "page": "integer",
+    "perPage": "integer"
+   },
+   "sendet": "leer",
+   "bekommt": "UserPagination"
+  },
+  "GET /api/admin/users/{item_id}": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "UserOut-Output"
   },
   "GET /api/app/about": {
    "parameter": {},
@@ -72,10 +236,38 @@
    "sendet": "leer",
    "bekommt": "IngredientFoodPagination"
   },
+  "GET /api/foods/{item_id}": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "IngredientFoodOut-Output"
+  },
+  "GET /api/groups/ai-providers/prompts": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "AIPromptsOut"
+  },
+  "GET /api/groups/ai-providers/providers/{provider_id}": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "AIProviderOut"
+  },
   "GET /api/groups/ai-providers/settings": {
    "parameter": {},
    "sendet": "leer",
    "bekommt": "AIProviderSettingsOut"
+  },
+  "GET /api/groups/households": {
+   "parameter": {
+    "orderBy": "string?",
+    "orderByNullPosition": "OrderByNullPosition?",
+    "orderDirection": "OrderDirection",
+    "queryFilter": "string?",
+    "paginationSeed": "string?",
+    "page": "integer",
+    "perPage": "integer"
+   },
+   "sendet": "leer",
+   "bekommt": "PaginationBase_HouseholdSummary_"
   },
   "GET /api/groups/labels": {
    "parameter": {
@@ -91,6 +283,41 @@
    "sendet": "leer",
    "bekommt": "MultiPurposeLabelPagination"
   },
+  "GET /api/groups/members": {
+   "parameter": {
+    "orderBy": "string?",
+    "orderByNullPosition": "OrderByNullPosition?",
+    "orderDirection": "OrderDirection",
+    "queryFilter": "string?",
+    "paginationSeed": "string?",
+    "page": "integer",
+    "perPage": "integer"
+   },
+   "sendet": "leer",
+   "bekommt": "PaginationBase_UserSummary_"
+  },
+  "GET /api/groups/preferences": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "GroupPreferencesOut"
+  },
+  "GET /api/groups/reports": {
+   "parameter": {
+    "report_type": "ReportCategory?"
+   },
+   "sendet": "leer",
+   "bekommt": "[ReportSummary]"
+  },
+  "GET /api/groups/reports/{item_id}": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "ReportOut"
+  },
+  "GET /api/groups/storage": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "GroupStorage"
+  },
   "GET /api/households/cookbooks": {
    "parameter": {
     "orderBy": "string?",
@@ -103,6 +330,36 @@
    },
    "sendet": "leer",
    "bekommt": "CookBookPagination"
+  },
+  "GET /api/households/cookbooks/{item_id}": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "CookBookOut"
+  },
+  "GET /api/households/cookbooks/{item_id}/pdf": {
+   "parameter": {
+    "include_images": "boolean"
+   },
+   "sendet": "leer",
+   "bekommt": "leer"
+  },
+  "GET /api/households/events/notifications": {
+   "parameter": {
+    "orderBy": "string?",
+    "orderByNullPosition": "OrderByNullPosition?",
+    "orderDirection": "OrderDirection",
+    "queryFilter": "string?",
+    "paginationSeed": "string?",
+    "page": "integer",
+    "perPage": "integer"
+   },
+   "sendet": "leer",
+   "bekommt": "GroupEventPagination"
+  },
+  "GET /api/households/invitations": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "[InviteTokenOut]"
   },
   "GET /api/households/mealplans": {
    "parameter": {
@@ -119,6 +376,65 @@
    },
    "sendet": "leer",
    "bekommt": "PlanEntryPagination"
+  },
+  "GET /api/households/mealplans/ical": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "MealPlanICalTokenOut"
+  },
+  "GET /api/households/mealplans/rules": {
+   "parameter": {
+    "orderBy": "string?",
+    "orderByNullPosition": "OrderByNullPosition?",
+    "orderDirection": "OrderDirection",
+    "queryFilter": "string?",
+    "paginationSeed": "string?",
+    "page": "integer",
+    "perPage": "integer"
+   },
+   "sendet": "leer",
+   "bekommt": "PlanRulesPagination"
+  },
+  "GET /api/households/mealplans/rules/{item_id}": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "PlanRulesOut"
+  },
+  "GET /api/households/members": {
+   "parameter": {
+    "orderBy": "string?",
+    "orderByNullPosition": "OrderByNullPosition?",
+    "orderDirection": "OrderDirection",
+    "queryFilter": "string?",
+    "paginationSeed": "string?",
+    "page": "integer",
+    "perPage": "integer"
+   },
+   "sendet": "leer",
+   "bekommt": "PaginationBase_UserOut_"
+  },
+  "GET /api/households/preferences": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "HouseholdPreferencesOut"
+  },
+  "GET /api/households/recipe-actions": {
+   "parameter": {
+    "orderBy": "string?",
+    "orderByNullPosition": "OrderByNullPosition?",
+    "orderDirection": "OrderDirection",
+    "queryFilter": "string?",
+    "paginationSeed": "string?",
+    "page": "integer",
+    "perPage": "integer"
+   },
+   "sendet": "leer",
+   "bekommt": "GroupRecipeActionPagination"
+  },
+  "GET /api/households/self/recipes/{recipe_slug}": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "HouseholdRecipeSummary"
   },
   "GET /api/households/shopping/lists": {
    "parameter": {
@@ -142,6 +458,24 @@
    "parameter": {},
    "sendet": "leer",
    "bekommt": "HouseholdStatistics"
+  },
+  "GET /api/households/webhooks": {
+   "parameter": {
+    "orderBy": "string?",
+    "orderByNullPosition": "OrderByNullPosition?",
+    "orderDirection": "OrderDirection",
+    "queryFilter": "string?",
+    "paginationSeed": "string?",
+    "page": "integer",
+    "perPage": "integer"
+   },
+   "sendet": "leer",
+   "bekommt": "WebhookPagination"
+  },
+  "GET /api/media/recipes/{recipe_id}/assets/{file_name}": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "beliebig"
   },
   "GET /api/organizers/categories": {
    "parameter": {
@@ -209,6 +543,21 @@
    "sendet": "leer",
    "bekommt": "PaginationBase_RecipeSummary_"
   },
+  "GET /api/recipes/bulk-actions/export": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "[GroupDataExport]"
+  },
+  "GET /api/recipes/bulk-actions/export/{export_id}/download": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "beliebig"
+  },
+  "GET /api/recipes/shared/{token_id}/zip": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "leer"
+  },
   "GET /api/recipes/suggestions": {
    "parameter": {
     "foods": "[uuid4]?",
@@ -228,10 +577,58 @@
    "sendet": "leer",
    "bekommt": "RecipeSuggestionResponse"
   },
+  "GET /api/recipes/timeline/events": {
+   "parameter": {
+    "orderBy": "string?",
+    "orderByNullPosition": "OrderByNullPosition?",
+    "orderDirection": "OrderDirection",
+    "queryFilter": "string?",
+    "paginationSeed": "string?",
+    "page": "integer",
+    "perPage": "integer"
+   },
+   "sendet": "leer",
+   "bekommt": "RecipeTimelineEventPagination"
+  },
   "GET /api/recipes/{slug}": {
    "parameter": {},
    "sendet": "leer",
    "bekommt": "RecipeOut"
+  },
+  "GET /api/recipes/{slug}/exports": {
+   "parameter": {
+    "template_name": "!string"
+   },
+   "sendet": "leer",
+   "bekommt": "leer"
+  },
+  "GET /api/recipes/{slug}/exports/pdf": {
+   "parameter": {
+    "include_images": "boolean"
+   },
+   "sendet": "leer",
+   "bekommt": "leer"
+  },
+  "GET /api/shared/recipes": {
+   "parameter": {
+    "recipe_id": "uuid4?"
+   },
+   "sendet": "leer",
+   "bekommt": "[RecipeShareTokenSummary]"
+  },
+  "GET /api/units": {
+   "parameter": {
+    "search": "string?",
+    "orderBy": "string?",
+    "orderByNullPosition": "OrderByNullPosition?",
+    "orderDirection": "OrderDirection",
+    "queryFilter": "string?",
+    "paginationSeed": "string?",
+    "page": "integer",
+    "perPage": "integer"
+   },
+   "sendet": "leer",
+   "bekommt": "IngredientUnitPagination"
   },
   "GET /api/users/self": {
    "parameter": {},
@@ -243,10 +640,79 @@
    "sendet": "leer",
    "bekommt": "UserRatings_UserRatingSummary_"
   },
+  "GET /api/utils/download": {
+   "parameter": {
+    "token": "string?"
+   },
+   "sendet": "leer",
+   "bekommt": "beliebig"
+  },
   "PATCH /api/recipes/{slug}/last-made": {
    "parameter": {},
    "sendet": "RecipeLastMade",
    "bekommt": "RecipeOut"
+  },
+  "POST /api/admin/backups": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "SuccessResponse"
+  },
+  "POST /api/admin/backups/upload": {
+   "parameter": {},
+   "sendet": "Body_upload_one_api_admin_backups_upload_post",
+   "bekommt": "SuccessResponse"
+  },
+  "POST /api/admin/backups/{file_name}/restore": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "SuccessResponse"
+  },
+  "POST /api/admin/email": {
+   "parameter": {},
+   "sendet": "EmailTest",
+   "bekommt": "EmailSuccess"
+  },
+  "POST /api/admin/groups": {
+   "parameter": {},
+   "sendet": "GroupBase",
+   "bekommt": "GroupOut"
+  },
+  "POST /api/admin/households": {
+   "parameter": {},
+   "sendet": "HouseholdCreate",
+   "bekommt": "HouseholdOut"
+  },
+  "POST /api/admin/maintenance/clean/images": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "SuccessResponse"
+  },
+  "POST /api/admin/maintenance/clean/recipe-folders": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "SuccessResponse"
+  },
+  "POST /api/admin/maintenance/clean/temp": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "SuccessResponse"
+  },
+  "POST /api/admin/users": {
+   "parameter": {},
+   "sendet": "UserIn",
+   "bekommt": "UserOut-Output"
+  },
+  "POST /api/admin/users/password-reset-token": {
+   "parameter": {},
+   "sendet": "ForgotPassword",
+   "bekommt": "PasswordResetToken"
+  },
+  "POST /api/admin/users/unlock": {
+   "parameter": {
+    "force": "boolean"
+   },
+   "sendet": "leer",
+   "bekommt": "UnlockResults"
   },
   "POST /api/auth/oauth/native/token": {
    "parameter": {},
@@ -278,20 +744,85 @@
    "sendet": "AIProviderCreate",
    "bekommt": "AIProviderTestResult"
   },
+  "POST /api/groups/ai-providers/providers/{provider_id}/test": {
+   "parameter": {},
+   "sendet": "AIProviderUpdate?",
+   "bekommt": "AIProviderTestResult"
+  },
   "POST /api/groups/labels": {
    "parameter": {},
    "sendet": "MultiPurposeLabelCreate",
    "bekommt": "MultiPurposeLabelOut"
+  },
+  "POST /api/groups/migrations": {
+   "parameter": {},
+   "sendet": "Body_start_data_migration_api_groups_migrations_post",
+   "bekommt": "ReportSummary"
+  },
+  "POST /api/groups/seeders/foods": {
+   "parameter": {},
+   "sendet": "SeederConfig",
+   "bekommt": "SuccessResponse"
+  },
+  "POST /api/groups/seeders/units": {
+   "parameter": {},
+   "sendet": "SeederConfig",
+   "bekommt": "SuccessResponse"
+  },
+  "POST /api/households/cookbooks": {
+   "parameter": {},
+   "sendet": "CookBookCreate",
+   "bekommt": "CookBookOut"
+  },
+  "POST /api/households/events/notifications": {
+   "parameter": {},
+   "sendet": "GroupEventNotifierCreate",
+   "bekommt": "GroupEventNotifierOut"
+  },
+  "POST /api/households/events/notifications/{item_id}/test": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "leer"
+  },
+  "POST /api/households/invitations": {
+   "parameter": {},
+   "sendet": "InviteTokenCreate",
+   "bekommt": "InviteTokenOut"
+  },
+  "POST /api/households/invitations/email": {
+   "parameter": {},
+   "sendet": "EmailInvitation",
+   "bekommt": "EmailInvitationResponse"
   },
   "POST /api/households/mealplans": {
    "parameter": {},
    "sendet": "PlanEntryCreate",
    "bekommt": "PlanEntryOut"
   },
+  "POST /api/households/mealplans/ical": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "MealPlanICalTokenOut"
+  },
   "POST /api/households/mealplans/random": {
    "parameter": {},
    "sendet": "RandomPlanEntryCreate",
    "bekommt": "PlanEntryOut"
+  },
+  "POST /api/households/mealplans/rules": {
+   "parameter": {},
+   "sendet": "PlanRulesCreate",
+   "bekommt": "PlanRulesOut"
+  },
+  "POST /api/households/recipe-actions": {
+   "parameter": {},
+   "sendet": "GroupRecipeActionCreate",
+   "bekommt": "GroupRecipeActionOut"
+  },
+  "POST /api/households/recipe-actions/{item_id}/trigger/{recipe_slug}": {
+   "parameter": {},
+   "sendet": "Body_trigger_action_api_households_recipe_actions__item_id__trigger__recipe_slug__post",
+   "bekommt": "beliebig"
   },
   "POST /api/households/shopping/items": {
    "parameter": {},
@@ -307,6 +838,26 @@
    "parameter": {},
    "sendet": "[ShoppingListAddRecipeParamsBulk]",
    "bekommt": "ShoppingListOut"
+  },
+  "POST /api/households/shopping/lists/{item_id}/recipe/{recipe_id}/delete": {
+   "parameter": {},
+   "sendet": "ShoppingListRemoveRecipeParams?",
+   "bekommt": "ShoppingListOut"
+  },
+  "POST /api/households/webhooks": {
+   "parameter": {},
+   "sendet": "WebhookCreate",
+   "bekommt": "WebhookOut"
+  },
+  "POST /api/households/webhooks/rerun": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "beliebig"
+  },
+  "POST /api/households/webhooks/{item_id}/test": {
+   "parameter": {},
+   "sendet": "leer",
+   "bekommt": "beliebig"
   },
   "POST /api/organizers/categories": {
    "parameter": {},
@@ -333,9 +884,44 @@
    "sendet": "RecipeCreate",
    "bekommt": "string"
   },
+  "POST /api/recipes/bulk-actions/categorize": {
+   "parameter": {},
+   "sendet": "AssignCategories",
+   "bekommt": "beliebig"
+  },
+  "POST /api/recipes/bulk-actions/delete": {
+   "parameter": {},
+   "sendet": "DeleteRecipes",
+   "bekommt": "beliebig"
+  },
+  "POST /api/recipes/bulk-actions/export": {
+   "parameter": {},
+   "sendet": "ExportRecipes",
+   "bekommt": "beliebig"
+  },
+  "POST /api/recipes/bulk-actions/settings": {
+   "parameter": {},
+   "sendet": "AssignSettings",
+   "bekommt": "beliebig"
+  },
+  "POST /api/recipes/bulk-actions/tag": {
+   "parameter": {},
+   "sendet": "AssignTags",
+   "bekommt": "beliebig"
+  },
   "POST /api/recipes/create/ai/stream": {
    "parameter": {},
    "sendet": "Body_create_recipe_with_ai_stream_api_recipes_create_ai_stream_post",
+   "bekommt": "beliebig"
+  },
+  "POST /api/recipes/create/html-or-json": {
+   "parameter": {},
+   "sendet": "ScrapeRecipeData",
+   "bekommt": "string"
+  },
+  "POST /api/recipes/create/html-or-json/stream": {
+   "parameter": {},
+   "sendet": "ScrapeRecipeData",
    "bekommt": "beliebig"
   },
   "POST /api/recipes/create/url": {
@@ -343,15 +929,40 @@
    "sendet": "ScrapeRecipe",
    "bekommt": "string"
   },
+  "POST /api/recipes/create/url/bulk": {
+   "parameter": {},
+   "sendet": "RecipeUrlBulkCreate",
+   "bekommt": "beliebig"
+  },
   "POST /api/recipes/create/url/stream": {
    "parameter": {},
    "sendet": "ScrapeRecipe",
    "bekommt": "beliebig"
   },
+  "POST /api/recipes/create/zip": {
+   "parameter": {},
+   "sendet": "Body_create_recipe_from_zip_api_recipes_create_zip_post",
+   "bekommt": "beliebig"
+  },
+  "POST /api/recipes/timeline/events": {
+   "parameter": {},
+   "sendet": "RecipeTimelineEventIn",
+   "bekommt": "RecipeTimelineEventOut"
+  },
+  "POST /api/recipes/{slug}/assets": {
+   "parameter": {},
+   "sendet": "Body_upload_recipe_asset_api_recipes__slug__assets_post",
+   "bekommt": "RecipeAsset"
+  },
   "POST /api/recipes/{slug}/duplicate": {
    "parameter": {},
    "sendet": "RecipeDuplicate",
    "bekommt": "RecipeOut"
+  },
+  "POST /api/recipes/{slug}/image": {
+   "parameter": {},
+   "sendet": "ScrapeRecipe",
+   "bekommt": "UpdateImageResponse"
   },
   "POST /api/shared/recipes": {
    "parameter": {},
@@ -363,15 +974,70 @@
    "sendet": "LongLiveTokenIn",
    "bekommt": "LongLiveTokenCreateResponse"
   },
+  "POST /api/users/forgot-password": {
+   "parameter": {},
+   "sendet": "ForgotPassword",
+   "bekommt": "beliebig"
+  },
+  "POST /api/users/register": {
+   "parameter": {},
+   "sendet": "UserRegistrationCreate",
+   "bekommt": "UserOut-Output"
+  },
+  "POST /api/users/reset-password": {
+   "parameter": {},
+   "sendet": "ResetPassword",
+   "bekommt": "beliebig"
+  },
   "POST /api/users/{id}/favorites/{slug}": {
    "parameter": {},
    "sendet": "leer",
+   "bekommt": "beliebig"
+  },
+  "POST /api/users/{id}/image": {
+   "parameter": {},
+   "sendet": "Body_update_user_image_api_users__id__image_post",
    "bekommt": "beliebig"
   },
   "POST /api/users/{id}/ratings/{slug}": {
    "parameter": {},
    "sendet": "UserRatingUpdate",
    "bekommt": "beliebig"
+  },
+  "PUT /api/admin/groups/{item_id}": {
+   "parameter": {},
+   "sendet": "GroupAdminUpdate",
+   "bekommt": "GroupOut"
+  },
+  "PUT /api/admin/households/{item_id}": {
+   "parameter": {},
+   "sendet": "HouseholdAdminUpdate",
+   "bekommt": "HouseholdOut"
+  },
+  "PUT /api/admin/users/{item_id}": {
+   "parameter": {},
+   "sendet": "UserOut-Input",
+   "bekommt": "UserOut-Output"
+  },
+  "PUT /api/comments/{item_id}": {
+   "parameter": {},
+   "sendet": "RecipeCommentUpdate",
+   "bekommt": "RecipeCommentOut-Output"
+  },
+  "PUT /api/foods/{item_id}": {
+   "parameter": {},
+   "sendet": "IngredientFoodCreate",
+   "bekommt": "IngredientFoodOut-Output"
+  },
+  "PUT /api/groups/ai-providers/prompts/{prompt_name}": {
+   "parameter": {},
+   "sendet": "AIPromptOverrideUpdate",
+   "bekommt": "AIPromptsOut"
+  },
+  "PUT /api/groups/ai-providers/providers/{provider_id}": {
+   "parameter": {},
+   "sendet": "AIProviderUpdate",
+   "bekommt": "AIProviderOut"
   },
   "PUT /api/groups/ai-providers/settings": {
    "parameter": {},
@@ -383,15 +1049,90 @@
    "sendet": "MultiPurposeLabelUpdate",
    "bekommt": "MultiPurposeLabelOut"
   },
+  "PUT /api/groups/preferences": {
+   "parameter": {},
+   "sendet": "GroupPreferencesUpdate",
+   "bekommt": "GroupPreferencesOut"
+  },
+  "PUT /api/households/cookbooks": {
+   "parameter": {},
+   "sendet": "[CookBookUpdate]",
+   "bekommt": "[CookBookOut]"
+  },
+  "PUT /api/households/cookbooks/{item_id}": {
+   "parameter": {},
+   "sendet": "CookBookCreate",
+   "bekommt": "CookBookOut"
+  },
+  "PUT /api/households/events/notifications/{item_id}": {
+   "parameter": {},
+   "sendet": "GroupEventNotifierUpdate",
+   "bekommt": "GroupEventNotifierOut"
+  },
+  "PUT /api/households/mealplans/reorder": {
+   "parameter": {},
+   "sendet": "[PlanEntryReorderUpdate]",
+   "bekommt": "leer"
+  },
+  "PUT /api/households/mealplans/rules/{item_id}": {
+   "parameter": {},
+   "sendet": "PlanRulesCreate",
+   "bekommt": "PlanRulesOut"
+  },
   "PUT /api/households/mealplans/{item_id}": {
    "parameter": {},
    "sendet": "PlanEntryUpdate",
    "bekommt": "PlanEntryOut"
   },
+  "PUT /api/households/permissions": {
+   "parameter": {},
+   "sendet": "SetPermissions",
+   "bekommt": "UserOut-Output"
+  },
+  "PUT /api/households/preferences": {
+   "parameter": {},
+   "sendet": "HouseholdPreferencesUpdate",
+   "bekommt": "HouseholdPreferencesOut"
+  },
+  "PUT /api/households/recipe-actions/{item_id}": {
+   "parameter": {},
+   "sendet": "GroupRecipeActionSave",
+   "bekommt": "GroupRecipeActionOut"
+  },
   "PUT /api/households/shopping/items": {
    "parameter": {},
    "sendet": "[ShoppingListItemUpdateBulk]",
    "bekommt": "ShoppingListItemsCollectionOut"
+  },
+  "PUT /api/households/shopping/items/{item_id}": {
+   "parameter": {},
+   "sendet": "ShoppingListItemUpdate",
+   "bekommt": "ShoppingListItemsCollectionOut"
+  },
+  "PUT /api/households/shopping/lists/{item_id}": {
+   "parameter": {},
+   "sendet": "ShoppingListUpdate",
+   "bekommt": "ShoppingListOut"
+  },
+  "PUT /api/households/shopping/lists/{item_id}/label-settings": {
+   "parameter": {},
+   "sendet": "[ShoppingListMultiPurposeLabelUpdate]",
+   "bekommt": "ShoppingListOut"
+  },
+  "PUT /api/households/webhooks/{item_id}": {
+   "parameter": {},
+   "sendet": "WebhookCreate",
+   "bekommt": "WebhookOut"
+  },
+  "PUT /api/recipes/timeline/events/{item_id}": {
+   "parameter": {},
+   "sendet": "RecipeTimelineEventUpdate",
+   "bekommt": "RecipeTimelineEventOut"
+  },
+  "PUT /api/recipes/timeline/events/{item_id}/image": {
+   "parameter": {},
+   "sendet": "Body_update_event_image_api_recipes_timeline_events__item_id__image_put",
+   "bekommt": "UpdateImageResponse"
   },
   "PUT /api/recipes/{slug}": {
    "parameter": {},
@@ -402,9 +1143,38 @@
    "parameter": {},
    "sendet": "Body_update_recipe_image_api_recipes__slug__image_put",
    "bekommt": "UpdateImageResponse"
+  },
+  "PUT /api/users/password": {
+   "parameter": {},
+   "sendet": "ChangePassword",
+   "bekommt": "beliebig"
+  },
+  "PUT /api/users/{item_id}": {
+   "parameter": {},
+   "sendet": "UserBase",
+   "bekommt": "beliebig"
   }
  },
  "typen": {
+  "AIPromptMode": {
+   "": "=append/override"
+  },
+  "AIPromptOut": {
+   "name": "!string",
+   "isSystem": "!boolean",
+   "defaultContent": "!string",
+   "mode": "!AIPromptMode?",
+   "content": "!string?",
+   "defaultChanged": "!boolean"
+  },
+  "AIPromptOverrideUpdate": {
+   "mode": "!AIPromptMode",
+   "content": "!string"
+  },
+  "AIPromptsOut": {
+   "globalInstructions": "!string?",
+   "prompts": "![AIPromptOut]"
+  },
   "AIProviderCreate": {
    "name": "!string",
    "baseUrl": "string?",
@@ -449,6 +1219,45 @@
    "message": "string?",
    "supportsImages": "boolean?"
   },
+  "AIProviderUpdate": {
+   "name": "!string",
+   "baseUrl": "string?",
+   "apiKey": "string",
+   "model": "!string",
+   "timeout": "integer",
+   "requestHeaders": "object",
+   "requestParams": "object"
+  },
+  "AdminAboutInfo": {
+   "production": "!boolean",
+   "version": "!string",
+   "demoStatus": "!boolean",
+   "allowSignup": "!boolean",
+   "allowPasswordLogin": "!boolean",
+   "defaultGroupSlug": "string?",
+   "defaultHouseholdSlug": "string?",
+   "enableOidc": "!boolean",
+   "oidcRedirect": "!boolean",
+   "oidcProviderName": "!string",
+   "enableReverseProxyAuth": "!boolean",
+   "tokenTime": "!integer",
+   "allowedIframeHosts": "[string]",
+   "brandingName": "string",
+   "brandingLogoUrl": "string?",
+   "versionLatest": "!string",
+   "apiPort": "!integer",
+   "apiDocs": "!boolean",
+   "dbType": "!string",
+   "dbUrl": "string?",
+   "defaultGroup": "!string",
+   "defaultHousehold": "!string",
+   "buildId": "!string",
+   "recipeScraperVersion": "!string"
+  },
+  "AllBackups": {
+   "imports": "![BackupFile]",
+   "templates": "![string]"
+  },
   "AppInfo": {
    "production": "!boolean",
    "version": "!string",
@@ -466,8 +1275,36 @@
    "brandingName": "string",
    "brandingLogoUrl": "string?"
   },
+  "AppStatistics": {
+   "totalRecipes": "!integer",
+   "totalUsers": "!integer",
+   "totalHouseholds": "!integer",
+   "totalGroups": "!integer",
+   "uncategorizedRecipes": "!integer",
+   "untaggedRecipes": "!integer"
+  },
+  "AssignCategories": {
+   "recipes": "![string]",
+   "categories": "![CategoryDraft]"
+  },
+  "AssignSettings": {
+   "recipes": "![string]",
+   "settings": "!RecipeSettings"
+  },
+  "AssignTags": {
+   "recipes": "![string]",
+   "tags": "![TagDraft]"
+  },
   "AuthMethod": {
    "": "=Mealie/LDAP/OIDC/ReverseProxy"
+  },
+  "BackupFile": {
+   "name": "!string",
+   "date": "!date-time",
+   "size": "!string"
+  },
+  "Body_create_recipe_from_zip_api_recipes_create_zip_post": {
+   "archive": "!binary"
   },
   "Body_create_recipe_with_ai_stream_api_recipes_create_ai_stream_post": {
    "content": "string?",
@@ -482,9 +1319,33 @@
    "password": "string",
    "remember_me": "boolean"
   },
+  "Body_start_data_migration_api_groups_migrations_post": {
+   "add_migration_tag": "boolean",
+   "migration_type": "!SupportedMigrations",
+   "archive": "!binary"
+  },
+  "Body_trigger_action_api_households_recipe_actions__item_id__trigger__recipe_slug__post": {
+   "recipe_scale": "number"
+  },
+  "Body_update_event_image_api_recipes_timeline_events__item_id__image_put": {
+   "image": "!binary",
+   "extension": "!string"
+  },
   "Body_update_recipe_image_api_recipes__slug__image_put": {
    "image": "!binary",
    "extension": "!string"
+  },
+  "Body_update_user_image_api_users__id__image_post": {
+   "profile": "!binary"
+  },
+  "Body_upload_one_api_admin_backups_upload_post": {
+   "archive": "!binary"
+  },
+  "Body_upload_recipe_asset_api_recipes__slug__assets_post": {
+   "name": "!string",
+   "icon": "!string",
+   "extension": "!string",
+   "file": "!binary"
   },
   "CategoryCreate": {
    "name": "!string"
@@ -512,6 +1373,29 @@
    "next": "!string?",
    "previous": "!string?"
   },
+  "ChangePassword": {
+   "currentPassword": "string",
+   "newPassword": "!string"
+  },
+  "CheckAppConfig": {
+   "emailReady": "!boolean",
+   "ldapReady": "!boolean",
+   "ldapDisabled": "!boolean",
+   "oidcReady": "!boolean",
+   "oidcDisabled": "!boolean",
+   "reverseProxyAuthReady": "!boolean",
+   "reverseProxyAuthDisabled": "!boolean",
+   "baseUrlSet": "!boolean",
+   "isUpToDate": "!boolean"
+  },
+  "CookBookCreate": {
+   "name": "!string",
+   "description": "string",
+   "slug": "string?",
+   "position": "integer",
+   "public": "boolean",
+   "queryFilterString": "string"
+  },
   "CookBookOut": {
    "name": "!string",
    "description": "!string",
@@ -534,12 +1418,289 @@
    "next": "!string?",
    "previous": "!string?"
   },
+  "CookBookUpdate": {
+   "name": "!string",
+   "description": "string",
+   "slug": "string?",
+   "position": "integer",
+   "public": "boolean",
+   "queryFilterString": "string",
+   "groupId": "!uuid4",
+   "householdId": "!uuid4",
+   "id": "!uuid4"
+  },
   "CookbookHousehold": {
    "id": "!uuid4",
    "name": "!string"
   },
+  "DeleteRecipes": {
+   "recipes": "![string]"
+  },
   "DeleteTokenResponse": {
    "tokenDelete": "!string"
+  },
+  "EmailInvitation": {
+   "email": "!string",
+   "token": "!string"
+  },
+  "EmailInvitationResponse": {
+   "success": "!boolean",
+   "error": "string?"
+  },
+  "EmailSuccess": {
+   "success": "!boolean",
+   "error": "string?"
+  },
+  "EmailTest": {
+   "email": "!string"
+  },
+  "ExportRecipes": {
+   "recipes": "![string]",
+   "exportType": "ExportTypes"
+  },
+  "ExportTypes": {
+   "": "=json"
+  },
+  "FileTokenResponse": {
+   "fileToken": "!string"
+  },
+  "ForgotPassword": {
+   "email": "!string"
+  },
+  "GroupAdminUpdate": {
+   "id": "!uuid4",
+   "name": "!string",
+   "preferences": "GroupPreferencesUpdate?",
+   "aiProviderSettings": "AIProviderSettingsUpdate?"
+  },
+  "GroupBase": {
+   "name": "!string"
+  },
+  "GroupDataExport": {
+   "id": "!uuid4",
+   "groupId": "!uuid4",
+   "name": "!string",
+   "filename": "!string",
+   "path": "!string",
+   "size": "!string",
+   "expires": "!date-time"
+  },
+  "GroupEventNotifierCreate": {
+   "name": "!string",
+   "appriseUrl": "string?"
+  },
+  "GroupEventNotifierOptions": {
+   "testMessage": "boolean",
+   "webhookTask": "boolean",
+   "recipeCreated": "boolean",
+   "recipeUpdated": "boolean",
+   "recipeDeleted": "boolean",
+   "userSignup": "boolean",
+   "dataMigrations": "boolean",
+   "dataExport": "boolean",
+   "dataImport": "boolean",
+   "mealplanEntryCreated": "boolean",
+   "mealplanEntryUpdated": "boolean",
+   "mealplanEntryDeleted": "boolean",
+   "shoppingListCreated": "boolean",
+   "shoppingListUpdated": "boolean",
+   "shoppingListDeleted": "boolean",
+   "cookbookCreated": "boolean",
+   "cookbookUpdated": "boolean",
+   "cookbookDeleted": "boolean",
+   "tagCreated": "boolean",
+   "tagUpdated": "boolean",
+   "tagDeleted": "boolean",
+   "categoryCreated": "boolean",
+   "categoryUpdated": "boolean",
+   "categoryDeleted": "boolean",
+   "labelCreated": "boolean",
+   "labelUpdated": "boolean",
+   "labelDeleted": "boolean"
+  },
+  "GroupEventNotifierOptionsOut": {
+   "testMessage": "!boolean",
+   "webhookTask": "!boolean",
+   "recipeCreated": "!boolean",
+   "recipeUpdated": "!boolean",
+   "recipeDeleted": "!boolean",
+   "userSignup": "!boolean",
+   "dataMigrations": "!boolean",
+   "dataExport": "!boolean",
+   "dataImport": "!boolean",
+   "mealplanEntryCreated": "!boolean",
+   "mealplanEntryUpdated": "!boolean",
+   "mealplanEntryDeleted": "!boolean",
+   "shoppingListCreated": "!boolean",
+   "shoppingListUpdated": "!boolean",
+   "shoppingListDeleted": "!boolean",
+   "cookbookCreated": "!boolean",
+   "cookbookUpdated": "!boolean",
+   "cookbookDeleted": "!boolean",
+   "tagCreated": "!boolean",
+   "tagUpdated": "!boolean",
+   "tagDeleted": "!boolean",
+   "categoryCreated": "!boolean",
+   "categoryUpdated": "!boolean",
+   "categoryDeleted": "!boolean",
+   "labelCreated": "!boolean",
+   "labelUpdated": "!boolean",
+   "labelDeleted": "!boolean",
+   "id": "!uuid4"
+  },
+  "GroupEventNotifierOut": {
+   "id": "!uuid4",
+   "name": "!string",
+   "enabled": "!boolean",
+   "groupId": "!uuid4",
+   "householdId": "!uuid4",
+   "options": "!GroupEventNotifierOptionsOut"
+  },
+  "GroupEventNotifierUpdate": {
+   "name": "!string",
+   "appriseUrl": "string?",
+   "enabled": "boolean",
+   "groupId": "!uuid4",
+   "householdId": "!uuid4",
+   "options": "GroupEventNotifierOptions",
+   "id": "!uuid4"
+  },
+  "GroupEventPagination": {
+   "page": "!integer",
+   "per_page": "!integer",
+   "total": "!integer",
+   "total_pages": "!integer",
+   "items": "![GroupEventNotifierOut]",
+   "next": "!string?",
+   "previous": "!string?"
+  },
+  "GroupHouseholdSummary": {
+   "id": "!uuid4",
+   "name": "!string"
+  },
+  "GroupOut": {
+   "name": "!string",
+   "id": "!uuid4",
+   "slug": "!string",
+   "categories": "![CategoryOut]?",
+   "webhooks": "![WebhookOut]",
+   "households": "![GroupHouseholdSummary]?",
+   "users": "![UserSummary]?",
+   "preferences": "!GroupPreferencesOut?",
+   "aiProviderSettings": "!AIProviderSettingsOut?"
+  },
+  "GroupPagination": {
+   "page": "!integer",
+   "per_page": "!integer",
+   "total": "!integer",
+   "total_pages": "!integer",
+   "items": "![GroupOut]",
+   "next": "!string?",
+   "previous": "!string?"
+  },
+  "GroupPreferencesOut": {
+   "privateGroup": "!boolean",
+   "showAnnouncements": "!boolean",
+   "groupId": "!uuid",
+   "id": "!uuid4"
+  },
+  "GroupPreferencesUpdate": {
+   "privateGroup": "boolean",
+   "showAnnouncements": "boolean"
+  },
+  "GroupRecipeActionCreate": {
+   "actionType": "!GroupRecipeActionType",
+   "title": "!string",
+   "url": "!string"
+  },
+  "GroupRecipeActionOut": {
+   "actionType": "!GroupRecipeActionType",
+   "title": "!string",
+   "url": "!string",
+   "groupId": "!uuid4",
+   "householdId": "!uuid4",
+   "id": "!uuid4"
+  },
+  "GroupRecipeActionPagination": {
+   "page": "!integer",
+   "per_page": "!integer",
+   "total": "!integer",
+   "total_pages": "!integer",
+   "items": "![GroupRecipeActionOut]",
+   "next": "!string?",
+   "previous": "!string?"
+  },
+  "GroupRecipeActionSave": {
+   "actionType": "!GroupRecipeActionType",
+   "title": "!string",
+   "url": "!string",
+   "groupId": "!uuid4",
+   "householdId": "!uuid4"
+  },
+  "GroupRecipeActionType": {
+   "": "=link/post"
+  },
+  "GroupStorage": {
+   "usedStorageBytes": "!integer",
+   "usedStorageStr": "!string",
+   "totalStorageBytes": "!integer",
+   "totalStorageStr": "!string"
+  },
+  "HouseholdAdminUpdate": {
+   "groupId": "!uuid4",
+   "name": "!string",
+   "id": "!uuid4",
+   "preferences": "HouseholdPreferencesUpdate?"
+  },
+  "HouseholdCreate": {
+   "groupId": "uuid4?",
+   "name": "!string"
+  },
+  "HouseholdOut": {
+   "groupId": "!uuid4",
+   "name": "!string",
+   "id": "!uuid4",
+   "slug": "!string",
+   "preferences": "!HouseholdPreferencesOut?",
+   "group": "!string",
+   "users": "![HouseholdUserSummary]?",
+   "webhooks": "![WebhookOut]"
+  },
+  "HouseholdPagination": {
+   "page": "!integer",
+   "per_page": "!integer",
+   "total": "!integer",
+   "total_pages": "!integer",
+   "items": "![HouseholdOut]",
+   "next": "!string?",
+   "previous": "!string?"
+  },
+  "HouseholdPreferencesOut": {
+   "privateHousehold": "!boolean",
+   "showAnnouncements": "!boolean",
+   "lockRecipeEditsFromOtherHouseholds": "!boolean",
+   "firstDayOfWeek": "!integer",
+   "recipePublic": "!boolean",
+   "recipeShowNutrition": "!boolean",
+   "recipeShowAssets": "!boolean",
+   "recipeLandscapeView": "!boolean",
+   "recipeDisableComments": "!boolean",
+   "id": "!uuid4"
+  },
+  "HouseholdPreferencesUpdate": {
+   "privateHousehold": "boolean",
+   "showAnnouncements": "boolean",
+   "lockRecipeEditsFromOtherHouseholds": "boolean",
+   "firstDayOfWeek": "integer",
+   "recipePublic": "boolean",
+   "recipeShowNutrition": "boolean",
+   "recipeShowAssets": "boolean",
+   "recipeLandscapeView": "boolean",
+   "recipeDisableComments": "boolean"
+  },
+  "HouseholdRecipeSummary": {
+   "lastMade": "!date-time?",
+   "recipeId": "!uuid4"
   },
   "HouseholdStatistics": {
    "totalRecipes": "!integer",
@@ -547,6 +1708,17 @@
    "totalCategories": "!integer",
    "totalTags": "!integer",
    "totalTools": "!integer"
+  },
+  "HouseholdSummary": {
+   "groupId": "!uuid4",
+   "name": "!string",
+   "id": "!uuid4",
+   "slug": "!string",
+   "preferences": "!HouseholdPreferencesOut?"
+  },
+  "HouseholdUserSummary": {
+   "id": "!uuid4",
+   "fullName": "!string"
   },
   "IngredientConfidence": {
    "average": "number?",
@@ -691,9 +1863,29 @@
    "createdAt": "!date-time?",
    "updatedAt": "!date-time?"
   },
+  "IngredientUnitPagination": {
+   "page": "!integer",
+   "per_page": "!integer",
+   "total": "!integer",
+   "total_pages": "!integer",
+   "items": "![IngredientUnitOut-Output]",
+   "next": "!string?",
+   "previous": "!string?"
+  },
   "IngredientsRequest": {
    "parser": "RegisteredParser",
    "ingredients": "![string]"
+  },
+  "InviteTokenCreate": {
+   "uses": "!integer",
+   "groupId": "uuid?",
+   "householdId": "uuid?"
+  },
+  "InviteTokenOut": {
+   "token": "!string",
+   "usesLeft": "!integer",
+   "groupId": "!uuid",
+   "householdId": "!uuid"
   },
   "LogicalOperator": {
    "": "=AND/OR"
@@ -708,10 +1900,31 @@
    "name": "!string",
    "integrationId": "string"
   },
+  "LongLiveTokenOut-Input": {
+   "name": "!string",
+   "id": "!integer",
+   "createdAt": "date-time?"
+  },
   "LongLiveTokenOut-Output": {
    "name": "!string",
    "id": "!integer",
    "createdAt": "!date-time?"
+  },
+  "MaintenanceStorageDetails": {
+   "tempDirSize": "!string",
+   "backupsDirSize": "!string",
+   "groupsDirSize": "!string",
+   "recipesDirSize": "!string",
+   "userDirSize": "!string"
+  },
+  "MaintenanceSummary": {
+   "dataDirSize": "!string",
+   "cleanableImages": "!integer",
+   "cleanableDirs": "!integer"
+  },
+  "MealPlanICalTokenOut": {
+   "householdId": "!uuid4",
+   "mealplanIcalToken": "!string?"
   },
   "MultiPurposeLabelCreate": {
    "name": "!string",
@@ -777,6 +1990,15 @@
    "client_id": "!string",
    "scope": "!string"
   },
+  "PaginationBase_HouseholdSummary_": {
+   "page": "!integer",
+   "per_page": "!integer",
+   "total": "!integer",
+   "total_pages": "!integer",
+   "items": "![HouseholdSummary]",
+   "next": "!string?",
+   "previous": "!string?"
+  },
   "PaginationBase_RecipeSummary_": {
    "page": "!integer",
    "per_page": "!integer",
@@ -786,10 +2008,31 @@
    "next": "!string?",
    "previous": "!string?"
   },
+  "PaginationBase_UserOut_": {
+   "page": "!integer",
+   "per_page": "!integer",
+   "total": "!integer",
+   "total_pages": "!integer",
+   "items": "![UserOut-Output]",
+   "next": "!string?",
+   "previous": "!string?"
+  },
+  "PaginationBase_UserSummary_": {
+   "page": "!integer",
+   "per_page": "!integer",
+   "total": "!integer",
+   "total_pages": "!integer",
+   "items": "![UserSummary]",
+   "next": "!string?",
+   "previous": "!string?"
+  },
   "ParsedIngredient": {
    "input": "string?",
    "confidence": "IngredientConfidence",
    "ingredient": "!RecipeIngredient-Output"
+  },
+  "PasswordResetToken": {
+   "token": "!string"
   },
   "PlanEntryCreate": {
    "date": "!date",
@@ -825,6 +2068,11 @@
    "next": "!string?",
    "previous": "!string?"
   },
+  "PlanEntryReorderUpdate": {
+   "date": "!date",
+   "endDate": "date?",
+   "entryIds": "![integer]"
+  },
   "PlanEntryType": {
    "": "=breakfast/lunch/dinner/side/snack/drink/dessert"
   },
@@ -839,6 +2087,35 @@
    "id": "!integer",
    "groupId": "!uuid",
    "userId": "!uuid"
+  },
+  "PlanRulesCreate": {
+   "day": "PlanRulesDay",
+   "entryType": "PlanRulesType",
+   "queryFilterString": "string"
+  },
+  "PlanRulesDay": {
+   "": "=monday/tuesday/wednesday/thursday/friday/saturday/sunday/unset"
+  },
+  "PlanRulesOut": {
+   "day": "!PlanRulesDay",
+   "entryType": "!PlanRulesType",
+   "queryFilterString": "!string",
+   "groupId": "!uuid4",
+   "householdId": "!uuid4",
+   "id": "!uuid4",
+   "queryFilter": "!QueryFilterJSON"
+  },
+  "PlanRulesPagination": {
+   "page": "!integer",
+   "per_page": "!integer",
+   "total": "!integer",
+   "total_pages": "!integer",
+   "items": "![PlanRulesOut]",
+   "next": "!string?",
+   "previous": "!string?"
+  },
+  "PlanRulesType": {
+   "": "=breakfast/lunch/dinner/side/snack/drink/dessert/unset"
   },
   "QueryFilterJSON": {
    "parts": "[QueryFilterJSONPart]"
@@ -882,6 +2159,10 @@
    "updatedAt": "!date-time",
    "userId": "!uuid4",
    "user": "!RecipeCommentUser"
+  },
+  "RecipeCommentUpdate": {
+   "id": "!uuid4",
+   "text": "!string"
   },
   "RecipeCommentUser": {
    "id": "!uuid4",
@@ -1065,6 +2346,13 @@
    "createdAt": "!date-time",
    "recipe": "!RecipeOut"
   },
+  "RecipeShareTokenSummary": {
+   "recipeId": "!uuid4",
+   "expiresAt": "!date-time",
+   "groupId": "!uuid4",
+   "id": "!uuid4",
+   "createdAt": "!date-time"
+  },
   "RecipeStep": {
    "id": "uuid?",
    "title": "string?",
@@ -1115,6 +2403,51 @@
    "createdAt": "!date-time?",
    "updatedAt": "!date-time?"
   },
+  "RecipeTimelineEventIn": {
+   "recipeId": "!uuid4",
+   "userId": "uuid4?",
+   "subject": "!string",
+   "eventType": "!TimelineEventType",
+   "eventMessage": "string?",
+   "image": "TimelineEventImage?",
+   "timestamp": "date-time"
+  },
+  "RecipeTimelineEventOut": {
+   "recipeId": "!uuid4",
+   "userId": "!uuid4",
+   "subject": "!string",
+   "eventType": "!TimelineEventType",
+   "eventMessage": "!string?",
+   "image": "!TimelineEventImage?",
+   "timestamp": "!date-time",
+   "id": "!uuid4",
+   "groupId": "!uuid4",
+   "householdId": "!uuid4",
+   "createdAt": "!date-time",
+   "updatedAt": "!date-time"
+  },
+  "RecipeTimelineEventPagination": {
+   "page": "!integer",
+   "per_page": "!integer",
+   "total": "!integer",
+   "total_pages": "!integer",
+   "items": "![RecipeTimelineEventOut]",
+   "next": "!string?",
+   "previous": "!string?"
+  },
+  "RecipeTimelineEventUpdate": {
+   "subject": "!string",
+   "eventMessage": "string?",
+   "image": "TimelineEventImage?"
+  },
+  "RecipeUrlBulkCreate": {
+   "imports": "![RecipeUrlCreate]"
+  },
+  "RecipeUrlCreate": {
+   "url": "!string",
+   "categories": "[CategoryDraft]?",
+   "tags": "[TagDraft]?"
+  },
   "RegisteredParser": {
    "": "=nlp/brute/openai"
   },
@@ -1124,10 +2457,63 @@
   "RelationalOperator": {
    "": "==/<>/>/</>=/<="
   },
+  "ReportCategory": {
+   "": "=backup/restore/migration/bulk_import"
+  },
+  "ReportEntryOut": {
+   "reportId": "!uuid4",
+   "timestamp": "!date-time",
+   "success": "!boolean",
+   "message": "!string",
+   "exception": "!string",
+   "id": "!uuid4"
+  },
+  "ReportOut": {
+   "timestamp": "!date-time",
+   "category": "!ReportCategory",
+   "groupId": "!uuid4",
+   "name": "!string",
+   "status": "!ReportSummaryStatus",
+   "id": "!uuid4",
+   "entries": "![ReportEntryOut]"
+  },
+  "ReportSummary": {
+   "timestamp": "!date-time",
+   "category": "!ReportCategory",
+   "groupId": "!uuid4",
+   "name": "!string",
+   "status": "!ReportSummaryStatus",
+   "id": "!uuid4"
+  },
+  "ReportSummaryStatus": {
+   "": "=in-progress/success/failure/partial"
+  },
+  "ResetPassword": {
+   "token": "!string",
+   "email": "!string",
+   "password": "!string",
+   "passwordConfirm": "!string"
+  },
   "ScrapeRecipe": {
    "includeTags": "boolean",
    "includeCategories": "boolean",
    "url": "!string"
+  },
+  "ScrapeRecipeData": {
+   "includeTags": "boolean",
+   "includeCategories": "boolean",
+   "data": "!string",
+   "url": "string?"
+  },
+  "SeederConfig": {
+   "locale": "!string"
+  },
+  "SetPermissions": {
+   "userId": "!uuid4",
+   "canManageHousehold": "boolean",
+   "canManage": "boolean",
+   "canInvite": "boolean",
+   "canOrganize": "boolean"
   },
   "ShoppingListAddRecipeParamsBulk": {
    "recipeIncrementQuantity": "number",
@@ -1157,6 +2543,28 @@
    "id": "uuid4?",
    "recipeReferences": "[ShoppingListItemRecipeRefCreate]"
   },
+  "ShoppingListItemOut-Input": {
+   "quantity": "number",
+   "unit": "IngredientUnitOut-Input?",
+   "food": "IngredientFoodOut-Input?",
+   "referencedRecipe": "RecipeDraft-Input?",
+   "note": "string?",
+   "display": "string",
+   "shoppingListId": "!uuid4",
+   "checked": "boolean",
+   "position": "integer",
+   "foodId": "uuid4?",
+   "labelId": "uuid4?",
+   "unitId": "uuid4?",
+   "extras": "object?",
+   "id": "!uuid4",
+   "groupId": "!uuid4",
+   "householdId": "!uuid4",
+   "label": "MultiPurposeLabelSummary-Input?",
+   "recipeReferences": "[ShoppingListItemRecipeRefOut-Input]",
+   "createdAt": "date-time?",
+   "update_at": "date-time?"
+  },
   "ShoppingListItemOut-Output": {
    "quantity": "!number",
    "unit": "!IngredientUnitOut-Output?",
@@ -1185,6 +2593,14 @@
    "recipeScale": "number?",
    "recipeNote": "string?"
   },
+  "ShoppingListItemRecipeRefOut-Input": {
+   "recipeId": "!uuid4",
+   "recipeQuantity": "number",
+   "recipeScale": "number?",
+   "recipeNote": "string?",
+   "id": "!uuid4",
+   "shoppingListItemId": "!uuid4"
+  },
   "ShoppingListItemRecipeRefOut-Output": {
    "recipeId": "!uuid4",
    "recipeQuantity": "!number",
@@ -1200,6 +2616,22 @@
    "recipeNote": "string?",
    "id": "!uuid4",
    "shoppingListItemId": "!uuid4"
+  },
+  "ShoppingListItemUpdate": {
+   "quantity": "number",
+   "unit": "IngredientUnitCreate | IngredientUnitOut-Input?",
+   "food": "IngredientFoodCreate | IngredientFoodOut-Input?",
+   "referencedRecipe": "RecipeDraft-Input?",
+   "note": "string?",
+   "display": "string",
+   "shoppingListId": "!uuid4",
+   "checked": "boolean",
+   "position": "integer",
+   "foodId": "uuid4?",
+   "labelId": "uuid4?",
+   "unitId": "uuid4?",
+   "extras": "object?",
+   "recipeReferences": "[ShoppingListItemRecipeRefCreate | ShoppingListItemRecipeRefUpdate]"
   },
   "ShoppingListItemUpdateBulk": {
    "quantity": "number",
@@ -1230,6 +2662,12 @@
    "id": "!uuid4",
    "label": "!MultiPurposeLabelSummary-Output"
   },
+  "ShoppingListMultiPurposeLabelUpdate": {
+   "shoppingListId": "!uuid4",
+   "labelId": "!uuid4",
+   "position": "integer",
+   "id": "!uuid4"
+  },
   "ShoppingListOut": {
    "name": "!string?",
    "extras": "!object?",
@@ -1259,6 +2697,9 @@
    "recipeQuantity": "!number",
    "recipe": "!RecipeSummary"
   },
+  "ShoppingListRemoveRecipeParams": {
+   "recipeDecrementQuantity": "number"
+  },
   "ShoppingListSummary": {
    "name": "!string?",
    "extras": "!object?",
@@ -1271,9 +2712,22 @@
    "recipeReferences": "![ShoppingListRecipeRefOut]",
    "labelSettings": "![ShoppingListMultiPurposeLabelOut]"
   },
+  "ShoppingListUpdate": {
+   "name": "string?",
+   "extras": "object?",
+   "createdAt": "date-time?",
+   "update_at": "date-time?",
+   "groupId": "!uuid4",
+   "userId": "!uuid4",
+   "id": "!uuid4",
+   "listItems": "[ShoppingListItemOut-Input]"
+  },
   "SuccessResponse": {
    "message": "!string",
    "error": "boolean"
+  },
+  "SupportedMigrations": {
+   "": "=nextcloud/chowdown/copymethat/paprika/mealie_alpha/tandoor/plantoeat/myrecipebox/recipekeeper/cookn"
   },
   "TagCreate": {
    "name": "!string"
@@ -1300,6 +2754,12 @@
    "items": "![TagOut]",
    "next": "!string?",
    "previous": "!string?"
+  },
+  "TimelineEventImage": {
+   "": "=has image/does not have image"
+  },
+  "TimelineEventType": {
+   "": "=system/info/comment"
   },
   "ToolCreate": {
    "name": "!string",
@@ -1330,8 +2790,69 @@
    "next": "!string?",
    "previous": "!string?"
   },
+  "UnlockResults": {
+   "unlocked": "integer"
+  },
   "UpdateImageResponse": {
    "image": "!string"
+  },
+  "UserBase": {
+   "id": "uuid4?",
+   "username": "string?",
+   "fullName": "string?",
+   "email": "!string",
+   "authMethod": "AuthMethod",
+   "admin": "boolean",
+   "group": "string?",
+   "household": "string?",
+   "advanced": "boolean",
+   "showAnnouncements": "boolean",
+   "lastReadAnnouncement": "string?",
+   "canInvite": "boolean",
+   "canManage": "boolean",
+   "canManageHousehold": "boolean",
+   "canOrganize": "boolean"
+  },
+  "UserIn": {
+   "id": "uuid4?",
+   "username": "!string",
+   "fullName": "!string",
+   "email": "!string",
+   "authMethod": "AuthMethod",
+   "admin": "boolean",
+   "group": "string?",
+   "household": "string?",
+   "advanced": "boolean",
+   "showAnnouncements": "boolean",
+   "lastReadAnnouncement": "string?",
+   "canInvite": "boolean",
+   "canManage": "boolean",
+   "canManageHousehold": "boolean",
+   "canOrganize": "boolean",
+   "password": "!string"
+  },
+  "UserOut-Input": {
+   "id": "!uuid4",
+   "username": "string?",
+   "fullName": "string?",
+   "email": "!string",
+   "authMethod": "AuthMethod",
+   "admin": "boolean",
+   "group": "!string",
+   "household": "!string",
+   "advanced": "boolean",
+   "showAnnouncements": "boolean",
+   "lastReadAnnouncement": "string?",
+   "canInvite": "boolean",
+   "canManage": "boolean",
+   "canManageHousehold": "boolean",
+   "canOrganize": "boolean",
+   "groupId": "!uuid4",
+   "groupSlug": "!string",
+   "householdId": "!uuid4",
+   "householdSlug": "!string",
+   "tokens": "[LongLiveTokenOut-Input]?",
+   "cacheKey": "!string"
   },
   "UserOut-Output": {
    "id": "!uuid4",
@@ -1356,6 +2877,15 @@
    "tokens": "![LongLiveTokenOut-Output]?",
    "cacheKey": "!string"
   },
+  "UserPagination": {
+   "page": "!integer",
+   "per_page": "!integer",
+   "total": "!integer",
+   "total_pages": "!integer",
+   "items": "![UserOut-Output]",
+   "next": "!string?",
+   "previous": "!string?"
+  },
   "UserRatingSummary": {
    "recipeId": "!uuid4",
    "rating": "!number?",
@@ -1367,6 +2897,56 @@
   },
   "UserRatings_UserRatingSummary_": {
    "ratings": "![UserRatingSummary]"
+  },
+  "UserRegistrationCreate": {
+   "group": "string?",
+   "household": "string?",
+   "groupToken": "string?",
+   "email": "!string",
+   "username": "!string",
+   "fullName": "!string",
+   "password": "!string",
+   "passwordConfirm": "!string",
+   "advanced": "boolean",
+   "private": "boolean",
+   "seedData": "boolean",
+   "locale": "string"
+  },
+  "UserSummary": {
+   "id": "!uuid4",
+   "groupId": "!uuid4",
+   "householdId": "!uuid4",
+   "username": "!string",
+   "fullName": "!string"
+  },
+  "WebhookCreate": {
+   "enabled": "boolean",
+   "name": "string",
+   "url": "string",
+   "webhookType": "WebhookType",
+   "scheduledTime": "!time"
+  },
+  "WebhookOut": {
+   "enabled": "!boolean",
+   "name": "!string",
+   "url": "!string",
+   "webhookType": "!WebhookType",
+   "scheduledTime": "!time",
+   "groupId": "!uuid4",
+   "householdId": "!uuid4",
+   "id": "!uuid4"
+  },
+  "WebhookPagination": {
+   "page": "!integer",
+   "per_page": "!integer",
+   "total": "!integer",
+   "total_pages": "!integer",
+   "items": "![WebhookOut]",
+   "next": "!string?",
+   "previous": "!string?"
+  },
+  "WebhookType": {
+   "": "=mealplan"
   }
  },
  "alle": [

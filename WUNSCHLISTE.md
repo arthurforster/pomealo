@@ -51,4 +51,4 @@ Stand: `[ ]` offen, `[~]` gebaut, noch nicht geprüft, `[x]` gebaut und im Emula
   - [~] Profil und Haushalt: Name, E-Mail, Passwort, Foto, API-Schlüssel, Mitglieder, Rechte, Einladungen, Einstellungen
   - [~] Automatik und Umzug: Benachrichtigungen, Webhooks, Rezept-Aktionen, Daten aus anderen Apps, Grunddaten
   - [~] Verwaltung (nur Admins): Nutzer, Haushalte, Gruppen, Sicherungen, Wartung, Server-Prüfung, KI-Anweisungen
-  - [ ] Nachtrag: eigene Kommentare bearbeiten und löschen; eingerichteten KI-Anbieter bearbeiten und erneut testen
+  - [~] Nachtrag: eigene Kommentare bearbeiten und löschen; eingerichteten KI-Anbieter bearbeiten und erneut testen

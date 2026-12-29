@@ -1,7 +1,6 @@
 package app.mealie.client.ui.screens
 
 import app.mealie.client.ui.theme.DuoIcon
-import app.mealie.client.ui.components.statusBarHeight
 import app.mealie.client.ui.components.EdgeBlur
 import app.mealie.client.ui.components.EdgeVeil
 import dev.chrisbanes.haze.rememberHazeState
@@ -16,7 +15,6 @@ import app.mealie.client.ui.theme.divider
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.fadeIn
@@ -44,8 +42,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -56,7 +52,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.mutableStateSetOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -71,8 +66,6 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
-import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -80,9 +73,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -109,7 +100,6 @@ import app.mealie.client.ui.components.Anchor
 import app.mealie.client.ui.components.CheckMark
 import app.mealie.client.ui.components.DishImage
 import app.mealie.client.ui.components.Empty
-import app.mealie.client.ui.components.Field
 import app.mealie.client.ui.components.Group
 import app.mealie.client.ui.components.HeartButton
 import app.mealie.client.ui.components.Meta
@@ -179,6 +169,14 @@ class DishVm(private val store: Store, private val slug: String) : ViewModel() {
         viewModelScope.launch {
             runCatching { store.api.comment(r.id, text) }.onSuccess { recipe = r.copy(comments = r.comments + it) }.onFailure(store::fail)
         }
+    }
+    suspend fun editComment(id: String, text: String) {
+        val new = store.api.editComment(id, text)
+        recipe = recipe?.let { r -> r.copy(comments = r.comments.map { if (it.id == id) new else it }) }
+    }
+    suspend fun deleteComment(id: String) {
+        store.api.deleteComment(id)
+        recipe = recipe?.let { r -> r.copy(comments = r.comments.filter { it.id != id }) }
     }
 }
 
@@ -331,7 +329,7 @@ fun DishScreen(route: Route.Dish) = DishTheme(Seeds[route.id]) {
                 }
                 if (r.settings.showAssets && r.assets.isNotEmpty()) sheetItem("assets", rise, stretch) { Assets(r) }
                 if (r.settings.showNutrition && r.nutrition.values().isNotEmpty()) sheetItem("nutri", rise, stretch) { NutritionBlock(r) }
-                if (!r.settings.disableComments) sheetItem("comments", rise, stretch) { Comments(r) { vm.comment(it) } }
+                if (!r.settings.disableComments) sheetItem("comments", rise, stretch) { Comments(r, vm) }
                 sheetItem("history", rise, stretch) {
                     Group(Modifier.padding(top = 26.dp)) { MenuRow(Ic.History, "Verlauf", sub = vm.lastMade?.let { "Zuletzt gekocht: ${it.friendly()}" } ?: "Noch nicht gekocht", chevron = true) { nav.go(Route.Panel(Route.Sub.Timeline, r.id, r.name)) } }
                 }
@@ -574,28 +572,6 @@ private fun NutritionBlock(r: Recipe) {
             }
         }
         }
-    }
-}
-
-@Composable
-private fun Comments(r: Recipe, onSend: (String) -> Unit) {
-    val c = MaterialTheme.colorScheme
-    var text by remember { mutableStateOf("") }
-    fun send() { if (text.isNotBlank()) { onSend(text.trim()); text = "" } }
-    Column(Modifier.padding(top = 34.dp), Arrangement.spacedBy(10.dp)) {
-        SectionTitle(if (r.comments.isEmpty()) "Kommentare" else "Kommentare (${r.comments.size})")
-        r.comments.forEach { m ->
-            androidx.compose.runtime.key(m.id) {
-                val pop = remember { Animatable(0.9f) }
-                LaunchedEffect(Unit) { pop.animateTo(1f, Springs.bouncy()) }
-                Column(Modifier.graphicsLayer { scaleX = pop.value; scaleY = pop.value; transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0f, 1f) }.clip(RoundedCornerShape(6.dp, 20.dp, 20.dp, 20.dp)).background(c.surfaceContainerLowest).padding(horizontal = 16.dp, vertical = 12.dp)) {
-                    Text(m.user?.fullName ?: m.user?.username ?: "", style = MaterialTheme.typography.labelMedium, color = c.primary)
-                    Text(m.text, style = MaterialTheme.typography.bodyMedium)
-                }
-            }
-        }
-        Field(text, { text = it }, "Tipp oder Erfahrung teilen", keyboard = KeyboardOptions(imeAction = ImeAction.Send), actions = KeyboardActions(onSend = { send() }),
-            trailing = if (text.isBlank()) null else { { Icon(Ic.Send, "Senden", pressIcon { send() }, c.primary) } })
     }
 }
 

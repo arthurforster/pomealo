@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -50,7 +49,6 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import app.mealie.client.data.AiProviderSummary
 import app.mealie.client.data.AiSettings
 import app.mealie.client.data.AiTestResult
 import app.mealie.client.data.readable
@@ -64,7 +62,6 @@ import app.mealie.client.ui.components.PillButton
 import app.mealie.client.ui.components.RoundButton
 import app.mealie.client.ui.components.anchor
 import app.mealie.client.ui.motion.LightOrb
-import app.mealie.client.ui.motion.MorphText
 import app.mealie.client.ui.motion.Springs
 import app.mealie.client.ui.motion.pressable
 import app.mealie.client.ui.theme.Ic
@@ -134,25 +131,6 @@ fun Toggle(on: Boolean) {
         val l = i + run * minOf(lead, lag); val e = i + d + run * maxOf(lead, lag)
         drawRoundRect(androidx.compose.ui.graphics.Color.White, Offset(l, i), androidx.compose.ui.geometry.Size(e - l, d), CornerRadius(d / 2))
     })
-}
-
-@Composable
-private fun ProviderMenu(p: AiProviderSummary) {
-    val app = LocalApp.current
-    val tray = LocalTray.current
-    val scope = rememberCoroutineScope()
-    val ai by app.store.ai.collectAsStateWithLifecycle()
-    val s = ai ?: return
-    fun save(n: AiSettings) { app.store.setAi(n); scope.launch { runCatching { app.api.saveAiSettings(n) }.onSuccess { app.store.setAi(it) }.onFailure { app.store.fail(it); app.store.refreshAi() } } }
-    Column(Modifier.padding(24.dp)) {
-        TrayTitle(p.name)
-        MenuRow(Ic.Type, "Für Texte und Links", trailing = { Toggle(s.defaultProviderId == p.id) }) { save(s.copy(defaultProviderId = if (s.defaultProviderId == p.id) null else p.id)) }
-        MenuRow(Ic.Camera, "Für Fotos", trailing = { Toggle(s.imageProviderId == p.id) }) { save(s.copy(imageProviderId = if (s.imageProviderId == p.id) null else p.id)) }
-        MenuRow(Ic.Video, "Für Videos", sub = "Braucht ein Modell zur Transkription", trailing = { Toggle(s.audioProviderId == p.id) }) { save(s.copy(audioProviderId = if (s.audioProviderId == p.id) null else p.id)) }
-        MenuRow(Ic.Trash, "Entfernen", MaterialTheme.colorScheme.error) {
-            app.scope.launch { runCatching { app.api.deleteAiProvider(p.id) }.onFailure(app.store::fail); app.store.refreshAi() }; tray.close()
-        }
-    }
 }
 
 @Composable
