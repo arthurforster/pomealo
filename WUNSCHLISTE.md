@@ -33,6 +33,7 @@ Stand: `[ ]` offen, `[~]` gebaut, noch nicht geprüft, `[x]` gebaut und im Emula
 - [ ] Repo umbenennen und öffentlich stellen. Lizenz, neuer Schlüssel und Autor sind drin, es fehlt noch: App auf main
 - [ ] Aufräumrunde vor dem Veröffentlichen, sobald die Arbeit des Agenten übernommen ist:
   - [ ] App auf Englisch (Hauptsprache) und Deutsch
+  - [ ] Danach viele weitere Sprachen: Französisch, Spanisch, Italienisch, Portugiesisch (Brasilien), Niederländisch, Polnisch, Tschechisch, Schwedisch, Dänisch, Norwegisch, Russisch, Ukrainisch, Türkisch, Arabisch, Hindi, Indonesisch, Chinesisch (vereinfacht und traditionell), Japanisch, Koreanisch
   - [ ] Einheitliche Formatierung, große Dateien teilen, Logik von der Oberfläche trennen
   - [ ] Mehr automatische Tests, abgebrochene Ladevorgänge nicht als Fehler behandeln
   - [ ] Kommentare, Animationsregeln und Werkzeuge auf Englisch
