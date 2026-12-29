@@ -21,6 +21,7 @@ import app.mealie.client.data.list
 import app.mealie.client.data.name
 import app.mealie.client.data.plain
 import app.mealie.client.data.stamp
+import app.mealie.client.data.stampWritten
 import app.mealie.client.data.str
 import app.mealie.client.data.txt
 import app.mealie.client.ui.LocalApp
@@ -94,7 +95,7 @@ fun ReportScreen(id: String) {
     val a = remember { Anchor() }
     LoadPage(stringResource(title(r?.str("category").orEmpty())), load, actions = {
         if (r != null && r.str("status") != "in-progress") RoundButton(Ic.Trash, stringResource(R.string.report_delete), Modifier.anchor(a)) {
-            tray.confirm(a.rect, txt(R.string.report_delete_title), txt(R.string.report_delete_text, stamp(r.str("timestamp"))), txt(R.string.action_delete)) { app.api.call("DELETE", "groups/reports/$id"); nav.back() }
+            tray.confirm(a.rect, txt(R.string.report_delete_title), txt(R.string.report_delete_text, stampWritten(r.str("timestamp"))), txt(R.string.action_delete)) { app.api.call("DELETE", "groups/reports/$id"); nav.back() }
         }
     }) { v ->
         val e = v.list("entries").reversed()

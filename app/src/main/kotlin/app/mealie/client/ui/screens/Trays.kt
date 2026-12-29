@@ -10,6 +10,7 @@ import app.mealie.client.data.label
 import app.mealie.client.data.plain
 import app.mealie.client.data.plural
 import app.mealie.client.data.txt
+import app.mealie.client.data.written
 import app.mealie.client.ui.components.shrink
 import app.mealie.client.ui.components.text
 import kotlinx.serialization.json.JsonObject
@@ -136,7 +137,7 @@ fun ToShoppingTray(recipes: List<Pair<String, Double>>) {
             }
             if (l == null) Waiting() else {
                 LazyColumn(Modifier.heightIn(max = 380.dp)) { items(l) { x -> TickRow(x.o.str("display").ifBlank { x.o.str("note") }.ifBlank { stringResource(R.string.to_list_ingredient) }, x.on) { x.on = !x.on } } }
-                PillButton(stringResource(R.string.timers_resume), Modifier.fillMaxWidth().padding(top = 12.dp), enabled = l.any { it.on }) { choosing = false }
+                PillButton(stringResource(R.string.action_continue), Modifier.fillMaxWidth().padding(top = 12.dp), enabled = l.any { it.on }) { choosing = false }
             }
         }
     }
@@ -176,7 +177,7 @@ fun ToPlanTray(recipeId: String, preset: LocalDate?) {
     var type by remember { mutableStateOf(MealType.Dinner) }
     var busy by remember { mutableStateOf(false) }
     Column(Modifier.padding(24.dp), Arrangement.spacedBy(16.dp)) {
-        MorphText(when (day) { LocalDate.now() -> stringResource(R.string.to_plan_today); LocalDate.now().plusDays(1) -> stringResource(R.string.to_plan_tomorrow); else -> stringResource(R.string.to_plan_on, day.dayName().text()) }, style = MaterialTheme.typography.headlineMedium)
+        MorphText(when (day) { LocalDate.now() -> stringResource(R.string.to_plan_today); LocalDate.now().plusDays(1) -> stringResource(R.string.to_plan_tomorrow); else -> stringResource(R.string.to_plan_on, day.dayOfWeek.written()) }, style = MaterialTheme.typography.headlineMedium)
         DayPicker(day) { day = it }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { MealType.entries.forEach { t -> Chip(stringResource(t.label), t == type) { type = t } } }
         PillButton(stringResource(R.string.to_plan_add), Modifier.fillMaxWidth(), Ic.CalendarDays, loading = busy) {

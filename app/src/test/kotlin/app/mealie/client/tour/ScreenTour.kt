@@ -38,6 +38,7 @@ import java.io.File
  * ```
  * `tap Text` · `xy 180 400` · `hold x y ms` · `drag x1 y1 x2 y2 ms` (alles in dp) · `type Text` · `field 1 Text` · `wait ms` ·
  * `until Text` · `gone Text` · `shot name` · `back` · `dump`. Mehrfache Treffer: `tap Text#2`.
+ * `tap` scrollt nach unten, bis der Text zu sehen ist. Klappt eine Zeile nicht, geht es mit der nächsten weiter.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -48,6 +49,7 @@ class ScreenTour {
     private val script = System.getProperty("tour.script")?.let(::File)
     private val out = File(System.getProperty("tour.out") ?: "build/tour").apply { mkdirs() }
     private val density get() = RuntimeEnvironment.getApplication().resources.displayMetrics.density
+    private val failed = mutableListOf<String>()
     private lateinit var scenario: ActivityScenario<MainActivity>
 
     @Before fun prepare() {
@@ -69,8 +71,9 @@ class ScreenTour {
         scenario = ActivityScenario.launch(MainActivity::class.java)
         script!!.readLines().map { it.trim() }.filter { it.isNotEmpty() && !it.startsWith("//") }.forEach { line ->
             println("TOUR $line")
-            runCatching { run(line.substringBefore(' '), line.substringAfter(' ', "")) }.onFailure { shot("fehler"); throw AssertionError("$line: ${it.message}", it) }
+            runCatching { run(line.substringBefore(' '), line.substringAfter(' ', "")) }.onFailure { println("TOUR FEHLER ${it.message}"); failed += line; shot("fehler${failed.size}") }
         }
+        assert(failed.isEmpty()) { "Nicht geklappt: $failed" }
     }
 
     private fun run(verb: String, rest: String) {
@@ -78,7 +81,7 @@ class ScreenTour {
         when (verb) {
             "wait" -> pump(rest.toLong())
             "shot" -> shot(rest)
-            "tap" -> center(find(rest)).let { drag(it, it, 60) }
+            "tap" -> center(seek(rest)).let { drag(it, it, 60) }
             "xy" -> dp(n[0], n[1]).let { drag(it, it, 60) }
             "hold" -> dp(n[0], n[1]).let { drag(it, it, n[2].toLong()) }
             "drag" -> drag(dp(n[0], n[1]), dp(n[2], n[3]), n[4].toLong())
@@ -137,6 +140,16 @@ class ScreenTour {
         val hits = all(text)
         val exact = hits.filter { n -> words(n).trim('[', ']', '<', '>').equals(text, ignoreCase = true) }
         return (exact.ifEmpty { hits }).getOrNull(nth - 1) ?: error("Nicht gefunden: $rest")
+    }
+
+    /** Wie [find], scrollt aber vorher nach unten, bis der Text frei auf dem Bildschirm steht. */
+    private fun seek(rest: String): SemanticsNode {
+        val h = root().fetchSemanticsNode().size.height
+        repeat(14) {
+            runCatching { find(rest) }.getOrNull()?.takeIf { it.boundsInRoot.center.y in 0f..h * 0.98f }?.let { return it }
+            drag(dp(180f, 560f), dp(180f, 260f), 240)
+        }
+        return find(rest)
     }
 
     private fun shot(name: String) {

@@ -1,5 +1,7 @@
 package app.mealie.client.ui.screens
 
+import app.mealie.client.data.stampWritten
+import app.mealie.client.ui.motion.written
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -190,7 +192,7 @@ private fun EventCard(e: JsonObject, who: String?, recipe: JsonObject?, mine: Bo
                 Icon(Ic.Ellipsis, stringResource(R.string.action_more), Modifier.anchor(a).then(pressIcon { tray.open(a.rect) { EventTray(e, onChange) } }).size(22.dp), c.onSurfaceVariant)
             }
         }
-        e.strOrNull("eventMessage")?.let { Text(it, style = MaterialTheme.typography.bodyLarge) }
+        e.strOrNull("eventMessage")?.let { Text(it, style = MaterialTheme.typography.bodyLarge.written) }
         if (e.str("image") == "has image") AsyncImage(eventPhoto(app.session.baseUrl, e), null, Modifier.fillMaxWidth().aspectRatio(1.4f).clip(RoundedCornerShape(16.dp)).background(c.surfaceContainerHigh), contentScale = ContentScale.Crop)
         if (recipe != null) Row(
             Modifier.fillMaxWidth().pressable(scale = 0.98f) { nav.go(Route.Dish(recipe.id, recipe.str("slug"), recipe.name, recipe.strOrNull("image"), "timeline-${e.id}")) }.background(c.surfaceContainer, RoundedCornerShape(16.dp)).padding(8.dp),
@@ -215,7 +217,7 @@ private fun EventTray(e: JsonObject, onChange: () -> Unit) {
     var photo by remember { mutableStateOf<android.net.Uri?>(null) }
     var busy by remember { mutableStateOf(false) }
     var sure by remember { mutableStateOf(false) }
-    if (sure) Confirm(stringResource(R.string.timeline_delete_title), stringResource(R.string.timeline_delete_text, e.str("subject"), stamp(e.str("timestamp")).text()), stringResource(R.string.action_delete), back = { sure = false }) {
+    if (sure) Confirm(stringResource(R.string.timeline_delete_title), stringResource(R.string.timeline_delete_text, e.str("subject"), stampWritten(e.str("timestamp"))), stringResource(R.string.action_delete), back = { sure = false }) {
         app.api.call("DELETE", "recipes/timeline/events/${e.id}"); tray.close(); onChange()
     } else Column(Modifier.padding(24.dp).verticalScroll(rememberScrollState()), Arrangement.spacedBy(12.dp)) {
         TrayTitle(stringResource(R.string.timeline_edit))

@@ -1,5 +1,6 @@
 package app.mealie.client.ui.screens
 
+import app.mealie.client.ui.motion.written
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import app.mealie.client.R
@@ -152,7 +153,7 @@ fun BookScreen(book: Route.Book) {
         StaggeredGridCells.Adaptive(160.dp), Modifier.fillMaxSize(), grid,
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = top, bottom = 60.dp), verticalItemSpacing = 16.dp, horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        if (book.description.isNotBlank()) item("h", span = StaggeredGridItemSpan.FullLine) { Text(book.description, Modifier.padding(start = 4.dp), c.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium) }
+        if (book.description.isNotBlank()) item("h", span = StaggeredGridItemSpan.FullLine) { Text(book.description, Modifier.padding(start = 4.dp), c.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium.written) }
         if (vm.pager.items.isEmpty() && !vm.pager.loading) item("e", span = StaggeredGridItemSpan.FullLine) {
             Empty(Ic.BookOpen, stringResource(R.string.book_empty), vm.pager.error?.readable()?.text() ?: stringResource(R.string.book_empty_text))
         }

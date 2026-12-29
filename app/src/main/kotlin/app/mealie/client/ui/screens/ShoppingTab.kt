@@ -1,5 +1,6 @@
 package app.mealie.client.ui.screens
 
+import app.mealie.client.ui.motion.fromStart
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import app.mealie.client.R
@@ -311,7 +312,8 @@ fun ShoppingTab() {
                             val a = remember { Anchor() }
                             Chip(l.name ?: stringResource(R.string.shopping_unnamed), l.id == vm.current, Modifier.anchor(a)) { if (l.id != vm.current) vm.select(l.id) else tray.open(a.rect) { ListTray(l, vm, done) } }
                         }
-                        item("new") { val a = remember { Anchor() }; Chip(stringResource(R.string.shopping_new_list), false, Modifier.anchor(a), Ic.Plus) { tray.open(a.rect) { NewListTray(vm) } } }
+                        // Ohne eigenen Schlüssel: Sonst hält sich die Leiste an diesem Knopf fest, wenn die Listen davor eintreffen, und steht verschoben.
+                        item { val a = remember { Anchor() }; Chip(stringResource(R.string.shopping_new_list), false, Modifier.anchor(a), Ic.Plus) { tray.open(a.rect) { NewListTray(vm) } } }
                     }
                     if (vm.current != null) Field(
                         text, { text = it }, stringResource(R.string.shopping_hint), icon = Ic.CirclePlus, container = c.surfaceContainerLowest,
@@ -367,7 +369,7 @@ private fun ProgressBar(value: Float) {
     Box(Modifier.fillMaxWidth().height(7.dp).drawBehind {
         val r = CornerRadius(size.height / 2)
         drawRoundRect(c.surfaceContainerHigh, cornerRadius = r)
-        if (p > 0.004f) drawRoundRect(c.secondary, size = Size((size.width * p.coerceIn(0f, 1f)).coerceAtLeast(size.height), size.height), cornerRadius = r)
+        if (p > 0.004f) { val w = (size.width * p.coerceIn(0f, 1f)).coerceAtLeast(size.height); drawRoundRect(c.secondary, Offset(fromStart(0f, w), 0f), Size(w, size.height), r) }
     })
 }
 

@@ -17,7 +17,7 @@ class TimeWords(val days: List<String>, val hours: List<String>, val minutes: Li
             "en" to words("day days d", "hour hours hr hr. hrs hrs. h", "minute minutes min min. mins mins. m", "second seconds sec sec. secs secs. s", "to or"),
             "ar" to words("يوم أيام يومين", "ساعة ساعات ساعتين ساعه س", "دقيقة دقائق دقيقتين دقيقه د", "ثانية ثوان ثواني ثانيتين ث", "إلى الى"),
             "cs" to words("den dny dnů dní", "hodina hodiny hodin hodinu hod hod. h", "minuta minuty minut minutu min min.", "sekunda sekundy sekund sekundu sek sek. s", "až"),
-            "da" to words("dag dage", "time timer t t.", "minut minutter min min.", "sekund sekunder sek sek.", "til"),
+            "da" to words("dag dage d", "time timer t t.", "minut minutter min min.", "sekund sekunder sek sek.", "til"),
             "el" to words("ημέρα ημέρες μέρα μέρες ημ. ημ", "ώρα ώρες ώ. ώ", "λεπτό λεπτά λεπτών λεπ. λεπ λ. λ", "δευτερόλεπτο δευτερόλεπτα δευτ. δευτ δ. δ", "έως με"),
             "es" to words("día días d", "hora horas h", "minuto minutos min min.", "segundo segundos seg seg. s", "a o"),
             "fi" to words("päivä päivää pv", "tunti tuntia t", "minuutti minuuttia min", "sekunti sekuntia sek s", "tai"),

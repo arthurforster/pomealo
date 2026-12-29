@@ -43,7 +43,6 @@ import app.mealie.client.data.RuleField.Kind
 import app.mealie.client.data.Rules
 import app.mealie.client.data.Txt
 import app.mealie.client.data.comma
-import app.mealie.client.data.friendly
 import app.mealie.client.data.id
 import app.mealie.client.data.name
 import app.mealie.client.data.plain
@@ -53,6 +52,7 @@ import app.mealie.client.data.str
 import app.mealie.client.data.txt
 import app.mealie.client.data.typed
 import app.mealie.client.data.typedDate
+import app.mealie.client.data.written
 import app.mealie.client.ui.LocalApp
 import app.mealie.client.ui.LocalTray
 import app.mealie.client.ui.components.Anchor
@@ -99,7 +99,7 @@ internal fun Rule.words(names: Map<String, String>): Txt {
         Kind.Number -> v.toDoubleOrNull()?.let { Txt.Plural(R.plurals.filter_stars, if (it % 1.0 == 0.0) it.toInt() else 2, listOf(Quantities.number(it, 1))) } ?: v
         Kind.Duration -> Durations.label(v.toDoubleOrNull()?.toLong(), null) ?: v
         Kind.Ago -> { val days = Regex("""\d+""").find(v)?.value?.toIntOrNull() ?: return plain("$attr $op $v"); return plural(if (op == ">=") R.plurals.filter_line_in_last else R.plurals.filter_line_longer_ago, days) }
-        Kind.Date -> runCatching { LocalDate.parse(v.take(10)).friendly() }.getOrDefault(v)
+        Kind.Date -> runCatching { LocalDate.parse(v.take(10)).written() }.getOrDefault(v)
     })
 }
 

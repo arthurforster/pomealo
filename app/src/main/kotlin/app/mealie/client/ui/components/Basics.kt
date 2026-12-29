@@ -1,5 +1,6 @@
 package app.mealie.client.ui.components
 
+import app.mealie.client.ui.motion.written
 import androidx.compose.ui.res.stringResource
 import app.mealie.client.R
 import app.mealie.client.ui.motion.ahead
@@ -7,6 +8,7 @@ import app.mealie.client.ui.theme.glass
 import androidx.compose.ui.graphics.drawOutline
 import app.mealie.client.ui.theme.luminous
 import app.mealie.client.ui.theme.floating
+import app.mealie.client.ui.theme.LocalDark
 import app.mealie.client.ui.theme.LocalOnCard
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
@@ -110,7 +112,7 @@ fun PillButton(
     val lit = container == MaterialTheme.colorScheme.primary || container == MaterialTheme.colorScheme.error
     val a by animateFloatAsState(if (enabled || loading) 1f else 0.4f, Springs.fade(), label = "a")
     Row(
-        modifier.graphicsLayer { alpha = a }.pressable(enabled && !loading, light = if (lit) Color.White.copy(alpha = 0.42f) else Color.Unspecified, corner = height / 2, onClick = onClick)
+        modifier.background(MaterialTheme.colorScheme.background.copy(alpha = if (a < 1f) 0.92f else 0f), CircleShape).graphicsLayer { alpha = a }.pressable(enabled && !loading, light = if (lit) Color.White.copy(alpha = 0.42f) else Color.Unspecified, corner = height / 2, onClick = onClick)
             .then(if (lit) Modifier.luminous(container, CircleShape, glow = enabled) else Modifier.background(container, CircleShape)).heightIn(min = height).sides(24.dp, 12.dp),
         Arrangement.Center, Alignment.CenterVertically,
     ) {
@@ -158,7 +160,7 @@ fun Chip(
     val card = LocalOnCard.current
     val rest = if (idle != Color.Unspecified) idle else if (card) c.surfaceContainer else c.surfaceContainerHigh
     val t by animateFloatAsState(if (selected) 1f else 0f, Springs.bouncy(), label = "sel")
-    val bg by animateColorAsState(if (!selected) rest else if (card) c.primaryContainer else c.surfaceContainerLowest, Springs.fade(), label = "bg")
+    val bg by animateColorAsState(if (!selected) rest else if (card) c.primaryContainer else if (LocalDark.current) c.onSurface.copy(alpha = 0.26f) else c.surfaceContainerLowest, Springs.fade(), label = "bg")
     val fg by animateColorAsState(if (selected && card) c.onPrimaryContainer else c.onSurface, Springs.fade(), label = "fg")
     Row(
         modifier.pressable(scale = 0.92f, haptic = HapticFeedbackType.SegmentTick, onClick = onClick)
@@ -291,10 +293,10 @@ fun Field(
         }
         BasicTextField(
             value, onChange, Modifier.weight(1f).onFocusChanged { focus = it.isFocused },
-            textStyle = style.copy(color = LocalContentColor.current), singleLine = singleLine, minLines = minLines, maxLines = maxLines,
+            textStyle = style.written.copy(color = LocalContentColor.current), singleLine = singleLine, minLines = minLines, maxLines = maxLines,
             cursorBrush = SolidColor(c.primary), keyboardOptions = keyboard, keyboardActions = actions, visualTransformation = visual,
             decorationBox = { inner ->
-                Box { if (value.isEmpty()) Text(placeholder, style = style, color = c.onSurfaceVariant.copy(alpha = 0.75f), maxLines = maxLines, overflow = TextOverflow.Ellipsis); inner() }
+                Box { if (value.isEmpty()) Text(placeholder, style = style.written, color = c.onSurfaceVariant.copy(alpha = 0.75f), maxLines = maxLines, overflow = TextOverflow.Ellipsis); inner() }
             },
         )
         trailing?.invoke(this)

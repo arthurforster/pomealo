@@ -21,6 +21,10 @@
     <string name="action_retry">Try again</string>
     <!-- Button that confirms a choice or a typed value and closes the sheet. -->
     <string name="action_apply">Apply</string>
+    <!-- Button that leads to the next step after picking something, such as the ingredients for the shopping list. -->
+    <string name="action_continue">Continue</string>
+    <!-- Puts two complete sentences next to each other. Languages without spaces between sentences leave the space out. -->
+    <string name="join_sentences">%1$s %2$s</string>
     <!-- Verb: send a file or text to another app. -->
     <string name="action_share">Share</string>
     <!-- Verb. Spoken label of the small x that empties a text field. -->

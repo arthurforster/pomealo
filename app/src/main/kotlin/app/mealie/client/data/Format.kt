@@ -17,6 +17,7 @@ import java.time.OffsetDateTime
 import java.time.ZoneId
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
+import java.time.format.DecimalStyle
 import java.time.format.TextStyle
 import java.time.temporal.TemporalAccessor
 import java.util.Locale
@@ -130,7 +131,9 @@ fun moment(s: String?): Instant? = s?.takeIf { it.isNotBlank() }?.let {
 
 /** Datum oder Uhrzeit in der üblichen Reihenfolge der Sprache. [skeleton] nennt nur, was vorkommen soll, etwa „dMMMM“. */
 fun TemporalAccessor.shown(skeleton: String): String =
-    DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(Locale.getDefault(), skeleton), Locale.getDefault()).format(this)
+    DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(Locale.getDefault(), skeleton), Locale.getDefault())
+        // Von sich aus schreibt der Formatierer immer 0 bis 9, auch wo sonst arabische Ziffern stehen.
+        .withDecimalStyle(DecimalStyle.of(Locale.getDefault())).format(this)
 
 /** Datum zum Eintippen, etwa „24.12.2026“ oder „12/24/2026“. */
 fun LocalDate.typed(): String = typing().format(this)
@@ -161,6 +164,9 @@ fun LocalDate.friendly(): Txt {
         else -> plain(shown(if (year == now.year) "dMMMM" else "dMMMMyyyy"))
     }
 }
+/** Datum für mitten im Satz. [friendly] taugt dort nicht: „ab dem Heute“ ist in keiner Sprache richtig. */
+fun LocalDate.written(): String = shown(if (year == LocalDate.now().year) "dMMMM" else "dMMMMyyyy")
+
 /** Zeitraum in Tagen, etwa „21.–27. Dezember“. */
 fun range(from: LocalDate, to: LocalDate): String {
     fun day(d: LocalDate) = d.atTime(12, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
@@ -174,10 +180,16 @@ fun timeOfDay(s: String): String = runCatching { LocalTime.parse(s).shown("jmm")
 fun DayOfWeek.label(style: TextStyle = TextStyle.FULL_STANDALONE): String =
     getDisplayName(style, Locale.getDefault()).trimEnd('.').replaceFirstChar { it.titlecase(Locale.getDefault()) }
 
+/** Name des Wochentags für mitten im Satz, so groß oder klein, wie die Sprache ihn dort schreibt. */
+fun DayOfWeek.written(): String = getDisplayName(TextStyle.FULL, Locale.getDefault())
+
 fun Instant.day(): LocalDate = atZone(ZoneId.systemDefault()).toLocalDate()
 fun Instant.clock(): String = atZone(ZoneId.systemDefault()).shown("jmm")
 /** „Heute, 18:30" */
 fun stamp(s: String?): Txt = moment(s)?.let { listOf(it.day().friendly(), plain(it.clock())).joined(", ") } ?: plain("")
+
+/** „29. Dezember um 18:30“, für mitten im Satz. */
+fun stampWritten(s: String?): String = moment(s)?.atZone(ZoneId.systemDefault())?.let { it.shown(if (it.year == LocalDate.now().year) "dMMMMjmm" else "dMMMMyyyyjmm") }.orEmpty()
 
 /** Zerlegt eine getippte Einkaufszeile in einzelne Artikel. Ein Komma zwischen Ziffern gehört zur Zahl. */
 fun shoppingLines(text: String): List<String> = text.split(Regex("""[\n،、，]|(?<!\p{Nd}),|,(?!\p{Nd})""")).map { it.trim() }.filter { it.isNotEmpty() }

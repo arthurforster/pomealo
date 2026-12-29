@@ -1,5 +1,8 @@
 package app.mealie.client.ui.screens
 
+import app.mealie.client.ui.motion.fromStart
+import app.mealie.client.data.Quantities
+import app.mealie.client.ui.motion.written
 import androidx.compose.ui.res.stringResource
 import app.mealie.client.R
 import app.mealie.client.ui.motion.ahead
@@ -145,7 +148,7 @@ private fun Cooking(r: Recipe, scale: Double) {
                     Spacer(Modifier.weight(1f).height(6.dp).drawBehind {
                         val p = (pager.currentPage + pager.currentPageOffsetFraction - i + 1f).coerceIn(0f, 1f)
                         drawRoundRect(c.surfaceContainerHighest, cornerRadius = CornerRadius(size.height / 2))
-                        if (p > 0f) drawRoundRect(c.primary, size = Size((size.width * p).coerceAtLeast(size.height), size.height), cornerRadius = CornerRadius(size.height / 2))
+                        if (p > 0f) { val w = (size.width * p).coerceAtLeast(size.height); drawRoundRect(c.primary, Offset(fromStart(0f, w), 0f), Size(w, size.height), CornerRadius(size.height / 2)) }
                     })
                 }
             }
@@ -217,18 +220,18 @@ private fun CookStep(i: Int, s: Step, r: Recipe, scale: Double, slosh: SloshStat
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(26.dp), Arrangement.spacedBy(18.dp)) {
         Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("${i + 1}", style = MaterialTheme.typography.displayLarge.copy(fontSize = 64.sp, lineHeight = 68.sp), color = c.primary)
+            Text(Quantities.number(i + 1.0, 0), style = MaterialTheme.typography.displayLarge.copy(fontSize = 64.sp, lineHeight = 68.sp), color = c.primary)
             if (!s.title.isNullOrBlank()) Text(s.title, Modifier.padding(bottom = 12.dp), c.onSurfaceVariant, style = MaterialTheme.typography.titleMedium)
         }
-        if (!s.summary.isNullOrBlank()) Text(s.summary, style = MaterialTheme.typography.headlineLarge)
-        StepText(s.text, MaterialTheme.typography.bodyLarge.copy(fontSize = 21.sp, lineHeight = 32.sp)) { sec, _ -> start(sec) }
+        if (!s.summary.isNullOrBlank()) Text(s.summary, style = MaterialTheme.typography.headlineLarge.written)
+        StepText(s.text, MaterialTheme.typography.bodyLarge.copy(fontSize = 21.sp, lineHeight = 32.sp).written) { sec, _ -> start(sec) }
 
         StepImages(s.text)
         val notes = remember(s, r) { s.noteReferences.mapNotNull { ref -> r.notes.firstOrNull { it.referenceId != null && it.referenceId == ref.referenceId } } }
         notes.forEach { n ->
             Column(Modifier.fillMaxWidth().background(c.tertiaryContainer, RoundedCornerShape(18.dp)).padding(16.dp), Arrangement.spacedBy(3.dp)) {
                 if (n.title.isNotBlank()) Text(n.title, style = MaterialTheme.typography.titleMedium, color = c.onTertiaryContainer)
-                Text(n.text, style = MaterialTheme.typography.bodyLarge, color = c.onTertiaryContainer)
+                Text(n.text, style = MaterialTheme.typography.bodyLarge.written, color = c.onTertiaryContainer)
             }
         }
         val refs = remember(s, r) { s.ingredientReferences.mapNotNull { ref -> r.recipeIngredient.firstOrNull { it.referenceId == ref.referenceId } } }
@@ -236,7 +239,7 @@ private fun CookStep(i: Int, s: Step, r: Recipe, scale: Double, slosh: SloshStat
             refs.forEach {
                 Row(Modifier.background(c.surfaceContainer, CircleShape).padding(horizontal = 14.dp, vertical = 10.dp), Arrangement.spacedBy(7.dp)) {
                     val a = it.amount(scale)
-                    if (a.isNotEmpty()) Text(a, style = NumberStyle.copy(fontSize = 15.sp), color = c.onSurface)
+                    if (a.isNotEmpty()) Text(a, style = NumberStyle.copy(fontSize = 15.sp).written, color = c.onSurface)
                     Text(it.label, style = MaterialTheme.typography.bodyMedium, color = c.onSurface)
                 }
             }
@@ -329,7 +332,7 @@ private fun AllIngredients(r: Recipe, scale: Double) {
             r.recipeIngredient.forEach { i ->
                 Row(Modifier.fillMaxWidth().padding(vertical = 9.dp), Arrangement.SpaceBetween) {
                     Text(i.label, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-                    Text(i.amount(scale), style = NumberStyle.copy(fontSize = 16.sp), color = MaterialTheme.colorScheme.primary)
+                    Text(i.amount(scale), style = NumberStyle.copy(fontSize = 16.sp).written, color = MaterialTheme.colorScheme.primary)
                 }
             }
         }

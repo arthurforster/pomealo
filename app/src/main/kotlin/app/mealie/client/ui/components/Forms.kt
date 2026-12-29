@@ -1,5 +1,6 @@
 package app.mealie.client.ui.components
 
+import app.mealie.client.ui.motion.written
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -114,9 +115,9 @@ fun TextRow(
             Text(label, style = MaterialTheme.typography.labelMedium, color = c.onSurfaceVariant)
             BasicTextField(
                 value, onChange, Modifier.fillMaxWidth().then(if (focus != null) Modifier.focusRequester(focus) else Modifier), enabled = enabled,
-                textStyle = MaterialTheme.typography.bodyLarge.copy(color = if (enabled) LocalContentColor.current else c.onSurfaceVariant), singleLine = singleLine, minLines = minLines, maxLines = maxLines,
+                textStyle = MaterialTheme.typography.bodyLarge.written.copy(color = if (enabled) LocalContentColor.current else c.onSurfaceVariant), singleLine = singleLine, minLines = minLines, maxLines = maxLines,
                 cursorBrush = SolidColor(c.primary), keyboardOptions = keyboard, keyboardActions = actions, visualTransformation = visual,
-                decorationBox = { inner -> Box { if (value.isEmpty() && hint.isNotEmpty()) Text(hint, style = MaterialTheme.typography.bodyLarge, color = c.onSurfaceVariant.copy(alpha = 0.6f), maxLines = maxLines, overflow = TextOverflow.Ellipsis); inner() } },
+                decorationBox = { inner -> Box { if (value.isEmpty() && hint.isNotEmpty()) Text(hint, style = MaterialTheme.typography.bodyLarge.written, color = c.onSurfaceVariant.copy(alpha = 0.6f), maxLines = maxLines, overflow = TextOverflow.Ellipsis); inner() } },
             )
         }
         trailing?.invoke(this)
@@ -158,7 +159,7 @@ fun Confirm(title: String, text: String?, action: String, danger: Boolean = true
         PillButton(action, Modifier.fillMaxWidth(), loading = busy, container = if (danger) c.error else c.primary, content = if (danger) c.onError else c.onPrimary) {
             busy = true; error = null
             app.scope.launch {
-                runCatching { run() }.onSuccess { if (back != null && tray.isOpen) back() else tray.close() }.onFailure { if (it !is CancellationException) error = it.readable() }
+                runCatching { run() }.onSuccess { if (back != null && tray.isOpen) back() else if (danger) tray.drop() else tray.close() }.onFailure { if (it !is CancellationException) error = it.readable() }
                 busy = false
             }
         }

@@ -1,5 +1,7 @@
 package app.mealie.client.ui.screens
 
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.animation.animateContentSize
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import app.mealie.client.R
@@ -221,10 +223,11 @@ private fun RecipesTab() {
             verticalItemSpacing = 16.dp, horizontalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             item("head", "head", StaggeredGridItemSpan.FullLine) {
-                MorphText(
-                    (user?.firstName?.let { stringResource(R.string.home_greeting_named, it) } ?: stringResource(R.string.home_greeting)) + if (vm.all > 1) " " + pluralStringResource(R.plurals.home_recipes_waiting, vm.all, vm.all) else "",
-                    Modifier.padding(start = 4.dp), style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant,
-                )
+                // In langen Sprachen steht der zweite Satz in einer eigenen Zeile.
+                FlowRow(Modifier.padding(start = 4.dp).animateContentSize(Springs.size), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    MorphText(user?.firstName?.let { stringResource(R.string.home_greeting_named, it) } ?: stringResource(R.string.home_greeting), style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
+                    if (vm.all > 1) MorphText(pluralStringResource(R.plurals.home_recipes_waiting, vm.all, vm.all), style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
+                }
             }
             if (vm.today.isNotEmpty() && q.activeFilters == 0) item("today", "today", StaggeredGridItemSpan.FullLine) { Today(vm.today) }
             if (vm.categories.isNotEmpty()) item("cats", "cats", StaggeredGridItemSpan.FullLine) {

@@ -11,7 +11,7 @@ import androidx.compose.ui.unit.dp
 /** Lucide-Icons (ISC-Lizenz, https://lucide.dev), generiert aus den SVG-Quellen. */
 object Ic {
     /** Zeichen mit einer Richtung: Sie drehen sich in Sprachen, die von rechts nach links laufen. */
-    private val directed = setOf("ArrowLeft", "ArrowRight", "ArrowUpRight", "ChevronRight", "CornerDownRight", "ExternalLink", "ListChecks", "ListPlus", "LogOut", "Send", "Undo")
+    private val directed = setOf("ArrowLeft", "ArrowRight", "ArrowUpRight", "ChevronRight", "CornerDownRight", "ExternalLink", "ListPlus", "LogOut", "Send", "Undo")
 
     private fun icon(name: String, vararg paths: String, filled: Boolean = false): Lazy<ImageVector> = lazy(LazyThreadSafetyMode.NONE) {
         ImageVector.Builder(name, 24.dp, 24.dp, 24f, 24f, autoMirror = name in directed).apply {

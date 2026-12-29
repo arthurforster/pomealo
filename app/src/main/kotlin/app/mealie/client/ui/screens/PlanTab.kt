@@ -8,6 +8,7 @@ import app.mealie.client.R
 import app.mealie.client.data.label
 import app.mealie.client.data.range
 import app.mealie.client.data.shown
+import app.mealie.client.data.written
 import app.mealie.client.ui.components.shrink
 import app.mealie.client.ui.components.text
 import app.mealie.client.ui.motion.ahead
@@ -472,7 +473,7 @@ private fun EntryTray(start: PlanEntry, vm: PlanVm) {
         if (vm.beside(e, 1) != null) MenuRow(Ic.ArrowDown, stringResource(R.string.plan_move_down)) { vm.shift(e, 1); tray.close() }
         MenuRow(Ic.Dices, if (e.recipeId != null) stringResource(R.string.plan_reroll) else stringResource(R.string.plan_roll_recipe), modifier = Modifier.padding(top = 4.dp)) { vm.reroll(e); tray.close() }
         if (e.recipeId != null) MenuRow(Ic.ShoppingBasket, stringResource(R.string.plan_entry_to_shopping)) { tray.open { ToShoppingTray(listOf(e.recipeId!! to e.recipeScale)) } }
-        MenuRow(Ic.Trash, stringResource(R.string.plan_remove), c.error) { vm.remove(e); tray.close() }
+        MenuRow(Ic.Trash, stringResource(R.string.plan_remove), c.error) { vm.remove(e); tray.drop() }
     }
 }
 
@@ -483,7 +484,7 @@ private fun DiceTray(day: LocalDate, vm: PlanVm) {
     val tray = LocalTray.current
     Column(Modifier.padding(24.dp), Arrangement.spacedBy(6.dp)) {
         Text(stringResource(R.string.plan_roll_title), style = MaterialTheme.typography.headlineMedium)
-        Text(when (day) { LocalDate.now() -> stringResource(R.string.plan_roll_today); LocalDate.now().plusDays(1) -> stringResource(R.string.plan_roll_tomorrow); else -> stringResource(R.string.plan_roll_on, day.dayName().text()) }, Modifier.padding(bottom = 10.dp), MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
+        Text(when (day) { LocalDate.now() -> stringResource(R.string.plan_roll_today); LocalDate.now().plusDays(1) -> stringResource(R.string.plan_roll_tomorrow); else -> stringResource(R.string.plan_roll_on, day.dayOfWeek.written()) }, Modifier.padding(bottom = 10.dp), MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             MealType.entries.forEach { t -> Chip(stringResource(t.label), false) { vm.dice(day, t); tray.close() } }
         }

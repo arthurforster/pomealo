@@ -1,5 +1,6 @@
 package app.mealie.client.ui.screens
 
+import app.mealie.client.ui.motion.written
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -74,7 +75,7 @@ internal fun Comments(r: Recipe, vm: DishVm) {
                         Text(m.user?.fullName ?: m.user?.username ?: "", style = MaterialTheme.typography.labelMedium, color = c.primary)
                         if (user != null && (user!!.admin || m.userId == user!!.id)) Icon(Ic.Ellipsis, stringResource(R.string.comments_change), pressIcon { tray.open(a.rect) { CommentTray(m, vm) } }.size(18.dp), c.onSurfaceVariant)
                     }
-                    Text(m.text, style = MaterialTheme.typography.bodyMedium)
+                    Text(m.text, style = MaterialTheme.typography.bodyMedium.written)
                 }
             }
         }

@@ -216,7 +216,7 @@ private fun DataMenu(kind: DataKind, load: Load<List<JsonObject>>, select: () ->
         e != null && e.isNotEmpty() -> Confirm(pluralStringResource(R.plurals.data_unused_title, e.size, e.size), pluralStringResource(R.plurals.data_unused_text, e.size, e.size, preview(e.map { it.name }).text()), stringResource(R.string.action_delete), back = { empty = null }) {
             e.forEach { app.api.call("DELETE", "${kind.path}/${it.id}") }; tray.close(); changed(app, kind, load); app.store.say(plural(R.plurals.data_unused_done, e.size))
         }
-        s != null -> Confirm(stringResource(R.string.seed_title), listOfNotNull(stringResource(s.text), load.value?.size?.takeIf { it > 0 }?.let { pluralStringResource(R.plurals.seed_doubles, it, it) }).joinToString(" "), stringResource(R.string.seed_action), danger = false, back = { seed = false }) {
+        s != null -> Confirm(stringResource(R.string.seed_title), load.value?.size?.takeIf { it > 0 }?.let { pluralStringResource(R.plurals.seed_doubles, it, it) }?.let { stringResource(R.string.join_sentences, stringResource(s.text), it) } ?: stringResource(s.text), stringResource(R.string.seed_action), danger = false, back = { seed = false }) {
             app.api.callLong("POST", "groups/seeders/${s.path}", json("locale" to Language.forServer())); tray.close(); changed(app, kind, load); app.store.say(s.done)
         }
         else -> Column(Modifier.padding(24.dp)) {

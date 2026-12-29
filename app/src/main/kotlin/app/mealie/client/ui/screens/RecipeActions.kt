@@ -53,7 +53,6 @@ import app.mealie.client.data.Files
 import app.mealie.client.data.MealieApi
 import app.mealie.client.data.Recipe
 import app.mealie.client.data.day
-import app.mealie.client.data.friendly
 import app.mealie.client.data.id
 import app.mealie.client.data.json
 import app.mealie.client.data.moment
@@ -63,6 +62,7 @@ import app.mealie.client.data.rememberSaveAs
 import app.mealie.client.data.shareText
 import app.mealie.client.data.str
 import app.mealie.client.data.txt
+import app.mealie.client.data.written
 import app.mealie.client.ui.LocalApp
 import app.mealie.client.ui.LocalNav
 import app.mealie.client.ui.LocalTray
@@ -177,7 +177,7 @@ private fun SharePage(r: Recipe, back: () -> Unit) {
                 l.forEach { t -> key(t.id) {
                     val end = moment(t.str("expiresAt"))
                     val over = end != null && end < Instant.now()
-                    MenuRow(Ic.Link, if (over) stringResource(R.string.share_expired) else stringResource(R.string.share_until, end?.day()?.friendly()?.text().orEmpty()), if (over) c.onSurfaceVariant else c.onSurface, stringResource(R.string.share_created, moment(t.str("createdAt"))?.day()?.friendly()?.text().orEmpty()),
+                    MenuRow(Ic.Link, if (over) stringResource(R.string.share_expired) else stringResource(R.string.share_until, end?.day()?.written().orEmpty()), if (over) c.onSurfaceVariant else c.onSurface, stringResource(R.string.share_created, moment(t.str("createdAt"))?.day()?.written().orEmpty()),
                         trailing = { Icon(Ic.Trash, stringResource(R.string.share_delete), pressIcon { gone = t }.size(20.dp), c.onSurfaceVariant) }) { if (!over) send(t.id) }
                 } }
             }
@@ -255,7 +255,7 @@ internal fun CookedTray(r: Recipe) {
     val parts = remember(r) { r.recipeIngredient.mapNotNull { it.referencedRecipe }.filter { it.id != null }.distinctBy { it.id } }
     val also = remember { mutableStateListOf<String>().apply { addAll(parts.mapNotNull { it.id }) } }
     Column(Modifier.padding(24.dp).verticalScroll(rememberScrollState()), Arrangement.spacedBy(14.dp)) {
-        MorphText(when (day) { days[0] -> stringResource(R.string.made_today); days[1] -> stringResource(R.string.made_yesterday); else -> stringResource(R.string.made_on, day.friendly().text()) }, style = MaterialTheme.typography.headlineMedium)
+        MorphText(when (day) { days[0] -> stringResource(R.string.made_today); days[1] -> stringResource(R.string.made_yesterday); else -> stringResource(R.string.made_on, day.written()) }, style = MaterialTheme.typography.headlineMedium)
         DayPicker(day, days) { day = it }
         Field(note, { note = it }, stringResource(R.string.made_note), singleLine = false, minLines = 2, maxLines = 6, keyboard = KeyboardOptions(KeyboardCapitalization.Sentences))
         PhotoLine(photo) { photo = it }
