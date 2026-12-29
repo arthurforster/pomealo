@@ -16,7 +16,7 @@ import kotlinx.serialization.Serializable
     @Serializable data object Ai : Route
     /** Seiten zum Verwalten. [id] und [title] sagen, worum es geht. */
     @Serializable data class Panel(val sub: Sub, val id: String = "", val title: String = "") : Route
-    @Serializable enum class Sub { Timeline, Reports, Report }
+    @Serializable enum class Sub { Timeline, Reports, Report, Data, Recipes, Exports, Books, Book, Sorting }
     @Serializable data class Book(val slug: String, val name: String, val description: String) : Route
 }
 

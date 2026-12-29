@@ -398,7 +398,7 @@ private fun ListTray(l: ShoppingListSummary, vm: ShoppingVm, done: List<Shopping
 }
 
 @Composable
-private fun MLabel?.tint(): Color = remember(this?.color) { runCatching { Color(this!!.color.toColorInt()) }.getOrNull() } ?: MaterialTheme.colorScheme.outline
+internal fun MLabel?.tint(): Color = remember(this?.color) { runCatching { Color(this!!.color.toColorInt()) }.getOrNull() } ?: MaterialTheme.colorScheme.outline
 
 /** Alle Kategorien der Einkaufsliste. */
 @Composable
@@ -415,7 +415,20 @@ private fun LabelsTray(vm: ShoppingVm) {
     }
 }
 
-private val LabelColors = listOf("#3FA35B", "#8DB600", "#E0A100", "#F26B21", "#E5484D", "#D6409F", "#8E4EC6", "#4B8FD9", "#12A594", "#A07553", "#959595")
+internal val LabelColors = listOf("#3FA35B", "#8DB600", "#E0A100", "#F26B21", "#E5484D", "#D6409F", "#8E4EC6", "#4B8FD9", "#12A594", "#A07553", "#959595")
+
+@Composable
+internal fun ColorDots(own: String, color: String, onPick: (String) -> Unit) = FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    // Eine eigene Farbe aus Mealie bleibt wählbar.
+    (listOfNotNull(own.takeIf { x -> x.isNotBlank() && LabelColors.none { it.equals(x, true) } }) + LabelColors).forEach { x ->
+        val on by animateFloatAsState(if (x.equals(color, true)) 1f else 0f, Springs.bouncy(), label = "color")
+        val col = MLabel(color = x).tint()
+        Box(
+            Modifier.size(38.dp).pressable(corner = 19.dp, haptic = HapticFeedbackType.SegmentTick, label = "Farbe") { onPick(x) }
+                .border(2.dp, col.copy(alpha = on.coerceIn(0f, 1f)), CircleShape).graphicsLayer { val s = 1f - 0.26f * on; scaleX = s; scaleY = s }.clip(CircleShape).background(col),
+        )
+    }
+}
 
 /** Name und Farbe einer Kategorie. Sie gelten in ganz Mealie. */
 @OptIn(ExperimentalLayoutApi::class)
@@ -436,17 +449,7 @@ private fun LabelTray(l: MLabel, vm: ShoppingVm, back: (() -> Unit)? = null) {
         Text(if (new) "Neue Kategorie" else "Kategorie", style = MaterialTheme.typography.headlineMedium)
         Field(name, { name = it }, "Backen, Getränke …", actions = KeyboardActions(onDone = { save() }), keyboard = KeyboardOptions(KeyboardCapitalization.Sentences, imeAction = ImeAction.Done))
         if (taken) Text("Diese Kategorie gibt es schon.", style = MaterialTheme.typography.bodySmall, color = c.error)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            // Eine eigene Farbe aus Mealie bleibt wählbar.
-            (listOfNotNull(l.color.takeIf { x -> x.isNotBlank() && LabelColors.none { it.equals(x, true) } }) + LabelColors).forEach { x ->
-                val on by animateFloatAsState(if (x.equals(color, true)) 1f else 0f, Springs.bouncy(), label = "color")
-                val col = MLabel(color = x).tint()
-                Box(
-                    Modifier.size(38.dp).pressable(corner = 19.dp, haptic = HapticFeedbackType.SegmentTick, label = "Farbe") { color = x }
-                        .border(2.dp, col.copy(alpha = on.coerceIn(0f, 1f)), CircleShape).graphicsLayer { val s = 1f - 0.26f * on; scaleX = s; scaleY = s }.clip(CircleShape).background(col),
-                )
-            }
-        }
+        ColorDots(l.color, color) { color = it }
         PillButton(if (new) "Anlegen" else "Speichern", Modifier.fillMaxWidth(), enabled = ok) { save() }
         if (!new) MenuRow(Ic.Trash, if (sure) "Wirklich löschen?" else "Kategorie löschen", c.error, sub = if (sure) "Die Lebensmittel bleiben und stehen dann unter Sonstiges." else null) { if (sure) { vm.deleteLabel(l); leave() } else sure = true }
     }

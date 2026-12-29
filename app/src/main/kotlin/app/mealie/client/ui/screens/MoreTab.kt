@@ -3,6 +3,7 @@ package app.mealie.client.ui.screens
 import app.mealie.client.ui.theme.Tile
 import app.mealie.client.ui.components.Pinned
 import app.mealie.client.ui.components.Caption
+import app.mealie.client.ui.components.Group
 import app.mealie.client.ui.theme.LocalDark
 import app.mealie.client.ui.theme.luminous
 import app.mealie.client.ui.theme.aura
@@ -99,10 +100,17 @@ fun MoreTab() {
         Caption("Küche")
         Column(Modifier.background(c.surfaceContainerLowest, CardShape).padding(horizontal = 16.dp)) {
             MenuRow(Ic.Salad, "Kochen, was da ist", duo = Tile.Leaf, sub = "Vorschläge aus deinen Vorräten", divider = true, chevron = true) { nav.go(Route.Finder) }
+            MenuRow(Ic.History, "Verlauf", duo = Tile.Blue, sub = "Was zuletzt gekocht und geändert wurde", divider = true, chevron = true) { nav.go(Route.Panel(Route.Sub.Timeline)) }
             MenuRow(Ic.Sparkles, "KI-Anbieter", duo = Tile.Sand, value = when (ai?.aiEnabled) { true -> ai?.providers?.firstOrNull { it.id == ai?.defaultProviderId }?.name ?: "An"; false -> "Aus"; null -> null }, divider = true, chevron = true) { nav.go(Route.Ai) }
             MenuRow(Ic.Globe, "Mealie im Browser", duo = Tile.Sky, chevron = true) {
                 runCatching { androidx.browser.customtabs.CustomTabsIntent.Builder().build().launchUrl(ctx, app.session.baseUrl!!.toUri()) }
             }
+        }
+        Caption("Ordnung", Modifier.padding(top = 8.dp))
+        Group {
+            MenuRow(Ic.ListChecks, "Rezepte verwalten", duo = Tile.Orange, sub = "Mehrere auf einmal ändern", divider = true, chevron = true) { nav.go(Route.Panel(Route.Sub.Recipes)) }
+            MenuRow(Ic.Library, "Kochbücher", duo = Tile.Clay, divider = true, chevron = true) { nav.go(Route.Panel(Route.Sub.Books)) }
+            MenuRow(Ic.Tags, "Kategorien und Zutaten", duo = Tile.Violet, chevron = true) { nav.go(Route.Panel(Route.Sub.Sorting)) }
         }
         Caption("Darstellung", Modifier.padding(top = 8.dp))
         ThemePicker()

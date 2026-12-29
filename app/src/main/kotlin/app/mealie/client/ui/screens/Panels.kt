@@ -10,4 +10,10 @@ fun PanelScreen(r: Route.Panel) = when (r.sub) {
     Sub.Timeline -> TimelineScreen(r)
     Sub.Reports -> ReportsScreen(r.id)
     Sub.Report -> ReportScreen(r.id)
+    Sub.Data -> DataScreen(DataKind.valueOf(r.id))
+    Sub.Recipes -> RecipesScreen(r)
+    Sub.Exports -> ExportsScreen()
+    Sub.Sorting -> SortingHub()
+    Sub.Books -> BooksScreen()
+    Sub.Book -> BookEditScreen(r.id)
 }
