@@ -1,5 +1,6 @@
 package app.mealie.client.ui.screens
 
+import kotlinx.coroutines.delay
 import app.mealie.client.ui.components.Reflection
 import app.mealie.client.ui.components.RoundButton
 import app.mealie.client.ui.components.Pinned
@@ -150,7 +151,7 @@ class RecipesVm(private val store: Store) : ViewModel() {
         viewModelScope.launch { store.favorites.drop(1).collect { f -> if (query.favoritesOf != null) set(query.copy(favoritesOf = f)) } }
     }
 
-    private fun side() {
+    fun side() {
         job?.cancel()
         job = viewModelScope.launch {
             val d = LocalDate.now().toString()
@@ -188,6 +189,9 @@ private fun RecipesTab() {
     val q = vm.query
 
     BackHandler(q.activeFilters > 0) { vm.set(RecipeQuery(sort = q.sort)) }
+
+    // Antwortet der Server gerade nicht, versucht es die Liste leise weiter.
+    LaunchedEffect(pager.error != null) { while (pager.error != null) { delay(12_000); pager.refresh(quiet = true); vm.side() } }
 
     LaunchedEffect(grid) {
         snapshotFlow { (grid.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0) to grid.layoutInfo.totalItemsCount }

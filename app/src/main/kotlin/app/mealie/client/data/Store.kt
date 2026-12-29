@@ -1,5 +1,8 @@
 package app.mealie.client.data
 
+import kotlinx.coroutines.delay
+import android.net.Network
+import android.net.ConnectivityManager
 import android.content.Context
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -42,6 +45,22 @@ class Store(context: Context, val api: MealieApi, val session: SessionStore, pri
     val messages: SharedFlow<String> = _messages
 
     private val details = ConcurrentHashMap<String, Recipe>()
+
+    init {
+        // Kommt das Netz zurück, holt die App alles nach, was währenddessen fehlte.
+        runCatching {
+            val cm = context.getSystemService(ConnectivityManager::class.java)
+            var lost = cm.activeNetwork == null
+            cm.registerDefaultNetworkCallback(object : ConnectivityManager.NetworkCallback() {
+                override fun onLost(network: Network) { lost = true }
+                override fun onAvailable(network: Network) {
+                    if (!lost) return
+                    lost = false
+                    scope.launch { delay(600); if (session.loggedIn.value) { refreshProfile(); touchRecipes(); touchPlan(); touchShopping() } }
+                }
+            })
+        }
+    }
 
     fun say(text: String) { _messages.tryEmit(text) }
     fun fail(e: Throwable) = say(e.readable())

@@ -30,6 +30,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.LocalContentColor
@@ -194,7 +198,11 @@ private fun Main(app: MealieApp, sharedInput: SharedInput?, onSharedUsed: () -> 
                     )
                 }
             }
-            AnimatedVisibility(top == Route.Home, Modifier.align(Alignment.BottomCenter), enter = fadeIn(Springs.fade()), exit = fadeOut(Springs.fade())) { EdgeBlur(haze, 104.dp, bottom = true, veil = 0.6f) }
+            // Beim Tippen macht das Dock der Tastatur Platz.
+            val ime = WindowInsets.ime
+            val density = LocalDensity.current
+            val typing by remember(ime, density) { derivedStateOf { ime.getBottom(density) > 0 } }
+            AnimatedVisibility(top == Route.Home && !typing, Modifier.align(Alignment.BottomCenter), enter = fadeIn(Springs.fade()), exit = fadeOut(Springs.fade())) { EdgeBlur(haze, 104.dp, bottom = true, veil = 0.6f) }
             Column(
                 Modifier.align(Alignment.BottomCenter).navigationBarsPadding().imePadding().padding(horizontal = 16.dp, vertical = 10.dp),
                 Arrangement.spacedBy(10.dp), Alignment.CenterHorizontally,
@@ -207,7 +215,7 @@ private fun Main(app: MealieApp, sharedInput: SharedInput?, onSharedUsed: () -> 
                     Modifier.padding(bottom = if (top is Route.Dish) 74.dp else 0.dp),
                 )
                 AnimatedVisibility(
-                    top == Route.Home,
+                    top == Route.Home && !typing,
                     enter = slideInVertically(Springs.offset) { it * 2 } + fadeIn(Springs.fade()),
                     exit = slideOutVertically(Springs.offset) { it * 2 } + fadeOut(Springs.calm()),
                 ) {

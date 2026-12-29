@@ -129,6 +129,8 @@ class TimerCenter(private val context: Context) {
             1,
             NotificationCompat.Builder(context, RUNNING).setSmallIcon(R.drawable.ic_notification)
                 .setContentTitle(next.label).setContentText(next.recipeName).setOngoing(true).setSilent(true)
+                // Ab Android 16 darf das System den Timer groß zeigen, etwa als Live-Kapsel in der Statusleiste.
+                .setRequestPromotedOngoing(true)
                 .setUsesChronometer(true).setChronometerCountDown(true).setWhen(next.endsAt).setShowWhen(true)
                 .setCategory(NotificationCompat.CATEGORY_STOPWATCH).setContentIntent(open()).build(),
         )

@@ -75,10 +75,10 @@ fun Pinned(
     val state = rememberHazeState()
     val c = MaterialTheme.colorScheme
     val row = if (onBack == null) 62.dp else 56.dp
-    val top = statusBarHeight + row + 6.dp
+    val top = statusBarHeight + row + 10.dp
     Box(modifier.fillMaxSize()) {
         Box(Modifier.fillMaxSize().hazeSource(state).background(c.background)) { CompositionLocalProvider(LocalGlass provides null) { content(top) } }
-        EdgeBlur(state, top + 6.dp)
+        EdgeBlur(state, top)
         CompositionLocalProvider(LocalGlass provides state) {
             Row(Modifier.fillMaxWidth().statusBarsPadding().padding(start = if (onBack == null) 20.dp else 16.dp, end = 16.dp, top = 4.dp).height(row), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
                 if (onBack != null) RoundButton(Ic.ArrowLeft, "Zurück", onClick = onBack)

@@ -38,9 +38,9 @@ class RecipePager(private val store: Store, private val scope: CoroutineScope, p
         }
     }
 
-    fun refresh() {
+    fun refresh(quiet: Boolean = false) {
         if (refreshing) return
-        refreshing = true; job?.cancel()
+        refreshing = !quiet; job?.cancel()
         job = scope.launch { fetch(1); refreshing = false }
         job?.invokeOnCompletion { refreshing = false }
     }
