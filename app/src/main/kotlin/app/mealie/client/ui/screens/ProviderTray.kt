@@ -60,7 +60,11 @@ import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 
-private enum class ProviderPage { Main, Edit, Remove }
+private enum class ProviderPage {
+    Main,
+    Edit,
+    Remove,
+}
 
 /** Ein eingerichteter KI-Anbieter: wofür er zuständig ist, prüfen, bearbeiten, entfernen. */
 @Composable
@@ -70,11 +74,20 @@ internal fun ProviderMenu(p: AiProviderSummary) {
     var page by remember { mutableStateOf(ProviderPage.Main) }
     TrayPages(page, { it.ordinal }) { at ->
         when (at) {
-            ProviderPage.Main -> ProviderRoles(p, { page = ProviderPage.Edit }, { page = ProviderPage.Remove })
+            ProviderPage.Main ->
+                ProviderRoles(p, { page = ProviderPage.Edit }, { page = ProviderPage.Remove })
             ProviderPage.Edit -> ProviderEdit(p) { page = ProviderPage.Main }
-            ProviderPage.Remove -> Confirm(stringResource(R.string.provider_remove_title, p.name), stringResource(R.string.provider_remove_text), stringResource(R.string.action_remove), back = { page = ProviderPage.Main }) {
-                app.api.deleteAiProvider(p.id); app.store.refreshAi(); tray.close()
-            }
+            ProviderPage.Remove ->
+                Confirm(
+                    stringResource(R.string.provider_remove_title, p.name),
+                    stringResource(R.string.provider_remove_text),
+                    stringResource(R.string.action_remove),
+                    back = { page = ProviderPage.Main },
+                ) {
+                    app.api.deleteAiProvider(p.id)
+                    app.store.refreshAi()
+                    tray.close()
+                }
         }
     }
 }
@@ -88,24 +101,71 @@ private fun ProviderRoles(p: AiProviderSummary, edit: () -> Unit, remove: () -> 
     var testing by remember { mutableStateOf(false) }
     var result by remember { mutableStateOf<Txt?>(null) }
     val s = ai ?: return
-    fun save(n: AiSettings) { app.store.setAi(n); scope.launch { runCatching { app.api.saveAiSettings(n) }.onSuccess { app.store.setAi(it) }.onFailure { app.store.fail(it); app.store.refreshAi() } } }
+    fun save(n: AiSettings) {
+        app.store.setAi(n)
+        scope.launch {
+            runCatching { app.api.saveAiSettings(n) }
+                .onSuccess { app.store.setAi(it) }
+                .onFailure {
+                    app.store.fail(it)
+                    app.store.refreshAi()
+                }
+        }
+    }
     fun test() {
         if (testing) return
-        testing = true; result = null
+        testing = true
+        result = null
         scope.launch {
-            result = try {
-                val t = app.api.testAiProvider(p.id, app.api.aiProvider(p.id))
-                when { !t.success -> t.message?.let(::plain) ?: txt(R.string.provider_no_answer); t.supportsImages == true -> txt(R.string.provider_ok_photos); else -> txt(R.string.provider_ok) }
-            } catch (e: CancellationException) { throw e } catch (e: Exception) { e.readable() }
+            result =
+                try {
+                    val t = app.api.testAiProvider(p.id, app.api.aiProvider(p.id))
+                    when {
+                        !t.success -> t.message?.let(::plain) ?: txt(R.string.provider_no_answer)
+                        t.supportsImages == true -> txt(R.string.provider_ok_photos)
+                        else -> txt(R.string.provider_ok)
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    e.readable()
+                }
             testing = false
         }
     }
     Column(Modifier.padding(24.dp)) {
         TrayTitle(p.name)
-        MenuRow(Ic.Type, stringResource(R.string.provider_for_text), trailing = { Toggle(s.defaultProviderId == p.id) }) { save(s.copy(defaultProviderId = if (s.defaultProviderId == p.id) null else p.id)) }
-        MenuRow(Ic.Camera, stringResource(R.string.provider_for_photos), trailing = { Toggle(s.imageProviderId == p.id) }) { save(s.copy(imageProviderId = if (s.imageProviderId == p.id) null else p.id)) }
-        MenuRow(Ic.Video, stringResource(R.string.provider_for_videos), sub = stringResource(R.string.provider_for_videos_sub), trailing = { Toggle(s.audioProviderId == p.id) }) { save(s.copy(audioProviderId = if (s.audioProviderId == p.id) null else p.id)) }
-        if (app.session.server supports Feature.AiProviderTest) MenuRow(Ic.Activity, stringResource(R.string.provider_test), sub = result?.text(), trailing = { if (testing) Spinner(Modifier.size(20.dp), c.primary) }) { test() }
+        MenuRow(
+            Ic.Type,
+            stringResource(R.string.provider_for_text),
+            trailing = { Toggle(s.defaultProviderId == p.id) },
+        ) {
+            save(s.copy(defaultProviderId = if (s.defaultProviderId == p.id) null else p.id))
+        }
+        MenuRow(
+            Ic.Camera,
+            stringResource(R.string.provider_for_photos),
+            trailing = { Toggle(s.imageProviderId == p.id) },
+        ) {
+            save(s.copy(imageProviderId = if (s.imageProviderId == p.id) null else p.id))
+        }
+        MenuRow(
+            Ic.Video,
+            stringResource(R.string.provider_for_videos),
+            sub = stringResource(R.string.provider_for_videos_sub),
+            trailing = { Toggle(s.audioProviderId == p.id) },
+        ) {
+            save(s.copy(audioProviderId = if (s.audioProviderId == p.id) null else p.id))
+        }
+        if (app.session.server supports Feature.AiProviderTest)
+            MenuRow(
+                Ic.Activity,
+                stringResource(R.string.provider_test),
+                sub = result?.text(),
+                trailing = { if (testing) Spinner(Modifier.size(20.dp), c.primary) },
+            ) {
+                test()
+            }
         MenuRow(Ic.Pencil, stringResource(R.string.action_edit), chevron = true, onClick = edit)
         MenuRow(Ic.Trash, stringResource(R.string.action_remove), c.error, onClick = remove)
     }
@@ -125,21 +185,55 @@ private fun ProviderEdit(p: AiProviderSummary, back: () -> Unit) {
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<Txt?>(null) }
     var force by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) { runCatching { app.api.aiProvider(p.id) }.onSuccess { old = it; d = it }.onFailure { if (it !is CancellationException) error = it.readable() } }
-    fun set(vararg v: Pair<String, Any?>) { d = d.with(*v); force = false }
-    // Gespeicherte Geheimnisse gehen nie an eine andere Adresse, deshalb verlangt Mealie sie dann neu.
+    LaunchedEffect(Unit) {
+        runCatching { app.api.aiProvider(p.id) }
+            .onSuccess {
+                old = it
+                d = it
+            }
+            .onFailure { if (it !is CancellationException) error = it.readable() }
+    }
+    fun set(vararg v: Pair<String, Any?>) {
+        d = d.with(*v)
+        force = false
+    }
+    // Gespeicherte Geheimnisse gehen nie an eine andere Adresse, deshalb verlangt Mealie sie dann
+    // neu.
     val moved = old != null && d.str("baseUrl").trim() != old!!.str("baseUrl")
-    val stale = moved && listOf("requestHeaders", "requestParams").any { k -> d.obj(k).orEmpty().any { (n, v) -> old!!.obj(k)?.get(n) == v } }
+    val stale =
+        moved &&
+            listOf("requestHeaders", "requestParams").any { k ->
+                d.obj(k).orEmpty().any { (n, v) -> old!!.obj(k)?.get(n) == v }
+            }
     fun save() {
-        busy = true; error = null
+        busy = true
+        error = null
         scope.launch {
             try {
-                val body = d.with("name" to d.name.trim(), "model" to d.str("model").trim(), "baseUrl" to d.str("baseUrl").trim().ifEmpty { null })
-                    .let { if (key.isBlank()) it else it.with("apiKey" to key.trim()) }
-                val t = if (force || !(app.session.server supports Feature.AiProviderTest)) null else app.api.testAiProvider(p.id, body)
-                if (t?.success == false) { error = t.message?.let(::plain) ?: txt(R.string.provider_silent); force = true }
-                else { app.api.saveAiProvider(p.id, body); app.store.refreshAi(); app.store.say(R.string.message_saved); tray.close() }
-            } catch (e: CancellationException) { throw e } catch (e: Exception) { error = e.readable() }
+                val body =
+                    d.with(
+                            "name" to d.name.trim(),
+                            "model" to d.str("model").trim(),
+                            "baseUrl" to d.str("baseUrl").trim().ifEmpty { null },
+                        )
+                        .let { if (key.isBlank()) it else it.with("apiKey" to key.trim()) }
+                val t =
+                    if (force || !(app.session.server supports Feature.AiProviderTest)) null
+                    else app.api.testAiProvider(p.id, body)
+                if (t?.success == false) {
+                    error = t.message?.let(::plain) ?: txt(R.string.provider_silent)
+                    force = true
+                } else {
+                    app.api.saveAiProvider(p.id, body)
+                    app.store.refreshAi()
+                    app.store.say(R.string.message_saved)
+                    tray.close()
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                error = e.readable()
+            }
             busy = false
         }
     }
@@ -147,45 +241,167 @@ private fun ProviderEdit(p: AiProviderSummary, back: () -> Unit) {
         BackTitle(p.name, back)
         if (old != null) {
             Group {
-                TextRow(stringResource(R.string.word_name), d.name, { set("name" to it) }, divider = true)
-                TextRow(stringResource(R.string.provider_model), d.str("model"), { set("model" to it) }, divider = true)
-                TextRow(stringResource(R.string.provider_address), d.str("baseUrl"), { set("baseUrl" to it) }, hint = stringResource(R.string.provider_address_hint), divider = true, keyboard = KeyboardOptions(keyboardType = KeyboardType.Uri))
-                TextRow(stringResource(R.string.provider_key), key, { key = it; force = false }, hint = if (moved) stringResource(R.string.provider_key_again) else stringResource(R.string.provider_key_kept), visual = if (show) VisualTransformation.None else PasswordVisualTransformation(),
+                TextRow(
+                    stringResource(R.string.word_name),
+                    d.name,
+                    { set("name" to it) },
+                    divider = true,
+                )
+                TextRow(
+                    stringResource(R.string.provider_model),
+                    d.str("model"),
+                    { set("model" to it) },
+                    divider = true,
+                )
+                TextRow(
+                    stringResource(R.string.provider_address),
+                    d.str("baseUrl"),
+                    { set("baseUrl" to it) },
+                    hint = stringResource(R.string.provider_address_hint),
+                    divider = true,
+                    keyboard = KeyboardOptions(keyboardType = KeyboardType.Uri),
+                )
+                TextRow(
+                    stringResource(R.string.provider_key),
+                    key,
+                    {
+                        key = it
+                        force = false
+                    },
+                    hint =
+                        if (moved) stringResource(R.string.provider_key_again)
+                        else stringResource(R.string.provider_key_kept),
+                    visual =
+                        if (show) VisualTransformation.None else PasswordVisualTransformation(),
                     keyboard = KeyboardOptions(keyboardType = KeyboardType.Password),
-                    trailing = { Icon(if (show) Ic.EyeOff else Ic.Eye, stringResource(R.string.provider_key_show), pressIcon { show = !show }.size(20.dp), c.onSurfaceVariant) })
+                    trailing = {
+                        Icon(
+                            if (show) Ic.EyeOff else Ic.Eye,
+                            stringResource(R.string.provider_key_show),
+                            pressIcon { show = !show }.size(20.dp),
+                            c.onSurfaceVariant,
+                        )
+                    },
+                )
             }
-            Fold(moved && key.isBlank()) { Hint(stringResource(R.string.provider_key_needed), Modifier.padding(top = 8.dp)) }
-            Fold(stale) { Hint(stringResource(R.string.provider_stale), Modifier.padding(top = 8.dp)) }
-            MenuRow(Ic.SlidersHorizontal, stringResource(R.string.provider_advanced), modifier = Modifier.padding(top = 6.dp), chevron = true) { more = !more }
+            Fold(moved && key.isBlank()) {
+                Hint(stringResource(R.string.provider_key_needed), Modifier.padding(top = 8.dp))
+            }
+            Fold(stale) {
+                Hint(stringResource(R.string.provider_stale), Modifier.padding(top = 8.dp))
+            }
+            MenuRow(
+                Ic.SlidersHorizontal,
+                stringResource(R.string.provider_advanced),
+                modifier = Modifier.padding(top = 6.dp),
+                chevron = true,
+            ) {
+                more = !more
+            }
             Fold(more) {
-                Group { TextRow(stringResource(R.string.provider_timeout), if (d.int("timeout") == 0) "" else "${d.int("timeout")}", { t -> set("timeout" to (t.filter(Char::isDigit).take(5).toIntOrNull() ?: 0)) }, hint = stringResource(R.string.provider_timeout_hint), keyboard = KeyboardOptions(keyboardType = KeyboardType.Number)) }
-                Pairs(stringResource(R.string.provider_headers), d.obj("requestHeaders") ?: json()) { set("requestHeaders" to it) }
-                Pairs(stringResource(R.string.provider_params), d.obj("requestParams") ?: json()) { set("requestParams" to it) }
+                Group {
+                    TextRow(
+                        stringResource(R.string.provider_timeout),
+                        if (d.int("timeout") == 0) "" else "${d.int("timeout")}",
+                        { t ->
+                            set("timeout" to (t.filter(Char::isDigit).take(5).toIntOrNull() ?: 0))
+                        },
+                        hint = stringResource(R.string.provider_timeout_hint),
+                        keyboard = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    )
+                }
+                Pairs(
+                    stringResource(R.string.provider_headers),
+                    d.obj("requestHeaders") ?: json(),
+                ) {
+                    set("requestHeaders" to it)
+                }
+                Pairs(stringResource(R.string.provider_params), d.obj("requestParams") ?: json()) {
+                    set("requestParams" to it)
+                }
             }
         }
-        Fold(error != null) { Text(error?.text().orEmpty(), Modifier.padding(top = 12.dp), c.error, style = MaterialTheme.typography.bodyMedium) }
-        if (old != null) PillButton(if (force) stringResource(R.string.provider_save_anyway) else stringResource(R.string.provider_test_save), Modifier.fillMaxWidth().padding(top = 14.dp), enabled = d.name.isNotBlank() && d.str("model").isNotBlank() && (!moved || key.isNotBlank()) && !stale, loading = busy) { save() }
+        Fold(error != null) {
+            Text(
+                error?.text().orEmpty(),
+                Modifier.padding(top = 12.dp),
+                c.error,
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        }
+        if (old != null)
+            PillButton(
+                if (force) stringResource(R.string.provider_save_anyway)
+                else stringResource(R.string.provider_test_save),
+                Modifier.fillMaxWidth().padding(top = 14.dp),
+                enabled =
+                    d.name.isNotBlank() &&
+                        d.str("model").isNotBlank() &&
+                        (!moved || key.isNotBlank()) &&
+                        !stale,
+                loading = busy,
+            ) {
+                save()
+            }
     }
 }
 
-/** Paare aus Name und Wert. Gespeicherte Werte zeigt Mealie nur verdeckt, sie bleiben beim Sichern trotzdem erhalten. */
+/**
+ * Paare aus Name und Wert. Gespeicherte Werte zeigt Mealie nur verdeckt, sie bleiben beim Sichern
+ * trotzdem erhalten.
+ */
 @Composable
 private fun Pairs(title: String, all: JsonObject, onChange: (JsonObject) -> Unit) {
     val c = MaterialTheme.colorScheme
     var name by remember { mutableStateOf("") }
     var value by remember { mutableStateOf("") }
-    Text(title, Modifier.padding(top = 14.dp, bottom = 8.dp), c.onSurfaceVariant, style = MaterialTheme.typography.titleSmall)
+    Text(
+        title,
+        Modifier.padding(top = 14.dp, bottom = 8.dp),
+        c.onSurfaceVariant,
+        style = MaterialTheme.typography.titleSmall,
+    )
     Group {
         all.forEach { (k, v) ->
             Row(verticalAlignment = Alignment.CenterVertically) {
-                TextRow(k, (v as? JsonPrimitive)?.content.orEmpty(), { t -> onChange(all.with(k to t)) }, Modifier.weight(1f), divider = true)
-                Icon(Ic.X, stringResource(R.string.provider_pair_remove, k), pressIcon { onChange(JsonObject(all - k)) }.size(18.dp), c.onSurfaceVariant)
+                TextRow(
+                    k,
+                    (v as? JsonPrimitive)?.content.orEmpty(),
+                    { t -> onChange(all.with(k to t)) },
+                    Modifier.weight(1f),
+                    divider = true,
+                )
+                Icon(
+                    Ic.X,
+                    stringResource(R.string.provider_pair_remove, k),
+                    pressIcon { onChange(JsonObject(all - k)) }.size(18.dp),
+                    c.onSurfaceVariant,
+                )
             }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
             TextRow(stringResource(R.string.word_name), name, { name = it }, Modifier.weight(1f))
-            TextRow(stringResource(R.string.provider_pair_value), value, { value = it }, Modifier.weight(1f))
-            if (name.isNotBlank() && value.isNotBlank()) Icon(Ic.Plus, stringResource(R.string.provider_pair_add), pressIcon { onChange(all.with(name.trim() to value.trim())); name = ""; value = "" }.size(20.dp), c.primary)
+            TextRow(
+                stringResource(R.string.provider_pair_value),
+                value,
+                { value = it },
+                Modifier.weight(1f),
+            )
+            if (name.isNotBlank() && value.isNotBlank())
+                Icon(
+                    Ic.Plus,
+                    stringResource(R.string.provider_pair_add),
+                    pressIcon {
+                            onChange(all.with(name.trim() to value.trim()))
+                            name = ""
+                            value = ""
+                        }
+                        .size(20.dp),
+                    c.primary,
+                )
         }
     }
 }

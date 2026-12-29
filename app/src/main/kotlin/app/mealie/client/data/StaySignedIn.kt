@@ -10,8 +10,9 @@ import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.longOrNull
 
 /**
- * Hält die Anmeldung dauerhaft gültig. Mealie stellt Geräte-Tokens für fünf Jahre aus; die App erneuert ihren
- * jedes Jahr. Konnte beim Anmelden nur ein kurzlebiger Token geholt werden, wird das hier nachgeholt.
+ * Hält die Anmeldung dauerhaft gültig. Mealie stellt Geräte-Tokens für fünf Jahre aus; die App
+ * erneuert ihren jedes Jahr. Konnte beim Anmelden nur ein kurzlebiger Token geholt werden, wird das
+ * hier nachgeholt.
  */
 class StaySignedIn(private val api: MealieApi, private val session: SessionStore) {
     private val lock = Mutex()
@@ -28,21 +29,40 @@ class StaySignedIn(private val api: MealieApi, private val session: SessionStore
                 // Erst der neue Token muss nachweislich funktionieren, dann ersetzt er den alten.
                 if (runCatching { api.self(base, t.token) }.isSuccess && session.token == token) {
                     session.signIn(base, t.token, t.id)
-                    if (info.device && oldId != null) runCatching { api.revokeToken(base, t.token, oldId) }
+                    if (info.device && oldId != null)
+                        runCatching { api.revokeToken(base, t.token, oldId) }
                 }
             }
-            .onFailure { if (!info.device) runCatching { api.refreshSession() }.onSuccess { if (session.token == token) session.signIn(base, it, null) } }
+            .onFailure {
+                if (!info.device)
+                    runCatching { api.refreshSession() }
+                        .onSuccess { if (session.token == token) session.signIn(base, it, null) }
+            }
     }
 
     private class Info(val expires: Long, val device: Boolean)
 
     private fun read(jwt: String): Info? = runCatching {
-        val o = MealieJson.parseToJsonElement(String(Base64.decode(jwt.split('.')[1], Base64.URL_SAFE or Base64.NO_PADDING or Base64.NO_WRAP))).jsonObject
-        Info(o["exp"]!!.jsonPrimitive.longOrNull!!, o["long_token"]?.jsonPrimitive?.booleanOrNull == true)
-    }.getOrNull()
+        val o =
+            MealieJson.parseToJsonElement(
+                    String(
+                        Base64.decode(
+                            jwt.split('.')[1],
+                            Base64.URL_SAFE or Base64.NO_PADDING or Base64.NO_WRAP,
+                        )
+                    )
+                )
+                .jsonObject
+        Info(
+            o["exp"]!!.jsonPrimitive.longOrNull!!,
+            o["long_token"]?.jsonPrimitive?.booleanOrNull == true,
+        )
+    }
+        .getOrNull()
 
     companion object {
         const val FOUR_YEARS = 4L * 365 * 24 * 3600
+
         fun deviceName() = "Pomealo (${Build.MODEL})"
     }
 }

@@ -166,7 +166,7 @@ def compare(folder, base):
         tag = unescape(texts["language_tag"][2][""])
         if OLD_NAMES.get(tag.split("-")[0], tag.split("-")[0]) != lang:
             errors.append(f"language_tag ist „{tag}“, der Ordner heißt aber {folder}")
-    if f'"{lang}" to words(' not in TIME_WORDS.read_text():
+    if not re.search(rf'"{lang}" to\s+words\(', TIME_WORDS.read_text()):
         errors.append(f"In {TIME_WORDS.name} fehlen die Zeitwörter für „{lang}“")
     return errors, hints
 

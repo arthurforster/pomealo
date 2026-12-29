@@ -1,5 +1,8 @@
 buildscript {
-    repositories { google(); mavenCentral() }
+    repositories {
+        google()
+        mavenCentral()
+    }
     dependencies {
         // AGP 9 bringt Kotlin mit; hier auf die gleiche Version wie der Compose-Compiler heben.
         classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.5.0")

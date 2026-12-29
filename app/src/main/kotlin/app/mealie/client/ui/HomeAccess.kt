@@ -11,10 +11,19 @@ import kotlinx.coroutines.CompletableDeferred
 @Composable
 fun rememberHomeAccess(): suspend () -> Boolean {
     val pending = remember { arrayOfNulls<CompletableDeferred<Boolean>>(1) }
-    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { pending[0]?.complete(it); pending[0] = null }
+    val launcher =
+        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
+            pending[0]?.complete(it)
+            pending[0] = null
+        }
     return remember(launcher) {
         {
-            val d = pending[0] ?: CompletableDeferred<Boolean>().also { pending[0] = it; launcher.launch(HomeNetwork.PERMISSION) }
+            val d =
+                pending[0]
+                    ?: CompletableDeferred<Boolean>().also {
+                        pending[0] = it
+                        launcher.launch(HomeNetwork.PERMISSION)
+                    }
             d.await()
         }
     }

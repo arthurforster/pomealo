@@ -3,8 +3,11 @@ package app.mealie.client.data
 import app.mealie.client.R
 
 /** Version eines Mealie-Servers, z. B. „v3.33.0“. */
-data class ServerVersion(val major: Int, val minor: Int, val patch: Int = 0) : Comparable<ServerVersion> {
-    override fun compareTo(other: ServerVersion) = compareValuesBy(this, other, { it.major }, { it.minor }, { it.patch })
+data class ServerVersion(val major: Int, val minor: Int, val patch: Int = 0) :
+    Comparable<ServerVersion> {
+    override fun compareTo(other: ServerVersion) =
+        compareValuesBy(this, other, { it.major }, { it.minor }, { it.patch })
+
     override fun toString() = "$major.$minor"
 
     companion object {
@@ -12,16 +15,21 @@ data class ServerVersion(val major: Int, val minor: Int, val patch: Int = 0) : C
         val OLDEST = ServerVersion(3, 0)
         private val pattern = Regex("""^v?(\d+)\.(\d+)(?:\.(\d+))?""")
 
-        /** Null bei Entwicklungsständen wie „develop“ oder „nightly“. Sie gelten als neu genug für alles. */
-        fun parse(text: String?): ServerVersion? = pattern.find(text.orEmpty().trim())?.destructured?.let { (major, minor, patch) ->
-            ServerVersion(major.toInt(), minor.toInt(), patch.toIntOrNull() ?: 0)
-        }
+        /**
+         * Null bei Entwicklungsständen wie „develop“ oder „nightly“. Sie gelten als neu genug für
+         * alles.
+         */
+        fun parse(text: String?): ServerVersion? =
+            pattern.find(text.orEmpty().trim())?.destructured?.let { (major, minor, patch) ->
+                ServerVersion(major.toInt(), minor.toInt(), patch.toIntOrNull() ?: 0)
+            }
     }
 }
 
 /**
- * Funktionen, die nicht jeder unterstützte Server kennt. Kommt eine neue dazu, trägt man hier ein, seit wann es sie
- * gibt, und fragt an der passenden Stelle [supports]. Ob ein Aufruf existiert, zeigt werkzeuge/api-abgleich.py.
+ * Funktionen, die nicht jeder unterstützte Server kennt. Kommt eine neue dazu, trägt man hier ein,
+ * seit wann es sie gibt, und fragt an der passenden Stelle [supports]. Ob ein Aufruf existiert,
+ * zeigt werkzeuge/api-abgleich.py.
  */
 enum class Feature(val since: ServerVersion) {
     /** Umzug aus DVO Cook'n. */
@@ -43,7 +51,10 @@ enum class Feature(val since: ServerVersion) {
     /** Ersatz für ein Lebensmittel, am Lebensmittel und an der Zutat. */
     Substitutions(ServerVersion(3, 26)),
     AiProviderTest(ServerVersion(3, 27)),
-    /** Küchengeräte und Einkaufskategorien zusammenführen, Unbenutztes auch bei Lebensmitteln finden. */
+    /**
+     * Küchengeräte und Einkaufskategorien zusammenführen, Unbenutztes auch bei Lebensmitteln
+     * finden.
+     */
     TidyFoods(ServerVersion(3, 29)),
     /** Eigene Menge je Eintrag im Planer. */
     PlanAmount(ServerVersion(3, 29)),

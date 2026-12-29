@@ -76,32 +76,91 @@ fun UsersScreen() {
     val tray = LocalTray.current
     val c = MaterialTheme.colorScheme
     val me by app.store.user.collectAsStateWithLifecycle()
-    val load = rememberLoad("users") { all("admin/users").sortedBy { it.str("fullName").ifBlank { it.str("username") }.lowercase() } }
+    val load =
+        rememberLoad("users") {
+            all("admin/users").sortedBy {
+                it.str("fullName").ifBlank { it.str("username") }.lowercase()
+            }
+        }
     val dots = remember { Anchor() }
     var q by rememberSaveable { mutableStateOf("") }
-    LoadPage(stringResource(R.string.users_title), load, actions = {
-        RoundButton(Ic.Ellipsis, stringResource(R.string.action_more), Modifier.anchor(dots)) {
-            tray.open(dots.rect) {
-                Column(Modifier.padding(24.dp)) {
-                    TrayTitle(stringResource(R.string.users_title))
-                    MenuRow(Ic.UserPlus, stringResource(R.string.users_invite)) { tray.open(dots.rect) { InviteTray() } }
-                    MenuRow(Ic.Link, stringResource(R.string.users_invitations)) { tray.open(dots.rect) { InvitesTray() } }
-                    MenuRow(Ic.Lock, stringResource(R.string.users_unlock), sub = stringResource(R.string.users_unlock_sub)) {
-                        tray.close()
-                        app.scope.launch { runCatching { app.api.call("POST", "admin/users/unlock", null, "force" to "true") as JsonObject }.onSuccess { val n = it.int("unlocked"); app.store.say(if (n == 0) txt(R.string.users_unlocked_none) else plural(R.plurals.users_unlocked, n)) }.onFailure(app.store::fail) }
+    LoadPage(
+        stringResource(R.string.users_title),
+        load,
+        actions = {
+            RoundButton(Ic.Ellipsis, stringResource(R.string.action_more), Modifier.anchor(dots)) {
+                tray.open(dots.rect) {
+                    Column(Modifier.padding(24.dp)) {
+                        TrayTitle(stringResource(R.string.users_title))
+                        MenuRow(Ic.UserPlus, stringResource(R.string.users_invite)) {
+                            tray.open(dots.rect) { InviteTray() }
+                        }
+                        MenuRow(Ic.Link, stringResource(R.string.users_invitations)) {
+                            tray.open(dots.rect) { InvitesTray() }
+                        }
+                        MenuRow(
+                            Ic.Lock,
+                            stringResource(R.string.users_unlock),
+                            sub = stringResource(R.string.users_unlock_sub),
+                        ) {
+                            tray.close()
+                            app.scope.launch {
+                                runCatching {
+                                        app.api.call(
+                                            "POST",
+                                            "admin/users/unlock",
+                                            null,
+                                            "force" to "true",
+                                        ) as JsonObject
+                                    }
+                                    .onSuccess {
+                                        val n = it.int("unlocked")
+                                        app.store.say(
+                                            if (n == 0) txt(R.string.users_unlocked_none)
+                                            else plural(R.plurals.users_unlocked, n)
+                                        )
+                                    }
+                                    .onFailure(app.store::fail)
+                            }
+                        }
                     }
                 }
             }
+            RoundButton(Ic.Plus, stringResource(R.string.users_new)) {
+                nav.go(Route.Panel(Sub.User))
+            }
+        },
+    ) { all ->
+        if (all.size > 9)
+            item("q") {
+                Field(
+                    q,
+                    { q = it },
+                    stringResource(R.string.action_search),
+                    Modifier.padding(bottom = 12.dp),
+                    Ic.Search,
+                )
+            }
+        val l = all.filter {
+            q.isBlank() ||
+                listOf("fullName", "username", "email", "household").any { k ->
+                    it.str(k).contains(q.trim(), true)
+                }
         }
-        RoundButton(Ic.Plus, stringResource(R.string.users_new)) { nav.go(Route.Panel(Sub.User)) }
-    }) { all ->
-        if (all.size > 9) item("q") { Field(q, { q = it }, stringResource(R.string.action_search), Modifier.padding(bottom = 12.dp), Ic.Search) }
-        val l = all.filter { q.isBlank() || listOf("fullName", "username", "email", "household").any { k -> it.str(k).contains(q.trim(), true) } }
         itemsIndexed(l, key = { _, u -> u.id }) { i, u ->
             val title = u.str("fullName").ifBlank { u.str("username") }
             GroupLine(i == 0, i == l.lastIndex, Modifier, { nav.go(Route.Panel(Sub.User, u.id)) }) {
                 Avatar(u.id, title, 42.dp, version = u.str("cacheKey"))
-                Lines(if (u.id == me?.id) stringResource(R.string.person_is_you, title) else title, if (u.flag("admin")) stringResource(R.string.two_facts, u.str("household"), stringResource(R.string.users_admin)) else u.str("household"))
+                Lines(
+                    if (u.id == me?.id) stringResource(R.string.person_is_you, title) else title,
+                    if (u.flag("admin"))
+                        stringResource(
+                            R.string.two_facts,
+                            u.str("household"),
+                            stringResource(R.string.users_admin),
+                        )
+                    else u.str("household"),
+                )
                 Icon(Ic.ChevronRight, null, Modifier.size(17.dp), c.outline)
             }
         }
@@ -116,19 +175,55 @@ private fun InvitesTray() {
     val c = MaterialTheme.colorScheme
     var list by remember { mutableStateOf<List<JsonObject>?>(null) }
     var homes by remember { mutableStateOf<List<JsonObject>>(emptyList()) }
-    LaunchedEffect(Unit) { runCatching { homes = app.api.all("admin/households"); list = app.api.all("households/invitations").filter { it.int("usesLeft") > 0 } }.onFailure { tray.close(); app.store.fail(it) } }
-    Column(Modifier.padding(24.dp).verticalScroll(rememberScrollState()), Arrangement.spacedBy(10.dp)) {
-        Text(stringResource(R.string.users_invitations), style = MaterialTheme.typography.headlineMedium)
+    LaunchedEffect(Unit) {
+        runCatching {
+                homes = app.api.all("admin/households")
+                list = app.api.all("households/invitations").filter { it.int("usesLeft") > 0 }
+            }
+            .onFailure {
+                tray.close()
+                app.store.fail(it)
+            }
+    }
+    Column(
+        Modifier.padding(24.dp).verticalScroll(rememberScrollState()),
+        Arrangement.spacedBy(10.dp),
+    ) {
+        Text(
+            stringResource(R.string.users_invitations),
+            style = MaterialTheme.typography.headlineMedium,
+        )
         val l = list
-        if (l == null) Waiting() else if (l.isEmpty()) Hint(stringResource(R.string.users_no_invitations))
-        else Group {
-            l.forEachIndexed { i, t ->
-                val n = t.int("usesLeft")
-                MenuRow(Ic.Link, homes.firstOrNull { it.id == t.str("householdId") }?.name ?: stringResource(R.string.users_invitation), sub = pluralStringResource(R.plurals.users_invitation_left, n, n), divider = i < l.lastIndex, trailing = { Icon(Ic.Copy, stringResource(R.string.action_copy_link), Modifier.size(18.dp), c.outline) }) {
-                    copyText(ctx, app.session.baseUrl.orEmpty().trimEnd('/') + "/register?token=${t.str("token")}"); app.store.say(R.string.message_link_copied)
+        if (l == null) Waiting()
+        else if (l.isEmpty()) Hint(stringResource(R.string.users_no_invitations))
+        else
+            Group {
+                l.forEachIndexed { i, t ->
+                    val n = t.int("usesLeft")
+                    MenuRow(
+                        Ic.Link,
+                        homes.firstOrNull { it.id == t.str("householdId") }?.name
+                            ?: stringResource(R.string.users_invitation),
+                        sub = pluralStringResource(R.plurals.users_invitation_left, n, n),
+                        divider = i < l.lastIndex,
+                        trailing = {
+                            Icon(
+                                Ic.Copy,
+                                stringResource(R.string.action_copy_link),
+                                Modifier.size(18.dp),
+                                c.outline,
+                            )
+                        },
+                    ) {
+                        copyText(
+                            ctx,
+                            app.session.baseUrl.orEmpty().trimEnd('/') +
+                                "/register?token=${t.str("token")}",
+                        )
+                        app.store.say(R.string.message_link_copied)
+                    }
                 }
             }
-        }
     }
 }
 
@@ -141,45 +236,171 @@ fun UserScreen(id: String?) {
     val ctx = LocalContext.current
     val c = MaterialTheme.colorScheme
     val me by app.store.user.collectAsStateWithLifecycle()
-    val load = rememberLoad("user-${id ?: "new"}") {
-        json("u" to (id?.let { one("admin/users/$it") } ?: json("username" to "", "fullName" to "", "email" to "", "password" to "", "admin" to false, "authMethod" to "Mealie")), "h" to all("admin/households"))
-    }
+    val load =
+        rememberLoad("user-${id ?: "new"}") {
+            json(
+                "u" to
+                    (id?.let { one("admin/users/$it") }
+                        ?: json(
+                            "username" to "",
+                            "fullName" to "",
+                            "email" to "",
+                            "password" to "",
+                            "admin" to false,
+                            "authMethod" to "Mealie",
+                        )),
+                "h" to all("admin/households"),
+            )
+        }
     var base by remember { mutableStateOf<JsonObject?>(null) }
     var d by remember { mutableStateOf<JsonObject?>(null) }
-    if (d == null) load.value?.obj("u")?.let { d = it; base = it }
+    if (d == null)
+        load.value?.obj("u")?.let {
+            d = it
+            base = it
+        }
     var busy by remember { mutableStateOf(false) }
     val v = d
     val dirty = v != null && v != base
     val self = id != null && id == me?.id
-    fun leave() { if (dirty) tray.confirm(null, txt(R.string.discard_title), null, txt(R.string.discard_action)) { nav.back() } else nav.back() }
-    androidx.activity.compose.BackHandler(dirty && !tray.isOpen) { leave() }
-    val ok = v != null && v.str("username").isNotBlank() && v.str("fullName").isNotBlank() && '@' in v.str("email") && v.str("household").isNotEmpty() && (id != null || v.str("password").length >= 8)
-    val title = if (id == null) stringResource(R.string.users_new) else base?.let { it.str("fullName").ifBlank { it.str("username") } } ?: stringResource(R.string.users_one)
-    LoadPage(title, load, onBack = { leave() }, actions = {
-        SaveButton(dirty, busy, if (id == null) stringResource(R.string.action_create) else stringResource(R.string.action_save), ok) {
-            busy = true
-            app.scope.launch {
-                runCatching { if (id == null) app.api.call("POST", "admin/users", v!!) else app.api.call("PUT", "admin/users/$id", v!!) }
-                    .onSuccess { base = v; if (self) app.store.refreshProfile(); app.store.say(if (id == null) R.string.users_created else R.string.message_saved); nav.back() }.onFailure(app.store::fail)
-                busy = false
+    fun leave() {
+        if (dirty)
+            tray.confirm(null, txt(R.string.discard_title), null, txt(R.string.discard_action)) {
+                nav.back()
             }
-        }
-    }) { all ->
+        else nav.back()
+    }
+    androidx.activity.compose.BackHandler(dirty && !tray.isOpen) { leave() }
+    val ok =
+        v != null &&
+            v.str("username").isNotBlank() &&
+            v.str("fullName").isNotBlank() &&
+            '@' in v.str("email") &&
+            v.str("household").isNotEmpty() &&
+            (id != null || v.str("password").length >= 8)
+    val title =
+        if (id == null) stringResource(R.string.users_new)
+        else
+            base?.let { it.str("fullName").ifBlank { it.str("username") } }
+                ?: stringResource(R.string.users_one)
+    LoadPage(
+        title,
+        load,
+        onBack = { leave() },
+        actions = {
+            SaveButton(
+                dirty,
+                busy,
+                if (id == null) stringResource(R.string.action_create)
+                else stringResource(R.string.action_save),
+                ok,
+            ) {
+                busy = true
+                app.scope.launch {
+                    runCatching {
+                            if (id == null) app.api.call("POST", "admin/users", v!!)
+                            else app.api.call("PUT", "admin/users/$id", v!!)
+                        }
+                        .onSuccess {
+                            base = v
+                            if (self) app.store.refreshProfile()
+                            app.store.say(
+                                if (id == null) R.string.users_created else R.string.message_saved
+                            )
+                            nav.back()
+                        }
+                        .onFailure(app.store::fail)
+                    busy = false
+                }
+            }
+        },
+    ) { all ->
         if (v == null) return@LoadPage
         item("fields") {
             Group {
-                TextRow(stringResource(R.string.person_name), v.str("fullName"), { d = v.with("fullName" to it) }, divider = true, keyboard = KeyboardOptions(KeyboardCapitalization.Words))
-                TextRow(stringResource(R.string.person_username), v.str("username"), { d = v.with("username" to it.filterNot(Char::isWhitespace)) }, divider = true, keyboard = KeyboardOptions(autoCorrectEnabled = false))
-                TextRow(stringResource(R.string.person_email), v.str("email"), { d = v.with("email" to it.trim()) }, divider = true, keyboard = KeyboardOptions(keyboardType = KeyboardType.Email))
-                if (id == null) TextRow(stringResource(R.string.users_password), v.str("password"), { d = v.with("password" to it) }, hint = stringResource(R.string.users_password_hint), divider = true, visual = PasswordVisualTransformation(), keyboard = KeyboardOptions(keyboardType = KeyboardType.Password))
+                TextRow(
+                    stringResource(R.string.person_name),
+                    v.str("fullName"),
+                    { d = v.with("fullName" to it) },
+                    divider = true,
+                    keyboard = KeyboardOptions(KeyboardCapitalization.Words),
+                )
+                TextRow(
+                    stringResource(R.string.person_username),
+                    v.str("username"),
+                    { d = v.with("username" to it.filterNot(Char::isWhitespace)) },
+                    divider = true,
+                    keyboard = KeyboardOptions(autoCorrectEnabled = false),
+                )
+                TextRow(
+                    stringResource(R.string.person_email),
+                    v.str("email"),
+                    { d = v.with("email" to it.trim()) },
+                    divider = true,
+                    keyboard = KeyboardOptions(keyboardType = KeyboardType.Email),
+                )
+                if (id == null)
+                    TextRow(
+                        stringResource(R.string.users_password),
+                        v.str("password"),
+                        { d = v.with("password" to it) },
+                        hint = stringResource(R.string.users_password_hint),
+                        divider = true,
+                        visual = PasswordVisualTransformation(),
+                        keyboard = KeyboardOptions(keyboardType = KeyboardType.Password),
+                    )
                 val a = remember { Anchor() }
-                MenuRow(null, stringResource(R.string.users_household), value = v.str("household").ifEmpty { stringResource(R.string.users_choose) }, modifier = Modifier.anchor(a), divider = id != null, chevron = true) {
-                    tray.open(a.rect) { Choose(stringResource(R.string.users_household), all.list("h"), { it.name == d?.str("household") && it.str("group") == d?.str("group") }, { it.name }, { it.str("group") }) { h -> if (h != null) d = d?.with("household" to h.name, "householdId" to h.id, "householdSlug" to h.str("slug"), "group" to h.str("group"), "groupId" to h.str("groupId")); tray.close() } }
+                MenuRow(
+                    null,
+                    stringResource(R.string.users_household),
+                    value = v.str("household").ifEmpty { stringResource(R.string.users_choose) },
+                    modifier = Modifier.anchor(a),
+                    divider = id != null,
+                    chevron = true,
+                ) {
+                    tray.open(a.rect) {
+                        Choose(
+                            stringResource(R.string.users_household),
+                            all.list("h"),
+                            {
+                                it.name == d?.str("household") && it.str("group") == d?.str("group")
+                            },
+                            { it.name },
+                            { it.str("group") },
+                        ) { h ->
+                            if (h != null)
+                                d =
+                                    d?.with(
+                                        "household" to h.name,
+                                        "householdId" to h.id,
+                                        "householdSlug" to h.str("slug"),
+                                        "group" to h.str("group"),
+                                        "groupId" to h.str("groupId"),
+                                    )
+                            tray.close()
+                        }
+                    }
                 }
                 if (id != null) {
                     val m = remember { Anchor() }
-                    MenuRow(null, stringResource(R.string.users_sign_in_by), value = v.str("authMethod").ifEmpty { "Mealie" }, modifier = Modifier.anchor(m), chevron = true) {
-                        tray.open(m.rect) { Choose(stringResource(R.string.users_sign_in_by), listOf("Mealie", "LDAP", "OIDC", "Proxy"), { it == d?.str("authMethod") }, { it }) { x -> if (x != null) d = d?.with("authMethod" to x); tray.close() } }
+                    MenuRow(
+                        null,
+                        stringResource(R.string.users_sign_in_by),
+                        value = v.str("authMethod").ifEmpty { "Mealie" },
+                        modifier = Modifier.anchor(m),
+                        chevron = true,
+                    ) {
+                        tray.open(m.rect) {
+                            Choose(
+                                stringResource(R.string.users_sign_in_by),
+                                listOf("Mealie", "LDAP", "OIDC", "Proxy"),
+                                { it == d?.str("authMethod") },
+                                { it },
+                            ) { x ->
+                                if (x != null) d = d?.with("authMethod" to x)
+                                tray.close()
+                            }
+                        }
                     }
                 }
             }
@@ -187,33 +408,107 @@ fun UserScreen(id: String?) {
         item("rights") {
             Caption(stringResource(R.string.users_rights), Modifier.padding(top = 14.dp))
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Group { SwitchRow(stringResource(R.string.users_admin), v.flag("admin"), sub = if (self) stringResource(R.string.users_admin_self) else stringResource(R.string.users_admin_sub), enabled = !self) { d = v.with("admin" to it) } }
+                Group {
+                    SwitchRow(
+                        stringResource(R.string.users_admin),
+                        v.flag("admin"),
+                        sub =
+                            if (self) stringResource(R.string.users_admin_self)
+                            else stringResource(R.string.users_admin_sub),
+                        enabled = !self,
+                    ) {
+                        d = v.with("admin" to it)
+                    }
+                }
                 RightsSwitches(v, !v.flag("admin")) { k, on -> d = v.with(k to on) }
             }
         }
-        if (id != null) item("more") {
-            Caption(stringResource(R.string.users_account), Modifier.padding(top = 14.dp))
-            Group {
-                val a = remember { Anchor() }; val b = remember { Anchor() }
-                if (v.str("authMethod").ifEmpty { "Mealie" } == "Mealie") MenuRow(Ic.KeyRound, stringResource(R.string.users_reset), modifier = Modifier.anchor(a), sub = stringResource(R.string.users_reset_sub), divider = !self) {
-                    app.scope.launch {
-                        runCatching { (app.api.call("POST", "admin/users/password-reset-token", json("email" to base?.str("email"))) as JsonObject).str("token") }.onSuccess { t ->
-                            val link = app.session.baseUrl.orEmpty().trimEnd('/') + "/reset-password/?token=$t"
-                            tray.open(a.rect) {
-                                Column(Modifier.padding(24.dp), Arrangement.spacedBy(12.dp)) {
-                                    Text(stringResource(R.string.users_reset_title), style = MaterialTheme.typography.headlineMedium)
-                                    Text(stringResource(R.string.users_reset_text, base?.str("fullName").orEmpty()), style = MaterialTheme.typography.bodyLarge, color = c.onSurfaceVariant)
-                                    PillButton(stringResource(R.string.action_share_link), Modifier.fillMaxWidth(), Ic.Share) { shareText(ctx, link) }
-                                    PillButton(stringResource(R.string.action_copy_link), Modifier.fillMaxWidth(), Ic.Copy, container = c.surfaceContainer, content = c.onSurface) { copyText(ctx, link); app.store.say(R.string.message_link_copied) }
-                                }
+        if (id != null)
+            item("more") {
+                Caption(stringResource(R.string.users_account), Modifier.padding(top = 14.dp))
+                Group {
+                    val a = remember { Anchor() }
+                    val b = remember { Anchor() }
+                    if (v.str("authMethod").ifEmpty { "Mealie" } == "Mealie")
+                        MenuRow(
+                            Ic.KeyRound,
+                            stringResource(R.string.users_reset),
+                            modifier = Modifier.anchor(a),
+                            sub = stringResource(R.string.users_reset_sub),
+                            divider = !self,
+                        ) {
+                            app.scope.launch {
+                                runCatching {
+                                        (app.api.call(
+                                                "POST",
+                                                "admin/users/password-reset-token",
+                                                json("email" to base?.str("email")),
+                                            ) as JsonObject)
+                                            .str("token")
+                                    }
+                                    .onSuccess { t ->
+                                        val link =
+                                            app.session.baseUrl.orEmpty().trimEnd('/') +
+                                                "/reset-password/?token=$t"
+                                        tray.open(a.rect) {
+                                            Column(
+                                                Modifier.padding(24.dp),
+                                                Arrangement.spacedBy(12.dp),
+                                            ) {
+                                                Text(
+                                                    stringResource(R.string.users_reset_title),
+                                                    style = MaterialTheme.typography.headlineMedium,
+                                                )
+                                                Text(
+                                                    stringResource(
+                                                        R.string.users_reset_text,
+                                                        base?.str("fullName").orEmpty(),
+                                                    ),
+                                                    style = MaterialTheme.typography.bodyLarge,
+                                                    color = c.onSurfaceVariant,
+                                                )
+                                                PillButton(
+                                                    stringResource(R.string.action_share_link),
+                                                    Modifier.fillMaxWidth(),
+                                                    Ic.Share,
+                                                ) {
+                                                    shareText(ctx, link)
+                                                }
+                                                PillButton(
+                                                    stringResource(R.string.action_copy_link),
+                                                    Modifier.fillMaxWidth(),
+                                                    Ic.Copy,
+                                                    container = c.surfaceContainer,
+                                                    content = c.onSurface,
+                                                ) {
+                                                    copyText(ctx, link)
+                                                    app.store.say(R.string.message_link_copied)
+                                                }
+                                            }
+                                        }
+                                    }
+                                    .onFailure(app.store::fail)
                             }
-                        }.onFailure(app.store::fail)
-                    }
-                }
-                if (!self) MenuRow(Ic.Trash, stringResource(R.string.users_delete), c.error, modifier = Modifier.anchor(b)) {
-                    tray.confirm(b.rect, txt(R.string.users_delete_title, base?.str("fullName").orEmpty()), txt(R.string.users_delete_text), txt(R.string.action_delete)) { app.api.call("DELETE", "admin/users/$id"); tray.close(); nav.back() }
+                        }
+                    if (!self)
+                        MenuRow(
+                            Ic.Trash,
+                            stringResource(R.string.users_delete),
+                            c.error,
+                            modifier = Modifier.anchor(b),
+                        ) {
+                            tray.confirm(
+                                b.rect,
+                                txt(R.string.users_delete_title, base?.str("fullName").orEmpty()),
+                                txt(R.string.users_delete_text),
+                                txt(R.string.action_delete),
+                            ) {
+                                app.api.call("DELETE", "admin/users/$id")
+                                tray.close()
+                                nav.back()
+                            }
+                        }
                 }
             }
-        }
     }
 }

@@ -34,8 +34,12 @@ data class CookTimer(
     val endsAt: Long,
     val pausedLeft: Long? = null,
 ) {
-    fun leftMillis(now: Long = System.currentTimeMillis()): Long = (pausedLeft ?: (endsAt - now)).coerceAtLeast(0)
-    val paused get() = pausedLeft != null
+    fun leftMillis(now: Long = System.currentTimeMillis()): Long =
+        (pausedLeft ?: (endsAt - now)).coerceAtLeast(0)
+
+    val paused
+        get() = pausedLeft != null
+
     fun done(now: Long = System.currentTimeMillis()) = !paused && now >= endsAt
 }
 
@@ -46,20 +50,36 @@ class TimerCenter(private val context: Context) {
     private val _timers = MutableStateFlow(load())
     val timers: StateFlow<List<CookTimer>> = _timers
 
-    init { nameChannels() }
+    init {
+        nameChannels()
+    }
 
-    /** Legt die Kanäle an. Gibt es sie schon, bekommen sie nur ihren Namen in der Sprache der App. */
+    /**
+     * Legt die Kanäle an. Gibt es sie schon, bekommen sie nur ihren Namen in der Sprache der App.
+     */
     fun nameChannels() {
         val nm = context.getSystemService(NotificationManager::class.java)
-        nm.createNotificationChannel(NotificationChannel(RUNNING, context.getString(R.string.timer_channel_running), NotificationManager.IMPORTANCE_LOW))
         nm.createNotificationChannel(
-            NotificationChannel(DONE, context.getString(R.string.timer_channel_done), NotificationManager.IMPORTANCE_HIGH).apply {
-                setSound(
-                    RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM),
-                    AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).build(),
+            NotificationChannel(
+                RUNNING,
+                context.getString(R.string.timer_channel_running),
+                NotificationManager.IMPORTANCE_LOW,
+            )
+        )
+        nm.createNotificationChannel(
+            NotificationChannel(
+                    DONE,
+                    context.getString(R.string.timer_channel_done),
+                    NotificationManager.IMPORTANCE_HIGH,
                 )
-                enableVibration(true); vibrationPattern = longArrayOf(0, 400, 200, 400, 200, 600)
-            },
+                .apply {
+                    setSound(
+                        RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM),
+                        AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).build(),
+                    )
+                    enableVibration(true)
+                    vibrationPattern = longArrayOf(0, 400, 200, 400, 200, 600)
+                }
         )
     }
 
@@ -67,23 +87,40 @@ class TimerCenter(private val context: Context) {
 
     fun start(key: String, label: String, recipeName: String, seconds: Long) {
         val id = (_timers.value.maxOfOrNull { it.id } ?: 100) + 1
-        val t = CookTimer(id, label, recipeName, key, seconds * 1000, System.currentTimeMillis() + seconds * 1000)
+        val t =
+            CookTimer(
+                id,
+                label,
+                recipeName,
+                key,
+                seconds * 1000,
+                System.currentTimeMillis() + seconds * 1000,
+            )
         _timers.value.filter { it.key == key }.forEach(::cancelAlarm)
         set(_timers.value.filterNot { it.key == key } + t)
         schedule(t)
     }
 
-    fun toggle(id: Int) = change(id) { t ->
-        if (t.paused) t.copy(endsAt = System.currentTimeMillis() + t.pausedLeft!!, pausedLeft = null).also(::schedule)
-        else t.copy(pausedLeft = t.leftMillis()).also { cancelAlarm(it) }
-    }
+    fun toggle(id: Int) =
+        change(id) { t ->
+            if (t.paused)
+                t.copy(endsAt = System.currentTimeMillis() + t.pausedLeft!!, pausedLeft = null)
+                    .also(::schedule)
+            else t.copy(pausedLeft = t.leftMillis()).also { cancelAlarm(it) }
+        }
 
-    fun addMinute(id: Int) = change(id) { t ->
-        val left = t.leftMillis() + 60_000
-        val n = t.copy(total = maxOf(t.total, left), endsAt = System.currentTimeMillis() + left, pausedLeft = if (t.paused) left else null)
-        if (!n.paused) schedule(n)
-        n
-    }
+    fun addMinute(id: Int) =
+        change(id) { t ->
+            val left = t.leftMillis() + 60_000
+            val n =
+                t.copy(
+                    total = maxOf(t.total, left),
+                    endsAt = System.currentTimeMillis() + left,
+                    pausedLeft = if (t.paused) left else null,
+                )
+            if (!n.paused) schedule(n)
+            n
+        }
 
     fun remove(id: Int) {
         _timers.value.firstOrNull { it.id == id }?.let(::cancelAlarm)
@@ -91,7 +128,8 @@ class TimerCenter(private val context: Context) {
         set(_timers.value.filterNot { it.id == id })
     }
 
-    private fun change(id: Int, f: (CookTimer) -> CookTimer) = set(_timers.value.map { if (it.id == id) f(it) else it })
+    private fun change(id: Int, f: (CookTimer) -> CookTimer) =
+        set(_timers.value.map { if (it.id == id) f(it) else it })
 
     private fun set(list: List<CookTimer>) {
         _timers.value = list
@@ -100,60 +138,94 @@ class TimerCenter(private val context: Context) {
     }
 
     private fun load(): List<CookTimer> = runCatching {
-        MealieJson.decodeFromString(ser, prefs.getString("list", "[]")!!)
-            .filter { it.paused || it.endsAt > System.currentTimeMillis() - 600_000 }
-    }.getOrDefault(emptyList())
+        MealieJson.decodeFromString(ser, prefs.getString("list", "[]")!!).filter {
+            it.paused || it.endsAt > System.currentTimeMillis() - 600_000
+        }
+    }
+        .getOrDefault(emptyList())
 
-    private fun alarmIntent(t: CookTimer) = PendingIntent.getBroadcast(
-        context, t.id, Intent(context, TimerReceiver::class.java).putExtra("id", t.id),
-        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-    )
+    private fun alarmIntent(t: CookTimer) =
+        PendingIntent.getBroadcast(
+            context,
+            t.id,
+            Intent(context, TimerReceiver::class.java).putExtra("id", t.id),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
 
     private fun schedule(t: CookTimer) {
         val exact = Build.VERSION.SDK_INT < 31 || alarms.canScheduleExactAlarms()
-        if (exact) alarms.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t.endsAt, alarmIntent(t))
+        if (exact)
+            alarms.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t.endsAt, alarmIntent(t))
         else alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t.endsAt, alarmIntent(t))
     }
 
     private fun cancelAlarm(t: CookTimer) = alarms.cancel(alarmIntent(t))
 
-    private fun open() = PendingIntent.getActivity(
-        context, 0, Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_IMMUTABLE,
-    )
+    private fun open() =
+        PendingIntent.getActivity(
+            context,
+            0,
+            Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
+            PendingIntent.FLAG_IMMUTABLE,
+        )
 
-    private fun canNotify() = Build.VERSION.SDK_INT < 33 ||
-        ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+    private fun canNotify() =
+        Build.VERSION.SDK_INT < 33 ||
+            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) ==
+                PackageManager.PERMISSION_GRANTED
 
     private fun updateRunning() {
         val nm = NotificationManagerCompat.from(context)
         val next = _timers.value.filter { !it.paused && !it.done() }.minByOrNull { it.endsAt }
-        if (next == null || !canNotify()) { nm.cancel(1); return }
+        if (next == null || !canNotify()) {
+            nm.cancel(1)
+            return
+        }
         nm.notify(
             1,
-            NotificationCompat.Builder(context, RUNNING).setSmallIcon(R.drawable.ic_notification)
-                .setContentTitle(next.label).setContentText(next.recipeName).setOngoing(true).setSilent(true)
-                // Ab Android 16 darf das System den Timer groß zeigen, etwa als Live-Kapsel in der Statusleiste.
+            NotificationCompat.Builder(context, RUNNING)
+                .setSmallIcon(R.drawable.ic_notification)
+                .setContentTitle(next.label)
+                .setContentText(next.recipeName)
+                .setOngoing(true)
+                .setSilent(true)
+                // Ab Android 16 darf das System den Timer groß zeigen, etwa als Live-Kapsel in der
+                // Statusleiste.
                 .setRequestPromotedOngoing(true)
-                .setUsesChronometer(true).setChronometerCountDown(true).setWhen(next.endsAt).setShowWhen(true)
-                .setCategory(NotificationCompat.CATEGORY_STOPWATCH).setContentIntent(open()).build(),
+                .setUsesChronometer(true)
+                .setChronometerCountDown(true)
+                .setWhen(next.endsAt)
+                .setShowWhen(true)
+                .setCategory(NotificationCompat.CATEGORY_STOPWATCH)
+                .setContentIntent(open())
+                .build(),
         )
     }
 
     fun onAlarm(id: Int) {
         val t = _timers.value.firstOrNull { it.id == id } ?: return
         if (canNotify()) {
-            NotificationManagerCompat.from(context).notify(
-                id,
-                NotificationCompat.Builder(context, DONE).setSmallIcon(R.drawable.ic_notification)
-                    .setContentTitle(context.getString(R.string.timer_done_named, t.label)).setContentText(t.recipeName)
-                    .setPriority(NotificationCompat.PRIORITY_MAX).setCategory(NotificationCompat.CATEGORY_ALARM)
-                    .setAutoCancel(true).setContentIntent(open()).build(),
-            )
+            NotificationManagerCompat.from(context)
+                .notify(
+                    id,
+                    NotificationCompat.Builder(context, DONE)
+                        .setSmallIcon(R.drawable.ic_notification)
+                        .setContentTitle(context.getString(R.string.timer_done_named, t.label))
+                        .setContentText(t.recipeName)
+                        .setPriority(NotificationCompat.PRIORITY_MAX)
+                        .setCategory(NotificationCompat.CATEGORY_ALARM)
+                        .setAutoCancel(true)
+                        .setContentIntent(open())
+                        .build(),
+                )
         }
         updateRunning()
     }
 
-    private companion object { const val RUNNING = "timer_running"; const val DONE = "timer_done" }
+    private companion object {
+        const val RUNNING = "timer_running"
+        const val DONE = "timer_done"
+    }
 }
 
 class TimerReceiver : BroadcastReceiver() {

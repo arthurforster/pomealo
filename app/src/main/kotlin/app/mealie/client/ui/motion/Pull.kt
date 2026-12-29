@@ -23,24 +23,42 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 /**
- * Herunterziehen zum Aktualisieren. [fraction] folgt dem Finger; bei 1 ist der Kreis voll und [onFull] startet sofort,
- * noch unter dem Finger. Jeder Zug löst genau einmal aus, was danach mit dem Finger passiert, ist egal.
+ * Herunterziehen zum Aktualisieren. [fraction] folgt dem Finger; bei 1 ist der Kreis voll und
+ * [onFull] startet sofort, noch unter dem Finger. Jeder Zug löst genau einmal aus, was danach mit
+ * dem Finger passiert, ist egal.
  */
-class Pull(private val scope: CoroutineScope, private val limit: Float, private val onFull: () -> Unit) : NestedScrollConnection {
-    var fraction by mutableFloatStateOf(0f); private set
+class Pull(
+    private val scope: CoroutineScope,
+    private val limit: Float,
+    private val onFull: () -> Unit,
+) : NestedScrollConnection {
+    var fraction by mutableFloatStateOf(0f)
+        private set
+
     private var spent = false
     private var job: Job? = null
     internal var busy = false
-        set(on) { if (field != on) { field = on; glide(if (on) 1f else 0f) } }
+        set(on) {
+            if (field != on) {
+                field = on
+                glide(if (on) 1f else 0f)
+            }
+        }
 
     override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
         val dy = available.y
-        if (source != NestedScrollSource.UserInput || dy >= 0f || fraction <= 0f || busy || spent) return Offset.Zero
-        val use = maxOf(dy, -fraction * limit); drag(use)
+        if (source != NestedScrollSource.UserInput || dy >= 0f || fraction <= 0f || busy || spent)
+            return Offset.Zero
+        val use = maxOf(dy, -fraction * limit)
+        drag(use)
         return Offset(0f, use)
     }
 
-    override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset {
+    override fun onPostScroll(
+        consumed: Offset,
+        available: Offset,
+        source: NestedScrollSource,
+    ): Offset {
         if (source != NestedScrollSource.UserInput || available.y <= 0f) return Offset.Zero
         if (!busy && !spent) drag(available.y)
         return Offset(0f, available.y)
@@ -49,7 +67,10 @@ class Pull(private val scope: CoroutineScope, private val limit: Float, private 
     private fun drag(dy: Float) {
         job?.cancel()
         fraction = (fraction + dy / limit).coerceIn(0f, 1f)
-        if (fraction >= 1f) { spent = true; onFull() }
+        if (fraction >= 1f) {
+            spent = true
+            onFull()
+        }
     }
 
     override suspend fun onPreFling(available: Velocity): Velocity {
@@ -61,7 +82,11 @@ class Pull(private val scope: CoroutineScope, private val limit: Float, private 
 
     private fun glide(to: Float) {
         job?.cancel()
-        job = scope.launch { AnimationState(fraction).animateTo(to, Springs.smooth()) { fraction = value.coerceAtLeast(0f) } }
+        job = scope.launch {
+            AnimationState(fraction).animateTo(to, Springs.smooth()) {
+                fraction = value.coerceAtLeast(0f)
+            }
+        }
     }
 }
 
@@ -71,7 +96,13 @@ fun rememberPull(busy: Boolean, onRefresh: () -> Unit): Pull {
     val haptics = LocalHapticFeedback.current
     val go by rememberUpdatedState(onRefresh)
     val limit = with(LocalDensity.current) { 132.dp.toPx() }
-    val pull = remember(limit) { Pull(scope, limit) { haptics.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate); go() } }
+    val pull =
+        remember(limit) {
+            Pull(scope, limit) {
+                haptics.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate)
+                go()
+            }
+        }
     LaunchedEffect(pull, busy) { pull.busy = busy }
     return pull
 }
