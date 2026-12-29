@@ -35,9 +35,9 @@ private val Basket =
 private val Shoulders = path("M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2")
 
 /**
- * Die Symbole der Leiste. Umriss und gefüllte Form sind dieselbe Zeichnung: [lit] füllt sie,
- * Innenlinien werden dabei zu Aussparungen. [kick] ist ein kurzer Schwung um 0, der die Einzelteile
- * sanft bewegt.
+ * The icons of the dock. Outline and filled shape are the same drawing: [lit] fills it, and inner
+ * lines turn into cut-outs in the colour [paper]. [kick] is a brief swing around 0 that gently
+ * moves the parts.
  */
 @Composable
 fun TabIcon(
@@ -55,13 +55,13 @@ fun TabIcon(
         val cut = lerp(ink, paper, l)
         scale(size.width / 24f, size.height / 24f, Offset.Zero) {
             when (tab) {
-                // Das Buch klappt ein wenig zu und wieder auf.
+                // The book closes a little and opens again.
                 Tab.Recipes ->
                     translate(top = -0.5f * k) {
                         scale(1f - 0.15f * k, 1f, Offset(12f, 12f)) { shape(Book, ink, l) }
                         line(12f, lerp(5f, 6.6f, l), 12f, lerp(21f, 19.2f, l), cut)
                     }
-                // Die Ringe hüpfen, die Tage rücken nach.
+                // The rings hop, the days follow.
                 Tab.Plan -> {
                     shape(Page, ink, l)
                     line(lerp(3f, 6f, l), 9f, lerp(21f, 18f, l), 9f, cut)
@@ -75,7 +75,7 @@ fun TabIcon(
                         line(16f, 2f, 16f, 5f, ink)
                     }
                 }
-                // Der Korb federt in die Knie, die Henkel schwingen auseinander.
+                // The basket bends its knees, the handles swing apart.
                 Tab.Shopping -> {
                     scale(1f + 0.03f * k, 1f - 0.09f * k, Offset(12f, 21f)) {
                         shape(Basket, ink, l)
@@ -87,7 +87,7 @@ fun TabIcon(
                         rotate(15f * k, Offset(17f, 9.5f)) { line(17f, 9.5f, 14f, 3.5f, ink) }
                     }
                 }
-                // Kurzes Nicken.
+                // A short nod.
                 Tab.More -> {
                     scale(1f + 0.05f * k, 1f - 0.10f * k, Offset(12f, 21f)) {
                         shape(Shoulders, ink, l, close = true)
@@ -101,6 +101,7 @@ fun TabIcon(
         }
     }
 
+/** Outline of [p], filled by [lit]. [close] adds the bottom edge that an open path lacks. */
 private fun DrawScope.shape(p: Path, ink: Color, lit: Float, close: Boolean = false) {
     if (lit > 0f) {
         drawPath(p, ink, alpha = lit)

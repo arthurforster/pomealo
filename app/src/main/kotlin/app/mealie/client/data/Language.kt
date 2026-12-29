@@ -4,12 +4,11 @@ import android.content.res.Resources
 import app.mealie.client.R
 import java.util.Locale
 
-/** Die Sprache der App und was davon Server und Formate brauchen. */
+/** The app's language, as the server and the formats need it. */
 object Language {
     /**
-     * Stellt [Locale.getDefault] auf die Sprache, in der die Texte wirklich erscheinen. Gibt es die
-     * Sprache des Handys in der App nicht, sind die Texte englisch, und dann sollen es auch Datum
-     * und Zahlen sein.
+     * Sets [Locale.getDefault] to the language the texts really appear in. If the app lacks the
+     * phone's language, the texts are English, and dates and numbers should be, too.
      */
     fun apply(res: Resources) {
         val shown = Locale.forLanguageTag(res.getString(R.string.language_tag))
@@ -21,8 +20,8 @@ object Language {
     }
 
     /**
-     * Sprachen, die Mealie kennt. Es nimmt nur genau diese Kürzel an; steht eine Sprache mehrfach
-     * da, gilt der erste Eintrag als üblich.
+     * The languages Mealie knows. It accepts exactly these tags; where a language appears more than
+     * once, the first entry is the usual one.
      */
     private val mealie =
         listOf(
@@ -70,7 +69,7 @@ object Language {
             "zh-TW",
         )
 
-    /** Das Kürzel, unter dem Mealie die Sprache [l] kennt. */
+    /** The tag under which Mealie knows the language [l]. */
     fun forServer(l: Locale = Locale.getDefault()): String {
         val lang =
             when (val s = l.language) {
@@ -79,10 +78,9 @@ object Language {
                 "iw" -> "he"
                 else -> s
             }
-        val land =
-            if (lang == "zh" && (l.script == "Hant" || l.country in setOf("HK", "MO"))) "TW"
-            else l.country
-        val all = mealie.filter { it.substringBefore('-') == lang }
-        return all.firstOrNull { it.substringAfter('-') == land } ?: all.firstOrNull() ?: "en-US"
+        val traditional = l.script == "Hant" || l.country in setOf("HK", "MO")
+        val country = if (lang == "zh" && traditional) "TW" else l.country
+        val known = mealie.filter { it.substringBefore('-') == lang }
+        return "$lang-$country".takeIf { it in known } ?: known.firstOrNull() ?: "en-US"
     }
 }

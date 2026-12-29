@@ -9,7 +9,7 @@ import org.junit.Test
 
 class LinksTest {
     @Test
-    fun `erkennt Einladungen und Links zum Zurücksetzen`() {
+    fun `recognizes invitations and reset links`() {
         assertEquals(
             Triple("https://kueche.example", Step.Register, "abc-1"),
             ticketOf(" https://kueche.example/register?token=abc-1 "),
@@ -23,7 +23,7 @@ class LinksTest {
     }
 
     @Test
-    fun `Aktionen bekommen die Angaben des Rezepts`() {
+    fun `actions get the details of the recipe`() {
         val r = Recipe(id = "7", slug = "suppe", recipeServings = 4.0, recipeYield = "Teller")
         assertEquals(
             "https://x/?r=https://m/suppe&p=6&y=1.5&t=Teller&s=suppe&i=7",
@@ -37,7 +37,7 @@ class LinksTest {
     }
 
     @Test
-    fun `Uhrzeiten von Webhooks überstehen Hin und Zurück`() {
+    fun `webhook times survive the round trip`() {
         val india = ZoneId.of("Asia/Kolkata")
         assertEquals("10:30", toUtc("16:00", india))
         assertEquals("16:00", toLocal("10:30", india))

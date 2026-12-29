@@ -7,7 +7,10 @@ import androidx.compose.runtime.remember
 import app.mealie.client.data.HomeNetwork
 import kotlinx.coroutines.CompletableDeferred
 
-/** Fragt nach dem Zugriff aufs Heimnetz und wartet auf die Antwort. */
+/**
+ * Asks for access to the home network and waits for the answer. Calls made while the question is
+ * still open share its answer.
+ */
 @Composable
 fun rememberHomeAccess(): suspend () -> Boolean {
     val pending = remember { arrayOfNulls<CompletableDeferred<Boolean>>(1) }
@@ -18,13 +21,13 @@ fun rememberHomeAccess(): suspend () -> Boolean {
         }
     return remember(launcher) {
         {
-            val d =
+            val answer =
                 pending[0]
                     ?: CompletableDeferred<Boolean>().also {
                         pending[0] = it
                         launcher.launch(HomeNetwork.PERMISSION)
                     }
-            d.await()
+            answer.await()
         }
     }
 }

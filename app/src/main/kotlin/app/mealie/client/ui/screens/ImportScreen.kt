@@ -19,6 +19,7 @@ import androidx.compose.ui.unit.dp
 import app.mealie.client.R
 import app.mealie.client.data.Feature
 import app.mealie.client.data.PickedFile
+import app.mealie.client.data.attempt
 import app.mealie.client.data.id
 import app.mealie.client.data.name
 import app.mealie.client.data.rememberPickFile
@@ -40,6 +41,7 @@ import app.mealie.client.ui.theme.Tile
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonObject
 
+/** An app recipes can be taken over from. [how] explains how to get the export file there. */
 private class Source(
     val key: String,
     @param:StringRes val title: Int,
@@ -88,16 +90,16 @@ fun ImportScreen() {
             val sources = Sources.filter {
                 it.since == null || app.session.server supports it.since
             }
-            sources.forEachIndexed { i, s ->
-                val a = remember { Anchor() }
+            sources.forEachIndexed { i, source ->
+                val anchor = remember { Anchor() }
                 MenuRow(
                     null,
-                    stringResource(s.title),
-                    modifier = Modifier.anchor(a),
+                    stringResource(source.title),
+                    modifier = Modifier.anchor(anchor),
                     divider = i < sources.lastIndex,
                     chevron = true,
                 ) {
-                    tray.open(a.rect) { SourceTray(s) }
+                    tray.open(anchor.rect) { SourceTray(source) }
                 }
             }
         }
@@ -128,7 +130,7 @@ fun ImportScreen() {
 }
 
 @Composable
-private fun SourceTray(s: Source) {
+private fun SourceTray(source: Source) {
     val app = LocalApp.current
     val nav = LocalNav.current
     val tray = LocalTray.current
@@ -137,45 +139,48 @@ private fun SourceTray(s: Source) {
     var file by remember { mutableStateOf<PickedFile?>(null) }
     var busy by remember { mutableStateOf(false) }
     val pick = rememberPickFile { file = it }
-    fun go() {
-        val f = file ?: return
+    fun start() {
+        val picked = file ?: return
         if (busy) return
         busy = true
         app.scope.launch {
-            runCatching {
-                    app.api.upload(
-                        "POST",
-                        "groups/migrations",
-                        "archive",
-                        f.name,
-                        f.body(),
-                        "migration_type" to s.key,
-                        "add_migration_tag" to "$tag",
-                    ) as JsonObject
-                }
-                .onSuccess {
-                    tray.close()
-                    app.store.reloadAll()
-                    nav.go(Route.Panel(Sub.Report, it.id))
-                }
-                .onFailure(app.store::fail)
-            busy = false
+            try {
+                attempt {
+                        app.api.upload(
+                            "POST",
+                            "groups/migrations",
+                            "archive",
+                            picked.name,
+                            picked.body(),
+                            "migration_type" to source.key,
+                            "add_migration_tag" to "$tag",
+                        ) as JsonObject
+                    }
+                    .onSuccess {
+                        tray.close()
+                        app.store.reloadAll()
+                        nav.go(Route.Panel(Sub.Report, it.id))
+                    }
+                    .onFailure(app.store::fail)
+            } finally {
+                busy = false
+            }
         }
     }
     Column(Modifier.padding(24.dp), Arrangement.spacedBy(12.dp)) {
         Text(
-            stringResource(R.string.migrate_from, stringResource(s.title)),
+            stringResource(R.string.migrate_from, stringResource(source.title)),
             style = MaterialTheme.typography.headlineMedium,
         )
         Text(
-            stringResource(s.how),
+            stringResource(source.how),
             style = MaterialTheme.typography.bodyLarge,
             color = c.onSurfaceVariant,
         )
         Group {
             MenuRow(
                 Ic.FileArchive,
-                file?.name ?: stringResource(s.choose),
+                file?.name ?: stringResource(source.choose),
                 divider = true,
                 chevron = true,
             ) {
@@ -197,7 +202,7 @@ private fun SourceTray(s: Source) {
             enabled = file != null,
             loading = busy,
         ) {
-            go()
+            start()
         }
     }
 }

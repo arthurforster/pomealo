@@ -52,8 +52,8 @@ import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
 import kotlin.math.pow
 
-// Die Kurven sind an der Fotos-App von ColorOS 17 nachgemessen: Dunkelheit und Helligkeit in
-// Prozent des Verlaufs.
+// Both curves, here and in EdgeVeil, are measured from the Photos app of ColorOS 17: position in
+// the gradient to opacity.
 private val TopShade =
     shade(
         Color.Black,
@@ -75,9 +75,9 @@ private fun shade(tone: Color, vararg stops: Pair<Float, Float>) =
     Brush.verticalGradient(*stops.map { (y, a) -> y to tone.copy(alpha = a) }.toTypedArray())
 
 /**
- * Oberer Rand: Der Inhalt wird unter Uhr und Titel ganz fein unscharf und dunkler, ohne sichtbare
- * Kante. Die Unschärfe ist schon kurz unter dem Titel zu Ende, das Dunkel läuft darunter noch weich
- * aus.
+ * Upper edge: under clock and title the content becomes very slightly blurred and darker, without a
+ * visible border. The blur already ends just below the title, the darkness fades out softly
+ * beneath.
  */
 @Composable
 fun EdgeBlur(state: HazeState, modifier: Modifier = Modifier) {
@@ -109,7 +109,7 @@ fun EdgeBlur(state: HazeState, modifier: Modifier = Modifier) {
     }
 }
 
-/** Unterer Rand: nur ein leichter Schleier in der Grundfarbe, der Inhalt dahinter bleibt scharf. */
+/** Lower edge: just a light veil in the background colour, the content behind it stays sharp. */
 @Composable
 fun EdgeVeil(modifier: Modifier = Modifier) {
     val ground = MaterialTheme.colorScheme.background
@@ -132,7 +132,7 @@ fun EdgeVeil(modifier: Modifier = Modifier) {
     Box(modifier.fillMaxWidth().height(95.dp).background(veil))
 }
 
-/** Zurückgelegter Weg in Pixeln, solange das erste Element zu sehen ist; danach „weit genug". */
+/** Distance scrolled in pixels while the first item is visible, after that simply "far enough". */
 fun ScrollableState.travelled(): Float =
     when (this) {
         is ScrollState -> value.toFloat()
@@ -149,9 +149,10 @@ val statusBarHeight: Dp
     @Composable get() = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
 
 /**
- * Seite mit stehendem Kopf: Titel und Glasknöpfe bleiben, der Inhalt läuft darunter durch und wird
- * zum Rand hin unscharf. [content] bekommt den Abstand, mit dem es unter dem Kopf beginnt. Sobald
- * [scroll] den Ruhezustand verlässt, dunkelt der Rand ab, Titel und Uhr werden weiß.
+ * Page with a fixed header: title and glass buttons stay, the content passes underneath and blurs
+ * towards the edge. [content] gets the distance at which it starts below the header. As soon as
+ * [scroll] leaves its resting position the edge darkens, and title and clock turn white. [bar]
+ * replaces the title.
  */
 @Composable
 fun Pinned(
@@ -164,20 +165,20 @@ fun Pinned(
     overlay: @Composable BoxScope.() -> Unit = {},
     content: @Composable (Dp) -> Unit,
 ) {
-    val state = rememberHazeState()
+    val haze = rememberHazeState()
     val c = MaterialTheme.colorScheme
     val row = if (onBack == null) 62.dp else 56.dp
     val top = statusBarHeight + row + 10.dp
-    val slack = with(LocalDensity.current) { 14.dp.toPx() }
-    val over by remember(scroll, slack) { derivedStateOf { scroll.travelled() > slack } }
-    val night = animateFloatAsState(if (over) 1f else 0f, Springs.calm(), label = "night")
-    StatusBar(LocalDark.current || over)
+    val rest = with(LocalDensity.current) { 14.dp.toPx() }
+    val scrolled by remember(scroll, rest) { derivedStateOf { scroll.travelled() > rest } }
+    val night = animateFloatAsState(if (scrolled) 1f else 0f, Springs.calm(), label = "night")
+    StatusBar(LocalDark.current || scrolled)
     Box(modifier.fillMaxSize()) {
-        Box(Modifier.fillMaxSize().hazeSource(state).background(c.background)) {
+        Box(Modifier.fillMaxSize().hazeSource(haze).background(c.background)) {
             CompositionLocalProvider(LocalGlass provides null) { content(top) }
         }
-        EdgeBlur(state, Modifier.graphicsLayer { alpha = night.value })
-        CompositionLocalProvider(LocalGlass provides state) {
+        EdgeBlur(haze, Modifier.graphicsLayer { alpha = night.value })
+        CompositionLocalProvider(LocalGlass provides haze) {
             Row(
                 Modifier.fillMaxWidth()
                     .statusBarsPadding()

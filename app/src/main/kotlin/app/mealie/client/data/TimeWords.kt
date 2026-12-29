@@ -3,10 +3,11 @@ package app.mealie.client.data
 import java.util.Locale
 
 /**
- * Wörter, an denen die App Zeitangaben in Rezepten erkennt. Deutsch und Englisch gelten immer, dazu
- * die Sprache der App. Für eine neue Sprache reicht hier eine Zeile. Die Kürzel aus `duration_…` in
- * den Texten müssen dabei sein; das prüft ein Test. [never] steht für Wendungen, die nur so
- * anfangen wie eine Zeit, etwa der russische Teelöffel „ч. л.“ neben der Stunde „ч.“.
+ * Words by which the app recognizes durations in recipes. German and English always count, plus the
+ * app's language. A new language only needs an entry here. The abbreviations from `duration_…` in
+ * the texts have to be among the words, which a test checks. [to] are the words between two numbers
+ * of a range. [never] are phrases that only start like a duration, such as the Russian teaspoon "ч.
+ * л." next to the hour "ч.".
  */
 class TimeWords(
     val days: List<String>,
@@ -54,7 +55,7 @@ class TimeWords(
                     ),
                 "ar" to
                     words(
-                        "يوم أيام يومين",
+                        "يوم أيام يومين ي",
                         "ساعة ساعات ساعتين ساعه س",
                         "دقيقة دقائق دقيقتين دقيقه د",
                         "ثانية ثوان ثواني ثانيتين ث",

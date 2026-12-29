@@ -1,5 +1,6 @@
 package app.mealie.client.ui.theme
 
+import android.graphics.Color as AndroidColor
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ColorScheme
@@ -10,7 +11,6 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
@@ -25,8 +25,8 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import app.mealie.client.data.ThemeMode
 
-// Neutraler Grund, weiße Karten, eine warme Akzentfarbe. Farbe kommt von den Gerichten, nicht aus
-// der Oberfläche.
+// Neutral background, white cards, one warm accent. The colour comes from the dishes, not from the
+// interface.
 private val Day =
     lightColorScheme(
         primary = Color(0xFFE9480F),
@@ -95,52 +95,51 @@ private val Night =
         inversePrimary = Color(0xFFFF7A4F),
     )
 
-/**
- * Bewusst die Schrift des Systems: Auf ColorOS erscheint damit dieselbe Schrift wie in den
- * System-Apps, auch wenn dort eine andere eingestellt ist.
- */
-private val trim = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None)
+// Deliberately the system font everywhere: on ColorOS the app then shows the same typeface as the
+// system apps, even if someone has picked another one there.
+private val CenteredLines =
+    LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None)
 
-private fun d(size: Int, line: Int, w: Int = 600) =
+private fun heading(size: Int, line: Int, weight: Int = 600) =
     TextStyle(
         fontFamily = FontFamily.Default,
-        fontWeight = FontWeight(w),
+        fontWeight = FontWeight(weight),
         fontSize = size.sp,
         lineHeight = line.sp,
         letterSpacing = (-0.012).em,
-        lineHeightStyle = trim,
+        lineHeightStyle = CenteredLines,
     )
 
-private fun b(size: Int, line: Int, w: Int = 400) =
+private fun body(size: Int, line: Int, weight: Int = 400) =
     TextStyle(
         fontFamily = FontFamily.Default,
-        fontWeight = FontWeight(w),
+        fontWeight = FontWeight(weight),
         fontSize = size.sp,
         lineHeight = line.sp,
         letterSpacing = 0.em,
-        lineHeightStyle = trim,
+        lineHeightStyle = CenteredLines,
     )
 
 private val Type =
     Typography(
-        displayLarge = d(40, 46),
-        displayMedium = d(31, 38, 700),
-        displaySmall = d(28, 34),
-        headlineLarge = d(26, 32),
-        headlineMedium = d(22, 28),
-        headlineSmall = d(19, 25),
-        titleLarge = d(18, 24),
-        titleMedium = b(16, 22, 500),
-        titleSmall = b(14, 20, 500),
-        bodyLarge = b(16, 24),
-        bodyMedium = b(14, 20),
-        bodySmall = b(12, 17),
-        labelLarge = b(15, 20, 500),
-        labelMedium = b(12, 16, 500),
-        labelSmall = b(11, 14, 500),
+        displayLarge = heading(40, 46),
+        displayMedium = heading(31, 38, 700),
+        displaySmall = heading(28, 34),
+        headlineLarge = heading(26, 32),
+        headlineMedium = heading(22, 28),
+        headlineSmall = heading(19, 25),
+        titleLarge = heading(18, 24),
+        titleMedium = body(16, 22, 500),
+        titleSmall = body(14, 20, 500),
+        bodyLarge = body(16, 24),
+        bodyMedium = body(14, 20),
+        bodySmall = body(12, 17),
+        labelLarge = body(15, 20, 500),
+        labelMedium = body(12, 16, 500),
+        labelSmall = body(11, 14, 500),
     )
 
-/** Ziffern gleicher Breite, damit rollende Zahlen nicht springen. */
+/** Digits of equal width, so rolling numbers do not jump. */
 val NumberStyle =
     TextStyle(
         fontFamily = FontFamily.Default,
@@ -174,22 +173,21 @@ fun MealieTheme(mode: ThemeMode, content: @Composable () -> Unit) {
 }
 
 /**
- * Leitfarbe eines Gerichts als kräftiger Akzent. Flächen bleiben neutral; nur Knöpfe, Zahlen und
- * Licht nehmen die Farbe an.
+ * The lead colour of a dish as a strong accent. Surfaces stay neutral; only buttons, numbers and
+ * light take on the colour.
  */
 object DishSchemes {
     fun accent(seed: Int, dark: Boolean): Color {
         val hsv = FloatArray(3)
-        android.graphics.Color.colorToHSV(seed, hsv)
-        if (hsv[1] < 0.12f) hsv[0] = 16f // graue Fotos: Hausfarbe
+        AndroidColor.colorToHSV(seed, hsv)
+        if (hsv[1] < 0.12f) hsv[0] = 16f // grey photos: the house colour
         hsv[1] = hsv[1].coerceIn(0.72f, 0.92f)
         hsv[2] = if (dark) 0.98f else 0.92f
-        // Hell: weiße Schrift muss lesbar bleiben. Dunkel: helle Töne bekommen dunkle Schrift
-        // (ink).
-        var c = Color(android.graphics.Color.HSVToColor(hsv))
+        // Light: white text has to stay readable. Dark: bright tones get dark text, see onPrimary.
+        var c = Color(AndroidColor.HSVToColor(hsv))
         while (c.luminance() > (if (dark) 0.42f else 0.22f) && hsv[2] > 0.3f) {
             hsv[2] -= 0.02f
-            c = Color(android.graphics.Color.HSVToColor(hsv))
+            c = Color(AndroidColor.HSVToColor(hsv))
         }
         return c
     }
@@ -207,6 +205,7 @@ object DishSchemes {
     }
 }
 
+/** Colours [content] after the dish; without a [seed] the theme stays as it is. */
 @Composable
 fun DishTheme(seed: Int?, content: @Composable () -> Unit) {
     val base = MaterialTheme.colorScheme
@@ -214,40 +213,4 @@ fun DishTheme(seed: Int?, content: @Composable () -> Unit) {
     val scheme =
         remember(seed, dark, base) { if (seed == null) base else DishSchemes.of(seed, dark, base) }
     MaterialTheme(colorScheme = scheme, content = content)
-}
-
-private class BarWish(var dark: Boolean)
-
-private val barWishes = mutableListOf<BarWish>()
-
-/**
- * Helle oder dunkle Symbole in den Systemleisten – richtet sich nach dem Thema der App, nicht nach
- * dem des Systems. Es gilt der Wunsch der zuletzt geöffneten Seite. Schließt sie sich, gilt wieder
- * der davor.
- */
-@Composable
-fun StatusBar(dark: Boolean) {
-    val window = androidx.activity.compose.LocalActivity.current?.window ?: return
-    val base = LocalDark.current
-    val bars =
-        remember(window) {
-            androidx.core.view.WindowCompat.getInsetsController(window, window.decorView)
-        }
-    val wish = remember { BarWish(dark) }
-    fun apply() {
-        barWishes.lastOrNull()?.let { bars.isAppearanceLightStatusBars = !it.dark }
-    }
-    DisposableEffect(wish) {
-        barWishes += wish
-        onDispose {
-            barWishes -= wish
-            apply()
-        }
-    }
-    DisposableEffect(dark, base) {
-        wish.dark = dark
-        apply()
-        bars.isAppearanceLightNavigationBars = !base
-        onDispose {}
-    }
 }

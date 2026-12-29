@@ -79,6 +79,7 @@ The fixed terms of the app. Every translation uses one word per term and sticks 
 | Backup | Sicherung | `settings.backup-and-exports` | A copy of the whole server. |
 | Restore | Wiederherstellen | `settings.backup.restore-backup` | Replace everything on the server with a backup. |
 | Maintenance | Wartung | `sidebar.maintenance` | Cleaning up files on the server. |
+
 ## Words with more than one meaning
 
 Each meaning has its own text in the app, even where the English is the same. The comment above a text says which one is meant.
@@ -108,6 +109,6 @@ Each meaning has its own text in the app, even where the English is the same. Th
 3. Write short, warm and plain, the way friends talk. Use the informal form of address if your language has one and apps commonly use it.
 4. Give `<plurals>` every form your language needs.
 5. Add the words for hours, minutes and seconds to `TimeWords.kt` if your language is missing there. The abbreviations from `duration_…` have to be among them.
-6. Run `python3 werkzeuge/texte-pruefen.py xx`. Everything it lists has to be fixed. `--hinweise` also shows texts that stayed English or became very long.
+6. Run `python3 tools/check_texts.py xx`. Everything it lists has to be fixed. `--hints` also shows texts that stayed English or became very long.
 
 The phone offers the new language on its own, nothing else has to be registered.

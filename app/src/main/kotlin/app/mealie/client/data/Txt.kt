@@ -5,16 +5,15 @@ import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
 
 /**
- * Ein Text, der noch keine Sprache hat. Alles außerhalb der Oberfläche reicht ihn so weiter; erst
- * beim Anzeigen wird daraus mit [resolve] der Text in der Sprache der App. Platzhalter dürfen
- * selbst wieder solche Texte sein.
+ * A text without a language yet. Everything outside the interface passes it on like this; only when
+ * it is shown does [resolve] turn it into the app's language. Placeholders may be such texts, too.
  */
 sealed interface Txt {
     data class Res(@param:StringRes val id: Int, val args: List<Any?> = emptyList()) : Txt
 
     data class Plural(@param:PluralsRes val id: Int, val count: Int, val args: List<Any?>) : Txt
 
-    /** Kommt fertig vom Server oder vom Nutzer und wird nicht übersetzt. */
+    /** Comes ready-made from the server or the user and is not translated. */
     data class Plain(val text: String) : Txt
 
     data class Joined(val parts: List<Txt>, val separator: String) : Txt
@@ -22,7 +21,7 @@ sealed interface Txt {
 
 fun txt(@StringRes id: Int, vararg args: Any?): Txt = Txt.Res(id, args.toList())
 
-/** [count] wählt die Form und ist der erste Platzhalter, [args] sind die weiteren. */
+/** [count] picks the form and is the first placeholder, [args] are the others. */
 fun plural(@PluralsRes id: Int, count: Int, vararg args: Any?): Txt =
     Txt.Plural(id, count, listOf(count) + args)
 

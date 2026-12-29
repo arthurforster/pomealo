@@ -10,28 +10,32 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 
 /**
- * Das Bewegungsvokabular der App. Alles sind Federn: Sie übernehmen die aktuelle Geschwindigkeit,
- * wenn man mitten in der Bewegung eingreift, und lassen sich deshalb jederzeit unterbrechen.
+ * The app's vocabulary of motion. Everything is a spring: springs take over the current speed when
+ * someone interferes halfway, so they can be interrupted at any time. ANIMATIONS.md explains when
+ * to use which.
  */
 object Springs {
-    /** Direkte Antwort auf den Finger. */
+    /** Direct response to the finger. */
     fun <T> snappy() = spring<T>(0.80f, 900f)
 
-    /** Standard für Positionen und Größen. */
+    /** Default for position and size. */
     fun <T> smooth() = spring<T>(0.86f, 380f)
 
-    /** Belohnung: schwingt sichtbar nach. */
+    /** Reward: visibly overshoots. */
     fun <T> bouncy() = spring<T>(0.52f, 420f)
 
-    /** Große Flächen, ohne Überschwingen. */
+    /** Large areas, no overshoot. */
     fun <T> calm() = spring<T>(Spring.DampingRatioNoBouncy, 260f)
 
-    /** Deckkraft und Farbe: nie überschwingen. */
+    /** Opacity and colour: never overshoot. */
     fun <T> fade() = spring<T>(Spring.DampingRatioNoBouncy, 700f)
 
+    /** [smooth] for sliding whole pixels. */
     val offset = spring(0.86f, 380f, IntOffset(1, 1))
+    /** Containers that change their size. */
     val size = spring(0.88f, 420f, IntSize(1, 1))
     private val rect = spring(0.84f, 340f, Rect(Offset(0.5f, 0.5f), Size(0.5f, 0.5f)))
+    /** A card that becomes a page. */
     val shared = BoundsTransform { _, _ -> rect }
 }
 

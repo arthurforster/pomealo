@@ -34,13 +34,13 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 /**
- * Taste mit Licht und Nachgiebigkeit: Unter dem Finger glimmt ein Schein auf und folgt ihm, die
- * Fläche lehnt sich ein wenig in seine Richtung und federt beim Loslassen zurück. Läuft vollständig
- * in der Draw-Phase.
+ * A button that gives way and lights up: a soft glow appears under the finger and follows it, the
+ * surface leans a little towards it and springs back on release. Runs entirely in the draw phase.
  *
- * @param corner Eckradius des Scheins; ohne Angabe Pille bzw. Kartenradius.
- * @param light Farbe des Scheins; `Color.Unspecified` wählt passend zum Thema, `Color.Transparent`
- *   schaltet ihn ab.
+ * @param corner corner radius of the glow; by default a pill for small areas, the card radius for
+ *   large ones.
+ * @param light colour of the glow; `Color.Unspecified` picks one that suits the theme,
+ *   `Color.Transparent` turns it off.
  */
 fun Modifier.pressable(
     enabled: Boolean = true,
@@ -83,25 +83,24 @@ fun Modifier.pressable(
             val p = press.value.coerceIn(0f, 1f)
             val f = finger
             if (p > 0.01f && f != Offset.Unspecified && glow.alpha > 0f) {
-                // Beim Loslassen weitet sich das Licht und verfliegt.
-                val r =
+                // On release the light widens and fades away.
+                val reach =
                     (maxOf(size.minDimension, size.width * 0.5f) * (1.25f - 0.45f * p))
                         .coerceAtLeast(1f)
-                val k =
-                    CornerRadius(
-                        (corner?.toPx()
-                            ?: 20.dp.toPx().let {
-                                if (size.minDimension <= 64.dp.toPx()) size.minDimension / 2 else it
-                            })
-                    )
+                val radius =
+                    when {
+                        corner != null -> corner.toPx()
+                        size.minDimension <= 64.dp.toPx() -> size.minDimension / 2
+                        else -> 20.dp.toPx()
+                    }
                 clip.rewind()
-                clip.addRoundRect(RoundRect(0f, 0f, size.width, size.height, k))
+                clip.addRoundRect(RoundRect(0f, 0f, size.width, size.height, CornerRadius(radius)))
                 clipPath(clip) {
                     drawRect(
                         Brush.radialGradient(
                             listOf(glow.copy(alpha = glow.alpha * p), glow.copy(alpha = 0f)),
                             f,
-                            r,
+                            reach,
                         ),
                         Offset.Zero,
                         Size(size.width, size.height),
@@ -137,6 +136,7 @@ fun Modifier.pressable(
         )
 }
 
+/** How far the element behind [source] is pressed: 0 at rest, 1 fully down. */
 @Composable
 fun rememberPress(source: MutableInteractionSource): Animatable<Float, *> {
     val press = remember { Animatable(0f) }
@@ -147,7 +147,7 @@ fun rememberPress(source: MutableInteractionSource): Animatable<Float, *> {
                 is PressInteraction.Press -> down = launch { press.animateTo(1f, Springs.snappy()) }
                 is PressInteraction.Release,
                 is PressInteraction.Cancel -> {
-                    // Auch ein kurzer Tipp soll sichtbar eintauchen, bevor er zurückfedert.
+                    // Even a short tap should visibly sink in before it springs back.
                     val d = down
                     launch {
                         if (press.value < 0.5f) d?.join()

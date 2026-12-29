@@ -20,9 +20,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.unit.IntSize
 
 /**
- * Spalte, in der entfernte Einträge in sich zusammenfallen und neue sich ihren Platz öffnen.
- * [content] erhält `true`, solange der Eintrag zur Liste gehört, und `false`, während er
- * verschwindet.
+ * Column in which removed items collapse on the spot and new ones open up their own space.
+ * [content] gets `true` while the item belongs to the list and `false` while it is disappearing.
  */
 @Composable
 fun <T> CollapsingColumn(
@@ -31,17 +30,18 @@ fun <T> CollapsingColumn(
     content: @Composable (T, Boolean) -> Unit,
 ) {
     var leaving by remember { mutableStateOf<List<Pair<Int, T>>>(emptyList()) }
+    // Plain arrays instead of state: writing to them must not cause a recomposition.
     val last = remember { arrayOf(items) }
     val first = remember { booleanArrayOf(true) }
     val ids = items.mapTo(HashSet(), id)
     if (last[0] != items) {
-        // Wer gerade noch da war und jetzt fehlt, bleibt an seinem Platz, bis er eingeklappt ist.
+        // Whatever was here a moment ago and is missing now keeps its place until it has collapsed.
         val known = leaving.mapTo(HashSet()) { id(it.second) }
         leaving =
             leaving.filter { id(it.second) !in ids } +
                 last[0]
                     .withIndex()
-                    .filter { (_, e) -> id(e) !in ids && id(e) !in known }
+                    .filter { (_, item) -> id(item) !in ids && id(item) !in known }
                     .map { it.index to it.value }
         last[0] = items
     }
@@ -49,12 +49,12 @@ fun <T> CollapsingColumn(
         items.toMutableList().apply {
             leaving
                 .sortedBy { it.first }
-                .forEach { (i, e) -> if (id(e) !in ids) add(i.coerceAtMost(size), e) }
+                .forEach { (i, item) -> if (id(item) !in ids) add(i.coerceAtMost(size), item) }
         }
     Column {
-        all.forEach { e ->
-            key(id(e)) {
-                val here = id(e) in ids
+        all.forEach { item ->
+            key(id(item)) {
+                val here = id(item) in ids
                 val state = remember { MutableTransitionState(first[0]) }
                 state.targetState = here
                 AnimatedVisibility(
@@ -70,10 +70,12 @@ fun <T> CollapsingColumn(
                             Alignment.CenterVertically,
                         ) + scaleOut(spring(1f, 420f), 0.55f) + fadeOut(spring(1f, 520f)),
                 ) {
-                    content(e, here)
+                    content(item, here)
                 }
                 if (!here && state.isIdle && !state.currentState)
-                    LaunchedEffect(Unit) { leaving = leaving.filterNot { id(it.second) == id(e) } }
+                    LaunchedEffect(Unit) {
+                        leaving = leaving.filterNot { id(it.second) == id(item) }
+                    }
             }
         }
     }

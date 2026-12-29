@@ -19,7 +19,7 @@ sealed interface ImportState {
     data class Failed(val message: Txt) : ImportState
 }
 
-/** Importe laufen unabhängig vom Screen weiter; die Insel zeigt den Stand überall an. */
+/** Imports go on whatever screen is open; the dock shows how far they are. */
 class ImportCenter(private val store: Store, private val scope: CoroutineScope) {
     private val _state = MutableStateFlow<ImportState>(ImportState.Idle)
     val state: StateFlow<ImportState> = _state
@@ -32,52 +32,51 @@ class ImportCenter(private val store: Store, private val scope: CoroutineScope) 
         if (busy) return
         _state.value = ImportState.Working(intro, 0)
         job = scope.launch {
-            var finished = false
-            // Schon das Vorbereiten kann scheitern, etwa bei einer Datei ohne Leserecht: dann war
-            // nie etwas unterwegs.
-            val flow =
-                try {
-                    events()
-                } catch (e: kotlinx.coroutines.CancellationException) {
-                    throw e
-                } catch (e: Exception) {
-                    Log.w("Import", "Datei nicht lesbar", e)
+            // Even the preparation can fail, for example if a file can't be read. Nothing was sent
+            // then.
+            attempt { events() }
+                .onSuccess { follow(it) }
+                .onFailure {
+                    Log.w("Import", "File not readable", it)
                     _state.value = ImportState.Failed(txt(R.string.import_file_unreadable))
-                    return@launch
                 }
-            var started = false
-            try {
-                flow.collect { e ->
-                    started = true
-                    when (e) {
-                        is ImportEvent.Progress -> {
-                            val stage = (_state.value as? ImportState.Working)?.stage ?: 0
-                            _state.value = ImportState.Working(plain(e.message), stage + 1)
-                        }
-                        is ImportEvent.Done -> {
-                            finished = true
-                            _state.value = ImportState.Done(store.recipe(e.slug))
-                            store.touchRecipes()
-                        }
-                        is ImportEvent.Failed -> {
-                            finished = true
-                            _state.value = ImportState.Failed(e.message)
-                        }
-                    }
-                }
-                if (!finished)
-                    _state.value = ImportState.Failed(txt(R.string.import_connection_lost))
-            } catch (e: kotlinx.coroutines.CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                Log.w("Import", "Import abgebrochen", e)
+        }
+    }
+
+    private suspend fun follow(events: Flow<ImportEvent>) {
+        var started = false
+        var finished = false
+        attempt {
+            events.collect { event ->
+                started = true
+                if (event !is ImportEvent.Progress) finished = true
+                show(event)
+            }
+            if (!finished) _state.value = ImportState.Failed(txt(R.string.import_connection_lost))
+        }
+            .onFailure { e ->
+                Log.w("Import", "Import failed", e)
+                val cutOff = started && !finished && e !is ApiException
                 _state.value =
                     ImportState.Failed(
-                        if (e is ApiException || finished || !started) e.readable()
-                        else txt(R.string.import_connection_lost)
+                        if (cutOff) txt(R.string.import_connection_lost) else e.readable()
                     )
+                // Mealie may have created the recipe all the same.
                 store.touchRecipes()
             }
+    }
+
+    private suspend fun show(event: ImportEvent) {
+        when (event) {
+            is ImportEvent.Progress -> {
+                val stage = (_state.value as? ImportState.Working)?.stage ?: 0
+                _state.value = ImportState.Working(plain(event.message), stage + 1)
+            }
+            is ImportEvent.Done -> {
+                _state.value = ImportState.Done(store.recipe(event.slug))
+                store.touchRecipes()
+            }
+            is ImportEvent.Failed -> _state.value = ImportState.Failed(event.message)
         }
     }
 

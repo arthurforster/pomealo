@@ -14,7 +14,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.MotionDurationScale
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -26,7 +29,10 @@ import kotlin.math.PI
 import kotlin.math.sin
 import kotlin.random.Random
 
-/** Platz einer Frucht: Mitte und Größe als Anteil der Fläche, einmal je Schritt der Anmeldung. */
+/**
+ * Place of a fruit: centre and size as a share of the area, once for each step of signing in. The
+ * size is a share of the width. [rolls] if it is round enough to roll.
+ */
 private class Spot(
     val fruit: Fruit,
     val rolls: Boolean,
@@ -39,7 +45,7 @@ private class Spot(
     val nextSize: Float,
 )
 
-/** Hinten zuerst. */
+/** From back to front. */
 private fun spots() =
     listOf(
         Spot(Fruit.Tomato, true, 8f, 0.7f, 0.07f, 0.27f, 0.44f, 0.075f, 0.3f),
@@ -51,8 +57,8 @@ private fun spots() =
     )
 
 /**
- * Schwebendes Obst und Gemüse. Es wiegt sich von allein, lässt sich greifen, schieben und werfen,
- * und beim Antippen spritzt es. Wechselt [step] von 0 auf 1, ordnet es sich federnd neu.
+ * Floating fruit and vegetables. They sway by themselves, can be grabbed, pushed and thrown, and
+ * splash when tapped. When [step] changes from 0 to 1 they spring into a new arrangement.
  */
 @Composable
 fun FloatingFruit(step: Float, modifier: Modifier) {
@@ -67,8 +73,8 @@ fun FloatingFruit(step: Float, modifier: Modifier) {
     LaunchedEffect(step) { order.animateTo(step, Springs.bouncy()) }
     LaunchedEffect(Unit) { open.animateTo(1f, Springs.bouncy()) }
     LaunchedEffect(Unit) {
-        // Wer Animationen im System abschaltet, bekommt ruhiges Obst, das trotzdem auf den Finger
-        // reagiert.
+        // With animations turned off in the system the fruit stays calm but still answers the
+        // finger.
         val calm = coroutineContext[MotionDurationScale]?.scaleFactor == 0f
         var last = 0L
         var nextFidget = 2.6f
@@ -90,88 +96,101 @@ fun FloatingFruit(step: Float, modifier: Modifier) {
         }
     }
 
-    Canvas(
-        modifier.pointerInput(Unit) {
-            awaitEachGesture {
-                val down = awaitFirstDown()
-                fun dp(p: Offset) = p / density
-                val start = dp(down.position)
-                val index = physics.at(start.x, start.y) ?: return@awaitEachGesture
-                val body = physics.bodies[index]
-                val grip = Offset(body.x - start.x, body.y - start.y)
-                body.fingerX = body.x
-                body.fingerY = body.y
-                body.held = true
-                haptics.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate)
-                var moved = false
-                var lifted = false
-                try {
-                    while (true) {
-                        val change =
-                            awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
-                        val at = dp(change.position)
-                        if ((at - start).getDistance() > viewConfiguration.touchSlop / density)
-                            moved = true
-                        if (moved) {
-                            body.fingerX = at.x + grip.x
-                            body.fingerY = at.y + grip.y
-                        }
-                        if (!change.pressed) {
-                            lifted = true
-                            break
-                        }
-                        if (change.positionChange() != Offset.Zero) change.consume()
-                    }
-                } finally {
-                    body.held = false
-                }
-                if (lifted && !moved) {
-                    physics.poke(index, start.x, start.y, spots[index].rolls)
-                    haptics.performHapticFeedback(HapticFeedbackType.Confirm)
-                }
-            }
+    Canvas(modifier.pointerInput(Unit) { grabFruit(physics, spots, haptics) }) {
+        frame // Reading is enough: every new step of the simulation redraws without recomposing.
+        spots.forEachIndexed { i, spot ->
+            drawFruit(i, spot, physics.bodies[i], clock[0], order.value, open.value)
         }
-    ) {
-        frame // Lesen genügt: Jedes neue Bild der Rechnung zeichnet neu, ohne neu zusammenzusetzen.
-        val time = clock[0]
-        val k = order.value
-        val width = size.width / density
-        val height = size.height / density
-        spots.forEachIndexed { i, s ->
-            val b = physics.bodies[i]
-            // Zwei Schwingungen mit krummem Verhältnis: Die Bewegung wiederholt sich nie sichtbar.
-            val phase = i * 1.9f
-            b.homeX =
-                lerp(s.x, s.nextX, k) * width +
-                    sin(time * 0.62f + phase) * 8f +
-                    sin(time * 0.27f + phase * 2f) * 4f
-            b.homeY =
-                lerp(s.y, s.nextY, k) * height +
-                    sin(time * 0.81f + phase * 1.4f) * 7f +
-                    sin(time * 0.35f + phase) * 4f
-            val breath = 1f + sin(time * 1.15f + phase) * 0.012f
-            val grown =
-                lerp(s.size, s.nextSize, k) * width * (open.value - i * 0.02f).coerceAtLeast(0f)
-            b.radius = grown / 2f
-            // Beim Umsortieren kullern sie einmal leicht mit.
-            val tilt =
-                s.tilt +
-                    sin(time * 0.7f + i) * 4f +
-                    sin(k * PI.toFloat()) * (if (i % 2 == 0) 16f else -16f) +
-                    b.angle
-            if (grown > 1f)
-                with(s.fruit) {
-                    draw(Offset(b.x, b.y) * density, grown * breath * density, tilt, b.squash)
-                }
-        }
-        physics.drops.forEach { d ->
-            val left = 1f - d.age / FruitPhysics.DROP_LIFE
-            drawCircle(
-                spots[d.body].fruit.tint,
-                d.radius.dp.toPx() * (0.4f + 0.6f * left),
-                Offset(d.x, d.y) * density,
-                alpha = left.coerceIn(0f, 1f),
-            )
-        }
+        drawDrops(physics, spots)
     }
 }
+
+/** Lets the finger drag a fruit around; without movement it counts as a poke. */
+private suspend fun PointerInputScope.grabFruit(
+    physics: FruitPhysics,
+    spots: List<Spot>,
+    haptics: HapticFeedback,
+) = awaitEachGesture {
+    val down = awaitFirstDown()
+    fun dp(p: Offset) = p / density
+    val start = dp(down.position)
+    val index = physics.at(start.x, start.y) ?: return@awaitEachGesture
+    val body = physics.bodies[index]
+    val grip = Offset(body.x - start.x, body.y - start.y)
+    body.fingerX = body.x
+    body.fingerY = body.y
+    body.held = true
+    haptics.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate)
+    var moved = false
+    var lifted = false
+    try {
+        while (true) {
+            val change = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
+            val at = dp(change.position)
+            if ((at - start).getDistance() > viewConfiguration.touchSlop / density) moved = true
+            if (moved) {
+                body.fingerX = at.x + grip.x
+                body.fingerY = at.y + grip.y
+            }
+            if (!change.pressed) {
+                lifted = true
+                break
+            }
+            if (change.positionChange() != Offset.Zero) change.consume()
+        }
+    } finally {
+        body.held = false
+    }
+    if (lifted && !moved) {
+        physics.poke(index, start.x, start.y, spots[index].rolls)
+        haptics.performHapticFeedback(HapticFeedbackType.Confirm)
+    }
+}
+
+/**
+ * Moves the place of the fruit along and draws it there. [order] is the way from the first
+ * arrangement to the second, [open] the entrance.
+ */
+private fun DrawScope.drawFruit(
+    index: Int,
+    spot: Spot,
+    body: FruitPhysics.Body,
+    time: Float,
+    order: Float,
+    open: Float,
+) {
+    val width = size.width / density
+    val height = size.height / density
+    // Two oscillations with an odd ratio: the motion never visibly repeats.
+    val phase = index * 1.9f
+    body.homeX =
+        lerp(spot.x, spot.nextX, order) * width +
+            sin(time * 0.62f + phase) * 8f +
+            sin(time * 0.27f + phase * 2f) * 4f
+    body.homeY =
+        lerp(spot.y, spot.nextY, order) * height +
+            sin(time * 0.81f + phase * 1.4f) * 7f +
+            sin(time * 0.35f + phase) * 4f
+    val breath = 1f + sin(time * 1.15f + phase) * 0.012f
+    val grown =
+        lerp(spot.size, spot.nextSize, order) * width * (open - index * 0.02f).coerceAtLeast(0f)
+    body.radius = grown / 2f
+    // While they rearrange, they tumble along a little.
+    val tumble = sin(order * PI.toFloat()) * (if (index % 2 == 0) 16f else -16f)
+    val tilt = spot.tilt + sin(time * 0.7f + index) * 4f + tumble + body.angle
+    if (grown > 1f)
+        with(spot.fruit) {
+            draw(Offset(body.x, body.y) * density, grown * breath * density, tilt, body.squash)
+        }
+}
+
+private fun DrawScope.drawDrops(physics: FruitPhysics, spots: List<Spot>) =
+    physics.drops.forEach { drop ->
+        val left = 1f - drop.age / FruitPhysics.DROP_LIFE
+        drawCircle(
+            spots[drop.body].fruit.tint,
+            drop.radius.dp.toPx() * (0.4f + 0.6f * left),
+            Offset(drop.x, drop.y) * density,
+            alpha = left.coerceIn(0f, 1f),
+        )
+    }

@@ -4,7 +4,7 @@
 
 An unofficial Android app for [Mealie](https://mealie.io), built with Kotlin and Jetpack Compose. Runs on Android 8 or newer and works with Mealie 3.0 or newer. Developed against Mealie 3.33.
 
-> The app itself is still in German only. English is on its way and will become the default language.
+The app speaks 22 languages: Arabic, Chinese (simplified and traditional), Czech, Danish, Dutch, English, French, German, Hindi, Indonesian, Italian, Japanese, Korean, Norwegian, Polish, Portuguese, Russian, Spanish, Swedish, Turkish and Ukrainian. Most of them were translated by AI and checked in context, so corrections by native speakers are very welcome.
 
 ## What it does
 
@@ -39,17 +39,17 @@ The APK ends up in `app/build/outputs/apk/release/`. Put your signing key in `si
 | `ui/theme` | colours, glass, soft corners, icons |
 | `ui/components`, `ui/screens` | building blocks and screens |
 
-How everything moves and why, with all values: [ANIMATIONEN.md](ANIMATIONEN.md) (German). What changed in each version: [CHANGELOG.md](CHANGELOG.md). Want to help? See [CONTRIBUTING.md](CONTRIBUTING.md).
+How everything moves and why, with all values: [ANIMATIONS.md](ANIMATIONS.md). What changed in each version: [CHANGELOG.md](CHANGELOG.md). Want to help? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Keeping up with new Mealie versions
 
 A small script compares the calls this app makes with the API of a Mealie server. It needs Python and nothing else:
 
 ```bash
-python3 werkzeuge/api-abgleich.py https://my-mealie.example
+python3 tools/check_api.py https://my-mealie.example
 ```
 
-It lists what could break the app, what else changed and what is new. If all is well, `--merken 3.34.0` stores that state as the new reference in `werkzeuge/mealie-api.json`.
+It lists what could break the app, what else changed and what is new. If all is well, `--save 3.34.0` stores that state as the new reference in `tools/mealie-api.json`.
 
 Features that arrived after Mealie 3.0 are listed in [`ServerVersion.kt`](app/src/main/kotlin/app/mealie/client/data/ServerVersion.kt) and only show up if your server supports them.
 

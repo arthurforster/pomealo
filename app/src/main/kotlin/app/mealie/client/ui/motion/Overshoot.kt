@@ -22,19 +22,18 @@ import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
 import kotlin.math.abs
 import kotlin.math.sign
+import kotlin.math.sqrt
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 
 /**
- * Overshoot an allen Listenkanten, wie man ihn von ColorOS kennt: Beim Ziehen gibt der Inhalt wie
- * ein Gummiband nach, und ein schneller Wurf läuft über die Kante hinaus und federt in einer
- * einzigen Bewegung zurück.
+ * Overshoot at every list edge, as known from ColorOS: while dragging, the content yields like a
+ * rubber band, and a fast fling runs past the edge and springs back in one single motion.
  *
- * ColorOS baut das nur in klassische Android-Views ein, Compose-Oberflächen bekommen davon nichts
- * mit. Deshalb ersetzt die App den Kanteneffekt für jede scrollbare Fläche selbst – dadurch fühlt
- * er sich überall gleich an.
+ * ColorOS only builds this into classic Android views, Compose gets none of it. So the app replaces
+ * the edge effect of every scrollable itself, which also makes it feel the same everywhere.
  */
 data object OvershootFactory : OverscrollFactory {
     override fun createOverscrollEffect(): OverscrollEffect = Overshoot()
@@ -46,14 +45,15 @@ private class Overshoot : OverscrollEffect {
     private var size = IntSize.Zero
     private var settle: Job? = null
 
+    /** Displacement in pixels that still counts as resting, see [isInProgress]. */
     private var slack = 0f
     private val stretched
         get() = x != 0f || y != 0f
 
     /**
-     * Compose fragt das, wenn ein Finger aufsetzt: Bei true fängt er die Bewegung, statt zu tippen.
-     * Die letzten Millimeter der Rückkehr zählen deshalb nicht. Dort wirkt die Liste schon ruhig,
-     * und ein Tipp muss sofort ankommen.
+     * Compose asks this when a finger lands: if true, the finger catches the motion instead of
+     * tapping. That is why the last millimetres of the way back do not count. The list already
+     * looks still there, and a tap has to register right away.
      */
     override val isInProgress
         get() = abs(x) > slack || abs(y) > slack
@@ -64,7 +64,7 @@ private class Overshoot : OverscrollEffect {
         performScroll: (Offset) -> Offset,
     ): Offset {
         if (source == NestedScrollSource.UserInput) settle?.cancel()
-        // Erst das Gummiband entspannen, dann die Liste bewegen.
+        // Relax the rubber band first, then move the list.
         val usedX = release(x, delta.x) { x = it }
         val usedY = release(y, delta.y) { y = it }
         val used = Offset(usedX, usedY)
@@ -88,8 +88,7 @@ private class Overshoot : OverscrollEffect {
         velocity: Velocity,
         performFling: suspend (Velocity) -> Velocity,
     ) {
-        // Ist das Band schon gespannt, geht der ganze Schwung in die Rückbewegung statt in die
-        // Liste.
+        // If the band is already stretched, all momentum goes into the way back, not into the list.
         val pulled = stretched
         val left = if (pulled) velocity else velocity - performFling(velocity)
         if (!stretched && abs(left.x) < 60f && abs(left.y) < 60f) return
@@ -100,14 +99,14 @@ private class Overshoot : OverscrollEffect {
                 launch { spring(y, left.y, size.height) { y = it } }
             }
         } catch (e: CancellationException) {
-            // Ein neuer Finger hat die Bewegung gefangen – der Inhalt bleibt genau dort unter ihm
-            // liegen.
+            // A new finger caught the motion: the content stays exactly where it is under it.
             if (settle?.isCancelled != true) throw e
         } finally {
             settle = null
         }
     }
 
+    /** Uses up the part of [d] that brings the band back towards rest, and returns that part. */
     private inline fun release(now: Float, d: Float, set: (Float) -> Unit): Float {
         if (now == 0f || d == 0f || sign(d) == sign(now)) return 0f
         val used = if (abs(d) > abs(now)) -now else d
@@ -115,7 +114,7 @@ private class Overshoot : OverscrollEffect {
         return used
     }
 
-    /** Widerstand wächst mit dem Weg; ein Drittel der Fläche ist die weiche Grenze. */
+    /** Resistance grows with the distance; about a third of the area is the soft limit. */
     private fun give(now: Float, d: Float, extent: Int): Float {
         if (extent == 0) return 0f
         val t = (abs(now) / (extent * 0.36f)).coerceIn(0f, 1f)
@@ -125,10 +124,11 @@ private class Overshoot : OverscrollEffect {
     private suspend fun spring(from: Float, v: Float, extent: Int, set: (Float) -> Unit) {
         if (from == 0f && abs(v) < 60f) return
         val limit = extent * 0.22f
-        // Kritisch gedämpft: genau ein Überschwinger, kein Nachzittern. Weiter Ausschlag wird über
-        // den Schwung begrenzt.
-        val omega = kotlin.math.sqrt(STIFFNESS)
-        val speed = v.coerceIn(-limit * omega * Math.E.toFloat(), limit * omega * Math.E.toFloat())
+        // Critically damped: exactly one overshoot, no trembling. Such a spring started at rest
+        // with
+        // speed v peaks at v / (omega * e), so capping the speed caps the displacement.
+        val top = limit * sqrt(STIFFNESS) * Math.E.toFloat()
+        val speed = v.coerceIn(-top, top)
         AnimationState(from, speed).animateTo(0f, spring(1f, STIFFNESS, 0.4f)) { set(value) }
         set(0f)
     }
@@ -142,8 +142,7 @@ private class Overshoot : OverscrollEffect {
                 val p = measurable.measure(constraints)
                 size = IntSize(p.width, p.height)
                 slack = 12.dp.toPx()
-                // Verschoben wird nur die Ebene: kein neues Layout, kein neues Zeichnen des
-                // Inhalts.
+                // Only the layer moves: no new layout, no redrawing of the content.
                 return layout(p.width, p.height) {
                     p.placeWithLayer(0, 0) {
                         translationX = x

@@ -45,7 +45,7 @@ class MealieApp : Application(), SingletonImageLoader.Factory {
 
     private var doubt: Job? = null
 
-    /** Abgemeldet wird nur, wenn der Server den Token nachweislich nicht mehr kennt. */
+    /** Signs out only if the server provably does not know the token any more. */
     private fun doubtSession() {
         scope.launch {
             if (doubt?.isActive == true || session.token == null) return@launch

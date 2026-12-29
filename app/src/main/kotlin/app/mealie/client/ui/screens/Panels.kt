@@ -4,23 +4,23 @@ import androidx.compose.runtime.Composable
 import app.mealie.client.ui.Route
 import app.mealie.client.ui.Route.Sub
 
-/** Verteiler für alle Verwaltungsseiten. */
+/** Picks the page for every administration route. */
 @Composable
-fun PanelScreen(r: Route.Panel) =
-    when (r.sub) {
-        Sub.Timeline -> TimelineScreen(r)
-        Sub.Reports -> ReportsScreen(r.id)
-        Sub.Report -> ReportScreen(r.id)
-        Sub.Data -> DataScreen(DataKind.valueOf(r.id))
-        Sub.Recipes -> RecipesScreen(r)
+fun PanelScreen(route: Route.Panel) =
+    when (route.sub) {
+        Sub.Timeline -> TimelineScreen(route)
+        Sub.Reports -> ReportsScreen(route.id)
+        Sub.Report -> ReportScreen(route.id)
+        Sub.Data -> DataScreen(DataKind.valueOf(route.id))
+        Sub.Recipes -> RecipesScreen(route)
         Sub.Exports -> ExportsScreen()
         Sub.Rules -> RulesScreen()
-        Sub.Rule -> RuleScreen(r.id)
+        Sub.Rule -> RuleScreen(route.id)
         Sub.Calendar -> CalendarScreen()
-        Sub.Order -> LabelOrderScreen(r.id)
+        Sub.Order -> LabelOrderScreen(route.id)
         Sub.Sorting -> SortingHub()
         Sub.Books -> BooksScreen()
-        Sub.Book -> BookEditScreen(r.id)
+        Sub.Book -> BookEditScreen(route.id)
         Sub.Profile -> ProfileScreen()
         Sub.Tokens -> TokensScreen()
         Sub.Home -> HomeHub()
@@ -35,9 +35,9 @@ fun PanelScreen(r: Route.Panel) =
         Sub.Import -> ImportScreen()
         Sub.Admin -> AdminHub()
         Sub.Users -> UsersScreen()
-        Sub.User -> UserScreen(r.id.ifEmpty { null })
+        Sub.User -> UserScreen(route.id.ifEmpty { null })
         Sub.Households -> HouseholdsScreen()
-        Sub.HouseholdEdit -> HouseholdEditScreen(r.id)
+        Sub.HouseholdEdit -> HouseholdEditScreen(route.id)
         Sub.Groups -> GroupsScreen()
         Sub.Backups -> BackupsScreen()
         Sub.Maintenance -> MaintenanceScreen()

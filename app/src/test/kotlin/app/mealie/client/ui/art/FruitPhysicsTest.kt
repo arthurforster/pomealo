@@ -26,7 +26,7 @@ class FruitPhysicsTest {
         repeat((seconds / frame).toInt()) { advance(frame) }
 
     @Test
-    fun `geworfenes Obst kehrt an seinen Platz zurück`() {
+    fun `thrown fruit returns to its place`() {
         val p = two()
         p.bodies[0].apply {
             vx = -900f
@@ -40,7 +40,7 @@ class FruitPhysicsTest {
     }
 
     @Test
-    fun `gehaltenes Obst folgt dem Finger und schiebt das andere weg`() {
+    fun `held fruit follows the finger and pushes the other away`() {
         val p = two()
         p.bodies[0].apply {
             held = true
@@ -49,11 +49,11 @@ class FruitPhysicsTest {
         }
         p.run(1.5f)
         assertEquals(260f, p.bodies[0].x, 2f)
-        assertTrue("wurde nicht geschoben: ${p.bodies[1].dx}", p.bodies[1].dx > 15f)
+        assertTrue("was not pushed: ${p.bodies[1].dx}", p.bodies[1].dx > 15f)
     }
 
     @Test
-    fun `in Ruhe bleibt alles stehen, auch wenn Plätze dicht beieinander liegen`() {
+    fun `everything stands still at rest, even with places close together`() {
         val p = two()
         p.bodies[1].homeX = 150f
         p.run(2f)
@@ -61,7 +61,7 @@ class FruitPhysicsTest {
     }
 
     @Test
-    fun `Antippen spritzt und runde Früchte rollen genau einmal herum`() {
+    fun `a tap splashes and round fruit rolls around exactly once`() {
         val p = two()
         p.poke(0, 90f, 90f, rolls = true)
         assertTrue(p.drops.isNotEmpty())
@@ -72,14 +72,14 @@ class FruitPhysicsTest {
     }
 
     @Test
-    fun `trifft die oberste Frucht oder keine`() {
+    fun `hits the topmost fruit or none`() {
         val p = two()
         assertEquals(1, p.at(290f, 110f))
         assertNull(p.at(200f, 300f))
     }
 
     @Test
-    fun `bleibt auch nach langen Pausen und wildem Schütteln stabil`() {
+    fun `stays stable after long breaks and wild shaking`() {
         val p = two()
         val b = p.bodies[0].apply { held = true }
         repeat(600) { i ->

@@ -196,7 +196,7 @@ data class Ingredient(
     val substitutions: List<Substitution> = emptyList(),
     val referenceId: String? = null,
 ) {
-    /** Name ohne Menge, z. B. „Tomate" – für Chips und Listen. */
+    /** Name without the amount, such as "tomato", for chips and lists. */
     val label: String
         get() =
             food?.nameFor(quantity)
@@ -281,7 +281,7 @@ data class Nutrition(
     val cholesterolContent: String? = null,
     val sodiumContent: String? = null,
 ) {
-    /** Alle gesetzten Werte in der Reihenfolge der Anzeige, dazu ihr Feldname. */
+    /** Field name and value of everything that is set, in the order it is shown. */
     fun values(): List<Pair<String, String>> =
         listOf(
                 "calories" to calories,
@@ -367,7 +367,7 @@ data class ShoppingList(
     val id: String,
     val name: String? = null,
     val listItems: List<ShoppingItem> = emptyList(),
-    /** Reihenfolge der Kategorien, für jede Liste eigen. */
+    /** Order of the labels, which every list has for itself. */
     val labelSettings: List<LabelPlace> = emptyList(),
     val recipeReferences: List<ListRecipe> = emptyList(),
 )
@@ -409,18 +409,21 @@ data class ShoppingItem(
 
     val detail: String
         get() {
-            val u = unit?.labelFor(quantity).orEmpty()
-            val q =
-                if (quantity == 0.0 || (quantity == 1.0 && u.isEmpty())) ""
+            val unitName = unit?.labelFor(quantity).orEmpty()
+            val amount =
+                if (quantity == 0.0 || (quantity == 1.0 && unitName.isEmpty())) ""
                 else Quantities.format(quantity, unit?.fraction ?: true)
-            val n = if (food != null) note.orEmpty() else ""
-            return listOf("$q $u".trim(), n).filter { it.isNotBlank() }.joinToString(" · ")
+            // Without a food the note is already the title.
+            val remark = if (food != null) note.orEmpty() else ""
+            return listOf("$amount $unitName".trim(), remark)
+                .filter { it.isNotBlank() }
+                .joinToString(" · ")
         }
 }
 
 /**
- * Antwort auf neue Einträge. Gibt es den Artikel schon, erhöht Mealie dessen Menge und meldet ihn
- * als geändert.
+ * Answer to new items. If the list already has such an item, Mealie raises its amount and reports
+ * it as updated.
  */
 @Serializable
 data class ShoppingChange(
@@ -464,5 +467,3 @@ data class Statistics(
     val totalTags: Int = 0,
     val totalTools: Int = 0,
 )
-
-@Serializable data class ShareToken(val id: String)

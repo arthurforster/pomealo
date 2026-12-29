@@ -14,6 +14,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.core.content.IntentCompat
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.core.splashscreen.SplashScreenViewProvider
 import androidx.core.view.WindowCompat
 import app.mealie.client.data.Language
 import app.mealie.client.ui.Root
@@ -26,25 +27,7 @@ class MainActivity : ComponentActivity() {
     private var shared by mutableStateOf<SharedInput?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        installSplashScreen().setOnExitAnimationListener { s ->
-            // Das Icon springt kurz an und gibt dann den Blick frei.
-            s.view
-                .animate()
-                .alpha(0f)
-                .setDuration(260)
-                .withEndAction {
-                    // remove() stellt die Farbe der Systemleisten auf das Thema zurück. Gelten
-                    // soll, was die Seite gesetzt hat.
-                    val bars = WindowCompat.getInsetsController(window, window.decorView)
-                    val status = bars.isAppearanceLightStatusBars
-                    val nav = bars.isAppearanceLightNavigationBars
-                    s.remove()
-                    bars.isAppearanceLightStatusBars = status
-                    bars.isAppearanceLightNavigationBars = nav
-                }
-                .start()
-            s.iconView.animate().scaleX(1.5f).scaleY(1.5f).alpha(0f).setDuration(260).start()
-        }
+        installSplashScreen().setOnExitAnimationListener(::openCurtain)
         super.onCreate(savedInstanceState)
         Language.apply(resources)
         enableEdgeToEdge()
@@ -52,12 +35,33 @@ class MainActivity : ComponentActivity() {
         useHighestRefreshRate()
         if (savedInstanceState == null) handle(intent)
         setContent {
-            // Fehlt die Sprache des Handys, sind die Texte englisch und laufen dann auch von links
-            // nach rechts.
+            // If the app lacks the phone's language, the texts are English and then also run from
+            // left to right.
             CompositionLocalProvider(LocalLayoutDirection provides reading) {
                 Root(application as MealieApp, shared) { shared = null }
             }
         }
+    }
+
+    /** The icon grows for a moment and then clears the view. */
+    private fun openCurtain(splash: SplashScreenViewProvider) {
+        splash.view
+            .animate()
+            .alpha(0f)
+            .setDuration(260)
+            .withEndAction { removeKeepingBars(splash) }
+            .start()
+        splash.iconView.animate().scaleX(1.5f).scaleY(1.5f).alpha(0f).setDuration(260).start()
+    }
+
+    /** remove() resets the system bars to the theme, but what the screen has set should stay. */
+    private fun removeKeepingBars(splash: SplashScreenViewProvider) {
+        val bars = WindowCompat.getInsetsController(window, window.decorView)
+        val lightStatus = bars.isAppearanceLightStatusBars
+        val lightNavigation = bars.isAppearanceLightNavigationBars
+        splash.remove()
+        bars.isAppearanceLightStatusBars = lightStatus
+        bars.isAppearanceLightNavigationBars = lightNavigation
     }
 
     override fun onStart() {
@@ -72,15 +76,16 @@ class MainActivity : ComponentActivity() {
         handle(intent)
     }
 
-    /** Manche Geräte halten Apps ohne diesen Wunsch bei 60 Hz. */
+    /** Without this wish some devices keep apps at 60 Hz. */
     private fun useHighestRefreshRate() {
-        val d = runCatching {
+        val screen = runCatching {
             if (Build.VERSION.SDK_INT >= 30) display
             else @Suppress("DEPRECATION") windowManager.defaultDisplay
-        }.getOrNull()
-        val now = d?.mode ?: return
+        }
+            .getOrNull()
+        val now = screen?.mode ?: return
         val best =
-            d.supportedModes
+            screen.supportedModes
                 .filter {
                     it.physicalWidth == now.physicalWidth && it.physicalHeight == now.physicalHeight
                 }
@@ -89,22 +94,23 @@ class MainActivity : ComponentActivity() {
             window.attributes = window.attributes.apply { preferredDisplayModeId = best.modeId }
     }
 
-    private fun handle(i: Intent?) {
-        when (i?.action) {
+    private fun handle(intent: Intent?) {
+        when (intent?.action) {
             Intent.ACTION_VIEW ->
-                i.data
+                intent.data
                     ?.takeIf { it.scheme == Oidc.SCHEME }
                     ?.let { Oidc.finish(application as MealieApp, it) }
             Intent.ACTION_SEND -> {
-                val uri = IntentCompat.getParcelableExtra(i, Intent.EXTRA_STREAM, Uri::class.java)
-                shared = SharedInput(i.getStringExtra(Intent.EXTRA_TEXT), listOfNotNull(uri))
+                val uri =
+                    IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java)
+                shared = SharedInput(intent.getStringExtra(Intent.EXTRA_TEXT), listOfNotNull(uri))
             }
             Intent.ACTION_SEND_MULTIPLE ->
                 shared =
                     SharedInput(
-                        i.getStringExtra(Intent.EXTRA_TEXT),
+                        intent.getStringExtra(Intent.EXTRA_TEXT),
                         IntentCompat.getParcelableArrayListExtra(
-                                i,
+                                intent,
                                 Intent.EXTRA_STREAM,
                                 Uri::class.java,
                             )

@@ -21,7 +21,7 @@ enum class ThemeMode(@param:StringRes val label: Int) {
     Dark(R.string.theme_dark),
 }
 
-/** Server-Adresse, Token (mit Android-Keystore verschlüsselt) und Einstellungen. */
+/** Server address, token (encrypted with the Android Keystore) and settings. */
 class SessionStore(context: Context) {
     private val prefs = context.getSharedPreferences("session", Context.MODE_PRIVATE)
 
@@ -47,8 +47,8 @@ class SessionStore(context: Context) {
         baseUrl = base
         this.token = token
         tokenId = id
-        // commit statt apply: Der Token soll auch dann auf der Platte sein, wenn der Prozess gleich
-        // danach stirbt.
+        // commit instead of apply: the token has to be on disk even if the process dies right
+        // after.
         prefs.edit(commit = true) {
             putString("base", base)
             putString("token", encrypt(token))
@@ -73,11 +73,10 @@ class SessionStore(context: Context) {
     }
 
     private val _serverText = MutableStateFlow(prefs.getString("server", null).orEmpty())
-    /**
-     * Version des Servers, wie er sie nennt. Bleibt gespeichert, damit beim Start sofort das
-     * Richtige erscheint.
-     */
+
+    /** The server's version as it calls itself. Kept so that the app starts with the right look. */
     val serverText: StateFlow<String> = _serverText
+
     val server
         get() = ServerVersion.parse(_serverText.value)
 
@@ -90,74 +89,71 @@ class SessionStore(context: Context) {
         get() = prefs.getString("list", null)
         set(v) = prefs.edit { putString("list", v) }
 
-    /** Erster Tag der Woche, 0 ist Sonntag. */
+    /** First day of the week, 0 is Sunday. */
     var weekStart: Int
         get() = prefs.getInt("week", 1).coerceIn(0, 6)
         set(v) = prefs.edit { putInt("week", v) }
 
-    /**
-     * Mealie liefert ab Werk Sonntag. Der gilt erst, wenn ihn jemand hier ausdrücklich gewählt hat.
-     */
+    /** Mealie's default is Sunday. It only counts once somebody has chosen it here. */
     var weekChosen: Boolean
         get() = prefs.getBoolean("weekChosen", false)
         set(v) = prefs.edit { putBoolean("weekChosen", v) }
 
-    // OIDC läuft über den Browser – dazwischen kann der Prozess sterben, deshalb wird der Zustand
-    // abgelegt.
+    /** OIDC goes through the browser. The process may die meanwhile, so its state is stored. */
     var pendingOidc: String?
         get() = prefs.getString("oidc", null)
         set(v) = prefs.edit { putString("oidc", v) }
 
     /**
-     * Der Keystore ist auf manchen Geräten kurz nach dem Start nicht bereit; ein Fehlversuch darf
-     * niemanden abmelden.
+     * On some devices the keystore is not ready right after booting; one failed attempt must not
+     * sign anybody out.
      */
     private fun unlock(stored: String): String? {
-        repeat(4) { n ->
+        repeat(4) { round ->
             runCatching {
                 return decrypt(stored)
             }
-            Thread.sleep(60L * (n + 1))
+            Thread.sleep(60L * (round + 1))
         }
         return null
     }
 
     private fun key(): SecretKey {
-        val ks = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
-        (ks.getKey(ALIAS, null) as? SecretKey)?.let {
-            return it
-        }
-        return KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore")
-            .apply {
-                init(
-                    KeyGenParameterSpec.Builder(
-                            ALIAS,
-                            KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT,
-                        )
-                        .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
-                        .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
-                        .build()
+        val store = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
+        return store.getKey(ALIAS, null) as? SecretKey ?: newKey()
+    }
+
+    private fun newKey(): SecretKey {
+        val spec =
+            KeyGenParameterSpec.Builder(
+                    ALIAS,
+                    KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT,
                 )
-            }
+                .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
+                .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
+                .build()
+        return KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore")
+            .apply { init(spec) }
             .generateKey()
     }
 
     private fun encrypt(s: String): String {
-        val c = Cipher.getInstance(TRANSFORM).apply { init(Cipher.ENCRYPT_MODE, key()) }
-        return Base64.encodeToString(c.iv + c.doFinal(s.toByteArray()), Base64.NO_WRAP)
+        val cipher = Cipher.getInstance(TRANSFORM).apply { init(Cipher.ENCRYPT_MODE, key()) }
+        return Base64.encodeToString(cipher.iv + cipher.doFinal(s.toByteArray()), Base64.NO_WRAP)
     }
 
     private fun decrypt(s: String): String {
-        val b = Base64.decode(s, Base64.NO_WRAP)
-        val c =
-            Cipher.getInstance(TRANSFORM).apply {
-                init(Cipher.DECRYPT_MODE, key(), GCMParameterSpec(128, b, 0, 12))
-            }
-        return String(c.doFinal(b, 12, b.size - 12))
+        val bytes = Base64.decode(s, Base64.NO_WRAP)
+        val cipher = Cipher.getInstance(TRANSFORM)
+        cipher.init(Cipher.DECRYPT_MODE, key(), GCMParameterSpec(128, bytes, 0, IV_BYTES))
+        return String(cipher.doFinal(bytes, IV_BYTES, bytes.size - IV_BYTES))
     }
 
     private companion object {
         const val ALIAS = "mealie-token"
         const val TRANSFORM = "AES/GCM/NoPadding"
+
+        /** The keystore picks the IV; it is stored in front of the encrypted text. */
+        const val IV_BYTES = 12
     }
 }

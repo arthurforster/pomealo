@@ -21,28 +21,24 @@ data class RecipeQuery(
     val minRating: Int? = null,
     val sort: Sort = Sort.Newest,
     val seed: String = "0",
-    /** Fertiger Filter in der Schreibweise von Mealie. */
+    /** A finished filter in Mealie's own notation, see [Rules]. */
     val where: String? = null,
 ) {
     val activeFilters: Int
-        get() =
-            categories.size +
-                tags.size +
-                (if (maxMinutes != null) 1 else 0) +
-                (if (minRating != null) 1 else 0) +
-                (if (favoritesOf != null) 1 else 0)
+        get() = categories.size + tags.size + listOfNotNull(maxMinutes, minRating, favoritesOf).size
 
-    fun filter(): String? = buildList {
-        where
-            ?.takeIf { it.isNotBlank() }
-            ?.let { add(if (" OR " in it.uppercase()) "($it)" else it) }
-        maxMinutes?.let { add("total_time_seconds <= ${it * 60}") }
-        minRating?.let { add("rating >= $it") }
-        favoritesOf?.let { ids ->
-            if (ids.isEmpty()) add("""slug = "-"""")
-            else add("id IN [${ids.joinToString(",") { "\"$it\"" }}]")
+    /** Everything that is not a query parameter of its own, as one filter for Mealie. */
+    fun filter(): String? {
+        val conditions = buildList {
+            if (!where.isNullOrBlank()) add(if (" OR " in where.uppercase()) "($where)" else where)
+            if (maxMinutes != null) add("total_time_seconds <= ${maxMinutes * 60}")
+            if (minRating != null) add("rating >= $minRating")
+            if (favoritesOf != null) add(favorites(favoritesOf))
         }
+        return conditions.joinToString(" AND ").ifEmpty { null }
     }
-        .takeIf { it.isNotEmpty() }
-        ?.joinToString(" AND ")
+
+    /** Without any favorites nothing may match, so this asks for a slug no recipe has. */
+    private fun favorites(ids: Set<String>) =
+        if (ids.isEmpty()) """slug = "-"""" else ids.joinToString(",", "id IN [", "]") { "\"$it\"" }
 }

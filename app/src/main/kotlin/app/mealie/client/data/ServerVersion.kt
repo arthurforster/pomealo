@@ -2,7 +2,7 @@ package app.mealie.client.data
 
 import app.mealie.client.R
 
-/** Version eines Mealie-Servers, z. B. „v3.33.0“. */
+/** Version of a Mealie server, such as "v3.33.0". */
 data class ServerVersion(val major: Int, val minor: Int, val patch: Int = 0) :
     Comparable<ServerVersion> {
     override fun compareTo(other: ServerVersion) =
@@ -11,14 +11,11 @@ data class ServerVersion(val major: Int, val minor: Int, val patch: Int = 0) :
     override fun toString() = "$major.$minor"
 
     companion object {
-        /** Älteste Version, deren Schnittstelle zur App passt. */
+        /** The oldest version whose API fits the app. */
         val OLDEST = ServerVersion(3, 0)
         private val pattern = Regex("""^v?(\d+)\.(\d+)(?:\.(\d+))?""")
 
-        /**
-         * Null bei Entwicklungsständen wie „develop“ oder „nightly“. Sie gelten als neu genug für
-         * alles.
-         */
+        /** Null for builds like "develop" or "nightly". They count as new enough for everything. */
         fun parse(text: String?): ServerVersion? =
             pattern.find(text.orEmpty().trim())?.destructured?.let { (major, minor, patch) ->
                 ServerVersion(major.toInt(), minor.toInt(), patch.toIntOrNull() ?: 0)
@@ -27,43 +24,39 @@ data class ServerVersion(val major: Int, val minor: Int, val patch: Int = 0) :
 }
 
 /**
- * Funktionen, die nicht jeder unterstützte Server kennt. Kommt eine neue dazu, trägt man hier ein,
- * seit wann es sie gibt, und fragt an der passenden Stelle [supports]. Ob ein Aufruf existiert,
- * zeigt werkzeuge/api-abgleich.py.
+ * Features not every supported server has. For a new one, add the version it came with and ask
+ * [supports] where it is used. `tools/check_api.py` shows whether a server knows a call.
  */
 enum class Feature(val since: ServerVersion) {
-    /** Umzug aus DVO Cook'n. */
+    /** Moving over from DVO Cook'n. */
     ImportCookn(ServerVersion(3, 4)),
     DeletePhoto(ServerVersion(3, 5)),
-    /** Mehrere Rezepte zusammen als Zip-Datei. */
+    /** Several recipes together as a zip file. */
     BulkExport(ServerVersion(3, 8)),
-    /** Umrechnen von Einheiten über eine feste Größe. */
+    /** Converting units by way of a fixed size. */
     StandardUnits(ServerVersion(3, 13)),
-    /** Fortschritt beim Holen eines Links und beim Einfügen von Quelltext. */
+    /** Progress while fetching a link or reading pasted source text. */
     LinkProgress(ServerVersion(3, 13)),
     AiProviders(ServerVersion(3, 19)),
-    /** Rezepte aus Fotos, Texten und Dokumenten. */
+    /** Recipes from photos, texts and documents. */
     AiImport(ServerVersion(3, 23)),
-    /** Anmeldung über den Identitätsanbieter aus einer App heraus. */
+    /** Signing in with the identity provider from within an app. */
     BrowserLogin(ServerVersion(3, 23)),
-    /** Kategorien und Tags zusammenführen. */
+    /** Merging categories and tags. */
     MergeTags(ServerVersion(3, 25)),
-    /** Ersatz für ein Lebensmittel, am Lebensmittel und an der Zutat. */
+    /** Substitutes, both on a food and on an ingredient. */
     Substitutions(ServerVersion(3, 26)),
     AiProviderTest(ServerVersion(3, 27)),
-    /**
-     * Küchengeräte und Einkaufskategorien zusammenführen, Unbenutztes auch bei Lebensmitteln
-     * finden.
-     */
+    /** Merging tools and labels, finding unused foods as well. */
     TidyFoods(ServerVersion(3, 29)),
-    /** Eigene Menge je Eintrag im Planer. */
+    /** An amount of its own for each entry of the meal plan. */
     PlanAmount(ServerVersion(3, 29)),
     CalendarFeed(ServerVersion(3, 29)),
-    /** Einträge für eine ganze Woche ohne festen Tag. */
+    /** Entries for a whole week without a fixed day. */
     WholeWeek(ServerVersion(3, 30)),
     AiPrompts(ServerVersion(3, 30)),
     PdfExport(ServerVersion(3, 31)),
-    /** Reihenfolge innerhalb eines Tages. */
+    /** Order within a day. */
     PlanOrder(ServerVersion(3, 32)),
 }
 

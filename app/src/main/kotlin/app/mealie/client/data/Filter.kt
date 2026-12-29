@@ -5,7 +5,7 @@ import app.mealie.client.R
 import java.time.LocalDate
 import kotlinx.serialization.json.JsonObject
 
-/** Womit Kochbücher und Würfelregeln Rezepte auswählen können. */
+/** What cookbooks and meal plan rules can choose recipes by. */
 enum class RuleField(
     val key: String,
     @param:StringRes val label: Int,
@@ -82,7 +82,9 @@ enum class RuleField(
                 }
         }
 
-    /** Derselbe Vergleich mit Platz für den Wert. [Kind.Ago] zählt Tage und hat eigene Formen. */
+    /**
+     * The same comparison with room for the value. [Kind.Ago] counts days and has its own forms.
+     */
     @StringRes
     fun line(o: String): Int =
         when (kind) {
@@ -113,7 +115,7 @@ enum class RuleField(
         }
 }
 
-/** Eine Bedingung. Felder@, die die App nicht kennt, bleiben unverändert erhalten. */
+/** One condition. Fields the app does not know are kept as they are. */
 data class Rule(
     val attr: String,
     val op: String,
@@ -142,8 +144,8 @@ data class Rule(
 }
 
 object Rules {
-    private val ops =
-        listOf(
+    internal val operators =
+        setOf(
             "IS NOT",
             "NOT IN",
             "CONTAINS ALL",
@@ -160,7 +162,8 @@ object Rules {
         )
 
     fun text(l: List<Rule>): String {
-        // Fehlt nach dem Löschen eine Klammer, fallen alle weg; sonst lehnt Mealie den Filter ab.
+        // If deleting left a parenthesis without its partner, all of them go; Mealie would reject
+        // the filter otherwise.
         val even = l.sumOf { it.left.length } == l.sumOf { it.right.length }
         return l.mapIndexed { i, r ->
                 (if (i == 0) "" else if (r.or) " OR " else " AND ") +
@@ -169,114 +172,100 @@ object Rules {
             .joinToString("")
     }
 
-    /** null, wenn sich der Text nicht in einzelne Bedingungen zerlegen lässt. */
-    fun parse(s: String): List<Rule>? = runCatching {
-        val t = tokens(s)
-        val out = mutableListOf<Rule>()
-        var i = 0
-        while (i < t.size) {
-            var or = false
-            if (out.isNotEmpty()) {
-                or =
-                    when (t[i].uppercase()) {
-                        "OR" -> true
-                        "AND" -> false
-                        else -> error("Verknüpfung fehlt")
-                    }
-                i++
-            }
-            var left = ""
-            while (t[i] == "(") {
-                left += "("
-                i++
-            }
-            val attr = t[i++]
-            val two = "${t[i]} ${t.getOrNull(i + 1).orEmpty()}".uppercase()
-            val op = ops.firstOrNull { it == two } ?: ops.first { it == t[i].uppercase() }
-            i += if (' ' in op) 2 else 1
-            val v = t[i++]
-            var right = ""
-            while (t.getOrNull(i) == ")") {
-                right += ")"
-                i++
-            }
-            out +=
-                if (v.startsWith("["))
-                    Rule(
-                        attr,
-                        op,
-                        Regex(""""([^"]*)"|([^,\s][^,]*)""")
-                            .findAll(v.drop(1).dropLast(1))
-                            .map { m -> m.groupValues[1].ifEmpty { m.groupValues[2].trim() } }
-                            .toList(),
-                        true,
-                        or,
-                        left,
-                        right,
-                        '"' in v,
-                    )
-                else
-                    Rule(
-                        attr,
-                        op,
-                        if (v.uppercase() == "NULL") emptyList() else listOf(v.trim('"')),
-                        false,
-                        or,
-                        left,
-                        right,
-                        v.startsWith("\""),
-                    )
-        }
-        out
-    }
-        .getOrNull()
+    /** Null if the text can't be split into single conditions. */
+    fun parse(s: String): List<Rule>? = runCatching { RuleParser(s).rules() }.getOrNull()
+}
 
-    private fun tokens(s: String): List<String> {
-        val out = mutableListOf<String>()
-        var i = 0
-        while (i < s.length) when (val ch = s[i]) {
-            ' ',
-            '\n',
-            '\t' -> i++
-            '(',
-            ')' -> {
-                out += ch.toString()
-                i++
-            }
-            '"' -> {
-                val e = s.indexOf('"', i + 1).also { require(it > 0) }
-                out += s.substring(i, e + 1)
-                i = e + 1
-            }
-            '[' -> {
-                val e = s.indexOf(']', i).also { require(it > 0) }
-                out += s.substring(i, e + 1)
-                i = e + 1
-            }
-            else -> {
-                var e = i
-                while (e < s.length && s[e] !in " \n\t()\"[") e++
-                out += s.substring(i, e)
-                i = e
-            }
-        }
-        return out
+/** Reads a filter in Mealie's notation. Throws if anything is not as expected. */
+private class RuleParser(text: String) {
+    private val tokens = tokenize(text)
+    private var next = 0
+
+    fun rules(): List<Rule> = buildList {
+        while (next < tokens.size) add(rule(or = isNotEmpty() && joinedByOr()))
     }
+
+    private fun joinedByOr() =
+        when (tokens[next++].uppercase()) {
+            "OR" -> true
+            "AND" -> false
+            else -> error("AND or OR expected")
+        }
+
+    private fun rule(or: Boolean): Rule {
+        val left = parentheses("(")
+        val attr = tokens[next++]
+        val op = operator()
+        val value = tokens[next++]
+        val right = parentheses(")")
+        return if (value.startsWith("["))
+            Rule(attr, op, entries(value), list = true, or, left, right, quoted = '"' in value)
+        else {
+            val values = if (value.uppercase() == "NULL") emptyList() else listOf(value.trim('"'))
+            Rule(attr, op, values, list = false, or, left, right, quoted = value.startsWith("\""))
+        }
+    }
+
+    private fun parentheses(which: String): String {
+        val start = next
+        while (tokens.getOrNull(next) == which) next++
+        return which.repeat(next - start)
+    }
+
+    /** One word or two, such as NOT IN. */
+    private fun operator(): String {
+        val one = tokens[next].uppercase()
+        val two = "$one ${tokens.getOrNull(next + 1).orEmpty().uppercase()}"
+        val op = if (two in Rules.operators) two else one
+        require(op in Rules.operators)
+        next += if (op == two) 2 else 1
+        return op
+    }
+
+    private fun entries(list: String) =
+        Regex(""""([^"]*)"|([^,\s][^,]*)""")
+            .findAll(list.drop(1).dropLast(1))
+            .map { m -> m.groupValues[1].ifEmpty { m.groupValues[2].trim() } }
+            .toList()
+
+    /** Words, single parentheses, quoted texts and whole lists in brackets. */
+    private fun tokenize(s: String): List<String> = buildList {
+        var i = 0
+        while (i < s.length) {
+            if (s[i] in " \n\t") {
+                i++
+                continue
+            }
+            val end =
+                when (s[i]) {
+                    '(',
+                    ')' -> i + 1
+                    '"' -> closing(s, '"', i) + 1
+                    '[' -> closing(s, ']', i) + 1
+                    else -> (i + 1..<s.length).firstOrNull { s[it] in " \n\t()\"[" } ?: s.length
+                }
+            add(s.substring(i, end))
+            i = end
+        }
+    }
+
+    private fun closing(s: String, mark: Char, from: Int) =
+        s.indexOf(mark, from + 1).also { require(it > 0) }
 }
 
 /**
- * Alle Regeln, die an diesem Tag für diese Mahlzeit gelten, zu einem Filter verbunden. Ohne [day]
- * geht es um die ganze Woche.
+ * All rules that apply to this meal on this day, joined into one filter. Without [day] it is about
+ * the whole week.
  */
 fun ruleFilter(rules: List<JsonObject>, day: LocalDate?, type: MealType): String? =
     rules
-        .filter { r ->
-            val d = r.str("day")
-            val t = r.str("entryType")
-            (d.isEmpty() || d == "unset" || day != null && d.equals(day.dayOfWeek.name, true)) &&
-                (t.isEmpty() || t == "unset" || t.equals(type.name, true))
-        }
+        .filter { it.covers("day", day?.dayOfWeek?.name) && it.covers("entryType", type.name) }
         .map { it.str("queryFilterString") }
         .filter { it.isNotBlank() }
         .joinToString(" AND ") { "($it)" }
         .ifEmpty { null }
+
+private fun JsonObject.covers(key: String, wanted: String?): Boolean {
+    val value = str(key)
+    return value.isEmpty() || value == "unset" || value.equals(wanted, ignoreCase = true)
+}

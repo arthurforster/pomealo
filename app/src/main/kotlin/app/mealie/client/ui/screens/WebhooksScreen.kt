@@ -23,6 +23,7 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import app.mealie.client.R
+import app.mealie.client.data.attempt
 import app.mealie.client.data.flag
 import app.mealie.client.data.id
 import app.mealie.client.data.json
@@ -57,20 +58,21 @@ import java.time.ZoneOffset
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonObject
 
-/** Mealie rechnet in Weltzeit, hier steht die Uhrzeit von zu Hause. */
-internal fun toLocal(t: String, zone: ZoneId = ZoneId.systemDefault()) = runCatching {
+/** Mealie counts in universal time, here it is the time at home. */
+internal fun toLocal(time: String, zone: ZoneId = ZoneId.systemDefault()) = runCatching {
     LocalDate.now()
-        .atTime(LocalTime.parse(t.take(5)))
+        .atTime(LocalTime.parse(time.take(5)))
         .atOffset(ZoneOffset.UTC)
         .atZoneSameInstant(zone)
         .toLocalTime()
         .toString()
         .take(5)
-}.getOrDefault("16:00")
+}
+    .getOrDefault("16:00")
 
-internal fun toUtc(t: String, zone: ZoneId = ZoneId.systemDefault()) =
+internal fun toUtc(time: String, zone: ZoneId = ZoneId.systemDefault()) =
     LocalDate.now()
-        .atTime(LocalTime.parse(t))
+        .atTime(LocalTime.parse(time))
         .atZone(zone)
         .withZoneSameInstant(ZoneOffset.UTC)
         .toLocalTime()
@@ -84,24 +86,25 @@ fun WebhooksScreen() {
     val c = MaterialTheme.colorScheme
     val load = rememberLoad("webhooks") { all("households/webhooks") }
     val plus = remember { Anchor() }
+    fun runAgain() {
+        app.scope.launch {
+            attempt { app.api.call("POST", "households/webhooks/rerun") }
+                .onSuccess { app.store.say(R.string.webhook_rerun_done) }
+                .onFailure(app.store::fail)
+        }
+    }
     LoadPage(
         stringResource(R.string.webhook_title),
         load,
         actions = {
             if (!load.value.isNullOrEmpty())
-                RoundButton(Ic.RotateCw, stringResource(R.string.webhook_rerun)) {
-                    app.scope.launch {
-                        runCatching { app.api.call("POST", "households/webhooks/rerun") }
-                            .onSuccess { app.store.say(R.string.webhook_rerun_done) }
-                            .onFailure(app.store::fail)
-                    }
-                }
+                RoundButton(Ic.RotateCw, stringResource(R.string.webhook_rerun)) { runAgain() }
             RoundButton(Ic.Plus, stringResource(R.string.webhook_new), Modifier.anchor(plus)) {
                 tray.open(plus.rect) { WebhookTray(null, load) }
             }
         },
-    ) { l ->
-        if (l.isEmpty())
+    ) { webhooks ->
+        if (webhooks.isEmpty())
             item("e") {
                 Empty(
                     Ic.Webhook,
@@ -109,21 +112,22 @@ fun WebhooksScreen() {
                     stringResource(R.string.webhook_empty_text),
                 )
             }
-        itemsIndexed(l, key = { _, x -> x.id }) { i, x ->
-            val a = remember { Anchor() }
+        itemsIndexed(webhooks, key = { _, webhook -> webhook.id }) { i, webhook ->
+            val anchor = remember { Anchor() }
             GroupLine(
                 i == 0,
-                i == l.lastIndex,
-                Modifier.anchor(a),
-                { tray.open(a.rect) { WebhookTray(x, load) } },
+                i == webhooks.lastIndex,
+                Modifier.anchor(anchor),
+                { tray.open(anchor.rect) { WebhookTray(webhook, load) } },
             ) {
-                Dot(if (x.flag("enabled")) c.secondary else c.outline)
+                val enabled = webhook.flag("enabled")
+                Dot(if (enabled) c.secondary else c.outline)
                 Lines(
-                    x.name.ifBlank { stringResource(R.string.webhook_unnamed) },
-                    if (x.flag("enabled"))
+                    webhook.name.ifBlank { stringResource(R.string.webhook_unnamed) },
+                    if (enabled)
                         stringResource(
                             R.string.webhook_daily,
-                            timeOfDay(toLocal(x.str("scheduledTime"))),
+                            timeOfDay(toLocal(webhook.str("scheduledTime"))),
                         )
                     else stringResource(R.string.hook_paused),
                 )
@@ -133,78 +137,66 @@ fun WebhooksScreen() {
     }
 }
 
-private enum class HookPage {
+private enum class WebhookPage {
     Main,
     Time,
-    Sure,
+    Delete,
 }
 
+/** Creates a webhook or edits [webhook]. */
 @Composable
-private fun WebhookTray(x: JsonObject?, load: Load<List<JsonObject>>) {
+private fun WebhookTray(webhook: JsonObject?, load: Load<List<JsonObject>>) {
     val app = LocalApp.current
     val tray = LocalTray.current
-    var name by remember { mutableStateOf(x?.name.orEmpty()) }
-    var url by remember { mutableStateOf(x?.str("url").orEmpty()) }
-    var on by remember { mutableStateOf(x?.flag("enabled") ?: true) }
-    var time by remember { mutableStateOf(x?.let { toLocal(it.str("scheduledTime")) } ?: "16:00") }
-    var page by remember { mutableStateOf(HookPage.Main) }
+    var name by remember { mutableStateOf(webhook?.name.orEmpty()) }
+    var url by remember { mutableStateOf(webhook?.str("url").orEmpty()) }
+    var enabled by remember { mutableStateOf(webhook?.flag("enabled") ?: true) }
+    var time by remember {
+        mutableStateOf(webhook?.let { toLocal(it.str("scheduledTime")) } ?: "16:00")
+    }
+    var page by remember { mutableStateOf(WebhookPage.Main) }
     var busy by remember { mutableStateOf(false) }
+    val toMain = { page = WebhookPage.Main }
     fun save() {
-        busy = true
         val body =
             json(
-                "enabled" to on,
+                "enabled" to enabled,
                 "name" to name.trim(),
                 "url" to url.trim(),
                 "webhookType" to "mealplan",
                 "scheduledTime" to toUtc(time),
             )
-        app.scope.launch {
-            runCatching {
-                    if (x == null) app.api.call("POST", "households/webhooks", body)
-                    else app.api.call("PUT", "households/webhooks/${x.id}", JsonObject(x + body))
+        app.scope.launchBusy({ busy = it }) {
+            attempt {
+                    if (webhook == null) app.api.call("POST", "households/webhooks", body)
+                    else
+                        app.api.call(
+                            "PUT",
+                            "households/webhooks/${webhook.id}",
+                            JsonObject(webhook + body),
+                        )
                 }
                 .onSuccess {
                     load.reload()
                     tray.close()
                 }
                 .onFailure(app.store::fail)
-            busy = false
         }
     }
-    TrayPages(page, { if (it == HookPage.Main) 0 else 1 }) { p ->
-        when (p) {
-            HookPage.Main ->
+    TrayPages(page, { if (it == WebhookPage.Main) 0 else 1 }) { current ->
+        when (current) {
+            WebhookPage.Main ->
                 Column(
                     Modifier.padding(24.dp).verticalScroll(rememberScrollState()),
                     Arrangement.spacedBy(12.dp),
                 ) {
                     Text(
-                        if (x == null) stringResource(R.string.webhook_new)
-                        else x.name.ifBlank { stringResource(R.string.webhook_unnamed) },
+                        if (webhook == null) stringResource(R.string.webhook_new)
+                        else webhook.name.ifBlank { stringResource(R.string.webhook_unnamed) },
                         style = MaterialTheme.typography.headlineMedium,
                     )
                     Group {
-                        TextRow(
-                            stringResource(R.string.word_name),
-                            name,
-                            { name = it },
-                            hint = stringResource(R.string.webhook_name_hint),
-                            divider = true,
-                            keyboard = KeyboardOptions(KeyboardCapitalization.Sentences),
-                        )
-                        TextRow(
-                            stringResource(R.string.hook_address),
-                            url,
-                            { url = it },
-                            hint = "https://",
-                            divider = true,
-                            keyboard =
-                                KeyboardOptions(
-                                    keyboardType = KeyboardType.Uri,
-                                    autoCorrectEnabled = false,
-                                ),
-                        )
+                        WebhookFields(name, { name = it }, url, { url = it })
                         MenuRow(
                             null,
                             stringResource(R.string.webhook_time),
@@ -212,61 +204,84 @@ private fun WebhookTray(x: JsonObject?, load: Load<List<JsonObject>>) {
                             divider = true,
                             chevron = true,
                         ) {
-                            page = HookPage.Time
+                            page = WebhookPage.Time
                         }
-                        SwitchRow(stringResource(R.string.hook_enabled), on) { on = it }
+                        SwitchRow(stringResource(R.string.hook_enabled), enabled) { enabled = it }
                     }
                     Hint(stringResource(R.string.webhook_hint))
                     PillButton(
-                        if (x == null) stringResource(R.string.action_create)
+                        if (webhook == null) stringResource(R.string.action_create)
                         else stringResource(R.string.action_save),
                         Modifier.fillMaxWidth(),
                         enabled = name.isNotBlank() && "://" in url,
                         loading = busy,
-                    ) {
-                        save()
-                    }
-                    if (x != null)
-                        Column {
-                            MenuRow(Ic.Send, stringResource(R.string.webhook_try)) {
-                                app.scope.launch {
-                                    runCatching {
-                                            app.api.call("POST", "households/webhooks/${x.id}/test")
-                                        }
-                                        .onSuccess { app.store.say(R.string.hook_try_sent) }
-                                        .onFailure(app.store::fail)
-                                }
-                            }
-                            MenuRow(
-                                Ic.Trash,
-                                stringResource(R.string.action_delete),
-                                MaterialTheme.colorScheme.error,
-                            ) {
-                                page = HookPage.Sure
-                            }
-                        }
+                        onClick = ::save,
+                    )
+                    if (webhook != null) WebhookActions(webhook.id) { page = WebhookPage.Delete }
                 }
-            HookPage.Time ->
-                TimePage(
-                    stringResource(R.string.webhook_time),
-                    time,
-                    onBack = { page = HookPage.Main },
-                ) {
+            WebhookPage.Time ->
+                TimePage(stringResource(R.string.webhook_time), time, onBack = toMain) {
                     time = it ?: time
-                    page = HookPage.Main
+                    toMain()
                 }
-            HookPage.Sure ->
-                if (x != null)
+            WebhookPage.Delete ->
+                if (webhook != null)
                     Confirm(
-                        stringResource(R.string.webhook_delete_title, x.name),
+                        stringResource(R.string.webhook_delete_title, webhook.name),
                         stringResource(R.string.webhook_delete_text),
                         stringResource(R.string.action_delete),
-                        back = { page = HookPage.Main },
+                        back = toMain,
                     ) {
-                        app.api.call("DELETE", "households/webhooks/${x.id}")
+                        app.api.call("DELETE", "households/webhooks/${webhook.id}")
                         tray.close()
                         load.reload()
                     }
         }
+    }
+}
+
+/** Name and address. */
+@Composable
+private fun WebhookFields(
+    name: String,
+    onName: (String) -> Unit,
+    url: String,
+    onUrl: (String) -> Unit,
+) {
+    TextRow(
+        stringResource(R.string.word_name),
+        name,
+        onName,
+        hint = stringResource(R.string.webhook_name_hint),
+        divider = true,
+        keyboard = KeyboardOptions(KeyboardCapitalization.Sentences),
+    )
+    TextRow(
+        stringResource(R.string.hook_address),
+        url,
+        onUrl,
+        hint = "https://",
+        divider = true,
+        keyboard = KeyboardOptions(keyboardType = KeyboardType.Uri, autoCorrectEnabled = false),
+    )
+}
+
+@Composable
+private fun WebhookActions(id: String, delete: () -> Unit) {
+    val app = LocalApp.current
+    Column {
+        MenuRow(Ic.Send, stringResource(R.string.webhook_try)) {
+            app.scope.launch {
+                attempt { app.api.call("POST", "households/webhooks/$id/test") }
+                    .onSuccess { app.store.say(R.string.hook_try_sent) }
+                    .onFailure(app.store::fail)
+            }
+        }
+        MenuRow(
+            Ic.Trash,
+            stringResource(R.string.action_delete),
+            MaterialTheme.colorScheme.error,
+            onClick = delete,
+        )
     }
 }

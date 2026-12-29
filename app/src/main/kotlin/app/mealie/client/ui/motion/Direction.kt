@@ -9,7 +9,7 @@ import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.LayoutDirection
 import java.util.Locale
 
-/** Leserichtung der Sprache, in der die App gerade erscheint. */
+/** Reading direction of the language the app currently shows. */
 val reading: LayoutDirection
     get() =
         if (
@@ -19,20 +19,19 @@ val reading: LayoutDirection
         else LayoutDirection.Ltr
 
 /**
- * Vorzeichen für waagerechte Bewegungen: „weiter“ zeigt in Leserichtung nach vorn, im Arabischen
- * also nach links.
+ * Sign for horizontal motion: "forward" points along the reading direction, so in Arabic it points
+ * to the left.
  */
 val ahead: Int
     get() = if (reading == LayoutDirection.Rtl) -1 else 1
 
-/** Linke Kante einer Fläche der Breite [w], die [x] vom Anfang der Zeile entfernt liegt. */
+/** Left edge of an area of width [w] that lies [x] away from the start of the line. */
 fun DrawScope.fromStart(x: Float, w: Float) =
     if (layoutDirection == LayoutDirection.Rtl) size.width - x - w else x
 
 /**
- * Für Texte, die Menschen selbst geschrieben haben: Ein englisches Rezept liest sich auch in der
- * arabischen App von links, sonst landet der Punkt am falschen Ende. Bündig bleibt es trotzdem mit
- * allem drumherum.
+ * For text people wrote themselves: an English recipe reads from the left even in the Arabic app,
+ * otherwise the full stop ends up on the wrong side. It still lines up with everything around it.
  */
 val TextStyle.written: TextStyle
     get() =

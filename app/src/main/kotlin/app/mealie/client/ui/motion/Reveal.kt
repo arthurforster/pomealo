@@ -21,16 +21,14 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 
-/**
- * Merkt sich, welche Elemente schon aufgetreten sind – beim Zurückscrollen wird nichts wiederholt.
- */
+/** Remembers which items have already appeared, so scrolling back repeats nothing. */
 class Entrance {
     private val seen = HashSet<Any>()
 
     fun first(key: Any) = seen.add(key)
 }
 
-/** Gestaffelter Auftritt: hebt sich an, wächst minimal und blendet ein. Nur Draw-Phase. */
+/** Staggered entrance: rises, grows a little and fades in. Draw phase only. */
 fun Modifier.enter(entrance: Entrance, key: Any, index: Int, rise: Dp = 36.dp): Modifier =
     composed {
         val run = remember(key) { entrance.first(key) && index < 14 }
@@ -53,10 +51,7 @@ fun Modifier.enter(entrance: Entrance, key: Any, index: Int, rise: Dp = 36.dp): 
         }
     }
 
-/**
- * Lichtschein für Platzhalter; alle Platzhalter teilen sich eine Bewegung über die
- * Bildschirmposition.
- */
+/** Band of light sweeping across a placeholder until the real content arrives. */
 @Composable
 fun Modifier.shimmer(base: Color, light: Color): Modifier {
     val t =

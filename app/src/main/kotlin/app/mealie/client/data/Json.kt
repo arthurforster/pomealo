@@ -9,8 +9,8 @@ import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.doubleOrNull
 
-// Verwaltungsseiten arbeiten direkt auf den Objekten des Servers. So gehen beim Speichern keine
-// Felder verloren, die die App nicht zeigt.
+// The admin screens work directly on the server's objects. That way saving loses no field the app
+// does not show.
 
 fun JsonObject.str(k: String): String = (this[k] as? JsonPrimitive)?.contentOrNull.orEmpty()
 

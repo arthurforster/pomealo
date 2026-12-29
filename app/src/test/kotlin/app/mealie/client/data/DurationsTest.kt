@@ -18,7 +18,7 @@ class DurationsTest {
         }
 
     @Test
-    fun `liest Zeiten aus Mealie und getippte`() {
+    fun `reads durations from Mealie and typed ones`() {
         assertEquals(5400L, Durations.parse("PT1H30M", en))
         assertEquals(5400L, Durations.parse("1 Std 30 Min", de))
         assertEquals(5400L, Durations.parse("1 hour 30 minutes", en))
@@ -28,7 +28,7 @@ class DurationsTest {
     }
 
     @Test
-    fun `Deutsch und Englisch gelten in jeder Sprache`() {
+    fun `German and English count in every language`() {
         for (l in listOf("de", "en", "fr", "ja", "ar", "xx")) {
             assertEquals(
                 listOf("10 Minuten" to 600L),
@@ -39,7 +39,7 @@ class DurationsTest {
     }
 
     @Test
-    fun `bei einer Spanne zählt das Ende`() {
+    fun `the end of a range counts`() {
         assertEquals(listOf("10 bis 15 Min" to 900L), found("Etwa 10 bis 15 Min backen", "de"))
         assertEquals(listOf("10–15 min" to 900L), found("Simmer 10–15 min", "en"))
         assertEquals(listOf("10 à 15 minutes" to 900L), found("Cuire 10 à 15 minutes.", "fr"))
@@ -48,7 +48,7 @@ class DurationsTest {
     }
 
     @Test
-    fun `versteht weitere Sprachen`() {
+    fun `understands more languages`() {
         assertEquals(listOf("2 godziny" to 7200L), found("Odstaw na 2 godziny.", "pl"))
         assertEquals(listOf("30 минут" to 1800L), found("Варить 30 минут.", "ru"))
         assertEquals(listOf("20分钟" to 1200L), found("中火煮20分钟。", "zh"))
@@ -58,7 +58,7 @@ class DurationsTest {
     }
 
     @Test
-    fun `was nur so ähnlich aussieht, ist keine Zeit`() {
+    fun `what only looks similar is no duration`() {
         assertEquals(emptyList<Any>(), found("3 Mehlschwitzen und 5 Stück", "de"))
         assertEquals(emptyList<Any>(), found("Добавьте 2 ч. л. соли", "ru"))
         assertEquals(emptyList<Any>(), found("水を3分の1加える", "ja"))
@@ -67,7 +67,7 @@ class DurationsTest {
     }
 
     @Test
-    fun `baut kurze Angaben ohne Null-Teile`() {
+    fun `builds short labels without zero parts`() {
         assertEquals(
             listOf(txt(R.string.duration_hours, 1), txt(R.string.duration_minutes, 30)).joined(" "),
             Durations.compact(5400),
@@ -75,12 +75,9 @@ class DurationsTest {
         assertEquals(listOf(txt(R.string.duration_seconds, 45)).joined(" "), Durations.compact(45))
     }
 
-    /**
-     * Was die App selbst schreibt, muss sie auch wieder lesen können: Die Zeitfelder beim
-     * Bearbeiten sind damit gefüllt.
-     */
+    /** The app has to read what it writes: these labels fill the time fields of the editor. */
     @Test
-    fun `liest die eigenen Kürzel in jeder übersetzten Sprache`() {
+    fun `reads its own abbreviations in every translated language`() {
         val seconds = mapOf("days" to 86400L, "hours" to 3600L, "minutes" to 60L, "seconds" to 1L)
         var checked = 0
         File("src/main/res")

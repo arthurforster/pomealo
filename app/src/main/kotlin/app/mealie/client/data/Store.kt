@@ -6,6 +6,7 @@ import android.net.Network
 import androidx.annotation.StringRes
 import app.mealie.client.R
 import java.io.File
+import java.time.Instant
 import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -21,7 +22,7 @@ import kotlinx.serialization.KSerializer
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.JsonObject
 
-/** App-weiter Zustand: alles, was mehrere Screens gleichzeitig zeigen, lebt genau einmal hier. */
+/** App-wide state: whatever several screens show at once lives here exactly once. */
 class Store(
     private val context: Context,
     val api: MealieApi,
@@ -33,13 +34,12 @@ class Store(
     private val _user = MutableStateFlow<User?>(null)
     val user: StateFlow<User?> = _user
 
-    /**
-     * Haushalte der Gruppe mit ihren Einstellungen; sie entscheiden, wer wessen Rezepte ändern
-     * darf.
-     */
     private val _households = MutableStateFlow<List<JsonObject>>(emptyList())
+
+    /** The group's households with their settings, which decide who may edit whose recipes. */
     val households: StateFlow<List<JsonObject>> = _households
-    /** Eigener Haushalt mit Einstellungen, etwa dem ersten Tag der Woche. */
+
+    /** The user's own household with its settings, such as the first day of the week. */
     val home: JsonObject?
         get() = _households.value.firstOrNull { it.id == _user.value?.householdId }
 
@@ -52,8 +52,14 @@ class Store(
     private val _ai = MutableStateFlow<AiSettings?>(null)
     val ai: StateFlow<AiSettings?> = _ai
 
-    /** Zählt hoch, sobald sich Rezepte geändert haben; Listen laden dann leise neu. */
+    private val _actions = MutableStateFlow<List<JsonObject>>(emptyList())
+
+    /** The household's own entries in the menu of every recipe. */
+    val actions: StateFlow<List<JsonObject>> = _actions
+
     private val _recipesChanged = MutableStateFlow(0)
+
+    /** Counts up when recipes have changed; lists then quietly load again. */
     val recipesChanged: StateFlow<Int> = _recipesChanged
     private val _planChanged = MutableStateFlow(0)
     val planChanged: StateFlow<Int> = _planChanged
@@ -66,27 +72,29 @@ class Store(
     private val details = ConcurrentHashMap<String, Recipe>()
 
     init {
-        // Kommt das Netz zurück, holt die App alles nach, was währenddessen fehlte.
-        runCatching {
-            val cm = context.getSystemService(ConnectivityManager::class.java)
-            var lost = cm.activeNetwork == null
-            cm.registerDefaultNetworkCallback(
-                object : ConnectivityManager.NetworkCallback() {
-                    override fun onLost(network: Network) {
-                        lost = true
-                    }
+        runCatching { catchUpWhenOnline() }
+    }
 
-                    override fun onAvailable(network: Network) {
-                        if (!lost) return
-                        lost = false
-                        scope.launch {
-                            delay(600)
-                            if (session.loggedIn.value) reloadAll()
-                        }
+    /** Once the network is back, the app fetches everything it missed in the meantime. */
+    private fun catchUpWhenOnline() {
+        val connectivity = context.getSystemService(ConnectivityManager::class.java)
+        var lost = connectivity.activeNetwork == null
+        connectivity.registerDefaultNetworkCallback(
+            object : ConnectivityManager.NetworkCallback() {
+                override fun onLost(network: Network) {
+                    lost = true
+                }
+
+                override fun onAvailable(network: Network) {
+                    if (!lost) return
+                    lost = false
+                    scope.launch {
+                        delay(600)
+                        if (session.loggedIn.value) reloadAll()
                     }
                 }
-            )
-        }
+            }
+        )
     }
 
     fun say(text: Txt) {
@@ -111,57 +119,60 @@ class Store(
     }
 
     fun refreshProfile() {
-        // Der Server kann inzwischen aktualisiert worden sein und mehr können als beim letzten Mal.
+        // The server may have been updated since and offer more than last time.
         scope.launch {
-            runCatching { api.probe(session.baseUrl!!) }.onSuccess { session.setServer(it.version) }
+            attempt { api.probe(session.baseUrl!!) }.onSuccess { session.setServer(it.version) }
         }
         scope.launch {
-            _user.value = _user.value ?: read("user", User.serializer())
-            if (_households.value.isEmpty())
-                read("households", ListSerializer(JsonObject.serializer()))?.let {
-                    _households.value = it
-                }
-            runCatching { api.self() }
+            showCachedProfile()
+            attempt { api.self() }
                 .onSuccess {
                     _user.value = it
                     write("user", User.serializer(), it)
                 }
-            launch {
-                runCatching { api.all("groups/households") }
-                    .onSuccess {
-                        _households.value = it
-                        write("households", ListSerializer(JsonObject.serializer()), it)
-                    }
-            }
-            runCatching { api.ratings() }
-                .onSuccess { list ->
-                    _favorites.value =
-                        list.filter { it.isFavorite }.mapTo(HashSet()) { it.recipeId }
-                    _ratings.value =
-                        list
-                            .mapNotNull { r ->
-                                r.rating?.takeIf { it > 0 }?.let { r.recipeId to it }
-                            }
-                            .toMap()
-                }
+            launch { loadHouseholds() }
+            loadRatings()
         }
         refreshAi()
         refreshActions()
     }
 
-    private val _actions =
-        MutableStateFlow<List<kotlinx.serialization.json.JsonObject>>(emptyList())
-    /** Eigene Einträge im Menü jedes Rezepts. */
-    val actions: StateFlow<List<kotlinx.serialization.json.JsonObject>> = _actions
+    private suspend fun showCachedProfile() {
+        _user.value = _user.value ?: read("user", User.serializer())
+        if (_households.value.isEmpty())
+            read("households", ListSerializer(JsonObject.serializer()))?.let {
+                _households.value = it
+            }
+    }
+
+    private suspend fun loadHouseholds() {
+        attempt { api.all("groups/households") }
+            .onSuccess {
+                _households.value = it
+                write("households", ListSerializer(JsonObject.serializer()), it)
+            }
+    }
+
+    private suspend fun loadRatings() {
+        attempt { api.ratings() }
+            .onSuccess { list ->
+                _favorites.value = list.filter { it.isFavorite }.mapTo(HashSet()) { it.recipeId }
+                _ratings.value = buildMap {
+                    list.forEach {
+                        if (it.rating != null && it.rating > 0) put(it.recipeId, it.rating)
+                    }
+                }
+            }
+    }
 
     fun refreshActions() {
         scope.launch {
-            runCatching { api.all("households/recipe-actions") }.onSuccess { _actions.value = it }
+            attempt { api.all("households/recipe-actions") }.onSuccess { _actions.value = it }
         }
     }
 
     fun refreshAi() {
-        scope.launch { runCatching { api.aiSettings() }.onSuccess { _ai.value = it } }
+        scope.launch { attempt { api.aiSettings() }.onSuccess { _ai.value = it } }
     }
 
     fun setAi(s: AiSettings) {
@@ -173,7 +184,7 @@ class Store(
         val on = id !in _favorites.value
         _favorites.update { if (on) it + id else it - id }
         scope.launch {
-            runCatching { api.favorite(uid, slug, on) }
+            attempt { api.favorite(uid, slug, on) }
                 .onFailure { e ->
                     _favorites.update { if (on) it - id else it + id }
                     fail(e)
@@ -186,7 +197,7 @@ class Store(
         val old = _ratings.value[id]
         _ratings.update { it + (id to value) }
         scope.launch {
-            runCatching { api.rate(uid, slug, value) }
+            attempt { api.rate(uid, slug, value) }
                 .onFailure { e ->
                     _ratings.update { if (old != null) it + (id to old) else it - id }
                     fail(e)
@@ -198,7 +209,7 @@ class Store(
         _user.value = u
     }
 
-    /** Dieselben Regeln wie auf dem Server, damit niemand erst beim Sichern scheitert. */
+    /** The same rules as on the server, so that nobody fails only when saving. */
     fun canEdit(r: Recipe): Boolean {
         val u = _user.value ?: return true
         if (u.admin || u.id == r.userId || r.userId.isEmpty()) return true
@@ -214,34 +225,35 @@ class Store(
     fun canDelete(r: Recipe): Boolean =
         _user.value?.let { it.admin || it.id == r.userId || r.userId.isEmpty() } ?: true
 
-    /** Hält fest, dass gekocht wurde: im Verlauf und als letztes Mal. */
+    /** Records that a dish was cooked: in the timeline and as the last time it was made. */
     suspend fun cooked(
         id: String,
         slug: String,
-        at: java.time.Instant = java.time.Instant.now(),
+        at: Instant = Instant.now(),
         note: String = "",
         photo: Upload? = null,
     ) {
-        val e =
+        val subject =
+            _user.value?.displayName?.let { txt(R.string.timeline_cooked, it) }
+                ?: txt(R.string.timeline_cooked_someone)
+        val event =
             api.call(
                 "POST",
                 "recipes/timeline/events",
                 json(
                     "recipeId" to id,
                     "userId" to _user.value?.id,
-                    "subject" to
-                        (_user.value?.displayName?.let { txt(R.string.timeline_cooked, it) }
-                                ?: txt(R.string.timeline_cooked_someone))
-                            .resolve(context.resources),
+                    "subject" to subject.resolve(context.resources),
                     "eventType" to "comment",
                     "eventMessage" to note,
                     "timestamp" to at.toString(),
                 ),
             ) as JsonObject
-        if (photo != null) api.timelinePhoto(e.id, photo)
-        val last = runCatching {
+        if (photo != null) api.timelinePhoto(event.id, photo)
+        val last = attempt {
             moment(api.one("households/self/recipes/$slug").str("lastMade"))
-        }.getOrNull()
+        }
+            .getOrNull()
         if (last == null || at > last) api.setLastMade(slug, at.toString())
     }
 
@@ -262,7 +274,7 @@ class Store(
         details.remove(slug)
     }
 
-    // Kleiner Platten-Cache, damit die App ohne Wartezeit mit Inhalt startet.
+    /** Reads from a small cache on disk that lets the app start with content right away. */
     suspend fun <T> read(key: String, s: KSerializer<T>): T? =
         withContext(Dispatchers.IO) {
             runCatching { MealieJson.decodeFromString(s, File(dir, key).readText()) }.getOrNull()
@@ -283,7 +295,7 @@ class Store(
         val token = session.token
         val id = session.tokenId
         if (base != null && token != null && id != null)
-            scope.launch { runCatching { api.revokeToken(base, token, id) } }
+            scope.launch { attempt { api.revokeToken(base, token, id) } }
         session.signOut()
         _user.value = null
         _households.value = emptyList()
@@ -295,14 +307,3 @@ class Store(
         dir.listFiles()?.forEach { it.delete() }
     }
 }
-
-fun Throwable.readable(): Txt =
-    when (this) {
-        is TellingException -> text
-        is java.net.UnknownHostException -> txt(R.string.error_unknown_host)
-        is java.net.SocketTimeoutException -> txt(R.string.error_timeout)
-        is javax.net.ssl.SSLException -> txt(R.string.error_ssl)
-        is java.net.ConnectException -> txt(R.string.error_no_connection)
-        is java.io.IOException -> txt(R.string.error_interrupted)
-        else -> message?.let(::plain) ?: txt(R.string.error_unexpected)
-    }

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Vergleicht, was die App von Mealie benutzt, mit der Schnittstellenbeschreibung eines Mealie-Servers.
+"""Compares what the app uses of Mealie with the API description of a Mealie server.
 
-    python3 werkzeuge/api-abgleich.py https://mein-mealie.example     prüfen
-    python3 werkzeuge/api-abgleich.py openapi.json --merken           geprüften Stand als neuen Vergleich speichern
+    python3 tools/check_api.py https://my-mealie.example      check
+    python3 tools/check_api.py openapi.json --save 3.34.0     store the checked state as the new reference
 
-Die Aufrufe liest das Programm direkt aus dem Kotlin-Code, es gibt also keine Liste zu pflegen.
-Rückgabewert 1 heißt: Etwas, das die App benutzt, fehlt oder hat sich geändert.
+The calls are read straight from the Kotlin code, so there is no list to maintain.
+Exit code 1 means: something the app uses is missing or has changed.
 """
 import argparse
 import json
@@ -19,21 +19,21 @@ SOURCE = ROOT / "app/src/main/kotlin"
 SNAPSHOT = Path(__file__).with_name("mealie-api.json")
 
 METHODS = ("get", "post", "put", "patch", "delete")
-# Funktionen aus MealieApi.kt, die eine feste Methode haben, und solche, die sie als ersten Text bekommen.
+# Functions of the *Api.kt files that have a fixed method, and those that get it as their first argument.
 FIXED = {"get": "GET", "one": "GET", "all": "GET", "download": "GET", "sse": "POST", "open": "POST"}
 NAMED = ("send", "multipart", "call", "callLong", "upload")
 
 
-# ---- Aufrufe aus dem Kotlin-Code ----------------------------------------------------------------
+# ---- Calls in the Kotlin code -------------------------------------------------------------------
 
 def template(path):
-    """Macht aus recipes/$slug/image den Pfad /api/recipes/{}/image."""
+    """Turns recipes/$slug/image into the path /api/recipes/{}/image."""
     path = re.sub(r"\$\w+", "{}", path.split("?")[0])
     return "/api/" + path.strip("/")
 
 
 def literal(code, start):
-    """Liest den Text ab dem Anführungszeichen bei start. Aus ${…} wird {}, auch wenn darin wieder Texte stehen."""
+    """Reads the string whose opening quote is at start. ${…} becomes {}, even with more strings inside."""
     out, i = "", start + 1
     while i < len(code) and code[i] != '"':
         if code.startswith("${", i):
@@ -49,7 +49,7 @@ def literal(code, start):
 
 
 def arguments(code, start):
-    """Zerlegt die Argumente eines Aufrufs; start zeigt hinter die öffnende Klammer."""
+    """Splits the arguments of a call; start is right after the opening parenthesis."""
     parts, depth, begin, i = [], 0, start, start
     while i < len(code):
         ch = code[i]
@@ -71,7 +71,7 @@ def arguments(code, start):
 
 
 def texts(argument, before=""):
-    """Alle Texte eines Arguments, bei if/else also beide Zweige. Eine Variable wird im Code davor gesucht."""
+    """All strings of an argument, for if/else those of both branches. A variable is looked up in the code before."""
     argument = argument.strip()
     if re.fullmatch(r"\w+", argument):
         argument = variable(argument, before)
@@ -81,19 +81,19 @@ def texts(argument, before=""):
     found, i = [], 0
     while (i := argument.find('"', i)) >= 0:
         text, i = literal(argument, i)
-        # "ordner/" + name hat am Ende noch einen veränderlichen Teil.
+        # "folder/" + name still has a variable part at the end.
         found.append(text + "{}" if re.match(r"\s*\+", argument[i:]) else text)
     return found
 
 
 def variable(name, before):
-    """Der Text, den „val name = "…"“ zuletzt vor dieser Stelle bekommen hat."""
+    """The string that the last 'val name = "…"' before this place holds."""
     found = list(re.finditer(rf'val {name} = (".*)', before))
     return found[-1][1] if found else ""
 
 
 def resolve(path, before):
-    """Ersetzt eine Variable am Anfang, damit aus $path/test der ganze Pfad wird."""
+    """Replaces a variable at the beginning, so that $path/test becomes the whole path."""
     m = re.match(r"\$(\w+)", path)
     value = texts(variable(m[1], before)) if m else []
     return value[0] + path[m.end():] if value else path
@@ -107,8 +107,8 @@ def used_calls():
         code = file.read_text(encoding="utf-8")
         for m in pattern.finditer(code):
             name, before = m[1], code[:m.start()]
-            # get("…") gibt es auch bei Listen und JSON; die Netzaufrufe stehen alle in MealieApi.kt.
-            if name in ("get", "url", "sse") and file.name != "MealieApi.kt":
+            # Lists and JSON have a get("…"), too; as network calls these only occur in the *Api.kt files.
+            if name in ("get", "url", "sse") and not file.name.endswith("Api.kt"):
                 continue
             if re.search(r"fun\s+(<[^>]*>\s*)?$", code[max(0, m.start() - 40):m.start()]):
                 continue
@@ -140,7 +140,7 @@ def used_calls():
 
 
 def path_texts():
-    """Feste Pfade, die als Text im Code stehen, etwa in Listen. Fängt ab, was sich nicht als Aufruf lesen lässt."""
+    """Fixed paths that appear as strings, for example in lists. Catches what can't be read as a call."""
     code = " ".join(f.read_text(encoding="utf-8") for f in SOURCE.rglob("*.kt"))
     return {"/api/" + t for t in re.findall(r'"([a-z][a-z\-]*(?:/[a-z\-]+)+)"', code)}
 
@@ -149,7 +149,7 @@ def app_words():
     return set(re.findall(r"\w+", " ".join(f.read_text(encoding="utf-8") for f in SOURCE.rglob("*.kt"))))
 
 
-# ---- Schnittstellenbeschreibung -----------------------------------------------------------------
+# ---- API description ----------------------------------------------------------------------------
 
 def load(source):
     if not re.match(r"https?://", source):
@@ -160,7 +160,7 @@ def load(source):
 
 
 def kind(schema):
-    """Kurzform eines Typs, z. B. „string?“, „[RecipeTag]“ oder „date-time“."""
+    """Short form of a type, such as string?, [RecipeTag] or date-time."""
     if "$ref" in schema:
         return schema["$ref"].rsplit("/", 1)[-1]
     options = schema.get("anyOf") or schema.get("oneOf") or schema.get("allOf")
@@ -172,17 +172,17 @@ def kind(schema):
         return f"[{kind(schema.get('items', {}))}]"
     if "const" in schema or "enum" in schema:
         return "=" + "/".join(map(str, schema.get("enum", [schema.get("const")])))
-    return schema.get("format") or schema.get("type") or "beliebig"
+    return schema.get("format") or schema.get("type") or "any"
 
 
 def body(content):
     for media in content.values():
         return kind(media.get("schema", {}))
-    return "leer"
+    return "empty"
 
 
 def condensed(spec):
-    """Nur das, was für den Vergleich zählt: Aufrufe mit Parametern und Typen, dazu alle Datentypen."""
+    """Only what matters for the comparison: calls with their parameters and types, plus all data types."""
     calls = {}
     for path, item in spec["paths"].items():
         for method in METHODS:
@@ -191,12 +191,12 @@ def condensed(spec):
             op = item[method]
             ok = next((r for code, r in sorted(op.get("responses", {}).items()) if code.startswith("2")), {})
             calls[f"{method.upper()} {path}"] = {
-                "parameter": {
+                "query": {
                     p["name"]: ("!" if p.get("required") else "") + kind(p.get("schema", {}))
                     for p in item.get("parameters", []) + op.get("parameters", []) if p["in"] == "query"
                 },
-                "sendet": body(op.get("requestBody", {}).get("content", {})),
-                "bekommt": body(ok.get("content", {})),
+                "sends": body(op.get("requestBody", {}).get("content", {})),
+                "returns": body(ok.get("content", {})),
             }
     types = {
         name: {
@@ -209,7 +209,7 @@ def condensed(spec):
 
 
 def matches(call, known):
-    """Passende Aufrufe der Beschreibung. {} passt auf jeden Abschnitt, feste Pfade gewinnen aber."""
+    """Matching calls of the description. {} matches any segment, but fixed paths win."""
     method, path = call
     parts = path.split("/")
     hits = []
@@ -243,7 +243,7 @@ def words(text):
     return re.findall(r"[\w\-]+", text)
 
 
-# ---- Vergleich ----------------------------------------------------------------------------------
+# ---- Comparison ---------------------------------------------------------------------------------
 
 def compare(calls, types, old, used, vocabulary):
     problems, hints, news = [], [], []
@@ -252,86 +252,86 @@ def compare(calls, types, old, used, vocabulary):
         for f, t in before.items():
             known = f in vocabulary
             if f not in after:
-                (problems if known else hints).append(f"{where}: „{f}“ gibt es nicht mehr")
+                (problems if known else hints).append(f"{where}: '{f}' is gone")
             elif after[f].lstrip("!") != t.lstrip("!"):
-                (problems if known else hints).append(f"{where}: „{f}“ war {t.lstrip('!')}, ist jetzt {after[f].lstrip('!')}")
+                (problems if known else hints).append(f"{where}: '{f}' was {t.lstrip('!')}, is now {after[f].lstrip('!')}")
             elif sends and after[f].startswith("!") and not t.startswith("!"):
-                problems.append(f"{where}: „{f}“ ist jetzt Pflicht")
+                problems.append(f"{where}: '{f}' is now required")
         for f, t in after.items():
             if f not in before:
                 if sends and t.startswith("!"):
-                    problems.append(f"{where}: „{f}“ ist neu und Pflicht")
+                    problems.append(f"{where}: '{f}' is new and required")
                 else:
-                    news.append(f"{where}: neues Feld „{f}“ ({t.lstrip('!')})")
+                    news.append(f"{where}: new field '{f}' ({t.lstrip('!')})")
 
     sent, received = set(), set()
     for key in used:
-        before, after = old["aufrufe"].get(key), calls.get(key)
+        before, after = old["calls"].get(key), calls.get(key)
         if not before or not after:
             continue
-        fields(key, before["parameter"], after["parameter"], True)
-        for part in ("sendet", "bekommt"):
+        fields(key, before["query"], after["query"], True)
+        for part in ("sends", "returns"):
             if before[part] != after[part]:
-                hints.append(f"{key}: {part} jetzt {after[part]} statt {before[part]}")
-        sent |= set(words(after["sendet"]))
-        received |= set(words(after["bekommt"]))
+                hints.append(f"{key}: {part} {after[part]} instead of {before[part]}")
+        sent |= set(words(after["sends"]))
+        received |= set(words(after["returns"]))
     sent, received = reachable(sent, types), reachable(received, types)
     for name in sorted(sent | received):
-        if name in old["typen"]:
-            fields(name, old["typen"][name], types[name], name in sent)
-    news += [f"neuer Aufruf {k}" for k in calls if k not in old["alle"]]
+        if name in old["types"]:
+            fields(name, old["types"][name], types[name], name in sent)
+    news += [f"new call {k}" for k in calls if k not in old["all"]]
     return problems, hints, news
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("quelle", help="Adresse eines Mealie-Servers oder eine gespeicherte openapi.json")
-    ap.add_argument("--merken", metavar="VERSION", help="diesen Stand als geprüfte Mealie-Version speichern")
-    ap.add_argument("--aufrufe", action="store_true", help="alle erkannten Aufrufe der App anzeigen")
+    ap.add_argument("source", help="address of a Mealie server or a saved openapi.json")
+    ap.add_argument("--save", metavar="VERSION", help="store this state as the checked Mealie version")
+    ap.add_argument("--calls", action="store_true", help="show every call found in the app")
     a = ap.parse_args()
 
-    calls, types = condensed(load(a.quelle))
+    calls, types = condensed(load(a.source))
     found, open_ends = used_calls()
     if not found:
-        sys.exit("Im Code wurden keine Aufrufe gefunden. Stimmt der Ordner noch?")
+        sys.exit("No calls found in the code. Has the folder moved?")
     used, problems = set(), []
     for call, where in sorted(found.items()):
         hit = matches(call, calls)
         used.update(hit)
-        if a.aufrufe:
-            print(f"{call[0]:6} {call[1]}  →  {', '.join(hit) or 'FEHLT'}")
+        if a.calls:
+            print(f"{call[0]:6} {call[1]}  →  {', '.join(hit) or 'MISSING'}")
         if not hit:
-            problems.append(f"{call[0]} {call[1]} gibt es nicht mehr, benutzt in {', '.join(where)}")
+            problems.append(f"{call[0]} {call[1]} is gone, used in {', '.join(where)}")
 
     hints, news = [], []
     if SNAPSHOT.exists():
         old = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
-        gone = {k.split(" ", 1)[1] for k in old["alle"]} - {k.split(" ", 1)[1] for k in calls}
-        problems += [f"{p} gibt es nicht mehr, steht aber im Code" for p in sorted(path_texts() & gone)]
+        gone = {k.split(" ", 1)[1] for k in old["all"]} - {k.split(" ", 1)[1] for k in calls}
+        problems += [f"{p} is gone but appears in the code" for p in sorted(path_texts() & gone)]
         more, hints, news = compare(calls, types, old, used, app_words())
         problems += more
-        print(f"Verglichen mit Mealie {old['version']}, {len(found)} Aufrufe der App geprüft.")
-    if open_ends and a.aufrufe:
-        print("\nNur über die festen Pfade im Code geprüft:\n" + "\n".join(f"  - {o}" for o in open_ends))
-    for title, lines in (("Kann die App kaputt machen", problems), ("Geändert, aber von der App nicht benutzt", hints), ("Neu in Mealie", news)):
+        print(f"Compared with Mealie {old['version']}, checked {len(found)} calls of the app.")
+    if open_ends and a.calls:
+        print("\nOnly checked through the fixed paths in the code:\n" + "\n".join(f"  - {o}" for o in open_ends))
+    for title, lines in (("May break the app", problems), ("Changed, but not used by the app", hints), ("New in Mealie", news)):
         if lines:
             print(f"\n{title} ({len(lines)})")
             print("\n".join(f"  - {line}" for line in lines))
     if not (problems or hints or news):
-        print("Alles unverändert.")
+        print("Nothing has changed.")
 
-    if a.merken:
+    if a.save:
         if problems:
-            print("\nNicht gespeichert: Erst die Probleme oben beheben oder den alten Vergleich löschen.")
+            print("\nNot saved: fix the problems above first or delete the old reference.")
             return 1
-        keep = reachable({w for k in used for part in ("sendet", "bekommt") for w in words(calls[k][part])}, types)
+        keep = reachable({w for k in used for part in ("sends", "returns") for w in words(calls[k][part])}, types)
         SNAPSHOT.write_text(json.dumps({
-            "version": a.merken,
-            "aufrufe": {k: calls[k] for k in sorted(used)},
-            "typen": {k: types[k] for k in sorted(keep)},
-            "alle": sorted(calls),
+            "version": a.save,
+            "calls": {k: calls[k] for k in sorted(used)},
+            "types": {k: types[k] for k in sorted(keep)},
+            "all": sorted(calls),
         }, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-        print(f"\nMealie {a.merken} ist jetzt der Vergleichsstand.")
+        print(f"\nMealie {a.save} is the reference now.")
     return 1 if problems else 0
 
 

@@ -8,7 +8,7 @@ class LanguageTest {
     private fun server(tag: String) = Language.forServer(Locale.forLanguageTag(tag))
 
     @Test
-    fun `nennt dem Server nur Sprachen, die er kennt`() {
+    fun `names only languages the server knows`() {
         assertEquals("de-DE", server("de"))
         assertEquals("de-DE", server("de-AT"))
         assertEquals("en-US", server("en"))
@@ -25,7 +25,7 @@ class LanguageTest {
     }
 
     @Test
-    fun `ohne passende Sprache antwortet er englisch`() {
+    fun `falls back to English`() {
         assertEquals("en-US", server("hi-IN"))
         assertEquals("en-US", server("und"))
     }

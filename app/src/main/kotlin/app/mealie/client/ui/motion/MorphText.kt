@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.layout.AlignmentLine
@@ -39,6 +40,7 @@ enum class MorphMode {
     Digits,
 }
 
+/** One drawn character. Without [fromX] it is new, without [toX] it is on its way out. */
 private class Glyph(
     val char: String,
     val layout: TextLayoutResult,
@@ -51,18 +53,25 @@ private class Morph(
     val from: String,
     val to: String,
     val glyphs: List<Glyph>,
-    val fromW: Float,
-    val toW: Float,
+    val fromWidth: Float,
+    val toWidth: Float,
     val height: Int,
     val baseline: Float,
-)
+    /** The text changes as a whole: the old one leaves upwards, the new one follows from below. */
+    val whole: Boolean,
+    /** Where the leaving word was, if it had not fully arrived yet: 0 is at rest, 1 still below. */
+    val late: Float,
+) {
+    /** Width to start from, which differs from [fromWidth] when a change interrupts another. */
+    var startWidth = fromWidth
+}
 
 /**
- * Text, der sich verwandelt statt ausgetauscht zu werden: gemeinsame Buchstaben gleiten an ihren
- * neuen Platz, neue blenden ein. Mit [MorphMode.Digits] rollen Ziffern wie bei einem Zählwerk.
- * Gezeichnet wird alles in einem einzigen Draw-Aufruf, ohne Rekomposition pro Bild. Schriften,
- * deren Buchstaben sich verbinden (Arabisch, Hindi, Thai …), wechseln als ganzes Wort. Was nicht in
- * die Breite passt, wird kleiner gezeichnet statt abgeschnitten.
+ * Text that moves on instead of being swapped: the old one leaves upwards, the new one follows from
+ * below, and the width glides along. If only a number inside it changes, the words around it stay
+ * and just the digits move; with [MorphMode.Digits] they roll like a counter. Everything is drawn
+ * in a single draw call, without recomposing per frame. Whatever does not fit the width is drawn
+ * smaller instead of being cut off.
  */
 @Composable
 fun MorphText(
@@ -76,17 +85,24 @@ fun MorphText(
     val ink = color.takeOrElse { style.color.takeOrElse { LocalContentColor.current } }
     val progress = remember { Animatable(1f) }
     var morph by
-        remember(style, measurer) { mutableStateOf(build(measurer, style, text, text, mode)) }
+        remember(style, measurer) {
+            mutableStateOf(morphBetween(measurer, style, text, text, mode))
+        }
     var up by remember { mutableStateOf(true) }
 
     LaunchedEffect(text, style, mode) {
         if (morph.to != text) {
-            up = numeric(text) >= numeric(morph.to)
-            morph = build(measurer, style, morph.to, text, mode)
+            // Fast changes interrupt each other: go on from what is on screen right now.
+            val late = if (morph.whole) (1f - progress.value).coerceIn(0f, 1f) else 0f
+            val width = lerp(morph.startWidth, morph.toWidth, progress.value)
+            val next = morphBetween(measurer, style, morph.to, text, mode, late)
+            up = next.whole || numeric(text) >= numeric(morph.to)
+            next.startWidth = width
+            morph = next
             progress.snapTo(0f)
             progress.animateTo(
                 1f,
-                if (mode == MorphMode.Digits) Springs.smooth() else Springs.snappy(),
+                if (next.whole || mode == MorphMode.Digits) Springs.smooth() else Springs.snappy(),
             )
         }
     }
@@ -94,78 +110,89 @@ fun MorphText(
     Spacer(
         modifier
             .semantics { this.text = AnnotatedString(text) }
-            .layout { m, c ->
-                val mo = morph
-                val w =
-                    lerp(mo.fromW, mo.toW, progress.value)
+            .layout { measurable, constraints ->
+                val current = morph
+                val width =
+                    lerp(current.startWidth, current.toWidth, progress.value)
                         .coerceAtLeast(0f)
                         .roundToInt()
-                        .coerceIn(c.minWidth, c.maxWidth.coerceAtLeast(c.minWidth))
-                val h = mo.height.coerceIn(c.minHeight, c.maxHeight)
-                val p = m.measure(Constraints.fixed(w, h))
-                val base: Map<AlignmentLine, Int> =
+                        .coerceIn(
+                            constraints.minWidth,
+                            constraints.maxWidth.coerceAtLeast(constraints.minWidth),
+                        )
+                val height = current.height.coerceIn(constraints.minHeight, constraints.maxHeight)
+                val placeable = measurable.measure(Constraints.fixed(width, height))
+                val baselines: Map<AlignmentLine, Int> =
                     mapOf(
-                        FirstBaseline to mo.baseline.roundToInt(),
-                        LastBaseline to mo.baseline.roundToInt(),
+                        FirstBaseline to current.baseline.roundToInt(),
+                        LastBaseline to current.baseline.roundToInt(),
                     )
-                layout(w, h, base) { p.place(0, 0) }
+                layout(width, height, baselines) { placeable.place(0, 0) }
             }
-            .drawBehind {
-                val mo = morph
-                val p = progress.value
-                val h = size.height
-                val need = lerp(mo.fromW, mo.toW, p)
-                val fit = if (need > size.width + 1f && need > 0f) size.width / need else 1f
-                val rtl = layoutDirection == LayoutDirection.Rtl
-                scale(fit, fit, Offset(if (rtl) size.width else 0f, mo.baseline)) {
-                    mo.glyphs.forEach { g ->
-                        // In einer Zeile von rechts nach links sitzt der Text am rechten Rand,
-                        // solange sich die Breite noch ändert.
-                        val a = g.fromX?.let { if (rtl) size.width - mo.fromW + it else it }
-                        val b = g.toX?.let { if (rtl) size.width - mo.toW + it else it }
-                        if (a != null && b != null) {
-                            drawText(g.layout, ink, Offset(lerp(a, b, p), 0f))
-                        } else {
-                            // Versatz pro Zeichen: die Bewegung läuft wie eine kleine Welle durch
-                            // das Wort.
-                            val delay = (g.order * 0.045f).coerceAtMost(0.36f)
-                            val t = ((p - delay) / (1f - delay)).coerceIn(0f, 1.2f)
-                            val dir = if (up) 1f else -1f
-                            val travel = if (mode == MorphMode.Digits) h * 0.72f else h * 0.34f
-                            if (b != null) {
-                                val alpha = t.coerceIn(0f, 1f)
-                                if (alpha > 0.01f)
-                                    drawText(
-                                        g.layout,
-                                        ink,
-                                        Offset(b, (1f - t) * travel * dir),
-                                        alpha = alpha * ink.alpha,
-                                    )
-                            } else if (a != null) {
-                                val alpha = (1f - t * 1.7f).coerceIn(0f, 1f)
-                                if (alpha > 0.01f)
-                                    drawText(
-                                        g.layout,
-                                        ink,
-                                        Offset(a, -t * travel * dir),
-                                        alpha = alpha * ink.alpha,
-                                    )
-                            }
-                        }
-                    }
-                }
-            }
+            .drawBehind { drawMorph(morph, progress.value, ink, mode, up) }
     )
 }
 
+private fun DrawScope.drawMorph(
+    morph: Morph,
+    progress: Float,
+    ink: Color,
+    mode: MorphMode,
+    up: Boolean,
+) {
+    val needed = lerp(morph.startWidth, morph.toWidth, progress)
+    val fit = if (needed > size.width + 1f && needed > 0f) size.width / needed else 1f
+    // In a right-to-left line the text sits at the right edge while the width is still changing.
+    val rtl = layoutDirection == LayoutDirection.Rtl
+    val fromShift = if (rtl) size.width - morph.fromWidth else 0f
+    val toShift = if (rtl) size.width - morph.toWidth else 0f
+    val reach = if (morph.whole) 0.9f else if (mode == MorphMode.Digits) 0.72f else 0.34f
+    val travel = size.height * reach * (if (up) 1f else -1f)
+
+    scale(fit, fit, Offset(if (rtl) size.width else 0f, morph.baseline)) {
+        morph.glyphs.forEach { glyph ->
+            val from = glyph.fromX?.let { fromShift + it }
+            val to = glyph.toX?.let { toShift + it }
+            // Japanese characters sit lower in their line than digits do.
+            val top = morph.baseline - glyph.layout.firstBaseline
+            if (from != null && to != null) {
+                drawText(glyph.layout, ink, Offset(lerp(from, to, progress), top))
+                return@forEach
+            }
+            // Each character starts a little later, so the motion runs through the word like a
+            // small wave.
+            val delay = (glyph.order * 0.045f).coerceAtMost(0.36f)
+            val t = ((progress - delay) / (1f - delay)).coerceIn(0f, 1.2f)
+            if (to != null) {
+                drawFading(
+                    glyph.layout,
+                    ink,
+                    Offset(to, top + (1f - t) * travel),
+                    t.coerceIn(0f, 1f),
+                )
+            } else if (from != null) {
+                val alpha = (1f - morph.late) * (1f - t * 1.7f).coerceIn(0f, 1f)
+                drawFading(
+                    glyph.layout,
+                    ink,
+                    Offset(from, top + lerp(morph.late, -1f, t) * travel),
+                    alpha,
+                )
+            }
+        }
+    }
+}
+
+private fun DrawScope.drawFading(layout: TextLayoutResult, ink: Color, at: Offset, alpha: Float) {
+    if (alpha > 0.01f) drawText(layout, ink, at, alpha = alpha * ink.alpha)
+}
+
+/** The number in [s], to know whether a counter goes up or down. "٫" is the Arabic decimal sign. */
 private fun numeric(s: String): Double =
     Quantities.parse(s.filter { it.isDigit() || it in ".,٫" }) ?: 0.0
 
-/**
- * Ob man den Text Buchstabe für Buchstabe zeichnen darf, ohne dass Verbindungen oder Akzente
- * verloren gehen.
- */
-private fun loose(s: String) = s.all { c ->
+/** Whether the text may be drawn letter by letter without losing ligatures or accents. */
+private fun separable(s: String) = s.all { c ->
     c.isDigit() ||
         !c.isSurrogate() &&
             c.category != CharCategory.NON_SPACING_MARK &&
@@ -182,82 +209,161 @@ private fun loose(s: String) = s.all { c ->
             }
 }
 
-private fun build(
-    m: TextMeasurer,
+private fun morphBetween(
+    measurer: TextMeasurer,
+    style: TextStyle,
+    from: String,
+    to: String,
+    mode: MorphMode,
+    late: Float = 0f,
+): Morph =
+    if (sameWords(from, to) && separable(from) && separable(to))
+        morphLetters(measurer, style, from, to, mode)
+    else morphWords(measurer, style, from, to, late)
+
+/** Whether both texts have a number in them and differ in nothing else. */
+private fun sameWords(a: String, b: String) =
+    a.any(Char::isDigit) &&
+        b.any(Char::isDigit) &&
+        a.filter(::isWord).let { x ->
+            val y = b.filter(::isWord)
+            // "1 recipe" and "2 recipes" count as the same.
+            x.startsWith(y) || y.startsWith(x)
+        }
+
+private fun isWord(c: Char) = c.isLetter()
+
+/**
+ * The words that differ leave and enter in one piece. Words both texts share at the beginning or
+ * the end stay and glide along.
+ */
+private fun morphWords(
+    measurer: TextMeasurer,
+    base: TextStyle,
+    from: String,
+    to: String,
+    late: Float,
+): Morph {
+    val apart = from != to && separable(from) && separable(to)
+    val style = if (apart) base.copy(textDirection = TextDirection.Ltr) else base
+    fun measure(s: String) = measurer.measure(s, style, maxLines = 1, softWrap = false)
+    val fromLayout = measure(from)
+    val toLayout = if (from == to) fromLayout else measure(to)
+    if (from == to) {
+        val still = listOf(Glyph(to, toLayout, 0f, 0f, 0))
+        return morphOf(from, to, still, fromLayout, toLayout, whole = true, late)
+    }
+    val head = if (apart) sharedHead(from, to) else 0
+    val tail = if (apart) sharedTail(from.drop(head), to.drop(head)) else 0
+    val glyphs = buildList {
+        fun x(layout: TextLayoutResult, at: Int) =
+            if (apart) layout.getHorizontalPosition(at, true) else 0f
+        fun add(part: String, start: Int?, end: Int?) {
+            if (part.isBlank()) return
+            val old = start?.let { x(fromLayout, it) }
+            add(Glyph(part, measure(part), old, end?.let { x(toLayout, it) }, 0))
+        }
+        add(from.take(head), 0, 0)
+        add(from.substring(head, from.length - tail), head, null)
+        add(to.substring(head, to.length - tail), null, head)
+        add(from.takeLast(tail), from.length - tail, to.length - tail)
+    }
+    return morphOf(from, to, glyphs, fromLayout, toLayout, whole = true, late)
+}
+
+/** Length of the whole words, with their spaces, that both texts start with. */
+private fun sharedHead(a: String, b: String): Int {
+    val same = a.commonPrefixWith(b).length
+    return a.take(same).lastIndexOf(' ') + 1
+}
+
+/** Length of the whole words, with their spaces, that both texts end with. */
+private fun sharedTail(a: String, b: String): Int {
+    val end = a.commonSuffixWith(b)
+    val space = end.indexOf(' ')
+    return if (space < 0) 0 else end.length - space
+}
+
+private fun morphLetters(
+    measurer: TextMeasurer,
     base: TextStyle,
     from: String,
     to: String,
     mode: MorphMode,
 ): Morph {
-    if (!loose(from) || !loose(to)) {
-        val a = m.measure(from, base, maxLines = 1, softWrap = false)
-        val b = if (from == to) a else m.measure(to, base, maxLines = 1, softWrap = false)
-        val glyphs =
-            if (from == to) listOf(Glyph(to, b, 0f, 0f, 0))
-            else listOf(Glyph(from, a, 0f, null, 0), Glyph(to, b, null, 0f, 0))
-        return Morph(
-            from,
-            to,
-            glyphs,
-            a.size.width.toFloat(),
-            b.size.width.toFloat(),
-            maxOf(a.size.height, b.size.height),
-            b.firstBaseline,
-        )
-    }
     val style = base.copy(textDirection = TextDirection.Ltr)
-    val lf = m.measure(from, style, maxLines = 1, softWrap = false)
-    val lt = if (from == to) lf else m.measure(to, style, maxLines = 1, softWrap = false)
-    val pairs =
-        if (from == to) from.indices.associateWith { it }
-        else if (mode == MorphMode.Digits) rightAligned(from, to) else lcs(from, to)
-    val used = pairs.values.toSet()
+    val fromLayout = measurer.measure(from, style, maxLines = 1, softWrap = false)
+    val toLayout =
+        if (from == to) fromLayout else measurer.measure(to, style, maxLines = 1, softWrap = false)
+    // Index in the old text to index in the new one, for every character that stays.
+    val kept =
+        when {
+            from == to -> from.indices.associateWith { it }
+            mode == MorphMode.Digits -> rightAligned(from, to)
+            else -> lcs(from, to)
+        }
+    val taken = kept.values.toSet()
     val glyphs = ArrayList<Glyph>(from.length + to.length)
-    from.forEachIndexed { i, ch ->
-        if (ch != ' ') {
-            val j = pairs[i]
+    from.forEachIndexed { i, char ->
+        if (char != ' ')
             glyphs +=
                 Glyph(
-                    ch.toString(),
-                    m.measure(ch.toString(), style),
-                    lf.getHorizontalPosition(i, true),
-                    j?.let { lt.getHorizontalPosition(it, true) },
+                    char.toString(),
+                    measurer.measure(char.toString(), style),
+                    fromLayout.getHorizontalPosition(i, true),
+                    kept[i]?.let { toLayout.getHorizontalPosition(it, true) },
                     i,
                 )
-        }
     }
-    to.forEachIndexed { j, ch ->
-        if (ch != ' ' && j !in used)
+    to.forEachIndexed { i, char ->
+        if (char != ' ' && i !in taken)
             glyphs +=
                 Glyph(
-                    ch.toString(),
-                    m.measure(ch.toString(), style),
+                    char.toString(),
+                    measurer.measure(char.toString(), style),
                     null,
-                    lt.getHorizontalPosition(j, true),
-                    j,
+                    toLayout.getHorizontalPosition(i, true),
+                    i,
                 )
     }
-    return Morph(
+    return morphOf(from, to, glyphs, fromLayout, toLayout)
+}
+
+private fun morphOf(
+    from: String,
+    to: String,
+    glyphs: List<Glyph>,
+    fromLayout: TextLayoutResult,
+    toLayout: TextLayoutResult,
+    whole: Boolean = false,
+    late: Float = 0f,
+) =
+    Morph(
         from,
         to,
         glyphs,
-        lf.size.width.toFloat(),
-        lt.size.width.toFloat(),
-        maxOf(lf.size.height, lt.size.height),
-        lt.firstBaseline,
+        fromLayout.size.width.toFloat(),
+        toLayout.size.width.toFloat(),
+        maxOf(fromLayout.size.height, toLayout.size.height),
+        toLayout.firstBaseline,
+        whole,
+        late,
     )
-}
 
+/** Pairs digits by place value, so the ones roll to the ones and the tens to the tens. */
 private fun rightAligned(a: String, b: String): Map<Int, Int> = buildMap {
     for (k in 1..minOf(a.length, b.length)) if (a[a.length - k] == b[b.length - k])
         put(a.length - k, b.length - k)
 }
 
+/** Longest common subsequence, as index in [a] to index in [b]. Long texts just cross-fade. */
 private fun lcs(a: String, b: String): Map<Int, Int> {
     if (a.length > 60 || b.length > 60) return emptyMap()
-    val t = Array(a.length + 1) { IntArray(b.length + 1) }
+    val length = Array(a.length + 1) { IntArray(b.length + 1) }
     for (i in a.indices.reversed()) for (j in b.indices.reversed()) {
-        t[i][j] = if (a[i] == b[j]) t[i + 1][j + 1] + 1 else maxOf(t[i + 1][j], t[i][j + 1])
+        length[i][j] =
+            if (a[i] == b[j]) length[i + 1][j + 1] + 1
+            else maxOf(length[i + 1][j], length[i][j + 1])
     }
     val out = HashMap<Int, Int>()
     var i = 0
@@ -266,7 +372,7 @@ private fun lcs(a: String, b: String): Map<Int, Int> {
         a[i] == b[j] -> {
             out[i++] = j++
         }
-        t[i + 1][j] >= t[i][j + 1] -> i++
+        length[i + 1][j] >= length[i][j + 1] -> i++
         else -> j++
     }
     return out

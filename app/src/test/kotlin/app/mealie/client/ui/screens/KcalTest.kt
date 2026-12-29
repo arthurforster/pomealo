@@ -14,12 +14,12 @@ class KcalTest {
     @After fun reset() = Locale.setDefault(before)
 
     @Test
-    fun `liest die Kalorien aus den üblichen Schreibweisen`() {
+    fun `reads calories from the usual spellings`() {
         assertEquals("340", kcal("340 kcal"))
         assertEquals("340", kcal("340.5"))
         assertEquals("1200", kcal("1,200 kcal"))
         assertEquals("340", kcal("340 kcal (1423 kJ)"))
         assertEquals("", kcal(null))
-        assertEquals("", kcal("keine Angabe"))
+        assertEquals("", kcal("unknown"))
     }
 }

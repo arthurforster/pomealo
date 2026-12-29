@@ -16,11 +16,11 @@ android {
         applicationId = "app.pomealo"
         minSdk = 26
         targetSdk = 37
-        versionCode = 5
-        versionName = "1.1.0"
+        versionCode = 6
+        versionName = "1.2.0"
     }
 
-    // Schlüssel und Passwort liegen nur lokal in signing/ und nie im Repo.
+    // Key and password only exist locally in signing/, never in the repository.
     val signing =
         Properties().apply {
             rootProject
@@ -46,8 +46,9 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
-            // Ohne den Schlüssel (er liegt absichtlich nicht im Repo) wird mit dem Debug-Schlüssel
-            // signiert.
+            // Without the release key, which is left out of the repository on purpose, the debug
+            // key
+            // signs.
             signingConfig =
                 signingConfigs.getByName("release").takeIf {
                     it.storeFile?.exists() == true && it.storePassword != null
@@ -65,10 +66,10 @@ android {
     }
     packaging.resources.excludes += setOf("/META-INF/{AL2.0,LGPL2.1}", "DebugProbesKt.bin")
     androidResources {
-        // Aus den Ordnern values-… entsteht die Sprachauswahl des Systems. Welche Sprache values/
-        // enthält, steht in res/resources.properties.
+        // The system's language picker is made from the values-… folders. The language of values/
+        // itself is set in res/resources.properties.
         generateLocaleConfig = true
-        // Nur unsere Sprachen, nicht die aller Bibliotheken.
+        // Only our languages, not those of every library.
         localeFilters += "en"
         localeFilters +=
             file("src/main/res")
@@ -83,8 +84,7 @@ android {
         all { t ->
             t.maxHeapSize = "2g"
             t.systemProperty("robolectric.pixelCopyRenderMode", "hardware")
-            // Für die Bildschirm-Tour: ./gradlew :app:testDebugUnitTest --tests '*ScreenTour*'
-            // -Ptour.script=… (siehe ScreenTour.kt)
+            // For the screen tour, see ScreenTour.kt.
             providers.gradlePropertiesPrefixedBy("tour.").get().forEach { (k, v) ->
                 t.systemProperty(k, v)
             }

@@ -1,5 +1,6 @@
 package app.mealie.client.ui.screens
 
+import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -50,6 +51,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import app.mealie.client.R
 import app.mealie.client.data.MealieApi
 import app.mealie.client.data.Store
+import app.mealie.client.data.attempt
 import app.mealie.client.data.id
 import app.mealie.client.data.int
 import app.mealie.client.data.json
@@ -89,7 +91,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonObject
 
-/** Bild eines Nutzers; ohne Bild steht der Anfangsbuchstabe da. */
+/** Picture of a user. Without one, the first letter of the name shows. */
 @Composable
 fun Avatar(
     id: String,
@@ -119,9 +121,14 @@ fun Avatar(
 
 private class TimelineVm(private val store: Store, private val recipeId: String) : ViewModel() {
     val events = mutableStateListOf<JsonObject>()
+
+    /** The recipes the events belong to, by id. */
     val recipes = mutableStateMapOf<String, JsonObject>()
+
+    /** Names of the group members, by user id. */
     val people = mutableStateMapOf<String, String>()
-    /** null zeigt alles, sonst nur diese Art von Einträgen. */
+
+    /** Only events of this type, or all of them if null. */
     var type by mutableStateOf<String?>(null)
         private set
 
@@ -141,15 +148,17 @@ private class TimelineVm(private val store: Store, private val recipeId: String)
         reload()
         viewModelScope.launch { store.recipesChanged.drop(1).collect { reload() } }
         viewModelScope.launch {
-            runCatching { store.api.all("groups/members") }
-                .onSuccess { l ->
-                    l.forEach { people[it.id] = it.str("fullName").ifBlank { it.str("username") } }
+            attempt { store.api.all("groups/members") }
+                .onSuccess { members ->
+                    members.forEach {
+                        people[it.id] = it.str("fullName").ifBlank { it.str("username") }
+                    }
                 }
         }
     }
 
-    fun show(t: String?) {
-        type = t
+    fun show(only: String?) {
+        type = only
         reload()
     }
 
@@ -162,53 +171,52 @@ private class TimelineVm(private val store: Store, private val recipeId: String)
     fun next() {
         if (job?.isActive == true) return
         job = viewModelScope.launch {
-            val filter =
-                listOfNotNull(
-                        recipeId.takeIf { it.isNotEmpty() }?.let { "recipe_id=\"$it\"" },
-                        type?.let { "event_type=\"$it\"" },
-                    )
-                    .joinToString(" AND ")
-                    .ifEmpty { null }
-            runCatching {
+            attempt {
                 store.api.one(
                     "recipes/timeline/events",
                     "page" to "${page + 1}",
                     "perPage" to "30",
                     "orderBy" to "timestamp",
                     "orderDirection" to "desc",
-                    "queryFilter" to filter,
+                    "queryFilter" to filter(),
                 )
             }
-                .onSuccess { r ->
-                    val l = r.list("items")
+                .onSuccess { result ->
+                    val loadedEvents = result.list("items")
                     if (page == 0) events.clear()
+                    // New events shift the pages, so one may arrive twice.
                     val known = events.mapTo(HashSet()) { it.id }
-                    events += l.filter { it.id !in known }
+                    events += loadedEvents.filter { it.id !in known }
                     page++
-                    pages = r.int("total_pages")
+                    pages = result.int("total_pages")
                     loaded = true
                     error = null
-                    val need = l.map { it.str("recipeId") }.distinct().filter { it !in recipes }
-                    if (recipeId.isEmpty() && need.isNotEmpty())
-                        runCatching {
-                                store.api.all(
-                                    "recipes",
-                                    "queryFilter" to "id IN [${need.joinToString { "\"$it\"" }}]",
-                                )
-                            }
-                            .onSuccess { it.forEach { x -> recipes[x.id] = x } }
+                    if (recipeId.isEmpty()) loadRecipes(loadedEvents.map { it.str("recipeId") })
                 }
-                .onFailure {
-                    if (it is kotlinx.coroutines.CancellationException) throw it
-                    error = it
-                }
+                .onFailure { error = it }
         }
     }
 
-    fun mine(e: JsonObject) =
-        store.user.value.let { it?.admin == true || it?.id == e.str("userId") }
+    private fun filter(): String? {
+        val recipe = if (recipeId.isEmpty()) null else "recipe_id=\"$recipeId\""
+        val kind = type?.let { "event_type=\"$it\"" }
+        return listOfNotNull(recipe, kind).joinToString(" AND ").ifEmpty { null }
+    }
+
+    private suspend fun loadRecipes(ids: List<String>) {
+        val missing = ids.distinct().filter { it !in recipes }
+        if (missing.isEmpty()) return
+        val list = missing.joinToString { "\"$it\"" }
+        attempt { store.api.all("recipes", "queryFilter" to "id IN [$list]") }
+            .onSuccess { found -> found.forEach { recipes[it.id] = it } }
+    }
+
+    /** Whether the signed-in user may change this event. */
+    fun mine(event: JsonObject) =
+        store.user.value.let { it?.admin == true || it?.id == event.str("userId") }
 }
 
+/** What happened to a recipe, or to all of them if the route names none. */
 @Composable
 fun TimelineScreen(route: Route.Panel) {
     val app = LocalApp.current
@@ -218,9 +226,9 @@ fun TimelineScreen(route: Route.Panel) {
     val list = rememberLazyListState()
     LaunchedEffect(list) {
         snapshotFlow {
-                (list.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0) >=
-                    list.layoutInfo.totalItemsCount - 6
-            }
+            (list.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0) >=
+                list.layoutInfo.totalItemsCount - 6
+        }
             .collect { if (it && vm.loaded && vm.more) vm.next() }
     }
     Pinned(
@@ -229,11 +237,15 @@ fun TimelineScreen(route: Route.Panel) {
         onBack = { nav.back() },
         actions = {
             if (route.id.isNotEmpty()) {
-                val a = remember { Anchor() }
-                RoundButton(Ic.Plus, stringResource(R.string.timeline_add), Modifier.anchor(a)) {
+                val anchor = remember { Anchor() }
+                RoundButton(
+                    Ic.Plus,
+                    stringResource(R.string.timeline_add),
+                    Modifier.anchor(anchor),
+                ) {
                     app.scope.launch {
-                        runCatching { app.store.recipe(app.api.recipe(route.id).slug) }
-                            .onSuccess { r -> tray.open(a.rect) { CookedTray(r) } }
+                        attempt { app.store.recipe(app.api.recipe(route.id).slug) }
+                            .onSuccess { recipe -> tray.open(anchor.rect) { CookedTray(recipe) } }
                             .onFailure(app.store::fail)
                     }
                 }
@@ -247,34 +259,16 @@ fun TimelineScreen(route: Route.Panel) {
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             item("filter") {
-                Column(Modifier.padding(bottom = 6.dp), Arrangement.spacedBy(10.dp)) {
-                    if (route.title.isNotEmpty())
-                        Text(
-                            route.title,
-                            Modifier.padding(horizontal = 4.dp),
-                            MaterialTheme.colorScheme.onSurfaceVariant,
-                            style = MaterialTheme.typography.bodyLarge,
-                        )
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        listOf(
-                                null to stringResource(R.string.timeline_all),
-                                "comment" to stringResource(R.string.timeline_made),
-                                "system" to stringResource(R.string.timeline_changes),
-                            )
-                            .forEach { (t, l) -> Chip(l, vm.type == t) { vm.show(t) } }
-                    }
-                }
+                TimelineFilter(route.title, vm.type, vm::show)
             }
             if (!vm.loaded)
                 item("wait") {
-                    if (vm.error != null)
+                    val error = vm.error
+                    if (error != null)
                         Empty(
                             Ic.CloudOff,
                             stringResource(R.string.state_not_loaded),
-                            vm.error!!.readable().text(),
+                            error.readable().text(),
                             action = stringResource(R.string.action_retry),
                         ) {
                             vm.reload()
@@ -289,12 +283,12 @@ fun TimelineScreen(route: Route.Panel) {
                         stringResource(R.string.timeline_empty_text),
                     )
                 }
-            items(vm.events, key = { it.id }) { e ->
+            items(vm.events, key = { it.id }) { event ->
                 EventCard(
-                    e,
-                    vm.people[e.str("userId")],
-                    if (route.id.isEmpty()) vm.recipes[e.str("recipeId")] else null,
-                    vm.mine(e),
+                    event,
+                    vm.people[event.str("userId")],
+                    if (route.id.isEmpty()) vm.recipes[event.str("recipeId")] else null,
+                    vm.mine(event),
                     Modifier.animateItem(Springs.fade(), Springs.offset, Springs.fade()),
                 ) {
                     vm.reload()
@@ -304,9 +298,35 @@ fun TimelineScreen(route: Route.Panel) {
     }
 }
 
+/** Name of the recipe, if there is one, and the kinds of events to show. */
+@Composable
+private fun TimelineFilter(title: String, type: String?, onType: (String?) -> Unit) {
+    Column(Modifier.padding(bottom = 6.dp), Arrangement.spacedBy(10.dp)) {
+        if (title.isNotEmpty())
+            Text(
+                title,
+                Modifier.padding(horizontal = 4.dp),
+                MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.bodyLarge,
+            )
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            // Mealie stores "I made this" as a comment and changes to the recipe as system events.
+            val all = stringResource(R.string.timeline_all)
+            val made = stringResource(R.string.timeline_made)
+            val changes = stringResource(R.string.timeline_changes)
+            listOf(null to all, "comment" to made, "system" to changes).forEach { (kind, label) ->
+                Chip(label, type == kind) { onType(kind) }
+            }
+        }
+    }
+}
+
 @Composable
 private fun EventCard(
-    e: JsonObject,
+    event: JsonObject,
     who: String?,
     recipe: JsonObject?,
     mine: Boolean,
@@ -314,7 +334,6 @@ private fun EventCard(
     onChange: () -> Unit,
 ) {
     val app = LocalApp.current
-    val nav = LocalNav.current
     val tray = LocalTray.current
     val c = MaterialTheme.colorScheme
     Column(
@@ -325,33 +344,33 @@ private fun EventCard(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Avatar(e.str("userId"), who ?: e.str("subject"), 38.dp)
+            Avatar(event.str("userId"), who ?: event.str("subject"), 38.dp)
             Column(Modifier.weight(1f)) {
-                Text(e.str("subject"), style = MaterialTheme.typography.titleMedium)
+                Text(event.str("subject"), style = MaterialTheme.typography.titleMedium)
                 Text(
-                    stamp(e.str("timestamp")).text(),
+                    stamp(event.str("timestamp")).text(),
                     style = MaterialTheme.typography.bodySmall,
                     color = c.onSurfaceVariant,
                 )
             }
             if (mine) {
-                val a = remember { Anchor() }
+                val anchor = remember { Anchor() }
                 Icon(
                     Ic.Ellipsis,
                     stringResource(R.string.action_more),
-                    Modifier.anchor(a)
-                        .then(pressIcon { tray.open(a.rect) { EventTray(e, onChange) } })
+                    Modifier.anchor(anchor)
+                        .then(pressIcon { tray.open(anchor.rect) { EventTray(event, onChange) } })
                         .size(22.dp),
                     c.onSurfaceVariant,
                 )
             }
         }
-        e.strOrNull("eventMessage")?.let {
+        event.strOrNull("eventMessage")?.let {
             Text(it, style = MaterialTheme.typography.bodyLarge.written)
         }
-        if (e.str("image") == "has image")
+        if (event.str("image") == "has image")
             AsyncImage(
-                eventPhoto(app.session.baseUrl, e),
+                eventPhoto(app.session.baseUrl, event),
                 null,
                 Modifier.fillMaxWidth()
                     .aspectRatio(1.4f)
@@ -359,63 +378,91 @@ private fun EventCard(
                     .background(c.surfaceContainerHigh),
                 contentScale = ContentScale.Crop,
             )
-        if (recipe != null)
-            Row(
-                Modifier.fillMaxWidth()
-                    .pressable(scale = 0.98f) {
-                        nav.go(
-                            Route.Dish(
-                                recipe.id,
-                                recipe.str("slug"),
-                                recipe.name,
-                                recipe.strOrNull("image"),
-                                "timeline-${e.id}",
-                            )
-                        )
-                    }
-                    .background(c.surfaceContainer, RoundedCornerShape(16.dp))
-                    .padding(8.dp),
-                Arrangement.spacedBy(12.dp),
-                Alignment.CenterVertically,
-            ) {
-                DishImage(
-                    recipe.id,
-                    recipe.strOrNull("image"),
-                    Modifier.size(46.dp).clip(RoundedCornerShape(11.dp)),
-                    MealieApi.ImageSize.Tiny,
-                    recipe.name,
-                )
-                Text(recipe.name, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
-            }
+        if (recipe != null) RecipeLink(recipe, "timeline-${event.id}")
     }
 }
 
-private fun eventPhoto(base: String?, e: JsonObject) =
-    "$base/api/media/recipes/${e.str("recipeId")}/images/timeline/${e.id}/original.webp?v=${e.str("updatedAt")}"
+/** Leads to the recipe of an event. [source] tells the recipe page which card it came from. */
+@Composable
+private fun RecipeLink(recipe: JsonObject, source: String) {
+    val nav = LocalNav.current
+    Row(
+        Modifier.fillMaxWidth()
+            .pressable(scale = 0.98f) {
+                nav.go(
+                    Route.Dish(
+                        recipe.id,
+                        recipe.str("slug"),
+                        recipe.name,
+                        recipe.strOrNull("image"),
+                        source,
+                    )
+                )
+            }
+            .background(MaterialTheme.colorScheme.surfaceContainer, RoundedCornerShape(16.dp))
+            .padding(8.dp),
+        Arrangement.spacedBy(12.dp),
+        Alignment.CenterVertically,
+    ) {
+        DishImage(
+            recipe.id,
+            recipe.strOrNull("image"),
+            Modifier.size(46.dp).clip(RoundedCornerShape(11.dp)),
+            MealieApi.ImageSize.Tiny,
+            recipe.name,
+        )
+        Text(recipe.name, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
+    }
+}
+
+private fun eventPhoto(base: String?, event: JsonObject): String {
+    val folder = "$base/api/media/recipes/${event.str("recipeId")}/images/timeline/${event.id}"
+    return "$folder/original.webp?v=${event.str("updatedAt")}"
+}
 
 @Composable
-private fun EventTray(e: JsonObject, onChange: () -> Unit) {
+private fun EventTray(event: JsonObject, onChange: () -> Unit) {
     val app = LocalApp.current
     val tray = LocalTray.current
     val ctx = LocalContext.current
     val c = MaterialTheme.colorScheme
-    var subject by remember { mutableStateOf(e.str("subject")) }
-    var text by remember { mutableStateOf(e.str("eventMessage")) }
-    var photo by remember { mutableStateOf<android.net.Uri?>(null) }
+    var subject by remember { mutableStateOf(event.str("subject")) }
+    var text by remember { mutableStateOf(event.str("eventMessage")) }
+    var photo by remember { mutableStateOf<Uri?>(null) }
     var busy by remember { mutableStateOf(false) }
-    var sure by remember { mutableStateOf(false) }
-    if (sure)
+    var deleting by remember { mutableStateOf(false) }
+    fun save() {
+        app.scope.launchBusy({ busy = it }) {
+            attempt {
+                    app.api.call(
+                        "PUT",
+                        "recipes/timeline/events/${event.id}",
+                        json("subject" to subject.trim(), "eventMessage" to text.trim()),
+                    )
+                    photo?.let {
+                        val upload = withContext(Dispatchers.IO) { photoUpload(ctx, it) }
+                        app.api.timelinePhoto(event.id, upload)
+                    }
+                }
+                .onSuccess {
+                    tray.close()
+                    onChange()
+                }
+                .onFailure(app.store::fail)
+        }
+    }
+    if (deleting)
         Confirm(
             stringResource(R.string.timeline_delete_title),
             stringResource(
                 R.string.timeline_delete_text,
-                e.str("subject"),
-                stampWritten(e.str("timestamp")),
+                event.str("subject"),
+                stampWritten(event.str("timestamp")),
             ),
             stringResource(R.string.action_delete),
-            back = { sure = false },
+            back = { deleting = false },
         ) {
-            app.api.call("DELETE", "recipes/timeline/events/${e.id}")
+            app.api.call("DELETE", "recipes/timeline/events/${event.id}")
             tray.close()
             onChange()
         }
@@ -447,29 +494,8 @@ private fun EventTray(e: JsonObject, onChange: () -> Unit) {
                 enabled = subject.isNotBlank(),
                 loading = busy,
             ) {
-                busy = true
-                app.scope.launch {
-                    runCatching {
-                            app.api.call(
-                                "PUT",
-                                "recipes/timeline/events/${e.id}",
-                                json("subject" to subject.trim(), "eventMessage" to text.trim()),
-                            )
-                            photo?.let { u ->
-                                app.api.timelinePhoto(
-                                    e.id,
-                                    withContext(Dispatchers.IO) { photoUpload(ctx, u) },
-                                )
-                            }
-                        }
-                        .onSuccess {
-                            tray.close()
-                            onChange()
-                        }
-                        .onFailure(app.store::fail)
-                    busy = false
-                }
+                save()
             }
-            MenuRow(Ic.Trash, stringResource(R.string.timeline_delete), c.error) { sure = true }
+            MenuRow(Ic.Trash, stringResource(R.string.timeline_delete), c.error) { deleting = true }
         }
 }

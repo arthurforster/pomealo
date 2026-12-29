@@ -13,6 +13,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -47,7 +48,7 @@ half4 main(float2 p) {
   return mix(col, half4(1.0), shine * 0.42 + rim * 0.30);
 }"""
 
-/** Fließender Farbverlauf: AGSL auf der GPU ab Android 13, davor ein wandernder Verlauf. */
+/** Flowing colours: an AGSL shader from Android 13 on, a drifting linear gradient before that. */
 class FlowBrush(private val a: Color, private val b: Color, private val c: Color) {
     private val shader: Any? = if (Build.VERSION.SDK_INT >= 33) make() else null
 
@@ -59,26 +60,31 @@ class FlowBrush(private val a: Color, private val b: Color, private val c: Color
             setColorUniform("c", c.toArgb())
         }
 
-    fun at(time: Float, w: Float, h: Float): Brush {
+    fun at(time: Float, width: Float, height: Float): Brush {
         if (Build.VERSION.SDK_INT >= 33) {
             (shader as RuntimeShader).run {
-                setFloatUniform("size", w, h)
+                setFloatUniform("size", width, height)
                 setFloatUniform("time", time)
                 return ShaderBrush(this)
             }
         }
-        val k = sin(time * 0.6f) * 0.3f
-        return Brush.linearGradient(listOf(a, b, c), Offset(w * k, 0f), Offset(w * (1f - k), h))
+        val drift = sin(time * 0.6f) * 0.3f
+        return Brush.linearGradient(
+            listOf(a, b, c),
+            Offset(width * drift, 0f),
+            Offset(width * (1f - drift), height),
+        )
     }
 }
 
-/** Farben der KI: Blau, Violett, Pfirsich. */
+/** The colours of everything AI: blue, violet, peach. */
 private val Aurora = Triple(Color(0xFF3F8CFF), Color(0xFFA56BFF), Color(0xFFFF8F6B))
 
+private const val ORB_POINTS = 72
+
 /**
- * Lichtkugel der KI: ein weich atmender Tropfen aus fließendem Licht mit Schein. Kein Morphing
- * zwischen festen Formen, sondern überlagerte Wellen – dadurch wiederholt sich nie dieselbe
- * Bewegung.
+ * The orb shown while the AI works: a softly breathing drop of flowing light with a halo. It does
+ * not morph between fixed shapes but overlays several waves, so the motion never visibly repeats.
  */
 @Composable
 fun LightOrb(modifier: Modifier = Modifier, running: Boolean = true) {
@@ -90,9 +96,9 @@ fun LightOrb(modifier: Modifier = Modifier, running: Boolean = true) {
         while (running) withFrameNanos { time = (it - start) / 1e9f }
     }
     Canvas(modifier) {
-        val s = size.minDimension
-        val r = s * 0.34f
+        val extent = size.minDimension
         val t = time
+        val radius = extent * 0.34f
         val breath = 1f + 0.035f * sin(t * 1.9f)
         drawCircle(
             Brush.radialGradient(
@@ -102,20 +108,19 @@ fun LightOrb(modifier: Modifier = Modifier, running: Boolean = true) {
                     Color.Transparent,
                 ),
                 center,
-                s * 0.5f * breath,
+                extent * 0.5f * breath,
             ),
-            s * 0.5f,
+            extent * 0.5f,
         )
         path.rewind()
-        val n = 72
-        for (i in 0..n) {
-            val a = i / n.toFloat() * 2f * PI.toFloat()
-            val w =
+        for (i in 0..ORB_POINTS) {
+            val a = i / ORB_POINTS.toFloat() * 2f * PI.toFloat()
+            val wave =
                 1f +
                     0.045f * sin(2f * a + t * 1.3f) +
                     0.035f * sin(3f * a - t * 1.7f) +
                     0.018f * sin(5f * a + t * 2.3f)
-            val q = r * w * breath
+            val q = radius * wave * breath
             val x = center.x + cos(a) * q
             val y = center.y + sin(a) * q
             if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
@@ -127,8 +132,8 @@ fun LightOrb(modifier: Modifier = Modifier, running: Boolean = true) {
 }
 
 /**
- * Ladeanzeige: ein Lichtpunkt zieht einen Schweif hinter sich her. Mit [progress] füllt sich der
- * Ring stattdessen von Hand.
+ * Loading indicator: a point of light drags a tail behind it. With [progress] the ring does not
+ * turn but fills up to that value.
  */
 @Composable
 fun Spinner(
@@ -150,23 +155,27 @@ fun Spinner(
     Canvas(modifier) {
         val w = width.toPx()
         val r = size.minDimension / 2 - w / 2
-        val o = Offset(center.x - r, center.y - r)
-        val a = androidx.compose.ui.geometry.Size(r * 2, r * 2)
+        val corner = Offset(center.x - r, center.y - r)
+        val box = Size(r * 2, r * 2)
         if (progress != null)
             drawArc(
                 color,
                 -90f,
                 300f * progress().coerceIn(0f, 1f),
                 false,
-                o,
-                a,
+                corner,
+                box,
                 style = Stroke(w, cap = StrokeCap.Round),
             )
         else
             rotate(turn) {
-                drawArc(tail, 8f, 272f, false, o, a, style = Stroke(w))
-                val e = 280f / 180f * PI.toFloat()
-                drawCircle(color, w * 0.5f, Offset(center.x + cos(e) * r, center.y + sin(e) * r))
+                drawArc(tail, 8f, 272f, false, corner, box, style = Stroke(w))
+                val head = 280f / 180f * PI.toFloat()
+                drawCircle(
+                    color,
+                    w * 0.5f,
+                    Offset(center.x + cos(head) * r, center.y + sin(head) * r),
+                )
             }
     }
 }

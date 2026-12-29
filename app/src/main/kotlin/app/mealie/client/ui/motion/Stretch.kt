@@ -18,12 +18,12 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.coroutineScope
 
 /**
- * Oberer Rand einer Seite mit großem Foto.
+ * Upper edge of a page with a large photo.
  *
- * Beginnt der Finger ganz oben und zieht nach unten, schließt sich die Seite: [pull] folgt dem
- * Finger, und dieselbe Zurück-Animation wie bei der Wischgeste läuft im gleichen Maß mit. Loslassen
- * vollendet sie oder nimmt sie zurück. Läuft die Liste dagegen erst unterwegs oben an, per Finger
- * oder mit Schwung, dehnt sich nur das Foto ([value]).
+ * If the finger starts at the very top and drags down, the page closes: [pull] follows the finger,
+ * and the same animation as for the system's back gesture runs along to the same degree. Letting go
+ * completes it or takes it back. If the list only reaches the top on the way, by finger or by
+ * momentum, just the photo stretches ([value]).
  */
 class Stretch(
     private val extent: Float,
@@ -39,8 +39,14 @@ class Stretch(
 
     private var settle: Job? = null
     private var dragging = false
+
+    /** The finger started at the very top, so this drag may close the page. */
     private var armed = false
+
+    /** The back animation is running along with the finger. */
     private var closing = false
+
+    /** The finger is beyond the point from which letting go closes the page. */
     private var past = false
 
     override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
@@ -88,8 +94,9 @@ class Stretch(
             past = false
             back.backStarted(NavigationEvent(progress = 0f))
         }
-        // Die Federn der Animation starten quadratisch; die Wurzel macht daraus wieder eine
-        // Bewegung im Takt des Fingers.
+        // The springs of the back animation start off quadratically; the square root turns that
+        // back
+        // into a motion in step with the finger.
         if (closing)
             back.backProgressed(
                 NavigationEvent(progress = 0.115f * sqrt((pull / extent).coerceIn(0f, 1f)))
@@ -108,8 +115,8 @@ class Stretch(
             val v = available.y
             if ((pull > extent * THRESHOLD && v > -500f) || (v > 1800f && pull > 0f)) {
                 back.backCompleted()
-                // Nicht zurückfedern: Von hier aus fliegt die Seite auf ihre Karte, der Schwung
-                // läuft nur noch aus.
+                // No springing back: from here the page flies onto its card, the momentum just runs
+                // out.
                 val push = v.coerceIn(0f, 2500f)
                 spring(pull, push, pull + push * 0.06f) { x, _ ->
                     pull = x
@@ -133,10 +140,7 @@ class Stretch(
         return Velocity(0f, available.y)
     }
 
-    /**
-     * Federt zurück. Kommt der Inhalt mit Schwung nach oben an, gehört der Rest davon wieder der
-     * Liste.
-     */
+    /** Springs back. If it arrives with speed to spare, the rest is returned for the list. */
     private suspend fun release(velocity: Float): Float {
         var rest = 0f
         val max = extent * 0.24f * sqrt(STIFFNESS) * Math.E.toFloat()
@@ -164,7 +168,7 @@ class Stretch(
                 }
             }
         } catch (e: CancellationException) {
-            // Ein neuer Finger hat die Bewegung gefangen: Alles bleibt genau dort stehen.
+            // A new finger caught the motion: everything stays exactly where it is.
             if (settle?.isCancelled != true) throw e
         } finally {
             settle = null

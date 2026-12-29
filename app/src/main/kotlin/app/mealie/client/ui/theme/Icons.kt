@@ -8,11 +8,9 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
 
-/** Lucide-Icons (ISC-Lizenz, https://lucide.dev), generiert aus den SVG-Quellen. */
+/** Lucide icons (ISC licence, https://lucide.dev), generated from the SVG sources. */
 object Ic {
-    /**
-     * Zeichen mit einer Richtung: Sie drehen sich in Sprachen, die von rechts nach links laufen.
-     */
+    /** Icons that point somewhere: they are mirrored in right-to-left languages. */
     private val directed =
         setOf(
             "ArrowLeft",

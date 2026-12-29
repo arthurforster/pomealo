@@ -10,8 +10,8 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 /**
- * Ein Wert, der erst am Finger hängt und dann weiterfedert. Der Finger setzt ihn sofort und nicht
- * über eine Coroutine: So kann keine verspätete Bewegung die Feder nach dem Loslassen abbrechen.
+ * A value that first sticks to the finger and then springs on. The finger sets it directly and not
+ * through a coroutine, so no late move can cancel the spring after the release.
  */
 class Slide {
     var value by mutableFloatStateOf(0f)
@@ -24,7 +24,7 @@ class Slide {
         value = v
     }
 
-    /** [done] läuft immer genau einmal: am Ziel oder wenn die Bewegung vorher endet. */
+    /** [done] always runs exactly once: at the target or when the motion ends early. */
     fun settle(
         scope: CoroutineScope,
         target: Float,

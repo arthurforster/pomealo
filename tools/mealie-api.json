@@ -1,160 +1,160 @@
 {
  "version": "3.33.0",
- "aufrufe": {
+ "calls": {
   "DELETE /api/admin/backups/{file_name}": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "SuccessResponse"
+   "query": {},
+   "sends": "empty",
+   "returns": "SuccessResponse"
   },
   "DELETE /api/admin/groups/{item_id}": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "GroupOut"
+   "query": {},
+   "sends": "empty",
+   "returns": "GroupOut"
   },
   "DELETE /api/admin/households/{item_id}": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "HouseholdOut"
+   "query": {},
+   "sends": "empty",
+   "returns": "HouseholdOut"
   },
   "DELETE /api/admin/users/{item_id}": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "UserOut-Output"
+   "query": {},
+   "sends": "empty",
+   "returns": "UserOut-Output"
   },
   "DELETE /api/comments/{item_id}": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "SuccessResponse"
+   "query": {},
+   "sends": "empty",
+   "returns": "SuccessResponse"
   },
   "DELETE /api/groups/ai-providers/prompts/{prompt_name}": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "AIPromptsOut"
+   "query": {},
+   "sends": "empty",
+   "returns": "AIPromptsOut"
   },
   "DELETE /api/groups/ai-providers/providers/{provider_id}": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "AIProviderOut"
+   "query": {},
+   "sends": "empty",
+   "returns": "AIProviderOut"
   },
   "DELETE /api/groups/labels/{item_id}": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "MultiPurposeLabelOut"
+   "query": {},
+   "sends": "empty",
+   "returns": "MultiPurposeLabelOut"
   },
   "DELETE /api/groups/reports/{item_id}": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "beliebig"
+   "query": {},
+   "sends": "empty",
+   "returns": "any"
   },
   "DELETE /api/households/cookbooks/{item_id}": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "CookBookOut"
+   "query": {},
+   "sends": "empty",
+   "returns": "CookBookOut"
   },
   "DELETE /api/households/events/notifications/{item_id}": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "leer"
+   "query": {},
+   "sends": "empty",
+   "returns": "empty"
   },
   "DELETE /api/households/mealplans/ical": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "MealPlanICalTokenOut"
+   "query": {},
+   "sends": "empty",
+   "returns": "MealPlanICalTokenOut"
   },
   "DELETE /api/households/mealplans/rules/{item_id}": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "PlanRulesOut"
+   "query": {},
+   "sends": "empty",
+   "returns": "PlanRulesOut"
   },
   "DELETE /api/households/mealplans/{item_id}": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "PlanEntryOut"
+   "query": {},
+   "sends": "empty",
+   "returns": "PlanEntryOut"
   },
   "DELETE /api/households/recipe-actions/{item_id}": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "GroupRecipeActionOut"
+   "query": {},
+   "sends": "empty",
+   "returns": "GroupRecipeActionOut"
   },
   "DELETE /api/households/shopping/items": {
-   "parameter": {
+   "query": {
     "ids": "[uuid4]"
    },
-   "sendet": "leer",
-   "bekommt": "SuccessResponse"
+   "sends": "empty",
+   "returns": "SuccessResponse"
   },
   "DELETE /api/households/shopping/lists/{item_id}": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "ShoppingListOut"
+   "query": {},
+   "sends": "empty",
+   "returns": "ShoppingListOut"
   },
   "DELETE /api/households/webhooks/{item_id}": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "WebhookOut"
+   "query": {},
+   "sends": "empty",
+   "returns": "WebhookOut"
   },
   "DELETE /api/recipes/bulk-actions/export/purge": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "SuccessResponse"
+   "query": {},
+   "sends": "empty",
+   "returns": "SuccessResponse"
   },
   "DELETE /api/recipes/timeline/events/{item_id}": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "RecipeTimelineEventOut"
+   "query": {},
+   "sends": "empty",
+   "returns": "RecipeTimelineEventOut"
   },
   "DELETE /api/recipes/{slug}": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "RecipeOut"
+   "query": {},
+   "sends": "empty",
+   "returns": "RecipeOut"
   },
   "DELETE /api/recipes/{slug}/image": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "beliebig"
+   "query": {},
+   "sends": "empty",
+   "returns": "any"
   },
   "DELETE /api/shared/recipes/{item_id}": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "beliebig"
+   "query": {},
+   "sends": "empty",
+   "returns": "any"
   },
   "DELETE /api/users/api-tokens/{token_id}": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "DeleteTokenResponse"
+   "query": {},
+   "sends": "empty",
+   "returns": "DeleteTokenResponse"
   },
   "DELETE /api/users/{id}/favorites/{slug}": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "beliebig"
+   "query": {},
+   "sends": "empty",
+   "returns": "any"
   },
   "GET /api/admin/about": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "AdminAboutInfo"
+   "query": {},
+   "sends": "empty",
+   "returns": "AdminAboutInfo"
   },
   "GET /api/admin/about/check": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "CheckAppConfig"
+   "query": {},
+   "sends": "empty",
+   "returns": "CheckAppConfig"
   },
   "GET /api/admin/about/statistics": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "AppStatistics"
+   "query": {},
+   "sends": "empty",
+   "returns": "AppStatistics"
   },
   "GET /api/admin/backups": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "AllBackups"
+   "query": {},
+   "sends": "empty",
+   "returns": "AllBackups"
   },
   "GET /api/admin/backups/{file_name}": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "FileTokenResponse"
+   "query": {},
+   "sends": "empty",
+   "returns": "FileTokenResponse"
   },
   "GET /api/admin/groups": {
-   "parameter": {
+   "query": {
     "orderBy": "string?",
     "orderByNullPosition": "OrderByNullPosition?",
     "orderDirection": "OrderDirection",
@@ -163,11 +163,11 @@
     "page": "integer",
     "perPage": "integer"
    },
-   "sendet": "leer",
-   "bekommt": "GroupPagination"
+   "sends": "empty",
+   "returns": "GroupPagination"
   },
   "GET /api/admin/households": {
-   "parameter": {
+   "query": {
     "orderBy": "string?",
     "orderByNullPosition": "OrderByNullPosition?",
     "orderDirection": "OrderDirection",
@@ -176,26 +176,26 @@
     "page": "integer",
     "perPage": "integer"
    },
-   "sendet": "leer",
-   "bekommt": "HouseholdPagination"
+   "sends": "empty",
+   "returns": "HouseholdPagination"
   },
   "GET /api/admin/households/{item_id}": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "HouseholdOut"
+   "query": {},
+   "sends": "empty",
+   "returns": "HouseholdOut"
   },
   "GET /api/admin/maintenance": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "MaintenanceSummary"
+   "query": {},
+   "sends": "empty",
+   "returns": "MaintenanceSummary"
   },
   "GET /api/admin/maintenance/storage": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "MaintenanceStorageDetails"
+   "query": {},
+   "sends": "empty",
+   "returns": "MaintenanceStorageDetails"
   },
   "GET /api/admin/users": {
-   "parameter": {
+   "query": {
     "orderBy": "string?",
     "orderByNullPosition": "OrderByNullPosition?",
     "orderDirection": "OrderDirection",
@@ -204,26 +204,26 @@
     "page": "integer",
     "perPage": "integer"
    },
-   "sendet": "leer",
-   "bekommt": "UserPagination"
+   "sends": "empty",
+   "returns": "UserPagination"
   },
   "GET /api/admin/users/{item_id}": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "UserOut-Output"
+   "query": {},
+   "sends": "empty",
+   "returns": "UserOut-Output"
   },
   "GET /api/app/about": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "AppInfo"
+   "query": {},
+   "sends": "empty",
+   "returns": "AppInfo"
   },
   "GET /api/auth/oauth/native/config": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "OIDCNativeConfig"
+   "query": {},
+   "sends": "empty",
+   "returns": "OIDCNativeConfig"
   },
   "GET /api/foods": {
-   "parameter": {
+   "query": {
     "search": "string?",
     "orderBy": "string?",
     "orderByNullPosition": "OrderByNullPosition?",
@@ -233,31 +233,31 @@
     "page": "integer",
     "perPage": "integer"
    },
-   "sendet": "leer",
-   "bekommt": "IngredientFoodPagination"
+   "sends": "empty",
+   "returns": "IngredientFoodPagination"
   },
   "GET /api/foods/{item_id}": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "IngredientFoodOut-Output"
+   "query": {},
+   "sends": "empty",
+   "returns": "IngredientFoodOut-Output"
   },
   "GET /api/groups/ai-providers/prompts": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "AIPromptsOut"
+   "query": {},
+   "sends": "empty",
+   "returns": "AIPromptsOut"
   },
   "GET /api/groups/ai-providers/providers/{provider_id}": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "AIProviderOut"
+   "query": {},
+   "sends": "empty",
+   "returns": "AIProviderOut"
   },
   "GET /api/groups/ai-providers/settings": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "AIProviderSettingsOut"
+   "query": {},
+   "sends": "empty",
+   "returns": "AIProviderSettingsOut"
   },
   "GET /api/groups/households": {
-   "parameter": {
+   "query": {
     "orderBy": "string?",
     "orderByNullPosition": "OrderByNullPosition?",
     "orderDirection": "OrderDirection",
@@ -266,11 +266,11 @@
     "page": "integer",
     "perPage": "integer"
    },
-   "sendet": "leer",
-   "bekommt": "PaginationBase_HouseholdSummary_"
+   "sends": "empty",
+   "returns": "PaginationBase_HouseholdSummary_"
   },
   "GET /api/groups/labels": {
-   "parameter": {
+   "query": {
     "search": "string?",
     "orderBy": "string?",
     "orderByNullPosition": "OrderByNullPosition?",
@@ -280,11 +280,11 @@
     "page": "integer",
     "perPage": "integer"
    },
-   "sendet": "leer",
-   "bekommt": "MultiPurposeLabelPagination"
+   "sends": "empty",
+   "returns": "MultiPurposeLabelPagination"
   },
   "GET /api/groups/members": {
-   "parameter": {
+   "query": {
     "orderBy": "string?",
     "orderByNullPosition": "OrderByNullPosition?",
     "orderDirection": "OrderDirection",
@@ -293,33 +293,33 @@
     "page": "integer",
     "perPage": "integer"
    },
-   "sendet": "leer",
-   "bekommt": "PaginationBase_UserSummary_"
+   "sends": "empty",
+   "returns": "PaginationBase_UserSummary_"
   },
   "GET /api/groups/preferences": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "GroupPreferencesOut"
+   "query": {},
+   "sends": "empty",
+   "returns": "GroupPreferencesOut"
   },
   "GET /api/groups/reports": {
-   "parameter": {
+   "query": {
     "report_type": "ReportCategory?"
    },
-   "sendet": "leer",
-   "bekommt": "[ReportSummary]"
+   "sends": "empty",
+   "returns": "[ReportSummary]"
   },
   "GET /api/groups/reports/{item_id}": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "ReportOut"
+   "query": {},
+   "sends": "empty",
+   "returns": "ReportOut"
   },
   "GET /api/groups/storage": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "GroupStorage"
+   "query": {},
+   "sends": "empty",
+   "returns": "GroupStorage"
   },
   "GET /api/households/cookbooks": {
-   "parameter": {
+   "query": {
     "orderBy": "string?",
     "orderByNullPosition": "OrderByNullPosition?",
     "orderDirection": "OrderDirection",
@@ -328,23 +328,23 @@
     "page": "integer",
     "perPage": "integer"
    },
-   "sendet": "leer",
-   "bekommt": "CookBookPagination"
+   "sends": "empty",
+   "returns": "CookBookPagination"
   },
   "GET /api/households/cookbooks/{item_id}": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "CookBookOut"
+   "query": {},
+   "sends": "empty",
+   "returns": "CookBookOut"
   },
   "GET /api/households/cookbooks/{item_id}/pdf": {
-   "parameter": {
+   "query": {
     "include_images": "boolean"
    },
-   "sendet": "leer",
-   "bekommt": "leer"
+   "sends": "empty",
+   "returns": "empty"
   },
   "GET /api/households/events/notifications": {
-   "parameter": {
+   "query": {
     "orderBy": "string?",
     "orderByNullPosition": "OrderByNullPosition?",
     "orderDirection": "OrderDirection",
@@ -353,16 +353,16 @@
     "page": "integer",
     "perPage": "integer"
    },
-   "sendet": "leer",
-   "bekommt": "GroupEventPagination"
+   "sends": "empty",
+   "returns": "GroupEventPagination"
   },
   "GET /api/households/invitations": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "[InviteTokenOut]"
+   "query": {},
+   "sends": "empty",
+   "returns": "[InviteTokenOut]"
   },
   "GET /api/households/mealplans": {
-   "parameter": {
+   "query": {
     "start_date": "date?",
     "end_date": "date?",
     "include_week_entries": "boolean",
@@ -374,16 +374,16 @@
     "page": "integer",
     "perPage": "integer"
    },
-   "sendet": "leer",
-   "bekommt": "PlanEntryPagination"
+   "sends": "empty",
+   "returns": "PlanEntryPagination"
   },
   "GET /api/households/mealplans/ical": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "MealPlanICalTokenOut"
+   "query": {},
+   "sends": "empty",
+   "returns": "MealPlanICalTokenOut"
   },
   "GET /api/households/mealplans/rules": {
-   "parameter": {
+   "query": {
     "orderBy": "string?",
     "orderByNullPosition": "OrderByNullPosition?",
     "orderDirection": "OrderDirection",
@@ -392,16 +392,16 @@
     "page": "integer",
     "perPage": "integer"
    },
-   "sendet": "leer",
-   "bekommt": "PlanRulesPagination"
+   "sends": "empty",
+   "returns": "PlanRulesPagination"
   },
   "GET /api/households/mealplans/rules/{item_id}": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "PlanRulesOut"
+   "query": {},
+   "sends": "empty",
+   "returns": "PlanRulesOut"
   },
   "GET /api/households/members": {
-   "parameter": {
+   "query": {
     "orderBy": "string?",
     "orderByNullPosition": "OrderByNullPosition?",
     "orderDirection": "OrderDirection",
@@ -410,16 +410,16 @@
     "page": "integer",
     "perPage": "integer"
    },
-   "sendet": "leer",
-   "bekommt": "PaginationBase_UserOut_"
+   "sends": "empty",
+   "returns": "PaginationBase_UserOut_"
   },
   "GET /api/households/preferences": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "HouseholdPreferencesOut"
+   "query": {},
+   "sends": "empty",
+   "returns": "HouseholdPreferencesOut"
   },
   "GET /api/households/recipe-actions": {
-   "parameter": {
+   "query": {
     "orderBy": "string?",
     "orderByNullPosition": "OrderByNullPosition?",
     "orderDirection": "OrderDirection",
@@ -428,16 +428,16 @@
     "page": "integer",
     "perPage": "integer"
    },
-   "sendet": "leer",
-   "bekommt": "GroupRecipeActionPagination"
+   "sends": "empty",
+   "returns": "GroupRecipeActionPagination"
   },
   "GET /api/households/self/recipes/{recipe_slug}": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "HouseholdRecipeSummary"
+   "query": {},
+   "sends": "empty",
+   "returns": "HouseholdRecipeSummary"
   },
   "GET /api/households/shopping/lists": {
-   "parameter": {
+   "query": {
     "orderBy": "string?",
     "orderByNullPosition": "OrderByNullPosition?",
     "orderDirection": "OrderDirection",
@@ -446,21 +446,21 @@
     "page": "integer",
     "perPage": "integer"
    },
-   "sendet": "leer",
-   "bekommt": "ShoppingListPagination"
+   "sends": "empty",
+   "returns": "ShoppingListPagination"
   },
   "GET /api/households/shopping/lists/{item_id}": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "ShoppingListOut"
+   "query": {},
+   "sends": "empty",
+   "returns": "ShoppingListOut"
   },
   "GET /api/households/statistics": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "HouseholdStatistics"
+   "query": {},
+   "sends": "empty",
+   "returns": "HouseholdStatistics"
   },
   "GET /api/households/webhooks": {
-   "parameter": {
+   "query": {
     "orderBy": "string?",
     "orderByNullPosition": "OrderByNullPosition?",
     "orderDirection": "OrderDirection",
@@ -469,16 +469,16 @@
     "page": "integer",
     "perPage": "integer"
    },
-   "sendet": "leer",
-   "bekommt": "WebhookPagination"
+   "sends": "empty",
+   "returns": "WebhookPagination"
   },
   "GET /api/media/recipes/{recipe_id}/assets/{file_name}": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "beliebig"
+   "query": {},
+   "sends": "empty",
+   "returns": "any"
   },
   "GET /api/organizers/categories": {
-   "parameter": {
+   "query": {
     "search": "string?",
     "orderBy": "string?",
     "orderByNullPosition": "OrderByNullPosition?",
@@ -488,11 +488,11 @@
     "page": "integer",
     "perPage": "integer"
    },
-   "sendet": "leer",
-   "bekommt": "CategoryPagination"
+   "sends": "empty",
+   "returns": "CategoryPagination"
   },
   "GET /api/organizers/tags": {
-   "parameter": {
+   "query": {
     "search": "string?",
     "orderBy": "string?",
     "orderByNullPosition": "OrderByNullPosition?",
@@ -502,11 +502,11 @@
     "page": "integer",
     "perPage": "integer"
    },
-   "sendet": "leer",
-   "bekommt": "TagPagination"
+   "sends": "empty",
+   "returns": "TagPagination"
   },
   "GET /api/organizers/tools": {
-   "parameter": {
+   "query": {
     "search": "string?",
     "orderBy": "string?",
     "orderByNullPosition": "OrderByNullPosition?",
@@ -516,11 +516,11 @@
     "page": "integer",
     "perPage": "integer"
    },
-   "sendet": "leer",
-   "bekommt": "ToolPagination"
+   "sends": "empty",
+   "returns": "ToolPagination"
   },
   "GET /api/recipes": {
-   "parameter": {
+   "query": {
     "categories": "[string | uuid4]?",
     "tags": "[string | uuid4]?",
     "tools": "[string | uuid4]?",
@@ -540,26 +540,26 @@
     "requireAllFoods": "boolean",
     "search": "string?"
    },
-   "sendet": "leer",
-   "bekommt": "PaginationBase_RecipeSummary_"
+   "sends": "empty",
+   "returns": "PaginationBase_RecipeSummary_"
   },
   "GET /api/recipes/bulk-actions/export": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "[GroupDataExport]"
+   "query": {},
+   "sends": "empty",
+   "returns": "[GroupDataExport]"
   },
   "GET /api/recipes/bulk-actions/export/{export_id}/download": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "beliebig"
+   "query": {},
+   "sends": "empty",
+   "returns": "any"
   },
   "GET /api/recipes/shared/{token_id}/zip": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "leer"
+   "query": {},
+   "sends": "empty",
+   "returns": "empty"
   },
   "GET /api/recipes/suggestions": {
-   "parameter": {
+   "query": {
     "foods": "[uuid4]?",
     "tools": "[uuid4]?",
     "orderBy": "string?",
@@ -574,11 +574,11 @@
     "includeToolsOnHand": "boolean",
     "includeSubstitutions": "boolean"
    },
-   "sendet": "leer",
-   "bekommt": "RecipeSuggestionResponse"
+   "sends": "empty",
+   "returns": "RecipeSuggestionResponse"
   },
   "GET /api/recipes/timeline/events": {
-   "parameter": {
+   "query": {
     "orderBy": "string?",
     "orderByNullPosition": "OrderByNullPosition?",
     "orderDirection": "OrderDirection",
@@ -587,37 +587,37 @@
     "page": "integer",
     "perPage": "integer"
    },
-   "sendet": "leer",
-   "bekommt": "RecipeTimelineEventPagination"
+   "sends": "empty",
+   "returns": "RecipeTimelineEventPagination"
   },
   "GET /api/recipes/{slug}": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "RecipeOut"
+   "query": {},
+   "sends": "empty",
+   "returns": "RecipeOut"
   },
   "GET /api/recipes/{slug}/exports": {
-   "parameter": {
+   "query": {
     "template_name": "!string"
    },
-   "sendet": "leer",
-   "bekommt": "leer"
+   "sends": "empty",
+   "returns": "empty"
   },
   "GET /api/recipes/{slug}/exports/pdf": {
-   "parameter": {
+   "query": {
     "include_images": "boolean"
    },
-   "sendet": "leer",
-   "bekommt": "leer"
+   "sends": "empty",
+   "returns": "empty"
   },
   "GET /api/shared/recipes": {
-   "parameter": {
+   "query": {
     "recipe_id": "uuid4?"
    },
-   "sendet": "leer",
-   "bekommt": "[RecipeShareTokenSummary]"
+   "sends": "empty",
+   "returns": "[RecipeShareTokenSummary]"
   },
   "GET /api/units": {
-   "parameter": {
+   "query": {
     "search": "string?",
     "orderBy": "string?",
     "orderByNullPosition": "OrderByNullPosition?",
@@ -627,535 +627,535 @@
     "page": "integer",
     "perPage": "integer"
    },
-   "sendet": "leer",
-   "bekommt": "IngredientUnitPagination"
+   "sends": "empty",
+   "returns": "IngredientUnitPagination"
   },
   "GET /api/users/self": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "UserOut-Output"
+   "query": {},
+   "sends": "empty",
+   "returns": "UserOut-Output"
   },
   "GET /api/users/self/ratings": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "UserRatings_UserRatingSummary_"
+   "query": {},
+   "sends": "empty",
+   "returns": "UserRatings_UserRatingSummary_"
   },
   "GET /api/utils/download": {
-   "parameter": {
+   "query": {
     "token": "string?"
    },
-   "sendet": "leer",
-   "bekommt": "beliebig"
+   "sends": "empty",
+   "returns": "any"
   },
   "PATCH /api/recipes/{slug}/last-made": {
-   "parameter": {},
-   "sendet": "RecipeLastMade",
-   "bekommt": "RecipeOut"
+   "query": {},
+   "sends": "RecipeLastMade",
+   "returns": "RecipeOut"
   },
   "POST /api/admin/backups": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "SuccessResponse"
+   "query": {},
+   "sends": "empty",
+   "returns": "SuccessResponse"
   },
   "POST /api/admin/backups/upload": {
-   "parameter": {},
-   "sendet": "Body_upload_one_api_admin_backups_upload_post",
-   "bekommt": "SuccessResponse"
+   "query": {},
+   "sends": "Body_upload_one_api_admin_backups_upload_post",
+   "returns": "SuccessResponse"
   },
   "POST /api/admin/backups/{file_name}/restore": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "SuccessResponse"
+   "query": {},
+   "sends": "empty",
+   "returns": "SuccessResponse"
   },
   "POST /api/admin/email": {
-   "parameter": {},
-   "sendet": "EmailTest",
-   "bekommt": "EmailSuccess"
+   "query": {},
+   "sends": "EmailTest",
+   "returns": "EmailSuccess"
   },
   "POST /api/admin/groups": {
-   "parameter": {},
-   "sendet": "GroupBase",
-   "bekommt": "GroupOut"
+   "query": {},
+   "sends": "GroupBase",
+   "returns": "GroupOut"
   },
   "POST /api/admin/households": {
-   "parameter": {},
-   "sendet": "HouseholdCreate",
-   "bekommt": "HouseholdOut"
+   "query": {},
+   "sends": "HouseholdCreate",
+   "returns": "HouseholdOut"
   },
   "POST /api/admin/maintenance/clean/images": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "SuccessResponse"
+   "query": {},
+   "sends": "empty",
+   "returns": "SuccessResponse"
   },
   "POST /api/admin/maintenance/clean/recipe-folders": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "SuccessResponse"
+   "query": {},
+   "sends": "empty",
+   "returns": "SuccessResponse"
   },
   "POST /api/admin/maintenance/clean/temp": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "SuccessResponse"
+   "query": {},
+   "sends": "empty",
+   "returns": "SuccessResponse"
   },
   "POST /api/admin/users": {
-   "parameter": {},
-   "sendet": "UserIn",
-   "bekommt": "UserOut-Output"
+   "query": {},
+   "sends": "UserIn",
+   "returns": "UserOut-Output"
   },
   "POST /api/admin/users/password-reset-token": {
-   "parameter": {},
-   "sendet": "ForgotPassword",
-   "bekommt": "PasswordResetToken"
+   "query": {},
+   "sends": "ForgotPassword",
+   "returns": "PasswordResetToken"
   },
   "POST /api/admin/users/unlock": {
-   "parameter": {
+   "query": {
     "force": "boolean"
    },
-   "sendet": "leer",
-   "bekommt": "UnlockResults"
+   "sends": "empty",
+   "returns": "UnlockResults"
   },
   "POST /api/auth/oauth/native/token": {
-   "parameter": {},
-   "sendet": "NativeOIDCTokenRequest",
-   "bekommt": "beliebig"
+   "query": {},
+   "sends": "NativeOIDCTokenRequest",
+   "returns": "any"
   },
   "POST /api/auth/refresh": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "beliebig"
+   "query": {},
+   "sends": "empty",
+   "returns": "any"
   },
   "POST /api/auth/token": {
-   "parameter": {},
-   "sendet": "Body_get_token_api_auth_token_post",
-   "bekommt": "beliebig"
+   "query": {},
+   "sends": "Body_get_token_api_auth_token_post",
+   "returns": "any"
   },
   "POST /api/comments": {
-   "parameter": {},
-   "sendet": "RecipeCommentCreate",
-   "bekommt": "RecipeCommentOut-Output"
+   "query": {},
+   "sends": "RecipeCommentCreate",
+   "returns": "RecipeCommentOut-Output"
   },
   "POST /api/groups/ai-providers/providers": {
-   "parameter": {},
-   "sendet": "AIProviderCreate",
-   "bekommt": "AIProviderOut"
+   "query": {},
+   "sends": "AIProviderCreate",
+   "returns": "AIProviderOut"
   },
   "POST /api/groups/ai-providers/providers/test": {
-   "parameter": {},
-   "sendet": "AIProviderCreate",
-   "bekommt": "AIProviderTestResult"
+   "query": {},
+   "sends": "AIProviderCreate",
+   "returns": "AIProviderTestResult"
   },
   "POST /api/groups/ai-providers/providers/{provider_id}/test": {
-   "parameter": {},
-   "sendet": "AIProviderUpdate?",
-   "bekommt": "AIProviderTestResult"
+   "query": {},
+   "sends": "AIProviderUpdate?",
+   "returns": "AIProviderTestResult"
   },
   "POST /api/groups/labels": {
-   "parameter": {},
-   "sendet": "MultiPurposeLabelCreate",
-   "bekommt": "MultiPurposeLabelOut"
+   "query": {},
+   "sends": "MultiPurposeLabelCreate",
+   "returns": "MultiPurposeLabelOut"
   },
   "POST /api/groups/migrations": {
-   "parameter": {},
-   "sendet": "Body_start_data_migration_api_groups_migrations_post",
-   "bekommt": "ReportSummary"
+   "query": {},
+   "sends": "Body_start_data_migration_api_groups_migrations_post",
+   "returns": "ReportSummary"
   },
   "POST /api/groups/seeders/foods": {
-   "parameter": {},
-   "sendet": "SeederConfig",
-   "bekommt": "SuccessResponse"
+   "query": {},
+   "sends": "SeederConfig",
+   "returns": "SuccessResponse"
   },
   "POST /api/groups/seeders/units": {
-   "parameter": {},
-   "sendet": "SeederConfig",
-   "bekommt": "SuccessResponse"
+   "query": {},
+   "sends": "SeederConfig",
+   "returns": "SuccessResponse"
   },
   "POST /api/households/cookbooks": {
-   "parameter": {},
-   "sendet": "CookBookCreate",
-   "bekommt": "CookBookOut"
+   "query": {},
+   "sends": "CookBookCreate",
+   "returns": "CookBookOut"
   },
   "POST /api/households/events/notifications": {
-   "parameter": {},
-   "sendet": "GroupEventNotifierCreate",
-   "bekommt": "GroupEventNotifierOut"
+   "query": {},
+   "sends": "GroupEventNotifierCreate",
+   "returns": "GroupEventNotifierOut"
   },
   "POST /api/households/events/notifications/{item_id}/test": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "leer"
+   "query": {},
+   "sends": "empty",
+   "returns": "empty"
   },
   "POST /api/households/invitations": {
-   "parameter": {},
-   "sendet": "InviteTokenCreate",
-   "bekommt": "InviteTokenOut"
+   "query": {},
+   "sends": "InviteTokenCreate",
+   "returns": "InviteTokenOut"
   },
   "POST /api/households/invitations/email": {
-   "parameter": {},
-   "sendet": "EmailInvitation",
-   "bekommt": "EmailInvitationResponse"
+   "query": {},
+   "sends": "EmailInvitation",
+   "returns": "EmailInvitationResponse"
   },
   "POST /api/households/mealplans": {
-   "parameter": {},
-   "sendet": "PlanEntryCreate",
-   "bekommt": "PlanEntryOut"
+   "query": {},
+   "sends": "PlanEntryCreate",
+   "returns": "PlanEntryOut"
   },
   "POST /api/households/mealplans/ical": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "MealPlanICalTokenOut"
+   "query": {},
+   "sends": "empty",
+   "returns": "MealPlanICalTokenOut"
   },
   "POST /api/households/mealplans/random": {
-   "parameter": {},
-   "sendet": "RandomPlanEntryCreate",
-   "bekommt": "PlanEntryOut"
+   "query": {},
+   "sends": "RandomPlanEntryCreate",
+   "returns": "PlanEntryOut"
   },
   "POST /api/households/mealplans/rules": {
-   "parameter": {},
-   "sendet": "PlanRulesCreate",
-   "bekommt": "PlanRulesOut"
+   "query": {},
+   "sends": "PlanRulesCreate",
+   "returns": "PlanRulesOut"
   },
   "POST /api/households/recipe-actions": {
-   "parameter": {},
-   "sendet": "GroupRecipeActionCreate",
-   "bekommt": "GroupRecipeActionOut"
+   "query": {},
+   "sends": "GroupRecipeActionCreate",
+   "returns": "GroupRecipeActionOut"
   },
   "POST /api/households/recipe-actions/{item_id}/trigger/{recipe_slug}": {
-   "parameter": {},
-   "sendet": "Body_trigger_action_api_households_recipe_actions__item_id__trigger__recipe_slug__post",
-   "bekommt": "beliebig"
+   "query": {},
+   "sends": "Body_trigger_action_api_households_recipe_actions__item_id__trigger__recipe_slug__post",
+   "returns": "any"
   },
   "POST /api/households/shopping/items": {
-   "parameter": {},
-   "sendet": "ShoppingListItemCreate",
-   "bekommt": "ShoppingListItemsCollectionOut"
+   "query": {},
+   "sends": "ShoppingListItemCreate",
+   "returns": "ShoppingListItemsCollectionOut"
   },
   "POST /api/households/shopping/lists": {
-   "parameter": {},
-   "sendet": "ShoppingListCreate",
-   "bekommt": "ShoppingListOut"
+   "query": {},
+   "sends": "ShoppingListCreate",
+   "returns": "ShoppingListOut"
   },
   "POST /api/households/shopping/lists/{item_id}/recipe": {
-   "parameter": {},
-   "sendet": "[ShoppingListAddRecipeParamsBulk]",
-   "bekommt": "ShoppingListOut"
+   "query": {},
+   "sends": "[ShoppingListAddRecipeParamsBulk]",
+   "returns": "ShoppingListOut"
   },
   "POST /api/households/shopping/lists/{item_id}/recipe/{recipe_id}/delete": {
-   "parameter": {},
-   "sendet": "ShoppingListRemoveRecipeParams?",
-   "bekommt": "ShoppingListOut"
+   "query": {},
+   "sends": "ShoppingListRemoveRecipeParams?",
+   "returns": "ShoppingListOut"
   },
   "POST /api/households/webhooks": {
-   "parameter": {},
-   "sendet": "WebhookCreate",
-   "bekommt": "WebhookOut"
+   "query": {},
+   "sends": "WebhookCreate",
+   "returns": "WebhookOut"
   },
   "POST /api/households/webhooks/rerun": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "beliebig"
+   "query": {},
+   "sends": "empty",
+   "returns": "any"
   },
   "POST /api/households/webhooks/{item_id}/test": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "beliebig"
+   "query": {},
+   "sends": "empty",
+   "returns": "any"
   },
   "POST /api/organizers/categories": {
-   "parameter": {},
-   "sendet": "CategoryCreate",
-   "bekommt": "CategoryOut"
+   "query": {},
+   "sends": "CategoryCreate",
+   "returns": "CategoryOut"
   },
   "POST /api/organizers/tags": {
-   "parameter": {},
-   "sendet": "TagCreate",
-   "bekommt": "TagOut"
+   "query": {},
+   "sends": "TagCreate",
+   "returns": "TagOut"
   },
   "POST /api/organizers/tools": {
-   "parameter": {},
-   "sendet": "ToolCreate",
-   "bekommt": "ToolOut"
+   "query": {},
+   "sends": "ToolCreate",
+   "returns": "ToolOut"
   },
   "POST /api/parser/ingredients": {
-   "parameter": {},
-   "sendet": "IngredientsRequest",
-   "bekommt": "[ParsedIngredient]"
+   "query": {},
+   "sends": "IngredientsRequest",
+   "returns": "[ParsedIngredient]"
   },
   "POST /api/recipes": {
-   "parameter": {},
-   "sendet": "RecipeCreate",
-   "bekommt": "string"
+   "query": {},
+   "sends": "RecipeCreate",
+   "returns": "string"
   },
   "POST /api/recipes/bulk-actions/categorize": {
-   "parameter": {},
-   "sendet": "AssignCategories",
-   "bekommt": "beliebig"
+   "query": {},
+   "sends": "AssignCategories",
+   "returns": "any"
   },
   "POST /api/recipes/bulk-actions/delete": {
-   "parameter": {},
-   "sendet": "DeleteRecipes",
-   "bekommt": "beliebig"
+   "query": {},
+   "sends": "DeleteRecipes",
+   "returns": "any"
   },
   "POST /api/recipes/bulk-actions/export": {
-   "parameter": {},
-   "sendet": "ExportRecipes",
-   "bekommt": "beliebig"
+   "query": {},
+   "sends": "ExportRecipes",
+   "returns": "any"
   },
   "POST /api/recipes/bulk-actions/settings": {
-   "parameter": {},
-   "sendet": "AssignSettings",
-   "bekommt": "beliebig"
+   "query": {},
+   "sends": "AssignSettings",
+   "returns": "any"
   },
   "POST /api/recipes/bulk-actions/tag": {
-   "parameter": {},
-   "sendet": "AssignTags",
-   "bekommt": "beliebig"
+   "query": {},
+   "sends": "AssignTags",
+   "returns": "any"
   },
   "POST /api/recipes/create/ai/stream": {
-   "parameter": {},
-   "sendet": "Body_create_recipe_with_ai_stream_api_recipes_create_ai_stream_post",
-   "bekommt": "beliebig"
+   "query": {},
+   "sends": "Body_create_recipe_with_ai_stream_api_recipes_create_ai_stream_post",
+   "returns": "any"
   },
   "POST /api/recipes/create/html-or-json": {
-   "parameter": {},
-   "sendet": "ScrapeRecipeData",
-   "bekommt": "string"
+   "query": {},
+   "sends": "ScrapeRecipeData",
+   "returns": "string"
   },
   "POST /api/recipes/create/html-or-json/stream": {
-   "parameter": {},
-   "sendet": "ScrapeRecipeData",
-   "bekommt": "beliebig"
+   "query": {},
+   "sends": "ScrapeRecipeData",
+   "returns": "any"
   },
   "POST /api/recipes/create/url": {
-   "parameter": {},
-   "sendet": "ScrapeRecipe",
-   "bekommt": "string"
+   "query": {},
+   "sends": "ScrapeRecipe",
+   "returns": "string"
   },
   "POST /api/recipes/create/url/bulk": {
-   "parameter": {},
-   "sendet": "RecipeUrlBulkCreate",
-   "bekommt": "beliebig"
+   "query": {},
+   "sends": "RecipeUrlBulkCreate",
+   "returns": "any"
   },
   "POST /api/recipes/create/url/stream": {
-   "parameter": {},
-   "sendet": "ScrapeRecipe",
-   "bekommt": "beliebig"
+   "query": {},
+   "sends": "ScrapeRecipe",
+   "returns": "any"
   },
   "POST /api/recipes/create/zip": {
-   "parameter": {},
-   "sendet": "Body_create_recipe_from_zip_api_recipes_create_zip_post",
-   "bekommt": "beliebig"
+   "query": {},
+   "sends": "Body_create_recipe_from_zip_api_recipes_create_zip_post",
+   "returns": "any"
   },
   "POST /api/recipes/timeline/events": {
-   "parameter": {},
-   "sendet": "RecipeTimelineEventIn",
-   "bekommt": "RecipeTimelineEventOut"
+   "query": {},
+   "sends": "RecipeTimelineEventIn",
+   "returns": "RecipeTimelineEventOut"
   },
   "POST /api/recipes/{slug}/assets": {
-   "parameter": {},
-   "sendet": "Body_upload_recipe_asset_api_recipes__slug__assets_post",
-   "bekommt": "RecipeAsset"
+   "query": {},
+   "sends": "Body_upload_recipe_asset_api_recipes__slug__assets_post",
+   "returns": "RecipeAsset"
   },
   "POST /api/recipes/{slug}/duplicate": {
-   "parameter": {},
-   "sendet": "RecipeDuplicate",
-   "bekommt": "RecipeOut"
+   "query": {},
+   "sends": "RecipeDuplicate",
+   "returns": "RecipeOut"
   },
   "POST /api/recipes/{slug}/image": {
-   "parameter": {},
-   "sendet": "ScrapeRecipe",
-   "bekommt": "UpdateImageResponse"
+   "query": {},
+   "sends": "ScrapeRecipe",
+   "returns": "UpdateImageResponse"
   },
   "POST /api/shared/recipes": {
-   "parameter": {},
-   "sendet": "RecipeShareTokenCreate",
-   "bekommt": "RecipeShareTokenOut"
+   "query": {},
+   "sends": "RecipeShareTokenCreate",
+   "returns": "RecipeShareTokenOut"
   },
   "POST /api/users/api-tokens": {
-   "parameter": {},
-   "sendet": "LongLiveTokenIn",
-   "bekommt": "LongLiveTokenCreateResponse"
+   "query": {},
+   "sends": "LongLiveTokenIn",
+   "returns": "LongLiveTokenCreateResponse"
   },
   "POST /api/users/forgot-password": {
-   "parameter": {},
-   "sendet": "ForgotPassword",
-   "bekommt": "beliebig"
+   "query": {},
+   "sends": "ForgotPassword",
+   "returns": "any"
   },
   "POST /api/users/register": {
-   "parameter": {},
-   "sendet": "UserRegistrationCreate",
-   "bekommt": "UserOut-Output"
+   "query": {},
+   "sends": "UserRegistrationCreate",
+   "returns": "UserOut-Output"
   },
   "POST /api/users/reset-password": {
-   "parameter": {},
-   "sendet": "ResetPassword",
-   "bekommt": "beliebig"
+   "query": {},
+   "sends": "ResetPassword",
+   "returns": "any"
   },
   "POST /api/users/{id}/favorites/{slug}": {
-   "parameter": {},
-   "sendet": "leer",
-   "bekommt": "beliebig"
+   "query": {},
+   "sends": "empty",
+   "returns": "any"
   },
   "POST /api/users/{id}/image": {
-   "parameter": {},
-   "sendet": "Body_update_user_image_api_users__id__image_post",
-   "bekommt": "beliebig"
+   "query": {},
+   "sends": "Body_update_user_image_api_users__id__image_post",
+   "returns": "any"
   },
   "POST /api/users/{id}/ratings/{slug}": {
-   "parameter": {},
-   "sendet": "UserRatingUpdate",
-   "bekommt": "beliebig"
+   "query": {},
+   "sends": "UserRatingUpdate",
+   "returns": "any"
   },
   "PUT /api/admin/groups/{item_id}": {
-   "parameter": {},
-   "sendet": "GroupAdminUpdate",
-   "bekommt": "GroupOut"
+   "query": {},
+   "sends": "GroupAdminUpdate",
+   "returns": "GroupOut"
   },
   "PUT /api/admin/households/{item_id}": {
-   "parameter": {},
-   "sendet": "HouseholdAdminUpdate",
-   "bekommt": "HouseholdOut"
+   "query": {},
+   "sends": "HouseholdAdminUpdate",
+   "returns": "HouseholdOut"
   },
   "PUT /api/admin/users/{item_id}": {
-   "parameter": {},
-   "sendet": "UserOut-Input",
-   "bekommt": "UserOut-Output"
+   "query": {},
+   "sends": "UserOut-Input",
+   "returns": "UserOut-Output"
   },
   "PUT /api/comments/{item_id}": {
-   "parameter": {},
-   "sendet": "RecipeCommentUpdate",
-   "bekommt": "RecipeCommentOut-Output"
+   "query": {},
+   "sends": "RecipeCommentUpdate",
+   "returns": "RecipeCommentOut-Output"
   },
   "PUT /api/foods/{item_id}": {
-   "parameter": {},
-   "sendet": "IngredientFoodCreate",
-   "bekommt": "IngredientFoodOut-Output"
+   "query": {},
+   "sends": "IngredientFoodCreate",
+   "returns": "IngredientFoodOut-Output"
   },
   "PUT /api/groups/ai-providers/prompts/{prompt_name}": {
-   "parameter": {},
-   "sendet": "AIPromptOverrideUpdate",
-   "bekommt": "AIPromptsOut"
+   "query": {},
+   "sends": "AIPromptOverrideUpdate",
+   "returns": "AIPromptsOut"
   },
   "PUT /api/groups/ai-providers/providers/{provider_id}": {
-   "parameter": {},
-   "sendet": "AIProviderUpdate",
-   "bekommt": "AIProviderOut"
+   "query": {},
+   "sends": "AIProviderUpdate",
+   "returns": "AIProviderOut"
   },
   "PUT /api/groups/ai-providers/settings": {
-   "parameter": {},
-   "sendet": "AIProviderSettingsUpdate",
-   "bekommt": "AIProviderSettingsOut"
+   "query": {},
+   "sends": "AIProviderSettingsUpdate",
+   "returns": "AIProviderSettingsOut"
   },
   "PUT /api/groups/labels/{item_id}": {
-   "parameter": {},
-   "sendet": "MultiPurposeLabelUpdate",
-   "bekommt": "MultiPurposeLabelOut"
+   "query": {},
+   "sends": "MultiPurposeLabelUpdate",
+   "returns": "MultiPurposeLabelOut"
   },
   "PUT /api/groups/preferences": {
-   "parameter": {},
-   "sendet": "GroupPreferencesUpdate",
-   "bekommt": "GroupPreferencesOut"
+   "query": {},
+   "sends": "GroupPreferencesUpdate",
+   "returns": "GroupPreferencesOut"
   },
   "PUT /api/households/cookbooks": {
-   "parameter": {},
-   "sendet": "[CookBookUpdate]",
-   "bekommt": "[CookBookOut]"
+   "query": {},
+   "sends": "[CookBookUpdate]",
+   "returns": "[CookBookOut]"
   },
   "PUT /api/households/cookbooks/{item_id}": {
-   "parameter": {},
-   "sendet": "CookBookCreate",
-   "bekommt": "CookBookOut"
+   "query": {},
+   "sends": "CookBookCreate",
+   "returns": "CookBookOut"
   },
   "PUT /api/households/events/notifications/{item_id}": {
-   "parameter": {},
-   "sendet": "GroupEventNotifierUpdate",
-   "bekommt": "GroupEventNotifierOut"
+   "query": {},
+   "sends": "GroupEventNotifierUpdate",
+   "returns": "GroupEventNotifierOut"
   },
   "PUT /api/households/mealplans/reorder": {
-   "parameter": {},
-   "sendet": "[PlanEntryReorderUpdate]",
-   "bekommt": "leer"
+   "query": {},
+   "sends": "[PlanEntryReorderUpdate]",
+   "returns": "empty"
   },
   "PUT /api/households/mealplans/rules/{item_id}": {
-   "parameter": {},
-   "sendet": "PlanRulesCreate",
-   "bekommt": "PlanRulesOut"
+   "query": {},
+   "sends": "PlanRulesCreate",
+   "returns": "PlanRulesOut"
   },
   "PUT /api/households/mealplans/{item_id}": {
-   "parameter": {},
-   "sendet": "PlanEntryUpdate",
-   "bekommt": "PlanEntryOut"
+   "query": {},
+   "sends": "PlanEntryUpdate",
+   "returns": "PlanEntryOut"
   },
   "PUT /api/households/permissions": {
-   "parameter": {},
-   "sendet": "SetPermissions",
-   "bekommt": "UserOut-Output"
+   "query": {},
+   "sends": "SetPermissions",
+   "returns": "UserOut-Output"
   },
   "PUT /api/households/preferences": {
-   "parameter": {},
-   "sendet": "HouseholdPreferencesUpdate",
-   "bekommt": "HouseholdPreferencesOut"
+   "query": {},
+   "sends": "HouseholdPreferencesUpdate",
+   "returns": "HouseholdPreferencesOut"
   },
   "PUT /api/households/recipe-actions/{item_id}": {
-   "parameter": {},
-   "sendet": "GroupRecipeActionSave",
-   "bekommt": "GroupRecipeActionOut"
+   "query": {},
+   "sends": "GroupRecipeActionSave",
+   "returns": "GroupRecipeActionOut"
   },
   "PUT /api/households/shopping/items": {
-   "parameter": {},
-   "sendet": "[ShoppingListItemUpdateBulk]",
-   "bekommt": "ShoppingListItemsCollectionOut"
+   "query": {},
+   "sends": "[ShoppingListItemUpdateBulk]",
+   "returns": "ShoppingListItemsCollectionOut"
   },
   "PUT /api/households/shopping/items/{item_id}": {
-   "parameter": {},
-   "sendet": "ShoppingListItemUpdate",
-   "bekommt": "ShoppingListItemsCollectionOut"
+   "query": {},
+   "sends": "ShoppingListItemUpdate",
+   "returns": "ShoppingListItemsCollectionOut"
   },
   "PUT /api/households/shopping/lists/{item_id}": {
-   "parameter": {},
-   "sendet": "ShoppingListUpdate",
-   "bekommt": "ShoppingListOut"
+   "query": {},
+   "sends": "ShoppingListUpdate",
+   "returns": "ShoppingListOut"
   },
   "PUT /api/households/shopping/lists/{item_id}/label-settings": {
-   "parameter": {},
-   "sendet": "[ShoppingListMultiPurposeLabelUpdate]",
-   "bekommt": "ShoppingListOut"
+   "query": {},
+   "sends": "[ShoppingListMultiPurposeLabelUpdate]",
+   "returns": "ShoppingListOut"
   },
   "PUT /api/households/webhooks/{item_id}": {
-   "parameter": {},
-   "sendet": "WebhookCreate",
-   "bekommt": "WebhookOut"
+   "query": {},
+   "sends": "WebhookCreate",
+   "returns": "WebhookOut"
   },
   "PUT /api/recipes/timeline/events/{item_id}": {
-   "parameter": {},
-   "sendet": "RecipeTimelineEventUpdate",
-   "bekommt": "RecipeTimelineEventOut"
+   "query": {},
+   "sends": "RecipeTimelineEventUpdate",
+   "returns": "RecipeTimelineEventOut"
   },
   "PUT /api/recipes/timeline/events/{item_id}/image": {
-   "parameter": {},
-   "sendet": "Body_update_event_image_api_recipes_timeline_events__item_id__image_put",
-   "bekommt": "UpdateImageResponse"
+   "query": {},
+   "sends": "Body_update_event_image_api_recipes_timeline_events__item_id__image_put",
+   "returns": "UpdateImageResponse"
   },
   "PUT /api/recipes/{slug}": {
-   "parameter": {},
-   "sendet": "RecipeDraft-Input",
-   "bekommt": "RecipeOut"
+   "query": {},
+   "sends": "RecipeDraft-Input",
+   "returns": "RecipeOut"
   },
   "PUT /api/recipes/{slug}/image": {
-   "parameter": {},
-   "sendet": "Body_update_recipe_image_api_recipes__slug__image_put",
-   "bekommt": "UpdateImageResponse"
+   "query": {},
+   "sends": "Body_update_recipe_image_api_recipes__slug__image_put",
+   "returns": "UpdateImageResponse"
   },
   "PUT /api/users/password": {
-   "parameter": {},
-   "sendet": "ChangePassword",
-   "bekommt": "beliebig"
+   "query": {},
+   "sends": "ChangePassword",
+   "returns": "any"
   },
   "PUT /api/users/{item_id}": {
-   "parameter": {},
-   "sendet": "UserBase",
-   "bekommt": "beliebig"
+   "query": {},
+   "sends": "UserBase",
+   "returns": "any"
   }
  },
- "typen": {
+ "types": {
   "AIPromptMode": {
    "": "=append/override"
   },
@@ -2180,7 +2180,7 @@
    "groupId": "uuid4?",
    "name": "string?",
    "slug": "string",
-   "image": "beliebig?",
+   "image": "any?",
    "recipeServings": "number",
    "recipeYieldQuantity": "number",
    "recipeYield": "string?",
@@ -2216,7 +2216,7 @@
    "groupId": "uuid4?",
    "name": "string?",
    "slug": "string",
-   "image": "beliebig?",
+   "image": "any?",
    "recipeServings": "number",
    "recipeYieldQuantity": "number",
    "recipeYield": "string?",
@@ -2949,7 +2949,7 @@
    "": "=mealplan"
   }
  },
- "alle": [
+ "all": [
   "DELETE /api/admin/backups/{file_name}",
   "DELETE /api/admin/groups/{group_id}/ai-providers/prompts/{prompt_name}",
   "DELETE /api/admin/groups/{group_id}/ai-providers/providers/{provider_id}",

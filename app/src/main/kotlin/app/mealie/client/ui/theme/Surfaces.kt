@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
@@ -46,14 +47,14 @@ import dev.chrisbanes.haze.blur.HazeColorEffect
 import dev.chrisbanes.haze.blur.hazeBlur
 
 /**
- * Wahr auf Karten und Schubladen: Dort müssen Felder und Auswahl sich vom weißen Grund abheben
- * statt vom grauen.
+ * True on cards and trays: there, fields and chips have to stand out from white instead of from the
+ * grey page background.
  */
 val LocalOnCard = staticCompositionLocalOf { false }
 
 /**
- * Ecke mit stetiger Krümmung: Die Rundung setzt früher an und läuft weicher in die Kante als ein
- * Viertelkreis. Der Scheitel liegt genau dort, wo ihn ein Kreis mit demselben Radius hätte.
+ * Corner with continuous curvature: the rounding starts earlier and runs into the edge more softly
+ * than a quarter circle. Its apex is exactly where a circle of the same radius would have it.
  */
 class SmoothShape(private val tl: Dp, private val tr: Dp, private val br: Dp, private val bl: Dp) :
     Shape {
@@ -97,16 +98,13 @@ class SmoothShape(private val tl: Dp, private val tr: Dp, private val br: Dp, pr
 
 val CardShape: Shape = SmoothShape(20.dp)
 
-/**
- * Inhalt, der hinter Glas durchscheint. Jeder Bildschirm mit schwebenden Knöpfen stellt seinen
- * eigenen bereit.
- */
+/** Content that shines through glass. Every screen with floating buttons provides its own. */
 val LocalGlass = staticCompositionLocalOf<HazeState?> { null }
 
 /**
- * Milchglas wie in ColorOS 17: Der Hintergrund scheint weichgezeichnet durch, eine Lichtkante fasst
- * die Form, darunter liegt ein weiter Schatten. Bewusst ohne Lichtbrechung – nichts dahinter wird
- * verzerrt.
+ * Frosted glass as in ColorOS 17: the background shines through softly blurred, an edge of light
+ * frames the shape, and a wide shadow lies underneath. Deliberately without refraction, so nothing
+ * behind it is distorted. [density] is the opacity of the [tint].
  */
 @Composable
 fun Modifier.glass(
@@ -146,10 +144,10 @@ fun Modifier.glass(
     return body.rim(shape, if (dark || tint.luminance() < 0.2f) 0.30f else 0.95f)
 }
 
-/** Lichtkante: oben links hell, zur Mitte fast weg, unten rechts noch einmal schwach. */
+/** Edge of light: bright at the top left, nearly gone in the middle, faint at the bottom right. */
 fun Modifier.rim(shape: Shape, light: Float): Modifier = drawWithCache {
-    val o = shape.createOutline(size, layoutDirection, this)
-    val b =
+    val outline = shape.createOutline(size, layoutDirection, this)
+    val brush =
         Brush.linearGradient(
             0f to Color.White.copy(alpha = light),
             0.42f to Color.White.copy(alpha = light * 0.12f),
@@ -158,17 +156,14 @@ fun Modifier.rim(shape: Shape, light: Float): Modifier = drawWithCache {
             start = Offset.Zero,
             end = Offset(size.width, size.height),
         )
-    val w = Stroke(1.1.dp.toPx())
+    val stroke = Stroke(1.1.dp.toPx())
     onDrawWithContent {
         drawContent()
-        drawOutline(o, b, style = w)
+        drawOutline(outline, brush, style = stroke)
     }
 }
 
-/**
- * Weiter, sehr weicher Schatten für schwebende Bedienelemente. Im Dunkeln übernimmt eine feine
- * Lichtkante.
- */
+/** Wide, very soft shadow for floating controls. In the dark a fine edge of light takes over. */
 @Composable
 fun Modifier.floating(shape: Shape, strength: Float = 1f): Modifier =
     if (LocalDark.current) border(0.8.dp, Color.White.copy(alpha = 0.09f), shape)
@@ -183,10 +178,7 @@ fun Modifier.floating(shape: Shape, strength: Float = 1f): Modifier =
             ),
         )
 
-/**
- * Farbige Fläche mit einem Hauch Licht: innen kaum heller, darunter ein sehr zarter farbiger
- * Schein.
- */
+/** Coloured area with a touch of light: barely brighter inside, a very delicate glow underneath. */
 @Composable
 fun Modifier.luminous(color: Color, shape: Shape, glow: Boolean = true): Modifier {
     val base =
@@ -220,7 +212,7 @@ fun Modifier.luminous(color: Color, shape: Shape, glow: Boolean = true): Modifie
     }
 }
 
-/** Farbiger Lichtschein am oberen Rand, der in den neutralen Grund ausläuft. */
+/** Coloured light at the upper edge that fades into the neutral background. */
 fun Modifier.aura(color: Color, strength: Float = 0.20f, height: Float = 0.46f): Modifier =
     drawBehind {
         drawRect(
@@ -234,22 +226,19 @@ fun Modifier.aura(color: Color, strength: Float = 0.20f, height: Float = 0.46f):
     }
 
 /**
- * Form einer Zeile innerhalb einer gemeinsamen Karte. Fällt eine Nachbarzeile weg, rundet sich die
- * Ecke fließend nach.
+ * Shape of a row within a shared card. When a neighbouring row disappears, the corner rounds itself
+ * smoothly.
  */
 @Composable
 fun groupShape(first: Boolean, last: Boolean, radius: Dp = 20.dp): Shape {
-    val t = animateDpAsState(if (first) radius else 0.dp, Springs.calm(), label = "t").value
-    val b = animateDpAsState(if (last) radius else 0.dp, Springs.calm(), label = "b").value
-    return SmoothShape(
-        t.coerceAtLeast(0.dp),
-        t.coerceAtLeast(0.dp),
-        b.coerceAtLeast(0.dp),
-        b.coerceAtLeast(0.dp),
-    )
+    val top by animateDpAsState(if (first) radius else 0.dp, Springs.calm(), label = "top")
+    val bottom by animateDpAsState(if (last) radius else 0.dp, Springs.calm(), label = "bottom")
+    val t = top.coerceAtLeast(0.dp)
+    val b = bottom.coerceAtLeast(0.dp)
+    return SmoothShape(t, t, b, b)
 }
 
-/** Haarlinie zwischen Zeilen, eingerückt bis zum Text. */
+/** Hairline between rows, indented up to the text. */
 @Composable
 fun Modifier.divider(show: Boolean, start: Dp = 16.dp, end: Dp = 16.dp): Modifier {
     val c = MaterialTheme.colorScheme.outlineVariant
@@ -263,7 +252,7 @@ fun Modifier.divider(show: Boolean, start: Dp = 16.dp, end: Dp = 16.dp): Modifie
         }
 }
 
-/** Symbolkachel wie ein App-Icon: kräftiger Verlauf, helle Kante, weißes Zeichen. */
+/** Tile like an app icon: strong gradient, light edge, white symbol. */
 @Composable
 fun IconTile(icon: ImageVector, color: Color, modifier: Modifier = Modifier, size: Dp = 44.dp) {
     val shape = remember(size) { SmoothShape(size * 0.28f) }
@@ -281,11 +270,13 @@ fun IconTile(icon: ImageVector, color: Color, modifier: Modifier = Modifier, siz
 }
 
 object Tile {
-    // Gedämpfte Töne für Symbole in Listen
+    // Muted tones for icons in lists.
     val Sky = Color(0xFF4C78D0)
     val Leaf = Color(0xFF5B8A62)
     val Clay = Color(0xFFB3683A)
     val Sand = Color(0xFFB9953B)
+
+    // Strong tones for tiles.
     val Blue = Color(0xFF2A7BFF)
     val Green = Color(0xFF12B52C)
     val Orange = Color(0xFFFF7A1A)
@@ -293,10 +284,10 @@ object Tile {
     val Red = Color(0xFFF2473F)
 }
 
-/** Zweifarbiges Symbol: kräftige Linie, darunter dieselbe Farbe als zarte Fläche. */
+/** Two-tone icon: a strong line, with the same colour as a delicate fill underneath. */
 @Composable
 fun DuoIcon(icon: ImageVector, color: Color, modifier: Modifier = Modifier) {
-    val v =
+    val duo =
         remember(icon) {
             ImageVector.Builder(
                     icon.name,
@@ -306,20 +297,23 @@ fun DuoIcon(icon: ImageVector, color: Color, modifier: Modifier = Modifier) {
                     icon.viewportHeight,
                 )
                 .apply {
-                    icon.root.forEach { n ->
-                        if (n is VectorPath) {
-                            addPath(n.pathData, fill = SolidColor(Color.Black.copy(alpha = 0.26f)))
+                    icon.root.forEach { node ->
+                        if (node is VectorPath) {
                             addPath(
-                                n.pathData,
+                                node.pathData,
+                                fill = SolidColor(Color.Black.copy(alpha = 0.26f)),
+                            )
+                            addPath(
+                                node.pathData,
                                 stroke = SolidColor(Color.Black),
                                 strokeLineWidth = 1.9f,
-                                strokeLineCap = n.strokeLineCap,
-                                strokeLineJoin = n.strokeLineJoin,
+                                strokeLineCap = node.strokeLineCap,
+                                strokeLineJoin = node.strokeLineJoin,
                             )
                         }
                     }
                 }
                 .build()
         }
-    Icon(v, null, modifier, color)
+    Icon(duo, null, modifier, color)
 }

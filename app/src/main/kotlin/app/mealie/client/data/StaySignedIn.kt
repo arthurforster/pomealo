@@ -1,7 +1,7 @@
 package app.mealie.client.data
 
 import android.os.Build
-import android.util.Base64
+import java.util.Base64
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.json.booleanOrNull
@@ -10,9 +10,8 @@ import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.longOrNull
 
 /**
- * Hält die Anmeldung dauerhaft gültig. Mealie stellt Geräte-Tokens für fünf Jahre aus; die App
- * erneuert ihren jedes Jahr. Konnte beim Anmelden nur ein kurzlebiger Token geholt werden, wird das
- * hier nachgeholt.
+ * Keeps people signed in for good. Mealie issues device tokens for five years; the app renews its
+ * own every year. If signing in only got a short-lived token, a device token is fetched here.
  */
 class StaySignedIn(private val api: MealieApi, private val session: SessionStore) {
     private val lock = Mutex()
@@ -20,49 +19,46 @@ class StaySignedIn(private val api: MealieApi, private val session: SessionStore
     suspend fun check(now: Long = System.currentTimeMillis() / 1000) = lock.withLock {
         val base = session.baseUrl ?: return@withLock
         val token = session.token ?: return@withLock
-        val info = read(token) ?: return@withLock
-        val left = info.expires - now
-        if (info.device && left > FOUR_YEARS) return@withLock
+        val info = TokenInfo.read(token) ?: return@withLock
+        if (info.device && info.expires - now > FOUR_YEARS) return@withLock
+        attempt { api.createLongLivedToken(base, token, deviceName()) }
+            .onSuccess { replace(base, token, info, it) }
+            .onFailure { if (!info.device) refresh(base, token) }
+    }
+
+    /** The new token has to prove that it works before it replaces the old one. */
+    private suspend fun replace(base: String, old: String, oldInfo: TokenInfo, new: DeviceToken) {
         val oldId = session.tokenId
-        runCatching { api.createLongLivedToken(base, token, deviceName()) }
-            .onSuccess { t ->
-                // Erst der neue Token muss nachweislich funktionieren, dann ersetzt er den alten.
-                if (runCatching { api.self(base, t.token) }.isSuccess && session.token == token) {
-                    session.signIn(base, t.token, t.id)
-                    if (info.device && oldId != null)
-                        runCatching { api.revokeToken(base, t.token, oldId) }
-                }
-            }
-            .onFailure {
-                if (!info.device)
-                    runCatching { api.refreshSession() }
-                        .onSuccess { if (session.token == token) session.signIn(base, it, null) }
-            }
+        val works = attempt { api.self(base, new.token) }.isSuccess
+        if (!works || session.token != old) return
+        session.signIn(base, new.token, new.id)
+        if (oldInfo.device && oldId != null) attempt { api.revokeToken(base, new.token, oldId) }
     }
 
-    private class Info(val expires: Long, val device: Boolean)
-
-    private fun read(jwt: String): Info? = runCatching {
-        val o =
-            MealieJson.parseToJsonElement(
-                    String(
-                        Base64.decode(
-                            jwt.split('.')[1],
-                            Base64.URL_SAFE or Base64.NO_PADDING or Base64.NO_WRAP,
-                        )
-                    )
-                )
-                .jsonObject
-        Info(
-            o["exp"]!!.jsonPrimitive.longOrNull!!,
-            o["long_token"]?.jsonPrimitive?.booleanOrNull == true,
-        )
+    private suspend fun refresh(base: String, old: String) {
+        attempt { api.refreshSession() }
+            .onSuccess { if (session.token == old) session.signIn(base, it, null) }
     }
-        .getOrNull()
 
     companion object {
         const val FOUR_YEARS = 4L * 365 * 24 * 3600
 
         fun deviceName() = "Pomealo (${Build.MODEL})"
+    }
+}
+
+/** What a token says about itself. [expires] is in seconds since 1970. */
+internal data class TokenInfo(val expires: Long, val device: Boolean) {
+    companion object {
+        /** Null if [jwt] is not a token of Mealie. */
+        fun read(jwt: String): TokenInfo? = runCatching {
+            val payload = String(Base64.getUrlDecoder().decode(jwt.split('.')[1]))
+            val claims = MealieJson.parseToJsonElement(payload).jsonObject
+            TokenInfo(
+                expires = claims["exp"]!!.jsonPrimitive.longOrNull!!,
+                device = claims["long_token"]?.jsonPrimitive?.booleanOrNull == true,
+            )
+        }
+            .getOrNull()
     }
 }

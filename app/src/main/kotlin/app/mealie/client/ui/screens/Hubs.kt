@@ -9,14 +9,13 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.mealie.client.R
 import app.mealie.client.data.Feature
-import app.mealie.client.data.name
+import app.mealie.client.data.User
 import app.mealie.client.data.supports
 import app.mealie.client.ui.LocalApp
 import app.mealie.client.ui.LocalNav
@@ -32,7 +31,7 @@ import app.mealie.client.ui.components.anchor
 import app.mealie.client.ui.theme.Ic
 import app.mealie.client.ui.theme.Tile
 
-/** Seite aus wenigen Karten, die weiterführen. */
+/** A page made of a few cards that lead on. */
 @Composable
 internal fun Hub(title: String, content: @Composable ColumnScope.() -> Unit) {
     val nav = LocalNav.current
@@ -50,7 +49,7 @@ internal fun Hub(title: String, content: @Composable ColumnScope.() -> Unit) {
 @Composable
 fun SortingHub() {
     val nav = LocalNav.current
-    fun go(k: DataKind) = nav.go(Route.Panel(Sub.Data, k.name))
+    fun go(kind: DataKind) = nav.go(Route.Panel(Sub.Data, kind.name))
     Hub(stringResource(R.string.hub_sorting)) {
         Caption(stringResource(R.string.hub_recipes))
         Group {
@@ -113,90 +112,106 @@ fun SortingHub() {
     }
 }
 
-/** Alles, was euren Haushalt gemeinsam betrifft. */
+/** Everything the household shares. */
 @Composable
 fun HomeHub() {
     val app = LocalApp.current
+    val user by app.store.user.collectAsStateWithLifecycle()
+    val household = user?.household?.takeIf { it.isNotBlank() }
+    Hub(household ?: stringResource(R.string.hub_household)) {
+        user?.let { PeopleSection(it) }
+        PlannerSection()
+        user?.let { SettingsSection(it) }
+    }
+}
+
+@Composable
+private fun PeopleSection(user: User) {
     val nav = LocalNav.current
     val tray = LocalTray.current
-    val user by app.store.user.collectAsStateWithLifecycle()
-    val u = user
-    Hub(u?.household?.takeIf { it.isNotBlank() } ?: stringResource(R.string.hub_household)) {
-        if (u?.canManage == true || u?.canInvite == true)
-            Caption(stringResource(R.string.hub_people))
-        if (u?.canManage == true || u?.canInvite == true)
-            Group {
-                val a = remember { Anchor() }
-                if (u?.canManage == true)
-                    MenuRow(
-                        Ic.Users,
-                        stringResource(R.string.hub_members),
-                        duo = Tile.Blue,
-                        sub = stringResource(R.string.hub_members_sub),
-                        divider = u?.canInvite == true,
-                        chevron = true,
-                    ) {
-                        nav.go(Route.Panel(Sub.Members))
-                    }
-                if (u?.canInvite == true)
-                    MenuRow(
-                        Ic.UserPlus,
-                        stringResource(R.string.hub_invite),
-                        duo = Tile.Leaf,
-                        modifier = Modifier.anchor(a),
-                        chevron = true,
-                    ) {
-                        tray.open(a.rect) { InviteTray() }
-                    }
-            }
-        Caption(stringResource(R.string.hub_planner), Modifier.padding(top = 8.dp))
-        Group {
+    if (!user.canManage && !user.canInvite) return
+    Caption(stringResource(R.string.hub_people))
+    Group {
+        val invite = remember { Anchor() }
+        if (user.canManage)
             MenuRow(
-                Ic.Dices,
-                stringResource(R.string.hub_rules),
-                duo = Tile.Violet,
-                divider = app.session.server supports Feature.CalendarFeed,
+                Ic.Users,
+                stringResource(R.string.hub_members),
+                duo = Tile.Blue,
+                sub = stringResource(R.string.hub_members_sub),
+                divider = user.canInvite,
                 chevron = true,
             ) {
-                nav.go(Route.Panel(Sub.Rules))
+                nav.go(Route.Panel(Sub.Members))
             }
-            if (app.session.server supports Feature.CalendarFeed)
-                MenuRow(
-                    Ic.CalendarPlus,
-                    stringResource(R.string.hub_calendar),
-                    duo = Tile.Orange,
-                    sub = stringResource(R.string.hub_calendar_sub),
-                    chevron = true,
-                ) {
-                    nav.go(Route.Panel(Sub.Calendar))
-                }
-        }
-        if (u?.canManageHousehold == true || u?.canManage == true) {
-            Caption(stringResource(R.string.hub_settings), Modifier.padding(top = 8.dp))
-            Group {
-                if (u.canManageHousehold)
-                    MenuRow(
-                        Ic.House,
-                        stringResource(R.string.hub_household_settings),
-                        duo = Tile.Sand,
-                        sub = stringResource(R.string.hub_household_settings_sub),
-                        divider = u.canManage,
-                        chevron = true,
-                    ) {
-                        nav.go(Route.Panel(Sub.Household))
-                    }
-                if (u.canManage)
-                    MenuRow(
-                        Ic.Globe,
-                        stringResource(R.string.hub_group),
-                        duo = Tile.Sky,
-                        sub = u.group,
-                        chevron = true,
-                    ) {
-                        nav.go(Route.Panel(Sub.GroupPrefs))
-                    }
+        if (user.canInvite)
+            MenuRow(
+                Ic.UserPlus,
+                stringResource(R.string.hub_invite),
+                duo = Tile.Leaf,
+                modifier = Modifier.anchor(invite),
+                chevron = true,
+            ) {
+                tray.open(invite.rect) { InviteTray() }
             }
+    }
+}
+
+@Composable
+private fun PlannerSection() {
+    val nav = LocalNav.current
+    val calendarFeed = LocalApp.current.session.server supports Feature.CalendarFeed
+    Caption(stringResource(R.string.hub_planner), Modifier.padding(top = 8.dp))
+    Group {
+        MenuRow(
+            Ic.Dices,
+            stringResource(R.string.hub_rules),
+            duo = Tile.Violet,
+            divider = calendarFeed,
+            chevron = true,
+        ) {
+            nav.go(Route.Panel(Sub.Rules))
         }
+        if (calendarFeed)
+            MenuRow(
+                Ic.CalendarPlus,
+                stringResource(R.string.hub_calendar),
+                duo = Tile.Orange,
+                sub = stringResource(R.string.hub_calendar_sub),
+                chevron = true,
+            ) {
+                nav.go(Route.Panel(Sub.Calendar))
+            }
+    }
+}
+
+@Composable
+private fun SettingsSection(user: User) {
+    val nav = LocalNav.current
+    if (!user.canManageHousehold && !user.canManage) return
+    Caption(stringResource(R.string.hub_settings), Modifier.padding(top = 8.dp))
+    Group {
+        if (user.canManageHousehold)
+            MenuRow(
+                Ic.House,
+                stringResource(R.string.hub_household_settings),
+                duo = Tile.Sand,
+                sub = stringResource(R.string.hub_household_settings_sub),
+                divider = user.canManage,
+                chevron = true,
+            ) {
+                nav.go(Route.Panel(Sub.Household))
+            }
+        if (user.canManage)
+            MenuRow(
+                Ic.Globe,
+                stringResource(R.string.hub_group),
+                duo = Tile.Sky,
+                sub = user.group,
+                chevron = true,
+            ) {
+                nav.go(Route.Panel(Sub.GroupPrefs))
+            }
     }
 }
 
@@ -208,9 +223,9 @@ fun AutomationHub() {
     Hub(stringResource(R.string.hub_automation)) {
         Hint(stringResource(R.string.hub_automation_text), Modifier.padding(bottom = 14.dp))
         Group {
-            val home = user?.canManageHousehold == true
-            val sort = user?.canOrganize == true
-            if (home)
+            val household = user?.canManageHousehold == true
+            val organize = user?.canOrganize == true
+            if (household)
                 MenuRow(
                     Ic.Bell,
                     stringResource(R.string.hub_notifiers),
@@ -221,18 +236,18 @@ fun AutomationHub() {
                 ) {
                     nav.go(Route.Panel(Sub.Notifiers))
                 }
-            if (home)
+            if (household)
                 MenuRow(
                     Ic.Webhook,
                     stringResource(R.string.hub_webhooks),
                     duo = Tile.Blue,
                     sub = stringResource(R.string.hub_webhooks_sub),
-                    divider = sort,
+                    divider = organize,
                     chevron = true,
                 ) {
                     nav.go(Route.Panel(Sub.Webhooks))
                 }
-            if (sort)
+            if (organize)
                 MenuRow(
                     Ic.Zap,
                     stringResource(R.string.hub_actions),
@@ -246,7 +261,7 @@ fun AutomationHub() {
     }
 }
 
-/** Nur für Admins: alles, was den ganzen Server betrifft. */
+/** For admins only: everything about the server as a whole. */
 @Composable
 fun AdminHub() {
     val nav = LocalNav.current

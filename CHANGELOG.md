@@ -2,6 +2,27 @@
 
 What changed in each version of Pomealo, newest first. Version numbers follow the pattern major.minor.patch: large rebuilds, new features, improvements.
 
+## 1.2.0 – 2026-12-29
+
+Pomealo now speaks 22 languages.
+
+### Added
+- English as the main language, German, and 20 more: Arabic, Chinese (simplified and traditional), Czech, Danish, Dutch, French, Hindi, Indonesian, Italian, Japanese, Korean, Norwegian, Polish, Portuguese, Russian, Spanish, Swedish, Turkish and Ukrainian
+- From Android 13 on, the app can use a different language than the phone
+- Dates, times, numbers and plurals follow the language; Arabic runs from right to left, animations included
+- Tapping the section you are already in plays its icon animation
+
+### Changed
+- When a word changes, the old one leaves upwards and the new one follows from below, while the space around it adjusts smoothly; numbers still roll
+- Empty pages show their icon right away instead of animating it
+
+### Fixed
+- Icons in the bottom bar no longer stay deformed after sliding across it repeatedly
+- Calories with a decimal point were shown ten times too high
+- Closing a panel or page while it is loading no longer shows an error
+- Recipes that scroll away quickly no longer stay without their colour
+- Pull to refresh: the ring stays until loading has finished
+
 ## 1.1.0 – 2026-12-29
 
 Everything you do in Mealie's web interface as a signed-in user moves into the app.

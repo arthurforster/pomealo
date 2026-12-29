@@ -1,6 +1,5 @@
 package app.mealie.client.ui.screens
 
-import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -23,6 +22,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.mealie.client.R
 import app.mealie.client.data.Quantities
+import app.mealie.client.data.Txt
+import app.mealie.client.data.attempt
 import app.mealie.client.data.copyText
 import app.mealie.client.data.flag
 import app.mealie.client.data.int
@@ -33,8 +34,6 @@ import app.mealie.client.data.str
 import app.mealie.client.data.strOrNull
 import app.mealie.client.data.txt
 import app.mealie.client.ui.LocalApp
-import app.mealie.client.ui.LocalTray
-import app.mealie.client.ui.components.Anchor
 import app.mealie.client.ui.components.Caption
 import app.mealie.client.ui.components.Group
 import app.mealie.client.ui.components.InfoRow
@@ -42,297 +41,210 @@ import app.mealie.client.ui.components.LoadPage
 import app.mealie.client.ui.components.PillButton
 import app.mealie.client.ui.components.RoundButton
 import app.mealie.client.ui.components.TextRow
-import app.mealie.client.ui.components.anchor
-import app.mealie.client.ui.components.confirm
 import app.mealie.client.ui.components.rememberLoad
 import app.mealie.client.ui.components.text
 import app.mealie.client.ui.theme.Ic
-import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonObject
-
-@Composable
-fun MaintenanceScreen() {
-    val tray = LocalTray.current
-    val app = LocalApp.current
-    val load =
-        rememberLoad("maintenance") {
-            json("m" to one("admin/maintenance"), "s" to one("admin/maintenance/storage"))
-        }
-    LoadPage(stringResource(R.string.clean_title), load) { v ->
-        val m = v.obj("m") ?: return@LoadPage
-        val s = v.obj("s") ?: return@LoadPage
-        item("s") {
-            Caption(stringResource(R.string.clean_storage))
-            Group {
-                val rows =
-                    listOf(
-                        stringResource(R.string.clean_recipes) to s.str("recipesDirSize"),
-                        stringResource(R.string.clean_backups) to s.str("backupsDirSize"),
-                        stringResource(R.string.clean_groups) to s.str("groupsDirSize"),
-                        stringResource(R.string.clean_avatars) to s.str("userDirSize"),
-                        stringResource(R.string.clean_temp) to s.str("tempDirSize"),
-                        stringResource(R.string.clean_total) to m.str("dataDirSize"),
-                    )
-                rows.forEachIndexed { i, (t, x) -> InfoRow(t, x, i < rows.lastIndex) }
-            }
-        }
-        item("c") {
-            Caption(stringResource(R.string.clean_heading), Modifier.padding(top = 14.dp))
-            Group {
-                @Composable
-                fun Clean(
-                    @StringRes action: Int,
-                    sub: String,
-                    path: String,
-                    @StringRes title: Int,
-                    @StringRes text: Int,
-                    last: Boolean = false,
-                ) {
-                    val a = remember { Anchor() }
-                    MenuRow(
-                        Ic.Eraser,
-                        stringResource(action),
-                        sub = sub,
-                        modifier = Modifier.anchor(a),
-                        divider = !last,
-                        chevron = true,
-                    ) {
-                        tray.confirm(a.rect, txt(title), txt(text), txt(R.string.clean_heading)) {
-                            app.api.callLong("POST", "admin/maintenance/clean/$path", null)
-                            tray.close()
-                            app.store.say(R.string.clean_done)
-                            load.reload()
-                        }
-                    }
-                }
-                Clean(
-                    R.string.clean_temp_action,
-                    s.str("tempDirSize"),
-                    "temp",
-                    R.string.clean_temp_title,
-                    R.string.clean_temp_text,
-                )
-                val i = m.int("cleanableImages")
-                val d = m.int("cleanableDirs")
-                Clean(
-                    R.string.clean_images_action,
-                    if (i == 0) stringResource(R.string.clean_nothing)
-                    else pluralStringResource(R.plurals.clean_images_count, i, i),
-                    "images",
-                    R.string.clean_images_title,
-                    R.string.clean_images_text,
-                )
-                Clean(
-                    R.string.clean_folders_action,
-                    if (d == 0) stringResource(R.string.clean_nothing)
-                    else pluralStringResource(R.plurals.clean_folders_count, d, d),
-                    "recipe-folders",
-                    R.string.clean_folders_title,
-                    R.string.clean_folders_text,
-                    true,
-                )
-            }
-        }
-    }
-}
 
 @Composable
 fun ServerScreen() {
     val app = LocalApp.current
-    val ctx = LocalContext.current
-    val c = MaterialTheme.colorScheme
+    val context = LocalContext.current
     val load =
         rememberLoad("server") {
             json(
-                "a" to one("admin/about"),
-                "c" to one("admin/about/check"),
-                "s" to one("admin/about/statistics"),
+                "about" to one("admin/about"),
+                "check" to one("admin/about/check"),
+                "statistics" to one("admin/about/statistics"),
             )
         }
+    // Up here, so that the address survives scrolling.
     val me by app.store.user.collectAsStateWithLifecycle()
     var mail by remember { mutableStateOf<String?>(null) }
-    var busy by remember { mutableStateOf(false) }
+    var sending by remember { mutableStateOf(false) }
     if (mail == null) me?.email?.let { mail = it }
+    fun sendTestMail() =
+        app.scope.launchBusy({ sending = it }) {
+            attempt {
+                    app.api.callLong("POST", "admin/email", json("email" to mail)) as JsonObject
+                }
+                .onSuccess { app.store.say(mailResult(it)) }
+                .onFailure(app.store::fail)
+        }
     LoadPage(
         stringResource(R.string.server_title),
         load,
         actions = {
             if (load.value != null)
                 RoundButton(Ic.Copy, stringResource(R.string.server_copy)) {
-                    val a = load.value?.obj("a")
-                    copyText(
-                        ctx,
-                        ctx.getString(
+                    val about = load.value?.obj("about")
+                    val details =
+                        context.getString(
                             R.string.server_details,
-                            a?.str("version"),
-                            a?.str("buildId"),
-                            a?.str("dbType"),
-                            a?.str("recipeScraperVersion"),
-                        ),
-                    )
+                            about?.str("version"),
+                            about?.str("buildId"),
+                            about?.str("dbType"),
+                            about?.str("recipeScraperVersion"),
+                        )
+                    copyText(context, details)
                     app.store.say(R.string.server_copied)
                 }
         },
-    ) { v ->
-        val a = v.obj("a") ?: return@LoadPage
-        val k = v.obj("c") ?: return@LoadPage
-        val s = v.obj("s") ?: return@LoadPage
+    ) { loaded ->
+        val about = loaded.obj("about") ?: return@LoadPage
+        val check = loaded.obj("check") ?: return@LoadPage
+        val statistics = loaded.obj("statistics") ?: return@LoadPage
         item("check") {
             Caption(stringResource(R.string.server_check))
-            Group {
-                @Composable
-                fun Check(
-                    ok: Boolean,
-                    good: String,
-                    bad: String,
-                    how: String? = null,
-                    last: Boolean = false,
-                ) =
-                    InfoRow(if (ok) good else bad, null, !last, if (ok) null else how) {
-                        Icon(
-                            if (ok) Ic.CircleCheck else Ic.CircleAlert,
-                            null,
-                            Modifier.size(22.dp),
-                            if (ok) c.secondary else c.primary,
-                        )
-                    }
-                val latest = a.str("versionLatest")
-                Check(
-                    k.flag("isUpToDate"),
-                    stringResource(R.string.server_up_to_date),
-                    stringResource(R.string.server_update),
-                    stringResource(R.string.server_update_text, a.str("version"), latest),
-                )
-                Check(
-                    app.session.baseUrl.orEmpty().startsWith("https"),
-                    stringResource(R.string.server_https),
-                    stringResource(R.string.server_no_https),
-                    stringResource(R.string.server_no_https_text),
-                )
-                Check(
-                    k.flag("baseUrlSet"),
-                    stringResource(R.string.server_base_url),
-                    stringResource(R.string.server_no_base_url),
-                    stringResource(R.string.server_no_base_url_text),
-                )
-                val oidc = a.str("oidcProviderName").ifEmpty { "OIDC" }
-                val more =
-                    listOf(
-                            Triple(
-                                "ldap",
-                                txt(R.string.server_ldap_ready),
-                                txt(R.string.server_ldap_missing),
-                            ),
-                            Triple(
-                                "oidc",
-                                txt(R.string.server_oidc_ready, oidc),
-                                txt(R.string.server_oidc_missing, oidc),
-                            ),
-                            Triple(
-                                "reverseProxyAuth",
-                                txt(R.string.server_proxy_ready),
-                                txt(R.string.server_proxy_missing),
-                            ),
-                        )
-                        .filter { !k.flag(it.first + "Disabled") }
-                Check(
-                    k.flag("emailReady"),
-                    stringResource(R.string.server_mail),
-                    stringResource(R.string.server_no_mail),
-                    stringResource(R.string.server_no_mail_text),
-                    more.isEmpty(),
-                )
-                more.forEachIndexed { i, (key, good, bad) ->
-                    Check(
-                        k.flag(key + "Ready"),
-                        good.text(),
-                        bad.text(),
-                        stringResource(R.string.server_check_settings),
-                        i == more.lastIndex,
-                    )
-                }
-            }
+            Group { Checks(about, check) }
         }
-        if (k.flag("emailReady"))
-            item("mail") {
-                Caption(stringResource(R.string.server_test_mail), Modifier.padding(top = 14.dp))
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Group {
-                        TextRow(
-                            stringResource(R.string.server_mail_to),
-                            mail.orEmpty(),
-                            { mail = it.trim() },
-                            keyboard = KeyboardOptions(keyboardType = KeyboardType.Email),
-                        )
-                    }
-                    PillButton(
-                        stringResource(R.string.action_send),
-                        Modifier.fillMaxWidth(),
-                        Ic.Send,
-                        enabled = mail?.contains('@') == true,
-                        loading = busy,
-                    ) {
-                        busy = true
-                        app.scope.launch {
-                            runCatching {
-                                    app.api.callLong("POST", "admin/email", json("email" to mail))
-                                        as JsonObject
-                                }
-                                .onSuccess {
-                                    app.store.say(
-                                        if (it.flag("success")) txt(R.string.server_mail_arrived)
-                                        else
-                                            it.strOrNull("error")?.let(::plain)
-                                                ?: txt(R.string.server_mail_failed)
-                                    )
-                                }
-                                .onFailure(app.store::fail)
-                            busy = false
-                        }
-                    }
-                }
-            }
-        item("nums") {
-            Caption(stringResource(R.string.server_numbers), Modifier.padding(top = 14.dp))
-            Group {
-                val rows =
-                    listOf(
-                        stringResource(R.string.server_recipes) to "totalRecipes",
-                        stringResource(R.string.server_uncategorized) to "uncategorizedRecipes",
-                        stringResource(R.string.server_untagged) to "untaggedRecipes",
-                        stringResource(R.string.server_users) to "totalUsers",
-                        stringResource(R.string.server_households) to "totalHouseholds",
-                        stringResource(R.string.clean_groups) to "totalGroups",
-                    )
-                rows.forEachIndexed { i, (t, x) ->
-                    InfoRow(t, Quantities.number(s.int(x).toDouble(), 0), i < rows.lastIndex)
-                }
-            }
+        if (check.flag("emailReady"))
+            item("mail") { TestMail(mail.orEmpty(), { mail = it }, sending, ::sendTestMail) }
+        item("nums") { Numbers(statistics) }
+        item("about") { About(about) }
+    }
+}
+
+private fun mailResult(answer: JsonObject): Txt =
+    if (answer.flag("success")) txt(R.string.server_mail_arrived)
+    else answer.strOrNull("error")?.let(::plain) ?: txt(R.string.server_mail_failed)
+
+/** Everything that should be set up on a server, and what to do where it is not. */
+@Composable
+private fun Checks(about: JsonObject, check: JsonObject) {
+    val app = LocalApp.current
+    Check(
+        check.flag("isUpToDate"),
+        stringResource(R.string.server_up_to_date),
+        stringResource(R.string.server_update),
+        stringResource(
+            R.string.server_update_text,
+            about.str("version"),
+            about.str("versionLatest"),
+        ),
+    )
+    Check(
+        app.session.baseUrl.orEmpty().startsWith("https"),
+        stringResource(R.string.server_https),
+        stringResource(R.string.server_no_https),
+        stringResource(R.string.server_no_https_text),
+    )
+    Check(
+        check.flag("baseUrlSet"),
+        stringResource(R.string.server_base_url),
+        stringResource(R.string.server_no_base_url),
+        stringResource(R.string.server_no_base_url_text),
+    )
+    val signIns = signInChecks(about).filter { !check.flag("${it.key}Disabled") }
+    Check(
+        check.flag("emailReady"),
+        stringResource(R.string.server_mail),
+        stringResource(R.string.server_no_mail),
+        stringResource(R.string.server_no_mail_text),
+        last = signIns.isEmpty(),
+    )
+    signIns.forEachIndexed { i, signIn ->
+        Check(
+            check.flag("${signIn.key}Ready"),
+            signIn.ready.text(),
+            signIn.missing.text(),
+            stringResource(R.string.server_check_settings),
+            last = i == signIns.lastIndex,
+        )
+    }
+}
+
+/** A way to sign in besides Mealie's own passwords. */
+private class SignInCheck(val key: String, val ready: Txt, val missing: Txt)
+
+private fun signInChecks(about: JsonObject): List<SignInCheck> {
+    val provider = about.str("oidcProviderName").ifEmpty { "OIDC" }
+    return listOf(
+        SignInCheck("ldap", txt(R.string.server_ldap_ready), txt(R.string.server_ldap_missing)),
+        SignInCheck(
+            "oidc",
+            txt(R.string.server_oidc_ready, provider),
+            txt(R.string.server_oidc_missing, provider),
+        ),
+        SignInCheck(
+            "reverseProxyAuth",
+            txt(R.string.server_proxy_ready),
+            txt(R.string.server_proxy_missing),
+        ),
+    )
+}
+
+/** Says [good] or, with [help] below it, [bad]. */
+@Composable
+private fun Check(ok: Boolean, good: String, bad: String, help: String, last: Boolean = false) {
+    val c = MaterialTheme.colorScheme
+    InfoRow(if (ok) good else bad, null, !last, help.takeIf { !ok }) {
+        Icon(
+            if (ok) Ic.CircleCheck else Ic.CircleAlert,
+            null,
+            Modifier.size(22.dp),
+            if (ok) c.secondary else c.primary,
+        )
+    }
+}
+
+@Composable
+private fun TestMail(to: String, onChange: (String) -> Unit, sending: Boolean, send: () -> Unit) {
+    Caption(stringResource(R.string.server_test_mail), Modifier.padding(top = 14.dp))
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Group {
+            TextRow(
+                stringResource(R.string.server_mail_to),
+                to,
+                { onChange(it.trim()) },
+                keyboard = KeyboardOptions(keyboardType = KeyboardType.Email),
+            )
         }
-        item("about") {
-            Caption(stringResource(R.string.server_heading), Modifier.padding(top = 14.dp))
-            Group {
-                val rows =
-                    listOf(
-                        stringResource(R.string.server_version) to a.str("version"),
-                        stringResource(R.string.server_build) to a.str("buildId").take(10),
-                        stringResource(R.string.server_database) to a.str("dbType"),
-                        stringResource(R.string.server_scraper) to a.str("recipeScraperVersion"),
-                        stringResource(R.string.server_signup) to
-                            if (a.flag("allowSignup")) stringResource(R.string.server_signup_open)
-                            else stringResource(R.string.server_signup_invite),
-                        stringResource(R.string.server_token_time) to
-                            pluralStringResource(
-                                R.plurals.server_token_hours,
-                                a.int("tokenTime"),
-                                a.int("tokenTime"),
-                            ),
-                        stringResource(R.string.server_default_group) to a.str("defaultGroup"),
-                        stringResource(R.string.server_default_household) to
-                            a.str("defaultHousehold"),
-                    )
-                rows.forEachIndexed { i, (t, x) -> InfoRow(t, x, i < rows.lastIndex) }
-            }
-        }
+        PillButton(
+            stringResource(R.string.action_send),
+            Modifier.fillMaxWidth(),
+            Ic.Send,
+            enabled = '@' in to,
+            loading = sending,
+            onClick = send,
+        )
+    }
+}
+
+@Composable
+private fun Numbers(statistics: JsonObject) {
+    fun count(key: String) = Quantities.number(statistics.int(key).toDouble(), 0)
+    Caption(stringResource(R.string.server_numbers), Modifier.padding(top = 14.dp))
+    Group {
+        Rows(
+            R.string.server_recipes to count("totalRecipes"),
+            R.string.server_uncategorized to count("uncategorizedRecipes"),
+            R.string.server_untagged to count("untaggedRecipes"),
+            R.string.server_users to count("totalUsers"),
+            R.string.server_households to count("totalHouseholds"),
+            R.string.clean_groups to count("totalGroups"),
+        )
+    }
+}
+
+@Composable
+private fun About(about: JsonObject) {
+    val signUp =
+        if (about.flag("allowSignup")) R.string.server_signup_open
+        else R.string.server_signup_invite
+    val hours = about.int("tokenTime")
+    Caption(stringResource(R.string.server_heading), Modifier.padding(top = 14.dp))
+    Group {
+        Rows(
+            R.string.server_version to about.str("version"),
+            R.string.server_build to about.str("buildId").take(10),
+            R.string.server_database to about.str("dbType"),
+            R.string.server_scraper to about.str("recipeScraperVersion"),
+            R.string.server_signup to stringResource(signUp),
+            R.string.server_token_time to
+                pluralStringResource(R.plurals.server_token_hours, hours, hours),
+            R.string.server_default_group to about.str("defaultGroup"),
+            R.string.server_default_household to about.str("defaultHousehold"),
+        )
     }
 }

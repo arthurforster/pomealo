@@ -9,7 +9,7 @@ class FilterTest {
     private fun same(text: String) = assertEquals(text, Rules.parse(text)?.let(Rules::text))
 
     @Test
-    fun `ein Filter übersteht Lesen und Schreiben unverändert`() {
+    fun `a filter survives reading and writing unchanged`() {
         same("""tags.id IN ["a","b"]""")
         same("""recipe_category.id CONTAINS ALL ["a"] AND rating >= "4"""")
         same("""(tags.id IN ["a"] OR tags.id NOT IN ["b"]) AND last_made IS NULL""")
@@ -17,19 +17,41 @@ class FilterTest {
     }
 
     @Test
-    fun `was sich nicht zerlegen lässt, bleibt unangetastet`() {
+    fun `what can't be split is not touched`() {
         assertNull(Rules.parse("tags.id IN"))
         assertNull(Rules.parse("""tags.id IN ["a"] tags.id IN ["b"]"""))
+        assertNull(Rules.parse("""name = "open"""))
+        assertNull(Rules.parse("""tags.id IS EMPTY AND"""))
     }
 
     @Test
-    fun `eine übrig gebliebene Klammer fällt weg`() {
+    fun `reads every part of a condition`() {
+        assertEquals(
+            listOf(
+                Rule("tags.id", "NOT IN", listOf("a", "b"), list = true, left = "("),
+                Rule(
+                    "rating",
+                    ">=",
+                    listOf("4"),
+                    list = false,
+                    or = true,
+                    right = ")",
+                    quoted = false,
+                ),
+                Rule("last_made", "IS NOT", emptyList(), list = false, quoted = false),
+            ),
+            Rules.parse("""(tags.id not in ["a", "b"] or rating >= 4) and last_made is not null"""),
+        )
+    }
+
+    @Test
+    fun `a leftover parenthesis is dropped`() {
         val rules = Rules.parse("""(rating = "1" OR rating = "2")""")!!
         assertEquals("""rating = "1"""", Rules.text(rules.take(1)))
     }
 
     @Test
-    fun `Würfelregeln gelten nur für ihren Tag und ihre Mahlzeit`() {
+    fun `meal plan rules only apply to their day and meal`() {
         fun rule(day: String, type: String, filter: String) =
             json("day" to day, "entryType" to type, "queryFilterString" to filter)
         val rules =

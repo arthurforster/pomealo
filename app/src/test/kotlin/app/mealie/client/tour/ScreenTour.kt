@@ -1,6 +1,8 @@
 package app.mealie.client.tour
 
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.ImageDecoder
 import android.os.Looper
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.asAndroidBitmap
@@ -17,7 +19,10 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.test.core.app.ActivityScenario
 import app.mealie.client.MainActivity
 import app.mealie.client.MealieApp
+import java.io.ByteArrayOutputStream
 import java.io.File
+import java.nio.ByteBuffer
+import java.time.Duration
 import org.junit.Assume.assumeTrue
 import org.junit.Before
 import org.junit.Rule
@@ -30,17 +35,17 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * Bedient die echte App ohne Emulator gegen einen echten Mealie-Testserver und speichert Bilder.
+ * Uses the real app without an emulator against a real Mealie test server and saves screenshots.
  *
- * Läuft nur mit einem Skript, eine Anweisung je Zeile:
+ * Only runs with a script, one instruction per line:
  * ```
- * ./gradlew :app:testDebugUnitTest --tests '*ScreenTour*' -Ptour.script=/pfad/tour.txt -Ptour.out=/pfad/bilder -Ptour.config=de-w360dp-h800dp-night-xhdpi
+ * ./gradlew :app:testDebugUnitTest --tests '*ScreenTour*' -Ptour.script=/path/tour.txt -Ptour.out=/path/images -Ptour.config=de-w360dp-h800dp-night-xhdpi
  * ```
  *
- * `tap Text` · `xy 180 400` · `hold x y ms` · `drag x1 y1 x2 y2 ms` (alles in dp) · `type Text` ·
- * `field 1 Text` · `wait ms` · `until Text` · `gone Text` · `shot name` · `back` · `dump`.
- * Mehrfache Treffer: `tap Text#2`. `tap` scrollt nach unten, bis der Text zu sehen ist. Klappt eine
- * Zeile nicht, geht es mit der nächsten weiter.
+ * `tap Text` · `xy 180 400` · `hold x y ms` · `drag x1 y1 x2 y2 ms` (all in dp) · `down x y` ·
+ * `move x y` · `up` · `type Text` · `field 1 Text` · `wait ms` · `until Text` · `gone Text` · `shot
+ * name` · `back` · `dump`. Several matches: `tap Text#2`. `tap` scrolls down until the text is
+ * visible. If a line fails, the tour goes on with the next one.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -59,29 +64,26 @@ class ScreenTour {
     @Before
     fun prepare() {
         FakeKeystore.install()
-        // Die Grafikbibliothek einmal hier laden. Sonst tun es zwei Bilder gleichzeitig im
-        // Hintergrund, und der Prozess bricht ab.
-        val b = Bitmap.createBitmap(4, 4, Bitmap.Config.ARGB_8888)
+        // Load the graphics library once here. Otherwise two images do it at the same time in the
+        // background, and the process crashes.
+        val bitmap = Bitmap.createBitmap(4, 4, Bitmap.Config.ARGB_8888)
         val png =
-            java.io
-                .ByteArrayOutputStream()
-                .also { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            ByteArrayOutputStream()
+                .also { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
                 .toByteArray()
-        b.copyPixelsToBuffer(java.nio.ByteBuffer.allocateDirect(64))
-        b.copyPixelsFromBuffer(java.nio.ByteBuffer.allocate(64))
+        bitmap.copyPixelsToBuffer(ByteBuffer.allocateDirect(64))
+        bitmap.copyPixelsFromBuffer(ByteBuffer.allocate(64))
         File.createTempFile("tour", ".png")
             .apply { writeBytes(png) }
             .inputStream()
-            .use { android.graphics.BitmapFactory.decodeFileDescriptor(it.fd) }
-        android.graphics.BitmapFactory.decodeByteArray(png, 0, png.size)
-        android.graphics.ImageDecoder.decodeBitmap(
-            android.graphics.ImageDecoder.createSource(java.nio.ByteBuffer.wrap(png))
-        )
+            .use { BitmapFactory.decodeFileDescriptor(it.fd) }
+        BitmapFactory.decodeByteArray(png, 0, png.size)
+        ImageDecoder.decodeBitmap(ImageDecoder.createSource(ByteBuffer.wrap(png)))
     }
 
     @Test
     fun tour() {
-        assumeTrue("Ohne tour.script gibt es nichts zu tun", script != null)
+        assumeTrue("Nothing to do without tour.script", script != null)
         System.getProperty("tour.config")?.let { RuntimeEnvironment.setQualifiers(it) }
         rule.mainClock.autoAdvance = false
         scenario = ActivityScenario.launch(MainActivity::class.java)
@@ -93,12 +95,12 @@ class ScreenTour {
                 println("TOUR $line")
                 runCatching { run(line.substringBefore(' '), line.substringAfter(' ', "")) }
                     .onFailure {
-                        println("TOUR FEHLER ${it.message}")
+                        println("TOUR ERROR ${it.message}")
                         failed += line
-                        shot("fehler${failed.size}")
+                        shot("error${failed.size}")
                     }
             }
-        assert(failed.isEmpty()) { "Nicht geklappt: $failed" }
+        assert(failed.isEmpty()) { "Failed: $failed" }
     }
 
     private fun run(verb: String, rest: String) {
@@ -139,26 +141,24 @@ class ScreenTour {
                 pump(700)
             }
             "dump" ->
-                nodes().forEach { node ->
-                    words(node)
-                        .takeIf { it.isNotEmpty() }
-                        ?.let {
-                            println(
-                                "DUMP ${node.boundsInRoot.run { "${(left / density).toInt()},${(top / density).toInt()} ${(width / density).toInt()}x${(height / density).toInt()}" }} $it"
-                            )
-                        }
-                }
-            else -> error("Unbekannt: $verb")
+                nodes()
+                    .filter { words(it).isNotEmpty() }
+                    .forEach { println("DUMP ${place(it)} ${words(it)}") }
+            else -> error("Unknown: $verb")
         }
     }
 
-    /**
-     * Lässt die App [ms] weiterlaufen: Bilder über die Testuhr, Netzwerk und Speicher in echter
-     * Zeit.
-     */
+    /** Position and size in dp, such as `16,240 120x48`. */
+    private fun place(n: SemanticsNode): String {
+        fun dp(px: Float) = (px / density).toInt()
+        val box = n.boundsInRoot
+        return "${dp(box.left)},${dp(box.top)} ${dp(box.width)}x${dp(box.height)}"
+    }
+
+    /** Lets the app run for [ms]: frames by the test clock, network and storage in real time. */
     private fun pump(ms: Long) {
         repeat((ms / 16).toInt().coerceAtLeast(1)) {
-            shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(16))
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(16))
             rule.mainClock.advanceTimeBy(16)
         }
     }
@@ -166,7 +166,7 @@ class ScreenTour {
     private fun until(what: String, ready: () -> Boolean) {
         val end = System.currentTimeMillis() + 15_000
         while (!ready()) {
-            check(System.currentTimeMillis() < end) { "Nicht erschienen oder verschwunden: $what" }
+            check(System.currentTimeMillis() < end) { "Did not appear or disappear: $what" }
             Thread.sleep(15)
             pump(48)
         }
@@ -218,10 +218,10 @@ class ScreenTour {
         val exact = hits.filter { n ->
             words(n).trim('[', ']', '<', '>').equals(text, ignoreCase = true)
         }
-        return (exact.ifEmpty { hits }).getOrNull(nth - 1) ?: error("Nicht gefunden: $rest")
+        return (exact.ifEmpty { hits }).getOrNull(nth - 1) ?: error("Not found: $rest")
     }
 
-    /** Wie [find], scrollt aber vorher nach unten, bis der Text frei auf dem Bildschirm steht. */
+    /** Like [find], but first scrolls down until the text is free on the screen. */
     private fun seek(rest: String): SemanticsNode {
         val h = root().fetchSemanticsNode().size.height
         repeat(14) {

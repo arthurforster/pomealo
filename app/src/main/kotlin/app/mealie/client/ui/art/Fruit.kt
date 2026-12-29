@@ -13,10 +13,7 @@ private class Layer(d: String, val fill: Brush) {
     val path: Path = PathParser().parsePathString(d).toPath()
 }
 
-/**
- * Gezeichnetes Obst und Gemüse, in jeder Größe scharf. Jede Zeichnung liegt in einem Feld von 200
- * mal 200.
- */
+/** Drawn fruit and vegetables, sharp at any size. Every drawing lives on a 200 by 200 grid. */
 class Fruit private constructor(val tint: Color, private val layers: List<Layer>) {
     private val glow =
         Brush.radialGradient(
@@ -25,7 +22,7 @@ class Fruit private constructor(val tint: Color, private val layers: List<Layer>
             100f,
         )
 
-    /** [squash] drückt die Frucht breit und flach, negative Werte ziehen sie in die Höhe. */
+    /** [squash] presses the fruit wide and flat, negative values stretch it upwards. */
     fun DrawScope.draw(center: Offset, size: Float, degrees: Float, squash: Float = 0f) {
         withTransform({
             translate(center.x, center.y + size * 0.16f)

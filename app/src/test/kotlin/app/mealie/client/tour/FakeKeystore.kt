@@ -16,12 +16,9 @@ import javax.crypto.KeyGeneratorSpi
 import javax.crypto.SecretKey
 import javax.crypto.spec.SecretKeySpec
 
-/**
- * Auf dem Rechner gibt es keinen Android-Keystore. Dieser hier hält einen einzigen Schlüssel im
- * Speicher, nur für Tests.
- */
+/** A computer has no Android Keystore. This one holds a single key in memory, only for tests. */
 @Suppress("DEPRECATION")
-class FakeKeystore : Provider("AndroidKeyStore", 1.0, "Schlüssel im Speicher für Tests") {
+class FakeKeystore : Provider("AndroidKeyStore", 1.0, "Key in memory for tests") {
     init {
         put("KeyStore.AndroidKeyStore", Store::class.java.name)
         put("KeyGenerator.AES", Generator::class.java.name)

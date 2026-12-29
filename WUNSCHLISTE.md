@@ -55,3 +55,6 @@ Stand: `[ ]` offen, `[~]` gebaut, noch nicht geprüft, `[x]` gebaut und mit der 
   - [~] Automatik und Umzug: Benachrichtigungen, Webhooks, Rezept-Aktionen, Daten aus anderen Apps, Grunddaten
   - [~] Verwaltung (nur Admins): Nutzer, Haushalte, Gruppen, Sicherungen, Wartung, Server-Prüfung, KI-Anweisungen
   - [~] Nachtrag: eigene Kommentare bearbeiten und löschen; eingerichteten KI-Anbieter bearbeiten und erneut testen
+- [x] Leiste: Symbole gehen beim mehrfachen Drüberziehen kaputt; Tipp auf das markierte Symbol soll dessen Animation spielen
+- [x] Textwechsel: ganzes Wort nach oben raus, neues von unten rein, Breite gleitet mit; Zahlen bleiben wie sie sind
+- [x] Leere Seiten: Symbol nicht mehr animieren, wenn man die Seite öffnet

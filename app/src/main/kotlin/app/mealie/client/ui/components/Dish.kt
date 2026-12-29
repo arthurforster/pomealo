@@ -27,6 +27,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -60,8 +61,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /**
- * Leitfarbe je Gericht. Wird schon beim Anzeigen der Karte ermittelt, damit das Öffnen sofort
- * farbig ist.
+ * Lead colour of each dish. Worked out as soon as a card is shown, so that opening the recipe is in
+ * colour right away.
  */
 object Seeds {
     private val map = mutableStateMapOf<String, Int>()
@@ -71,32 +72,33 @@ object Seeds {
 
     suspend fun ensure(ctx: Context, id: String, url: String?) {
         if (url == null || id in map || !asked.add(id)) return
-        val seed =
-            withContext(Dispatchers.Default) {
-                val r =
-                    SingletonImageLoader.get(ctx)
-                        .execute(
-                            ImageRequest.Builder(ctx)
-                                .data(url)
-                                .size(96)
-                                .allowHardware(false)
-                                .build()
-                        )
-                val bmp = (r as? SuccessResult)?.image?.toBitmap() ?: return@withContext null
-                val soft =
-                    if (bmp.config == Bitmap.Config.HARDWARE)
-                        bmp.copy(Bitmap.Config.ARGB_8888, false)
-                    else bmp
-                val p = Palette.from(soft).maximumColorCount(12).generate()
-                (p.vibrantSwatch
-                        ?: p.lightVibrantSwatch
-                        ?: p.darkVibrantSwatch
-                        ?: p.mutedSwatch
-                        ?: p.dominantSwatch)
-                    ?.rgb
-            }
-        if (seed != null) map[id] = seed else asked.remove(id)
+        try {
+            leadColor(ctx, url)?.let { map[id] = it }
+        } finally {
+            // Also when the card scrolled away in the meantime: the next one may try again.
+            if (id !in map) asked.remove(id)
+        }
     }
+
+    private suspend fun leadColor(ctx: Context, url: String): Int? =
+        withContext(Dispatchers.Default) {
+            val request = ImageRequest.Builder(ctx).data(url).size(96).allowHardware(false).build()
+            val result = SingletonImageLoader.get(ctx).execute(request)
+            val bitmap = (result as? SuccessResult)?.image?.toBitmap() ?: return@withContext null
+            // Palette cannot read the pixels of hardware bitmaps.
+            val readable =
+                if (bitmap.config == Bitmap.Config.HARDWARE)
+                    bitmap.copy(Bitmap.Config.ARGB_8888, false)
+                else bitmap
+            val palette = Palette.from(readable).maximumColorCount(12).generate()
+            val swatch =
+                palette.vibrantSwatch
+                    ?: palette.lightVibrantSwatch
+                    ?: palette.darkVibrantSwatch
+                    ?: palette.mutedSwatch
+                    ?: palette.dominantSwatch
+            swatch?.rgb
+        }
 }
 
 @Composable
@@ -116,36 +118,15 @@ fun DishImage(
     val seed = Seeds[id]
     LaunchedEffect(id, version) {
         Seeds.ensure(ctx, id, api.image(id, version, MealieApi.ImageSize.Tiny))
-        // Farbschema vorab berechnen, damit die Öffnen-Animation nicht darauf warten muss.
+        // Work out the colour scheme in advance, so the opening animation does not wait for it.
         Seeds[id]?.let { s -> withContext(Dispatchers.Default) { DishSchemes.of(s, dark, base) } }
     }
-    val back = seed?.let { Color(it).copy(alpha = 0.35f) } ?: base.surfaceContainerHighest
     if (url == null) {
-        val warm =
-            remember(id) {
-                listOf(Color(0xFFFF9F5A), Color(0xFF6CC47A), Color(0xFF7FA8F5))[
-                    (id.hashCode() and 0xFFFF) % 3]
-            }
-        val back =
-            remember(warm, base) {
-                Brush.linearGradient(
-                    listOf(
-                        lerp(base.surfaceContainerLowest, warm, 0.16f),
-                        lerp(base.surfaceContainerLowest, warm, 0.42f),
-                    )
-                )
-            }
-        Box(modifier.background(back), Alignment.Center) {
-            Icon(
-                Ic.CookingPot,
-                null,
-                Modifier.fillMaxSize(0.28f),
-                (if (dark) Color.White else warm).copy(alpha = if (dark) 0.5f else 0.9f),
-            )
-        }
+        NoPhoto(id, modifier)
         return
     }
-    val req =
+    val back = seed?.let { Color(it).copy(alpha = 0.35f) } ?: base.surfaceContainerHighest
+    val request =
         remember(url) {
             ImageRequest.Builder(ctx)
                 .data(url)
@@ -157,8 +138,8 @@ fun DishImage(
                 .build()
         }
     if (size == MealieApi.ImageSize.Full) {
-        // Das Kartenbild steht sofort und bleibt darunter, auch wenn das scharfe Original fehlt
-        // oder noch lädt.
+        // The picture from the card is there at once and stays underneath, even if the sharp
+        // original is missing or still loading.
         val card = remember(id, version) { api.image(id, version, MealieApi.ImageSize.Card) }
         Box(modifier.background(back)) {
             AsyncImage(
@@ -169,16 +150,44 @@ fun DishImage(
                 Modifier.fillMaxSize(),
                 contentScale = scale,
             )
-            AsyncImage(req, description, Modifier.fillMaxSize(), contentScale = scale)
+            AsyncImage(request, description, Modifier.fillMaxSize(), contentScale = scale)
         }
         return
     }
-    AsyncImage(req, description, modifier.background(back), contentScale = scale)
+    AsyncImage(request, description, modifier.background(back), contentScale = scale)
 }
 
+private val Pastels = listOf(Color(0xFFFF9F5A), Color(0xFF6CC47A), Color(0xFF7FA8F5))
+
+/** Stand-in for a recipe without a photo. Each recipe always gets the same colour. */
+@Composable
+private fun NoPhoto(id: String, modifier: Modifier) {
+    val base = MaterialTheme.colorScheme
+    val dark = LocalDark.current
+    val warm = remember(id) { Pastels[(id.hashCode() and 0xFFFF) % 3] }
+    val back =
+        remember(warm, base) {
+            Brush.linearGradient(
+                listOf(
+                    lerp(base.surfaceContainerLowest, warm, 0.16f),
+                    lerp(base.surfaceContainerLowest, warm, 0.42f),
+                )
+            )
+        }
+    Box(modifier.background(back), Alignment.Center) {
+        Icon(
+            Ic.CookingPot,
+            null,
+            Modifier.fillMaxSize(0.28f),
+            if (dark) Color.White.copy(alpha = 0.5f) else warm.copy(alpha = 0.9f),
+        )
+    }
+}
+
+/** Small fact about a recipe, such as its time or rating. */
 @Composable
 fun Meta(
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    icon: ImageVector,
     text: String,
     color: Color = MaterialTheme.colorScheme.onSurfaceVariant,
 ) {
@@ -191,7 +200,7 @@ fun Meta(
     }
 }
 
-/** Karte im Raster: Bild trägt, Text steht frei darunter. */
+/** Card in the grid: the picture carries it, the text stands freely below. */
 @Composable
 fun DishCard(
     recipe: RecipeSummary,
@@ -201,7 +210,7 @@ fun DishCard(
     rating: Double? = recipe.rating,
 ) {
     val nav = LocalNav.current
-    val r = remember(recipe, source) { recipe.route(source) }
+    val route = remember(recipe, source) { recipe.route(source) }
     Column(
         modifier
             .pressable(
@@ -209,7 +218,7 @@ fun DishCard(
                 corner = 20.dp,
                 light = Color.White.copy(alpha = 0.24f),
             ) {
-                nav.go(r)
+                nav.go(route)
             }
             .semantics(mergeDescendants = true) {}
     ) {
@@ -238,7 +247,7 @@ fun DishCard(
     }
 }
 
-/** Breite Karte mit Text auf dem Bild. */
+/** Wide card with the text on the picture. */
 @Composable
 fun DishBanner(
     recipe: RecipeSummary,
@@ -249,7 +258,7 @@ fun DishBanner(
     imageModifier: Modifier = Modifier,
 ) {
     val nav = LocalNav.current
-    val r = remember(recipe, source) { recipe.route(source) }
+    val route = remember(recipe, source) { recipe.route(source) }
     Box(
         modifier
             .pressable(
@@ -258,7 +267,7 @@ fun DishBanner(
                 corner = corner,
                 light = Color.White.copy(alpha = 0.24f),
             ) {
-                nav.go(r)
+                nav.go(route)
             }
             .clip(RoundedCornerShape(corner))
             .semantics(mergeDescendants = true) {}
@@ -296,6 +305,7 @@ fun DishBanner(
     }
 }
 
+/** Row in a list. Without [source] the photo does not take part in the opening animation. */
 @Composable
 fun DishRow(
     recipe: RecipeSummary,
@@ -323,11 +333,11 @@ fun DishRow(
         Arrangement.spacedBy(14.dp),
         Alignment.CenterVertically,
     ) {
-        val img = if (source != null) Modifier.shared("img-$source-${recipe.id}") else Modifier
+        val photo = if (source != null) Modifier.shared("img-$source-${recipe.id}") else Modifier
         DishImage(
             recipe.id,
             recipe.image,
-            img.size(60.dp).clip(RoundedCornerShape(14.dp)),
+            photo.size(60.dp).clip(RoundedCornerShape(14.dp)),
             MealieApi.ImageSize.Card,
         )
         Column(Modifier.weight(1f), Arrangement.spacedBy(3.dp)) {

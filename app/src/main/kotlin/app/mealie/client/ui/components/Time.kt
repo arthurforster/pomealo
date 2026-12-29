@@ -42,9 +42,10 @@ import java.util.Locale
 import kotlin.math.abs
 import kotlinx.coroutines.flow.drop
 
+/** Height of one entry in the wheel. */
 private val Line = 46.dp
 
-/** Der Rest eines Wischs bleibt im Rad, sonst zöge er das Fenster mit. */
+/** The rest of a swipe stays in the wheel, otherwise it would drag the tray along. */
 private object Keep : NestedScrollConnection {
     override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource) =
         available
@@ -52,7 +53,7 @@ private object Keep : NestedScrollConnection {
     override suspend fun onPostFling(consumed: Velocity, available: Velocity) = available
 }
 
-/** Zahlenrad: rastet ein, der mittlere Wert gilt. */
+/** Number wheel: it snaps into place, and the value in the middle counts. */
 @Composable
 fun Wheel(
     count: Int,
@@ -66,9 +67,9 @@ fun Wheel(
     val change by rememberUpdatedState(onChange)
     LaunchedEffect(state) {
         snapshotFlow {
-                val l = state.layoutInfo
-                val mid = (l.viewportStartOffset + l.viewportEndOffset) / 2
-                l.visibleItemsInfo.minByOrNull { abs(it.offset + it.size / 2 - mid) }?.index
+                val info = state.layoutInfo
+                val middle = (info.viewportStartOffset + info.viewportEndOffset) / 2
+                info.visibleItemsInfo.minByOrNull { abs(it.offset + it.size / 2 - middle) }?.index
                     ?: value
             }
             .drop(1)
@@ -87,12 +88,13 @@ fun Wheel(
             items(count) { i ->
                 Box(
                     Modifier.fillMaxWidth().height(Line).graphicsLayer {
-                        val l = state.layoutInfo
-                        val mid = (l.viewportStartOffset + l.viewportEndOffset) / 2f
+                        // Distance from the middle in rows: the further, the paler and smaller.
+                        val info = state.layoutInfo
+                        val middle = (info.viewportStartOffset + info.viewportEndOffset) / 2f
+                        val item = info.visibleItemsInfo.firstOrNull { it.index == i }
                         val far =
-                            l.visibleItemsInfo
-                                .firstOrNull { it.index == i }
-                                ?.let { abs(it.offset + it.size / 2f - mid) / it.size } ?: 2f
+                            if (item == null) 2f
+                            else abs(item.offset + item.size / 2f - middle) / item.size
                         alpha = (1f - 0.34f * far).coerceIn(0.15f, 1f)
                         val s = 1f - 0.09f * far.coerceAtMost(2f)
                         scaleX = s
@@ -114,7 +116,7 @@ fun Wheel(
     }
 }
 
-/** Uhrzeit als „18:30“. Mit [none] lässt sie sich auch weglassen. */
+/** Picks a time of day in the form "18:30". With [none] it can also be left out. */
 @Composable
 fun TimePage(
     title: String,
@@ -124,9 +126,9 @@ fun TimePage(
     onPick: (String?) -> Unit,
 ) {
     val c = MaterialTheme.colorScheme
-    val p = remember { start?.split(':')?.mapNotNull { it.toIntOrNull() }.orEmpty() }
-    var h by remember { mutableIntStateOf((p.getOrNull(0) ?: 18).coerceIn(0, 23)) }
-    var m by remember { mutableIntStateOf((p.getOrNull(1) ?: 0).coerceIn(0, 59)) }
+    val parts = remember { start?.split(':')?.mapNotNull { it.toIntOrNull() }.orEmpty() }
+    var hour by remember { mutableIntStateOf((parts.getOrNull(0) ?: 18).coerceIn(0, 23)) }
+    var minute by remember { mutableIntStateOf((parts.getOrNull(1) ?: 0).coerceIn(0, 59)) }
     Column(Modifier.padding(24.dp), Arrangement.spacedBy(14.dp)) {
         if (onBack != null) BackTitle(title, onBack)
         else Text(title, style = MaterialTheme.typography.headlineMedium)
@@ -137,7 +139,7 @@ fun TimePage(
                     .background(c.surfaceContainer, RoundedCornerShape(14.dp))
             )
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Wheel(24, h, Modifier.width(90.dp), { "%02d".format(it) }) { h = it }
+                Wheel(24, hour, Modifier.width(90.dp), { "%02d".format(it) }) { hour = it }
                 Text(
                     ":",
                     style =
@@ -145,11 +147,11 @@ fun TimePage(
                             fontSize = MaterialTheme.typography.headlineMedium.fontSize
                         ),
                 )
-                Wheel(60, m, Modifier.width(90.dp), { "%02d".format(it) }) { m = it }
+                Wheel(60, minute, Modifier.width(90.dp), { "%02d".format(it) }) { minute = it }
             }
         }
         PillButton(stringResource(R.string.action_apply), Modifier.fillMaxWidth()) {
-            onPick("%02d:%02d".format(Locale.ROOT, h, m))
+            onPick("%02d:%02d".format(Locale.ROOT, hour, minute))
         }
         if (none != null)
             PillButton(

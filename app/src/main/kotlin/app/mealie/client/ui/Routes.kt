@@ -9,10 +9,7 @@ import kotlinx.serialization.Serializable
 sealed interface Route : NavKey {
     @Serializable data object Home : Route
 
-    /**
-     * [source] macht den Schlüssel der geteilten Elemente eindeutig, wenn ein Rezept mehrfach
-     * sichtbar ist.
-     */
+    /** [source] keeps the shared element keys unique when a recipe is visible more than once. */
     @Serializable
     data class Dish(
         val id: String,
@@ -32,7 +29,7 @@ sealed interface Route : NavKey {
 
     @Serializable data object Ai : Route
 
-    /** Seiten zum Verwalten. [id] und [title] sagen, worum es geht. */
+    /** Management pages. [id] and [title] say what the page is about. */
     @Serializable
     data class Panel(val sub: Sub, val id: String = "", val title: String = "") : Route
 

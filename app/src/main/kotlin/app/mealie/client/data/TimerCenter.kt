@@ -54,33 +54,29 @@ class TimerCenter(private val context: Context) {
         nameChannels()
     }
 
-    /**
-     * Legt die Kanäle an. Gibt es sie schon, bekommen sie nur ihren Namen in der Sprache der App.
-     */
+    /** Creates the channels. If they exist, they only get their name in the app's language. */
     fun nameChannels() {
-        val nm = context.getSystemService(NotificationManager::class.java)
-        nm.createNotificationChannel(
+        val running =
             NotificationChannel(
                 RUNNING,
                 context.getString(R.string.timer_channel_running),
                 NotificationManager.IMPORTANCE_LOW,
             )
-        )
-        nm.createNotificationChannel(
+        val done =
             NotificationChannel(
-                    DONE,
-                    context.getString(R.string.timer_channel_done),
-                    NotificationManager.IMPORTANCE_HIGH,
-                )
-                .apply {
-                    setSound(
-                        RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM),
-                        AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).build(),
-                    )
-                    enableVibration(true)
-                    vibrationPattern = longArrayOf(0, 400, 200, 400, 200, 600)
-                }
+                DONE,
+                context.getString(R.string.timer_channel_done),
+                NotificationManager.IMPORTANCE_HIGH,
+            )
+        done.setSound(
+            RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM),
+            AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).build(),
         )
+        done.enableVibration(true)
+        done.vibrationPattern = longArrayOf(0, 400, 200, 400, 200, 600)
+        context
+            .getSystemService(NotificationManager::class.java)
+            .createNotificationChannels(listOf(running, done))
     }
 
     fun find(key: String) = _timers.value.firstOrNull { it.key == key }
@@ -175,22 +171,22 @@ class TimerCenter(private val context: Context) {
                 PackageManager.PERMISSION_GRANTED
 
     private fun updateRunning() {
-        val nm = NotificationManagerCompat.from(context)
+        val notifications = NotificationManagerCompat.from(context)
         val next = _timers.value.filter { !it.paused && !it.done() }.minByOrNull { it.endsAt }
         if (next == null || !canNotify()) {
-            nm.cancel(1)
+            notifications.cancel(COUNTDOWN)
             return
         }
-        nm.notify(
-            1,
+        notifications.notify(
+            COUNTDOWN,
             NotificationCompat.Builder(context, RUNNING)
                 .setSmallIcon(R.drawable.ic_notification)
                 .setContentTitle(next.label)
                 .setContentText(next.recipeName)
                 .setOngoing(true)
                 .setSilent(true)
-                // Ab Android 16 darf das System den Timer groß zeigen, etwa als Live-Kapsel in der
-                // Statusleiste.
+                // From Android 16 the system may show the timer prominently, for example as a live
+                // chip in the status bar.
                 .setRequestPromotedOngoing(true)
                 .setUsesChronometer(true)
                 .setChronometerCountDown(true)
@@ -225,6 +221,9 @@ class TimerCenter(private val context: Context) {
     private companion object {
         const val RUNNING = "timer_running"
         const val DONE = "timer_done"
+
+        /** Id of the notification for running timers. Finished ones use their own, from 101 up. */
+        const val COUNTDOWN = 1
     }
 }
 

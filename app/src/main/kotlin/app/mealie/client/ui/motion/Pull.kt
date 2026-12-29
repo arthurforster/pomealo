@@ -23,9 +23,8 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 /**
- * Herunterziehen zum Aktualisieren. [fraction] folgt dem Finger; bei 1 ist der Kreis voll und
- * [onFull] startet sofort, noch unter dem Finger. Jeder Zug löst genau einmal aus, was danach mit
- * dem Finger passiert, ist egal.
+ * Pull to refresh. [fraction] follows the finger; at 1 the circle is full and [onFull] fires at
+ * once, still under the finger. Every pull fires exactly once, whatever the finger does afterwards.
  */
 class Pull(
     private val scope: CoroutineScope,
@@ -35,6 +34,7 @@ class Pull(
     var fraction by mutableFloatStateOf(0f)
         private set
 
+    /** This pull has already fired; reset when the finger lifts. */
     private var spent = false
     private var job: Job? = null
     internal var busy = false

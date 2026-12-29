@@ -9,25 +9,28 @@ import kotlin.math.sqrt
 import kotlin.random.Random
 
 /**
- * Bewegung des schwebenden Obsts: Jede Frucht hängt an einer weichen Feder an ihrem Platz, folgt
- * dem Finger und schubst die anderen zur Seite. Alle Längen in dp, Zeiten in Sekunden, damit es auf
- * jedem Bildschirm gleich wirkt.
+ * Motion of the floating fruit: each one hangs on a soft spring at its place, follows the finger
+ * and nudges the others aside. All lengths in dp and times in seconds, so that it feels the same on
+ * every screen. Knows nothing about the interface, which makes it testable.
  */
 class FruitPhysics(count: Int, private val random: Random = Random.Default) {
     class Body {
         var homeX = 0f
         var homeY = 0f
         var radius = 0f
-        /** Abstand vom eigenen Platz. */
+
+        /** Distance from its own place. */
         var dx = 0f
         var dy = 0f
         var vx = 0f
         var vy = 0f
         var angle = 0f
         var spin = 0f
-        /** Ziel der Drehung, wächst bei jeder vollen Rolle um 360 Grad. */
+
+        /** Target of the rotation, grows by 360 degrees with every full roll. */
         var turn = 0f
-        /** Größer 0 heißt breit und flach, kleiner 0 schmal und hoch. */
+
+        /** Above 0 means wide and flat, below 0 narrow and tall. */
         var squash = 0f
         var squashSpeed = 0f
         var held = false
@@ -54,23 +57,25 @@ class FruitPhysics(count: Int, private val random: Random = Random.Default) {
     val bodies = List(count) { Body() }
     val drops = ArrayList<Drop>()
 
-    /** Rechnet [seconds] weiter und meldet den kräftigsten Zusammenstoß in dp je Sekunde. */
+    /** Moves on by [seconds] and reports the hardest collision in dp per second. */
     fun advance(seconds: Float): Float {
-        // Nach einer Pause nicht nachholen, sondern einfach weitermachen.
+        // After a pause do not catch up, just carry on.
         val total = seconds.coerceIn(0f, 0.05f)
         val steps = (total / STEP).toInt() + 1
         var hit = 0f
         repeat(steps) { hit = maxOf(hit, step(total / steps)) }
-        val each = drops.iterator()
-        while (each.hasNext()) {
-            val d = each.next()
-            d.age += total
-            d.vy += GRAVITY * total
-            d.x += d.vx * total
-            d.y += d.vy * total
-            if (d.age > DROP_LIFE) each.remove()
-        }
+        moveDrops(total)
         return hit
+    }
+
+    private fun moveDrops(seconds: Float) {
+        drops.forEach { drop ->
+            drop.age += seconds
+            drop.vy += GRAVITY * seconds
+            drop.x += drop.vx * seconds
+            drop.y += drop.vy * seconds
+        }
+        drops.removeAll { it.age > DROP_LIFE }
     }
 
     private fun step(dt: Float): Float {
@@ -85,7 +90,7 @@ class FruitPhysics(count: Int, private val random: Random = Random.Default) {
             }
             b.dx += b.vx * dt
             b.dy += b.vy * dt
-            // Wer schnell zur Seite fliegt, legt sich leicht in die Kurve.
+            // Flying sideways fast makes it lean into the curve a little.
             val lean = (b.vx * 0.035f).coerceIn(-24f, 24f)
             b.spin += spring(b.turn + lean - b.angle, b.spin, 42f, 0.5f) * dt
             b.angle += b.spin * dt
@@ -96,6 +101,7 @@ class FruitPhysics(count: Int, private val random: Random = Random.Default) {
         return hit
     }
 
+    /** Pushes overlapping fruit apart, small ones more than big ones and held ones not at all. */
     private fun collide(dt: Float): Float {
         var strongest = 0f
         for (i in bodies.indices) for (j in i + 1 until bodies.size) {
@@ -104,8 +110,7 @@ class FruitPhysics(count: Int, private val random: Random = Random.Default) {
             val nx = b.x - a.x
             val ny = b.y - a.y
             val distance = hypot(nx, ny).coerceAtLeast(0.01f)
-            // Früchte, die schon an ihrem Platz dicht beieinander liegen, sollen sich dort nicht
-            // wegdrücken.
+            // Fruit whose places are already close together must not push each other away there.
             val apart =
                 min(
                     (a.radius + b.radius) * TOUCH,
@@ -133,15 +138,14 @@ class FruitPhysics(count: Int, private val random: Random = Random.Default) {
         return strongest
     }
 
-    /** Die oberste Frucht unter dem Finger. */
+    /** The topmost fruit under the finger. */
     fun at(x: Float, y: Float): Int? =
         bodies.indices.lastOrNull {
             hypot(bodies[it].x - x, bodies[it].y - y) < maxOf(bodies[it].radius, 26f)
         }
 
     /**
-     * Antippen: Die Frucht drückt sich zusammen, hüpft vom Finger weg und spritzt. Runde rollen
-     * einmal herum.
+     * A tap: the fruit squashes, hops away from the finger and splashes. Round ones roll over once.
      */
     fun poke(index: Int, x: Float, y: Float, rolls: Boolean) {
         val b = bodies[index]
@@ -165,7 +169,7 @@ class FruitPhysics(count: Int, private val random: Random = Random.Default) {
         }
     }
 
-    /** Kleines Lebenszeichen zwischendurch: Eine Frucht wackelt kurz von allein. */
+    /** A small sign of life in between: one fruit briefly wobbles on its own. */
     fun fidget() {
         val b = bodies.filterNot { it.held }.randomOrNull(random) ?: return
         val side = if (random.nextBoolean()) 1f else -1f
@@ -175,15 +179,23 @@ class FruitPhysics(count: Int, private val random: Random = Random.Default) {
         b.spin += side * 95f
     }
 
+    /** Acceleration of a damped spring that still has [way] to go. */
     private fun spring(way: Float, speed: Float, stiffness: Float, damping: Float) =
         stiffness * way - 2f * damping * sqrt(stiffness) * speed
 
     companion object {
+        /** How long a drop lives, in seconds. */
         const val DROP_LIFE = 0.75f
+
+        /** Longest step of the simulation, which keeps it independent of the frame rate. */
         private const val STEP = 1f / 240f
+
+        // Stiffness of the springs to the own place, to the finger, and between two fruits.
         private const val HOME = 52f
         private const val HOLD = 620f
         private const val PUSH = 420f
+
+        /** Share of the radius at which two fruits touch; the drawings do not fill their circle. */
         private const val TOUCH = 0.86f
         private const val GRAVITY = 900f
     }

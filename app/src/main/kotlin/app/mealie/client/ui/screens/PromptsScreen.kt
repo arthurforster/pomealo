@@ -23,6 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import app.mealie.client.R
+import app.mealie.client.data.attempt
 import app.mealie.client.data.flag
 import app.mealie.client.data.json
 import app.mealie.client.data.list
@@ -47,9 +48,9 @@ import app.mealie.client.ui.components.TextRow
 import app.mealie.client.ui.components.anchor
 import app.mealie.client.ui.components.rememberLoad
 import app.mealie.client.ui.theme.Ic
-import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonObject
 
+/** Title and explanation for the prompts this app knows. */
 private val PromptNames =
     mapOf(
         "recipes.build-recipe" to (R.string.prompt_build to R.string.prompt_build_sub),
@@ -62,109 +63,127 @@ private val PromptNames =
         "system.transcribe-audio" to (R.string.prompt_audio to R.string.prompt_audio_sub),
     )
 
+/** Finds the texts for a prompt, whether its name is written with a dot or a dash. */
 private fun promptTitle(name: String) =
     PromptNames[name.replaceFirst("recipes-", "recipes.").replaceFirst("system-", "system.")]
 
+/** One's own instructions for every request, and the prompt of each task. */
 @Composable
 fun PromptsScreen() {
     val app = LocalApp.current
-    val tray = LocalTray.current
-    val c = MaterialTheme.colorScheme
     val load = rememberLoad("prompts") { one("groups/ai-providers/prompts") }
     var text by remember { mutableStateOf<String?>(null) }
     var busy by remember { mutableStateOf(false) }
-    val old = load.value?.str("globalInstructions").orEmpty()
-    if (text == null && load.value != null) text = old
+    val saved = load.value?.str("globalInstructions").orEmpty()
+    if (text == null && load.value != null) text = saved
+    fun save(instructions: String) =
+        app.scope.launchBusy({ busy = it }) {
+            val path = "groups/ai-providers/prompts/global"
+            attempt {
+                    val answer =
+                        if (instructions.isEmpty()) app.api.call("DELETE", path)
+                        else
+                            app.api.call(
+                                "PUT",
+                                path,
+                                json("mode" to "append", "content" to instructions),
+                            )
+                    answer as JsonObject
+                }
+                .onSuccess {
+                    load.show(it)
+                    app.store.say(R.string.message_saved)
+                }
+                .onFailure(app.store::fail)
+        }
     LoadPage(
         stringResource(R.string.prompts_title),
         load,
         actions = {
-            SaveButton(text != null && text!!.trim() != old.trim(), busy) {
-                busy = true
-                val t = text!!.trim()
-                app.scope.launch {
-                    runCatching {
-                            (if (t.isEmpty())
-                                app.api.call("DELETE", "groups/ai-providers/prompts/global")
-                            else
-                                app.api.call(
-                                    "PUT",
-                                    "groups/ai-providers/prompts/global",
-                                    json("mode" to "append", "content" to t),
-                                ))
-                                as JsonObject
-                        }
-                        .onSuccess {
-                            load.show(it)
-                            app.store.say(R.string.message_saved)
-                        }
-                        .onFailure(app.store::fail)
-                    busy = false
-                }
-            }
+            val typed = text?.trim()
+            SaveButton(typed != null && typed != saved.trim(), busy) { save(typed.orEmpty()) }
         },
-    ) { v ->
-        item("g") {
-            Caption(stringResource(R.string.prompts_always))
-            Group {
-                TextRow(
-                    stringResource(R.string.prompts_own),
-                    text.orEmpty(),
-                    { text = it },
-                    hint = stringResource(R.string.prompts_own_hint),
-                    singleLine = false,
-                    minLines = 3,
-                    keyboard = KeyboardOptions(KeyboardCapitalization.Sentences),
-                )
-            }
-            Hint(stringResource(R.string.prompts_own_text), Modifier.padding(top = 8.dp))
-        }
-        val l = v.list("prompts")
+    ) { loaded ->
+        item("g") { OwnInstructions(text.orEmpty()) { text = it } }
         item("c") { Caption(stringResource(R.string.prompts_tasks), Modifier.padding(top = 14.dp)) }
-        itemsIndexed(l, key = { _, p -> p.name }) { i, p ->
-            val a = remember { Anchor() }
-            val known = promptTitle(p.name)
-            val t = known?.let { stringResource(it.first) } ?: p.name
-            GroupLine(
-                i == 0,
-                i == l.lastIndex,
-                Modifier.anchor(a),
-                { tray.open(a.rect) { PromptTray(p, t) { load.show(it) } } },
-            ) {
-                Lines(t, known?.let { stringResource(it.second) })
-                when {
-                    p.flag("defaultChanged") -> Dot(c.error)
-                    p.strOrNull("mode") != null ->
-                        Text(
-                            if (p.str("mode") == "append") stringResource(R.string.prompts_extended)
-                            else stringResource(R.string.prompts_replaced),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = c.primary,
-                        )
-                }
-                Icon(Ic.ChevronRight, null, Modifier.size(17.dp), c.outline)
-            }
+        val prompts = loaded.list("prompts")
+        itemsIndexed(prompts, key = { _, prompt -> prompt.name }) { i, prompt ->
+            PromptLine(prompt, i == 0, i == prompts.lastIndex) { load.show(it) }
         }
     }
 }
 
 @Composable
-private fun PromptTray(p: JsonObject, title: String, done: (JsonObject) -> Unit) {
-    val app = LocalApp.current
+private fun OwnInstructions(text: String, onChange: (String) -> Unit) {
+    Caption(stringResource(R.string.prompts_always))
+    Group {
+        TextRow(
+            stringResource(R.string.prompts_own),
+            text,
+            onChange,
+            hint = stringResource(R.string.prompts_own_hint),
+            singleLine = false,
+            minLines = 3,
+            keyboard = KeyboardOptions(KeyboardCapitalization.Sentences),
+        )
+    }
+    Hint(stringResource(R.string.prompts_own_text), Modifier.padding(top = 8.dp))
+}
+
+@Composable
+private fun PromptLine(
+    prompt: JsonObject,
+    first: Boolean,
+    last: Boolean,
+    done: (JsonObject) -> Unit,
+) {
     val tray = LocalTray.current
     val c = MaterialTheme.colorScheme
-    var mode by remember { mutableStateOf(p.strOrNull("mode")) }
-    var text by remember { mutableStateOf(p.str("content")) }
-    var show by remember { mutableStateOf(false) }
+    val anchor = remember { Anchor() }
+    val known = promptTitle(prompt.name)
+    val title = known?.let { stringResource(it.first) } ?: prompt.name
+    GroupLine(
+        first,
+        last,
+        Modifier.anchor(anchor),
+        { tray.open(anchor.rect) { PromptTray(prompt, title, done) } },
+    ) {
+        Lines(title, known?.let { stringResource(it.second) })
+        if (prompt.flag("defaultChanged")) Dot(c.error)
+        else if (prompt.strOrNull("mode") != null)
+            Text(
+                if (prompt.str("mode") == "append") stringResource(R.string.prompts_extended)
+                else stringResource(R.string.prompts_replaced),
+                style = MaterialTheme.typography.labelMedium,
+                color = c.primary,
+            )
+        Icon(Ic.ChevronRight, null, Modifier.size(17.dp), c.outline)
+    }
+}
+
+/** Keeps, extends or replaces the prompt of one task. */
+@Composable
+private fun PromptTray(prompt: JsonObject, title: String, done: (JsonObject) -> Unit) {
+    val app = LocalApp.current
+    val tray = LocalTray.current
+    val savedMode = prompt.strOrNull("mode")
+    // Without a mode Mealie uses its own prompt.
+    var mode by remember { mutableStateOf(savedMode) }
+    var text by remember { mutableStateOf(prompt.str("content")) }
     var busy by remember { mutableStateOf(false) }
-    val path = "groups/ai-providers/prompts/${p.name}"
-    fun save() {
-        busy = true
-        app.scope.launch {
-            runCatching {
-                    (if (mode == null) app.api.call("DELETE", path)
-                    else app.api.call("PUT", path, json("mode" to mode, "content" to text.trim())))
-                        as JsonObject
+    val path = "groups/ai-providers/prompts/${prompt.name}"
+    fun save() =
+        app.scope.launchBusy({ busy = it }) {
+            attempt {
+                    val answer =
+                        if (mode == null) app.api.call("DELETE", path)
+                        else
+                            app.api.call(
+                                "PUT",
+                                path,
+                                json("mode" to mode, "content" to text.trim()),
+                            )
+                    answer as JsonObject
                 }
                 .onSuccess {
                     done(it)
@@ -172,69 +191,74 @@ private fun PromptTray(p: JsonObject, title: String, done: (JsonObject) -> Unit)
                     app.store.say(R.string.message_saved)
                 }
                 .onFailure(app.store::fail)
-            busy = false
         }
-    }
     Column(
         Modifier.padding(24.dp).verticalScroll(rememberScrollState()),
         Arrangement.spacedBy(12.dp),
     ) {
         Text(title, style = MaterialTheme.typography.headlineMedium)
-        if (p.flag("isSystem")) Hint(stringResource(R.string.prompts_system))
-        if (p.flag("defaultChanged"))
-            Hint(stringResource(R.string.prompts_changed), color = c.error)
+        if (prompt.flag("isSystem")) Hint(stringResource(R.string.prompts_system))
+        if (prompt.flag("defaultChanged"))
+            Hint(stringResource(R.string.prompts_changed), color = MaterialTheme.colorScheme.error)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Chip(stringResource(R.string.prompts_mode_default), mode == null) { mode = null }
             Chip(stringResource(R.string.prompts_mode_append), mode == "append") { mode = "append" }
             Chip(stringResource(R.string.prompts_mode_override), mode == "override") {
-                if (text.isBlank()) text = p.str("defaultContent")
+                if (text.isBlank()) text = prompt.str("defaultContent")
                 mode = "override"
             }
         }
-        Fold(mode != null) {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Group {
-                    TextRow(
-                        if (mode == "override") stringResource(R.string.prompts_template)
-                        else stringResource(R.string.prompts_extra),
-                        text,
-                        { text = it },
-                        singleLine = false,
-                        minLines = 4,
-                        keyboard = KeyboardOptions(KeyboardCapitalization.Sentences),
-                    )
-                }
-                Hint(
-                    if (mode == "override") stringResource(R.string.prompts_override_text)
-                    else stringResource(R.string.prompts_append_text)
-                )
-            }
-        }
+        Fold(mode != null) { PromptText(text, mode == "override") { text = it } }
         PillButton(
             stringResource(R.string.action_save),
             Modifier.fillMaxWidth(),
             enabled =
-                mode != p.strOrNull("mode") && (mode == null || text.isNotBlank()) ||
-                    mode != null && text.isNotBlank() && text != p.str("content"),
+                if (mode == null) savedMode != null
+                else text.isNotBlank() && (mode != savedMode || text != prompt.str("content")),
             loading = busy,
-        ) {
-            save()
+            onClick = ::save,
+        )
+        DefaultPrompt(prompt.str("defaultContent"))
+    }
+}
+
+@Composable
+private fun PromptText(text: String, override: Boolean, onChange: (String) -> Unit) =
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Group {
+            TextRow(
+                if (override) stringResource(R.string.prompts_template)
+                else stringResource(R.string.prompts_extra),
+                text,
+                onChange,
+                singleLine = false,
+                minLines = 4,
+                keyboard = KeyboardOptions(KeyboardCapitalization.Sentences),
+            )
         }
-        MenuRow(
-            if (show) Ic.EyeOff else Ic.Eye,
-            if (show) stringResource(R.string.prompts_hide)
-            else stringResource(R.string.prompts_show),
-        ) {
-            show = !show
-        }
-        Fold(show) {
-            Group {
-                Text(
-                    p.str("defaultContent"),
-                    Modifier.padding(vertical = 14.dp),
-                    style = MaterialTheme.typography.bodySmall,
-                )
-            }
+        Hint(
+            if (override) stringResource(R.string.prompts_override_text)
+            else stringResource(R.string.prompts_append_text)
+        )
+    }
+
+/** Mealie's own prompt, to unfold. */
+@Composable
+private fun DefaultPrompt(text: String) {
+    var show by remember { mutableStateOf(false) }
+    MenuRow(
+        if (show) Ic.EyeOff else Ic.Eye,
+        if (show) stringResource(R.string.prompts_hide) else stringResource(R.string.prompts_show),
+    ) {
+        show = !show
+    }
+    Fold(show) {
+        Group {
+            Text(
+                text,
+                Modifier.padding(vertical = 14.dp),
+                style = MaterialTheme.typography.bodySmall,
+            )
         }
     }
 }

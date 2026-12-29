@@ -19,8 +19,11 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.platform.LocalContext
@@ -32,8 +35,8 @@ import kotlin.math.tan
 import kotlinx.coroutines.flow.first
 
 /**
- * Oberfläche einer Flüssigkeit als gedämpftes Pendel: Sie folgt der Schwerkraft des Geräts und
- * schwappt nach, wenn man wischt ([kick]) oder das Handy kippt.
+ * Surface of a liquid as a damped pendulum: it follows the device's gravity and keeps sloshing
+ * after a swipe ([kick]) or when the phone is tilted.
  */
 @Stable
 class SloshState {
@@ -46,11 +49,10 @@ class SloshState {
     var phase by mutableFloatStateOf(0f)
         private set
 
-    /**
-     * Beruhigt sich die Oberfläche, hört die Rechnung ganz auf – ein stehender Timer kostet so
-     * keinen Akku.
-     */
+    /** Once the surface has settled the simulation stops, so an idle timer costs no battery. */
     internal var awake by mutableStateOf(true)
+        private set
+
     private var velocity = 0f
     private var calm = 0f
 
@@ -84,42 +86,42 @@ class SloshState {
 
 @Composable
 fun rememberSlosh(active: Boolean): SloshState {
-    val s = remember { SloshState() }
+    val slosh = remember { SloshState() }
     val ctx = LocalContext.current
     DisposableEffect(active) {
-        val sm = ctx.getSystemService(Context.SENSOR_SERVICE) as SensorManager
+        val sensors = ctx.getSystemService(Context.SENSOR_SERVICE) as SensorManager
         val sensor =
-            sm.getDefaultSensor(Sensor.TYPE_GRAVITY)
-                ?: sm.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
-        val l =
+            sensors.getDefaultSensor(Sensor.TYPE_GRAVITY)
+                ?: sensors.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
+        val listener =
             object : SensorEventListener {
                 override fun onSensorChanged(e: SensorEvent) {
                     val (x, y) = e.values
-                    // Flach auf dem Tisch gibt es keine sinnvolle Neigung.
-                    s.gravity = if (abs(x) + abs(y) < 2f) 0f else atan2(x, y.coerceAtLeast(1f))
+                    // Lying flat on a table there is no meaningful tilt.
+                    slosh.gravity = if (abs(x) + abs(y) < 2f) 0f else atan2(x, y.coerceAtLeast(1f))
                 }
 
                 override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) = Unit
             }
         if (active && sensor != null)
-            sm.registerListener(l, sensor, SensorManager.SENSOR_DELAY_GAME)
-        onDispose { sm.unregisterListener(l) }
+            sensors.registerListener(listener, sensor, SensorManager.SENSOR_DELAY_GAME)
+        onDispose { sensors.unregisterListener(listener) }
     }
     LaunchedEffect(active) {
         if (!active) return@LaunchedEffect
         while (true) {
-            snapshotFlow { s.awake }.first { it }
+            snapshotFlow { slosh.awake }.first { it }
             var last = withFrameNanos { it }
-            while (s.awake) withFrameNanos { now ->
-                s.step(((now - last) / 1e9f).coerceIn(0.001f, 0.032f))
+            while (slosh.awake) withFrameNanos { now ->
+                slosh.step(((now - last) / 1e9f).coerceIn(0.001f, 0.032f))
                 last = now
             }
         }
     }
-    return s
+    return slosh
 }
 
-/** Runder Topf von oben: Füllstand = verbleibende Zeit. */
+/** A round pot seen from above. [level] is the fill height, meaning the time left from 0 to 1. */
 @Composable
 fun LiquidDial(
     level: () -> Float,
@@ -136,24 +138,24 @@ fun LiquidDial(
         val w = stroke * density
         val r = size.minDimension / 2 - w / 2
         val c = center
-        val lv = level().coerceIn(0f, 1f)
+        val fill = level().coerceIn(0f, 1f)
         val inner = r - w * 1.15f
         drawCircle(track, r, c, style = Stroke(w))
-        if (lv > 0f) {
+        if (fill > 0f) {
             drawArc(
                 color,
                 -90f,
-                360f * lv,
+                360f * fill,
                 false,
                 Offset(c.x - r, c.y - r),
-                androidx.compose.ui.geometry.Size(r * 2, r * 2),
-                style = Stroke(w, cap = androidx.compose.ui.graphics.StrokeCap.Round),
+                Size(r * 2, r * 2),
+                style = Stroke(w, cap = StrokeCap.Round),
             )
         }
         clip.rewind()
-        clip.addOval(androidx.compose.ui.geometry.Rect(c, inner))
+        clip.addOval(Rect(c, inner))
         clipPath(clip) {
-            val top = c.y + inner - 2 * inner * lv
+            val top = c.y + inner - 2 * inner * fill
             wave(
                 back,
                 c,
@@ -171,26 +173,29 @@ fun LiquidDial(
     }
 }
 
+/**
+ * Fills [path] with everything below a tilted, rippling surface that passes [top] in the middle.
+ */
 private fun wave(
-    p: Path,
+    path: Path,
     c: Offset,
     r: Float,
     top: Float,
     angle: Float,
     phase: Float,
     energy: Float,
-    d: Float,
+    density: Float,
 ) {
     val slope = tan(angle * 0.62f)
-    val amp = (1.3f + energy * 7.5f) * d
-    p.rewind()
+    val amp = (1.3f + energy * 7.5f) * density
+    path.rewind()
     val n = 26
     for (i in 0..n) {
         val x = c.x - r + 2 * r * i / n
         val y = top + (x - c.x) * slope + sin(phase + i / n.toFloat() * 2.3f * PI.toFloat()) * amp
-        if (i == 0) p.moveTo(x, y) else p.lineTo(x, y)
+        if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
     }
-    p.lineTo(c.x + r, c.y + r * 2.4f)
-    p.lineTo(c.x - r, c.y + r * 2.4f)
-    p.close()
+    path.lineTo(c.x + r, c.y + r * 2.4f)
+    path.lineTo(c.x - r, c.y + r * 2.4f)
+    path.close()
 }

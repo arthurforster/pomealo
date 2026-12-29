@@ -145,7 +145,7 @@
     <string name="server_check_settings">Prüfe die Einstellungen auf dem Server.</string>
     <string name="server_test_mail">Probe-Mail</string>
     <string name="server_mail_to">An</string>
-    <string name="server_mail_arrived">Ist angekommen, schau ins Postfach</string>
+    <string name="server_mail_arrived">Gesendet, schau ins Postfach</string>
     <string name="server_mail_failed">Das hat nicht geklappt. Prüfe die SMTP-Angaben auf dem Server.</string>
     <string name="server_numbers">In Zahlen</string>
     <string name="server_recipes">Rezepte</string>
@@ -169,7 +169,6 @@
     <string name="server_default_group">Standardgruppe</string>
     <string name="server_default_household">Standardhaushalt</string>
 
-    <string name="backup_saved">Sicherung gespeichert</string>
     <string name="backup_no_zip">Das ist keine Sicherung. Mealie packt sie als Zip-Datei.</string>
     <string name="backup_uploaded">Sicherung hochgeladen</string>
     <string name="backup_title">Sicherungen</string>

@@ -23,7 +23,7 @@ import kotlin.math.exp
 import kotlin.math.sin
 import kotlin.random.Random
 
-/** Kleiner Funkenring, z. B. um das Herz. [t] läuft von 0 bis 1. */
+/** Small ring of sparks, for example around the heart. [t] runs from 0 to 1. */
 fun DrawScope.drawBurst(t: Float, colors: List<Color>, radius: Float) {
     if (t <= 0f || t >= 1f) return
     val c = center
@@ -53,8 +53,8 @@ private class Bit(
 )
 
 /**
- * Konfetti aus zwei Kanonen. Positionen sind reine Funktionen der Zeit, deshalb gibt es keine
- * Allokation pro Bild.
+ * Confetti from two cannons, one on each side. Every position is a pure function of time, so there
+ * is no particle state to update per frame. Each increase of [trigger] fires once.
  */
 @Composable
 fun Confetti(trigger: Int, colors: List<Color>, modifier: Modifier = Modifier, count: Int = 130) {

@@ -1,6 +1,7 @@
 package app.mealie.client.ui.screens
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -41,6 +42,10 @@ import app.mealie.client.ui.components.text
 import app.mealie.client.ui.motion.Spinner
 import app.mealie.client.ui.theme.Ic
 import kotlinx.coroutines.delay
+import kotlinx.serialization.json.JsonObject
+
+/** What Mealie says while a report is still being written. */
+private const val RUNNING = "in-progress"
 
 @StringRes
 private fun title(category: String) =
@@ -52,32 +57,28 @@ private fun title(category: String) =
         else -> R.string.report_other
     }
 
-internal fun status(s: String): Txt =
-    when (s) {
-        "in-progress" -> txt(R.string.report_running)
+private fun status(status: String): Txt =
+    when (status) {
+        RUNNING -> txt(R.string.report_running)
         "success" -> txt(R.string.report_success)
         "partial" -> txt(R.string.report_partial)
         "failure" -> txt(R.string.report_failed)
-        else -> plain(s)
+        else -> plain(status)
     }
 
 @Composable
-private fun StatusIcon(s: String) {
+private fun StatusIcon(status: String) {
     val c = MaterialTheme.colorScheme
-    when (s) {
-        "in-progress" -> Spinner(Modifier.size(22.dp), c.primary)
-        "success" -> Icon(Ic.CircleCheck, null, Modifier.size(22.dp), c.primary)
-        else ->
-            Icon(
-                Ic.TriangleAlert,
-                null,
-                Modifier.size(22.dp),
-                if (s == "failure") c.error else c.tertiary,
-            )
+    val size = Modifier.size(22.dp)
+    when (status) {
+        RUNNING -> Spinner(size, c.primary)
+        "success" -> Icon(Ic.CircleCheck, null, size, c.primary)
+        "failure" -> Icon(Ic.TriangleAlert, null, size, c.error)
+        else -> Icon(Ic.TriangleAlert, null, size, c.tertiary)
     }
 }
 
-/** Ergebnisse aller Importe einer Art. */
+/** The results of all imports of one [type], or of every type if it is empty. */
 @Composable
 fun ReportsScreen(type: String) {
     val nav = LocalNav.current
@@ -88,13 +89,13 @@ fun ReportsScreen(type: String) {
             }
         }
     LaunchedEffect(load.value) {
-        if (load.value?.any { it.str("status") == "in-progress" } == true) {
+        if (load.value?.any { it.str("status") == RUNNING } == true) {
             delay(2500)
             load.reload()
         }
     }
-    LoadPage(stringResource(R.string.reports_title), load) { l ->
-        if (l.isEmpty())
+    LoadPage(stringResource(R.string.reports_title), load) { reports ->
+        if (reports.isEmpty())
             item {
                 Empty(
                     Ic.ClipboardList,
@@ -102,19 +103,19 @@ fun ReportsScreen(type: String) {
                     stringResource(R.string.reports_empty_text),
                 )
             }
-        itemsIndexed(l, key = { _, r -> r.id }) { i, r ->
+        itemsIndexed(reports, key = { _, report -> report.id }) { i, report ->
             GroupLine(
                 i == 0,
-                i == l.lastIndex,
-                onClick = { nav.go(Route.Panel(Route.Sub.Report, r.id)) },
+                i == reports.lastIndex,
+                onClick = { nav.go(Route.Panel(Route.Sub.Report, report.id)) },
             ) {
-                StatusIcon(r.str("status"))
+                StatusIcon(report.str("status"))
                 Lines(
-                    stringResource(title(r.str("category"))),
+                    stringResource(title(report.str("category"))),
                     stringResource(
                         R.string.report_line,
-                        status(r.str("status")).text(),
-                        stamp(r.str("timestamp")).text(),
+                        status(report.str("status")).text(),
+                        stamp(report.str("timestamp")).text(),
                     ),
                 )
                 Icon(Ic.ChevronRight, null, Modifier.size(17.dp), MaterialTheme.colorScheme.outline)
@@ -123,78 +124,92 @@ fun ReportsScreen(type: String) {
     }
 }
 
-/** Ein Bericht. Solange der Server arbeitet, füllt er sich von selbst. */
+/** One report. It fills up by itself while the server is working. */
 @Composable
 fun ReportScreen(id: String) {
     val app = LocalApp.current
-    val nav = LocalNav.current
-    val tray = LocalTray.current
-    val c = MaterialTheme.colorScheme
     val load = rememberLoad("report-$id") { one("groups/reports/$id") }
-    val r = load.value
-    LaunchedEffect(r) {
-        if (r?.str("status") == "in-progress") {
+    val current = load.value
+    LaunchedEffect(current) {
+        if (current?.str("status") == RUNNING) {
             delay(2000)
             load.reload()
         }
     }
-    val ran = remember { booleanArrayOf(false) }
-    LaunchedEffect(r?.str("status")) {
-        if (r?.str("status") == "in-progress") ran[0] = true
-        else if (r != null && ran[0]) {
-            ran[0] = false
+    // An import that ends while somebody is watching has brought new recipes.
+    val wasRunning = remember { booleanArrayOf(false) }
+    LaunchedEffect(current?.str("status")) {
+        if (current?.str("status") == RUNNING) wasRunning[0] = true
+        else if (current != null && wasRunning[0]) {
+            wasRunning[0] = false
             app.store.reloadAll()
         }
     }
-    val a = remember { Anchor() }
     LoadPage(
-        stringResource(title(r?.str("category").orEmpty())),
+        stringResource(title(current?.str("category").orEmpty())),
         load,
         actions = {
-            if (r != null && r.str("status") != "in-progress")
-                RoundButton(Ic.Trash, stringResource(R.string.report_delete), Modifier.anchor(a)) {
-                    tray.confirm(
-                        a.rect,
-                        txt(R.string.report_delete_title),
-                        txt(R.string.report_delete_text, stampWritten(r.str("timestamp"))),
-                        txt(R.string.action_delete),
-                    ) {
-                        app.api.call("DELETE", "groups/reports/$id")
-                        nav.back()
-                    }
-                }
+            if (current != null && current.str("status") != RUNNING) DeleteReport(id, current)
         },
-    ) { v ->
-        val e = v.list("entries").reversed()
-        item("state") {
-            GroupLine(true, true, Modifier.padding(bottom = 16.dp), null) {
-                StatusIcon(v.str("status"))
-                val bad = e.count { !it.flag("success") }
-                Lines(
-                    status(v.str("status")).text(),
-                    if (e.isEmpty()) stamp(v.str("timestamp")).text()
-                    else if (bad > 0)
-                        stringResource(R.string.report_done_and_failed, e.size - bad, bad)
-                    else pluralStringResource(R.plurals.report_done, e.size, e.size),
-                )
-            }
-        }
-        if (v.str("status") == "in-progress")
+    ) { report ->
+        val entries = report.list("entries").reversed()
+        item("state") { ReportState(report, entries) }
+        if (report.str("status") == RUNNING)
             item("hint") {
                 Hint(stringResource(R.string.report_server_works), Modifier.padding(bottom = 14.dp))
             }
-        itemsIndexed(e, key = { _, x -> x.id }) { i, x ->
-            GroupLine(i == 0, i == e.lastIndex, onClick = null) {
-                val ok = x.flag("success")
-                Icon(
-                    if (ok) Ic.Check else Ic.X,
-                    if (ok) stringResource(R.string.report_entry_ok)
-                    else stringResource(R.string.report_entry_failed),
-                    Modifier.size(18.dp),
-                    if (ok) c.primary else c.error,
-                )
-                Lines(x.str("message"), x.str("exception").takeIf { it.isNotBlank() }, maxSub = 4)
-            }
+        itemsIndexed(entries, key = { _, entry -> entry.id }) { i, entry ->
+            GroupLine(i == 0, i == entries.lastIndex, onClick = null) { ReportEntry(entry) }
         }
     }
+}
+
+@Composable
+private fun DeleteReport(id: String, report: JsonObject) {
+    val app = LocalApp.current
+    val nav = LocalNav.current
+    val tray = LocalTray.current
+    val anchor = remember { Anchor() }
+    RoundButton(Ic.Trash, stringResource(R.string.report_delete), Modifier.anchor(anchor)) {
+        tray.confirm(
+            anchor.rect,
+            txt(R.string.report_delete_title),
+            txt(R.string.report_delete_text, stampWritten(report.str("timestamp"))),
+            txt(R.string.action_delete),
+        ) {
+            app.api.call("DELETE", "groups/reports/$id")
+            nav.back()
+        }
+    }
+}
+
+@Composable
+private fun ReportState(report: JsonObject, entries: List<JsonObject>) {
+    val failed = entries.count { !it.flag("success") }
+    GroupLine(true, true, Modifier.padding(bottom = 16.dp), null) {
+        StatusIcon(report.str("status"))
+        Lines(
+            status(report.str("status")).text(),
+            when {
+                entries.isEmpty() -> stamp(report.str("timestamp")).text()
+                failed > 0 ->
+                    stringResource(R.string.report_done_and_failed, entries.size - failed, failed)
+                else -> pluralStringResource(R.plurals.report_done, entries.size, entries.size)
+            },
+        )
+    }
+}
+
+@Composable
+private fun RowScope.ReportEntry(entry: JsonObject) {
+    val c = MaterialTheme.colorScheme
+    val ok = entry.flag("success")
+    Icon(
+        if (ok) Ic.Check else Ic.X,
+        if (ok) stringResource(R.string.report_entry_ok)
+        else stringResource(R.string.report_entry_failed),
+        Modifier.size(18.dp),
+        if (ok) c.primary else c.error,
+    )
+    Lines(entry.str("message"), entry.str("exception").takeIf { it.isNotBlank() }, maxSub = 4)
 }

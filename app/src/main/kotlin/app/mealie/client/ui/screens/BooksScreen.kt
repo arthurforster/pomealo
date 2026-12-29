@@ -1,7 +1,5 @@
 package app.mealie.client.ui.screens
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -25,6 +23,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.mealie.client.R
 import app.mealie.client.data.Feature
 import app.mealie.client.data.Files
+import app.mealie.client.data.attempt
 import app.mealie.client.data.flag
 import app.mealie.client.data.id
 import app.mealie.client.data.json
@@ -55,12 +54,13 @@ import app.mealie.client.ui.components.anchor
 import app.mealie.client.ui.components.confirm
 import app.mealie.client.ui.components.rememberLoad
 import app.mealie.client.ui.theme.Ic
+import java.io.OutputStream
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonObject
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
 
-/** Eigene Kochbücher ordnen und bearbeiten; die anderer Haushalte stehen nur zum Lesen da. */
+/** Sort and edit one's own cookbooks. Those of other households are only there to read. */
 @Composable
 fun BooksScreen() {
     val app = LocalApp.current
@@ -72,23 +72,24 @@ fun BooksScreen() {
         rememberLoad("books") {
             all("households/cookbooks", "orderBy" to "position", "orderDirection" to "asc")
         }
+    fun isOwn(book: JsonObject) = book.str("householdId") == user?.householdId
     val list = rememberLazyListState()
-    val own = load.value.orEmpty().filter { it.str("householdId") == user?.householdId }
+    val own = load.value.orEmpty().filter(::isOwn)
     val reorder =
         rememberReorderableLazyListState(list) { from, to ->
-            val l = load.value.orEmpty().toMutableList()
-            val a = l.indexOfFirst { it.id == from.key }
-            val b = l.indexOfFirst { it.id == to.key }
-            if (a >= 0 && b >= 0 && l[b].str("householdId") == user?.householdId) {
-                l.add(b, l.removeAt(a))
-                load.show(l)
+            val books = load.value.orEmpty().toMutableList()
+            val fromIndex = books.indexOfFirst { it.id == from.key }
+            val toIndex = books.indexOfFirst { it.id == to.key }
+            if (fromIndex >= 0 && toIndex >= 0 && isOwn(books[toIndex])) {
+                books.add(toIndex, books.removeAt(fromIndex))
+                load.show(books)
                 haptics.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
             }
         }
     fun saveOrder() {
-        val sorted = own.mapIndexed { i, b -> b.with("position" to i + 1) }
+        val sorted = own.mapIndexed { i, book -> book.with("position" to i + 1) }
         app.scope.launch {
-            runCatching { app.api.call("PUT", "households/cookbooks", sorted.toJson()) }
+            attempt { app.api.call("PUT", "households/cookbooks", sorted.toJson()) }
                 .onSuccess { app.store.touchRecipes() }
                 .onFailure {
                     app.store.fail(it)
@@ -106,7 +107,7 @@ fun BooksScreen() {
             }
         },
     ) { all ->
-        val others = all.filter { it.str("householdId") != user?.householdId }
+        val others = all.filterNot(::isOwn)
         if (own.isEmpty())
             item("empty") {
                 Empty(
@@ -118,15 +119,15 @@ fun BooksScreen() {
                     nav.go(Route.Panel(Route.Sub.Book))
                 }
             }
-        itemsIndexed(own, key = { _, b -> b.id }) { i, b ->
-            ReorderableItem(reorder, b.id) {
+        itemsIndexed(own, key = { _, book -> book.id }) { i, book ->
+            ReorderableItem(reorder, book.id) {
                 GroupLine(
                     i == 0,
                     i == own.lastIndex,
-                    onClick = { nav.go(Route.Panel(Route.Sub.Book, b.id, b.name)) },
+                    onClick = { nav.go(Route.Panel(Route.Sub.Book, book.id, book.name)) },
                 ) {
-                    Lines(b.name, b.str("description"))
-                    if (b.flag("public"))
+                    Lines(book.name, book.str("description"))
+                    if (book.flag("public"))
                         Icon(
                             Ic.Globe,
                             stringResource(R.string.books_public),
@@ -152,123 +153,96 @@ fun BooksScreen() {
             item("c") {
                 Caption(stringResource(R.string.books_others), Modifier.padding(top = 14.dp))
             }
-            itemsIndexed(others, key = { _, b -> b.id }) { i, b ->
-                GroupLine(
-                    i == 0,
-                    i == others.lastIndex,
-                    onClick = { nav.go(Route.Book(b.str("slug"), b.name, b.str("description"))) },
-                ) {
-                    Lines(b.name, b.obj("household")?.name)
-                    Icon(Ic.ChevronRight, null, Modifier.size(17.dp), c.outline)
-                }
+            itemsIndexed(others, key = { _, book -> book.id }) { i, book ->
+                OtherBook(book, i == 0, i == others.lastIndex)
             }
         }
     }
 }
 
-/** Ein Kochbuch: Name, Beschreibung und die Bedingungen, nach denen es sich füllt. */
+/** A cookbook of another household. */
+@Composable
+private fun OtherBook(book: JsonObject, first: Boolean, last: Boolean) {
+    val nav = LocalNav.current
+    GroupLine(
+        first,
+        last,
+        onClick = { nav.go(Route.Book(book.str("slug"), book.name, book.str("description"))) },
+    ) {
+        Lines(book.name, book.obj("household")?.name)
+        Icon(Ic.ChevronRight, null, Modifier.size(17.dp), MaterialTheme.colorScheme.outline)
+    }
+}
+
+private val NewBook =
+    json("name" to "", "description" to "", "public" to false, "queryFilterString" to "")
+
+/** A cookbook: name, description and the conditions by which it fills up. */
 @Composable
 fun BookEditScreen(id: String) {
     val app = LocalApp.current
     val nav = LocalNav.current
-    val tray = LocalTray.current
-    val ctx = LocalContext.current
-    val c = MaterialTheme.colorScheme
     val load =
-        rememberLoad("book-$id") {
-            if (id.isEmpty())
-                json(
-                    "name" to "",
-                    "description" to "",
-                    "public" to false,
-                    "queryFilterString" to "",
-                )
-            else one("households/cookbooks/$id")
-        }
-    val start = load.value
-    var d by remember { mutableStateOf<JsonObject?>(null) }
-    var base by remember { mutableStateOf<JsonObject?>(null) }
+        rememberLoad("book-$id") { if (id.isEmpty()) NewBook else one("households/cookbooks/$id") }
+    val loaded = load.value
+    var draft by remember { mutableStateOf<JsonObject?>(null) }
+    var saved by remember { mutableStateOf<JsonObject?>(null) }
     var filter by remember { mutableStateOf<FilterState?>(null) }
-    if (d == null && start != null) {
-        d = start
-        base = start
-        filter = FilterState(start.str("queryFilterString"))
+    if (draft == null && loaded != null) {
+        draft = loaded
+        saved = loaded
+        filter = FilterState(loaded.str("queryFilterString"))
     }
     var busy by remember { mutableStateOf(false) }
-    var pdf by remember { mutableStateOf(false) }
+    // Up here, so that it survives scrolling.
+    var creatingPdf by remember { mutableStateOf(false) }
     val savePdf = rememberSaveAs("application/pdf")
-    val v = d
-    val f = filter
-    val dirty = v != null && f != null && (v != base || f.value != base?.str("queryFilterString"))
-    fun leave() {
-        if (dirty)
-            tray.confirm(null, txt(R.string.discard_title), null, txt(R.string.discard_action)) {
-                nav.back()
-            }
-        else nav.back()
-    }
-    androidx.activity.compose.BackHandler(dirty && !tray.isOpen) { leave() }
-    val a = remember { Anchor() }
+    val now = draft
+    val conditions = filter
+    val dirty =
+        now != null &&
+            conditions != null &&
+            (now != saved || conditions.value != saved?.str("queryFilterString"))
+    val leave = leaveOrAsk(dirty)
+    fun save(book: JsonObject) =
+        app.scope.launchBusy({ busy = it }) {
+            attempt {
+                    if (id.isEmpty()) {
+                        val position = app.api.cookbooks().size + 1
+                        app.api.call(
+                            "POST",
+                            "households/cookbooks",
+                            book.with("position" to position),
+                        )
+                    } else app.api.call("PUT", "households/cookbooks/$id", book)
+                }
+                .onSuccess {
+                    app.store.touchRecipes()
+                    nav.back()
+                }
+                .onFailure(app.store::fail)
+        }
     LoadPage(
         if (id.isEmpty()) stringResource(R.string.books_new)
         else stringResource(R.string.book_title),
         load,
-        onBack = { leave() },
+        onBack = leave,
         actions = {
-            SaveButton(dirty && !v?.name.isNullOrBlank(), busy) {
-                busy = true
-                app.scope.launch {
-                    val body = v!!.with("name" to v.name.trim(), "queryFilterString" to f!!.value)
-                    runCatching {
-                            if (id.isEmpty())
-                                app.api.call(
-                                    "POST",
-                                    "households/cookbooks",
-                                    body.with("position" to app.api.cookbooks().size + 1),
-                                )
-                            else app.api.call("PUT", "households/cookbooks/$id", body)
-                        }
-                        .onSuccess {
-                            app.store.touchRecipes()
-                            nav.back()
-                        }
-                        .onFailure(app.store::fail)
-                    busy = false
-                }
+            SaveButton(dirty && !now?.name.isNullOrBlank(), busy) {
+                save(
+                    now!!.with(
+                        "name" to now.name.trim(),
+                        "queryFilterString" to conditions!!.value,
+                    )
+                )
             }
         },
     ) { _ ->
-        if (v == null || f == null) return@LoadPage
-        item("main") {
-            Group {
-                TextRow(
-                    stringResource(R.string.word_name),
-                    v.name,
-                    { d = v.with("name" to it) },
-                    hint = stringResource(R.string.book_name_hint),
-                    divider = true,
-                    keyboard = KeyboardOptions(KeyboardCapitalization.Sentences),
-                )
-                TextRow(
-                    stringResource(R.string.word_description),
-                    v.str("description"),
-                    { d = v.with("description" to it) },
-                    singleLine = false,
-                    divider = true,
-                    keyboard = KeyboardOptions(KeyboardCapitalization.Sentences),
-                )
-                SwitchRow(
-                    stringResource(R.string.books_public),
-                    v.flag("public"),
-                    sub = stringResource(R.string.books_public_sub),
-                ) {
-                    d = v.with("public" to it)
-                }
-            }
-        }
+        if (now == null || conditions == null) return@LoadPage
+        item("main") { BookFields(now) { draft = it } }
         item("rules") {
             Caption(stringResource(R.string.book_recipes), Modifier.padding(top = 14.dp))
-            FilterEditor(f)
+            FilterEditor(conditions)
         }
         if (id.isNotEmpty())
             item("more") {
@@ -279,69 +253,104 @@ fun BookEditScreen(id: String) {
                         chevron = true,
                         divider = true,
                     ) {
-                        nav.go(Route.Book(v.str("slug"), v.name, v.str("description")))
+                        nav.go(Route.Book(now.str("slug"), now.name, now.str("description")))
                     }
                     if (app.session.server supports Feature.PdfExport)
-                        MenuRow(
-                            Ic.Printer,
-                            stringResource(R.string.book_pdf),
-                            sub =
-                                if (pdf) stringResource(R.string.book_pdf_busy)
-                                else stringResource(R.string.book_pdf_sub),
-                            divider = true,
-                            trailing = {
-                                Row(horizontalArrangement = Arrangement.spacedBy(18.dp)) {
-                                    Icon(
-                                        Ic.Download,
-                                        stringResource(R.string.book_pdf_save),
-                                        pressIcon {
-                                                savePdf("${v.name}.pdf") {
-                                                    app.api.download(
-                                                        "households/cookbooks/$id/pdf?include_images=true",
-                                                        it,
-                                                    )
-                                                }
-                                            }
-                                            .size(20.dp),
-                                        c.primary,
-                                    )
-                                }
-                            },
-                        ) {
-                            if (!pdf) {
-                                pdf = true
-                                app.scope.launch {
-                                    runCatching {
-                                            app.api.download(
-                                                "households/cookbooks/$id/pdf?include_images=true",
-                                                Files.temp(ctx, "${v.name}.pdf"),
-                                            )
-                                        }
-                                        .onSuccess { Files.open(ctx, it) }
-                                        .onFailure(app.store::fail)
-                                    pdf = false
-                                }
-                            }
-                        }
-                    MenuRow(
-                        Ic.Trash,
-                        stringResource(R.string.book_delete),
-                        c.error,
-                        modifier = Modifier.anchor(a),
-                    ) {
-                        tray.confirm(
-                            a.rect,
-                            txt(R.string.book_delete_title, v.name),
-                            txt(R.string.book_delete_text),
-                            txt(R.string.action_delete),
-                        ) {
-                            app.api.call("DELETE", "households/cookbooks/$id")
-                            d = base
-                            app.store.touchRecipes()
-                            nav.back()
-                        }
-                    }
+                        PdfRow(id, now.name, savePdf, creatingPdf) { creatingPdf = it }
+                    DeleteBook(id, now.name) { draft = saved }
                 }
             }
+    }
+}
+
+@Composable
+private fun BookFields(book: JsonObject, onChange: (JsonObject) -> Unit) = Group {
+    TextRow(
+        stringResource(R.string.word_name),
+        book.name,
+        { onChange(book.with("name" to it)) },
+        hint = stringResource(R.string.book_name_hint),
+        divider = true,
+        keyboard = KeyboardOptions(KeyboardCapitalization.Sentences),
+    )
+    TextRow(
+        stringResource(R.string.word_description),
+        book.str("description"),
+        { onChange(book.with("description" to it)) },
+        singleLine = false,
+        divider = true,
+        keyboard = KeyboardOptions(KeyboardCapitalization.Sentences),
+    )
+    SwitchRow(
+        stringResource(R.string.books_public),
+        book.flag("public"),
+        sub = stringResource(R.string.books_public_sub),
+    ) {
+        onChange(book.with("public" to it))
+    }
+}
+
+/** Opens the cookbook as a PDF, or saves it with the button at the end. */
+@Composable
+private fun PdfRow(
+    id: String,
+    name: String,
+    save: (String, suspend (OutputStream) -> Unit) -> Unit,
+    busy: Boolean,
+    onBusy: (Boolean) -> Unit,
+) {
+    val app = LocalApp.current
+    val context = LocalContext.current
+    val path = "households/cookbooks/$id/pdf?include_images=true"
+    fun open() {
+        if (busy) return
+        app.scope.launchBusy(onBusy) {
+            attempt { app.api.download(path, Files.temp(context, "$name.pdf")) }
+                .onSuccess { Files.open(context, it) }
+                .onFailure(app.store::fail)
+        }
+    }
+    MenuRow(
+        Ic.Printer,
+        stringResource(R.string.book_pdf),
+        sub =
+            if (busy) stringResource(R.string.book_pdf_busy)
+            else stringResource(R.string.book_pdf_sub),
+        divider = true,
+        trailing = {
+            Icon(
+                Ic.Download,
+                stringResource(R.string.book_pdf_save),
+                pressIcon { save("$name.pdf") { app.api.download(path, it) } }.size(20.dp),
+                MaterialTheme.colorScheme.primary,
+            )
+        },
+        onClick = ::open,
+    )
+}
+
+@Composable
+private fun DeleteBook(id: String, name: String, discard: () -> Unit) {
+    val app = LocalApp.current
+    val nav = LocalNav.current
+    val tray = LocalTray.current
+    val anchor = remember { Anchor() }
+    MenuRow(
+        Ic.Trash,
+        stringResource(R.string.book_delete),
+        MaterialTheme.colorScheme.error,
+        modifier = Modifier.anchor(anchor),
+    ) {
+        tray.confirm(
+            anchor.rect,
+            txt(R.string.book_delete_title, name),
+            txt(R.string.book_delete_text),
+            txt(R.string.action_delete),
+        ) {
+            app.api.call("DELETE", "households/cookbooks/$id")
+            discard()
+            app.store.touchRecipes()
+            nav.back()
+        }
     }
 }
