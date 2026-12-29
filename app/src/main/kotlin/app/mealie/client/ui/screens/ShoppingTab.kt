@@ -6,7 +6,18 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import app.mealie.client.ui.theme.divider
 import app.mealie.client.ui.theme.groupShape
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.layout.onSizeChanged
+import app.mealie.client.data.MLabel
+import app.mealie.client.ui.motion.Slide
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -40,6 +51,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -110,6 +122,7 @@ class ShoppingVm(val store: Store, private val session: SessionStore) : ViewMode
     var loading by mutableStateOf(true); private set
     var error by mutableStateOf<Throwable?>(null); private set
     var party by mutableIntStateOf(0); private set
+    var labels by mutableStateOf<List<MLabel>?>(null); private set
     private val write = Mutex()
     private var pending = 0
     /** Zählt eigene Änderungen, damit eine ältere Serverantwort sie nicht wieder verschwinden lässt. */
@@ -118,6 +131,8 @@ class ShoppingVm(val store: Store, private val session: SessionStore) : ViewMode
     private val saved = HashMap<String, ShoppingItem>()
     private val keys = HashMap<String, String>()
     private val merged = HashSet<String>()
+    /** Die Liste, deren Einträge gerade zu sehen sind. */
+    private var opened: String? = null
 
     fun key(i: ShoppingItem) = keys[i.id] ?: i.id
 
@@ -126,10 +141,11 @@ class ShoppingVm(val store: Store, private val session: SessionStore) : ViewMode
     suspend fun load() {
         val before = edits
         try {
-            if (items.isEmpty()) current?.let { id -> store.read("list-$id", ShoppingList.serializer())?.let { items = it.listItems } }
+            // Nur beim ersten Öffnen einer Liste: Eine gerade geleerte Liste ist wirklich leer und darf nicht aus dem Speicher zurückkommen.
+            current?.takeIf { it != opened }?.let { id -> opened = id; store.read("list-$id", ShoppingList.serializer())?.let { if (before == edits && current == id) items = it.listItems } }
             lists = store.api.shoppingLists()
             val id = lists.firstOrNull { it.id == current }?.id ?: lists.firstOrNull()?.id
-            current = id
+            current = id; opened = id
             if (id == null) items = emptyList() else {
                 val l = store.api.shoppingList(id)
                 // Eigene, noch laufende Änderungen haben Vorrang vor dem Serverstand.
@@ -140,7 +156,7 @@ class ShoppingVm(val store: Store, private val session: SessionStore) : ViewMode
         loading = false
     }
 
-    fun select(id: String) { current = id; session.lastShoppingList = id; items = emptyList(); viewModelScope.launch { load() } }
+    fun select(id: String) { current = id; opened = null; session.lastShoppingList = id; items = emptyList(); viewModelScope.launch { load() } }
 
     private fun change(f: suspend () -> Unit) {
         pending++; edits++
@@ -190,6 +206,17 @@ class ShoppingVm(val store: Store, private val session: SessionStore) : ViewMode
             items = items.filterNot { it.id == draft.id }.map { changed[it.id]?.copy(checked = it.checked) ?: it }
         }
     }
+    suspend fun loadLabels() { runCatching { store.api.labels() }.onSuccess { labels = it }.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it; store.fail(it) } }
+    fun saveLabel(l: MLabel) {
+        items = items.map { if (l.id.isNotEmpty() && it.label?.id == l.id) it.copy(label = l) else it }
+        labels = labels?.let { all -> (all.filterNot { it.id == l.id } + l).sortedBy { it.name.lowercase() } }
+        change { try { store.api.saveLabel(l) } finally { loadLabels() } }
+    }
+    fun deleteLabel(l: MLabel) {
+        items = items.map { if (it.label?.id == l.id) it.copy(label = null, labelId = null) else it }
+        labels = labels?.filterNot { it.id == l.id }
+        change { try { store.api.deleteLabel(l.id) } finally { loadLabels() } }
+    }
     fun createList(name: String) { viewModelScope.launch { runCatching { store.api.createShoppingList(name) }.onSuccess { select(it.id) }.onFailure(store::fail) } }
     fun deleteList(id: String) { viewModelScope.launch { runCatching { store.api.deleteShoppingList(id) }.onSuccess { current = null; session.lastShoppingList = null; items = emptyList(); load() }.onFailure(store::fail) } }
 }
@@ -238,9 +265,10 @@ fun ShoppingTab() {
             }
             if (vm.items.isEmpty() && !vm.loading) item("empty") {
                 val e = vm.error
-                if (e != null) Empty(Ic.CloudOff, "Keine Verbindung", e.readable())
-                else if (vm.current == null) Empty(Ic.ShoppingBasket, "Noch keine Liste", "Leg eine Liste an, dann kannst du Zutaten direkt aus Rezepten übernehmen.")
-                else Empty(Ic.ShoppingBasket, "Nichts zu kaufen", "Tippe oben etwas ein oder übernimm Zutaten aus einem Rezept.")
+                val gentle = Modifier.animateItem(null, Springs.offset, Springs.fade())
+                if (e != null) Empty(Ic.CloudOff, "Keine Verbindung", e.readable(), gentle)
+                else if (vm.current == null) Empty(Ic.ShoppingBasket, "Noch keine Liste", "Leg eine Liste an, dann kannst du Zutaten direkt aus Rezepten übernehmen.", gentle)
+                else Empty(Ic.ShoppingBasket, "Nichts zu kaufen", "Tippe oben etwas ein oder übernimm Zutaten aus einem Rezept.", gentle, wait = 160)
             }
             if (fresh.isNotEmpty()) item("fresh", "g") {
                 Text("Gerade hinzugefügt", Modifier.animateItem(Springs.fade(), Springs.offset, Springs.fade()).padding(start = 16.dp, top = 22.dp, bottom = 8.dp), c.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
@@ -248,9 +276,14 @@ fun ShoppingTab() {
             itemsIndexed(fresh, { _, i -> vm.key(i) }, { _, _ -> "i" }) { n, i -> ItemRow(i, vm, n == 0, n == fresh.lastIndex, Modifier.animateItem(Springs.fade(), Springs.offset, Springs.fade())) }
             groups.forEach { (label, l) ->
                 item("g-${label?.id}", "g") {
-                    Row(Modifier.animateItem(Springs.fade(), Springs.offset, Springs.fade()).padding(start = 16.dp, top = 22.dp, bottom = 8.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
-                        val col = remember(label) { runCatching { Color(label!!.color.toColorInt()) }.getOrNull() } ?: c.outline
-                        Box(Modifier.size(8.dp).clip(CircleShape).background(col))
+                    val a = remember { Anchor() }
+                    Row(
+                        Modifier.animateItem(Springs.fade(), Springs.offset, Springs.fade()).padding(start = 4.dp, top = 14.dp).anchor(a)
+                            .pressable(corner = 14.dp, label = "Kategorie bearbeiten") { tray.open(a.rect) { if (label != null) LabelTray(label, vm) else LabelsTray(vm) } }
+                            .padding(horizontal = 12.dp, vertical = 8.dp),
+                        Arrangement.spacedBy(8.dp), Alignment.CenterVertically,
+                    ) {
+                        Box(Modifier.size(8.dp).clip(CircleShape).background(label.tint()))
                         Text(label?.name ?: "Sonstiges", style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
                     }
                 }
@@ -286,24 +319,33 @@ private fun ItemRow(i: ShoppingItem, vm: ShoppingVm, first: Boolean, last: Boole
     val c = MaterialTheme.colorScheme
     val scope = rememberCoroutineScope()
     val haptics = LocalHapticFeedback.current
-    val x = remember { Animatable(0f) }
+    val x = remember { Slide() }
+    var width by remember { mutableIntStateOf(0) }
+    var gone by remember { mutableStateOf(false) }
+    var left by remember { mutableFloatStateOf(0f) }
     val strike by animateFloatAsState(if (i.checked) 1f else 0f, Springs.calm(), label = "strike")
     var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
     var armed by remember { mutableStateOf(false) }
     val pop by animateFloatAsState(if (armed) 1.25f else 1f, Springs.bouncy(), label = "arm")
     val shape = groupShape(first, last)
     Box(modifier) {
-        Box(Modifier.matchParentSize().graphicsLayer { alpha = (x.value.absoluteValue / 60f).coerceIn(0f, 1f) }.clip(shape).background(c.error).padding(end = 22.dp), Alignment.CenterEnd) {
+        Box(Modifier.matchParentSize().graphicsLayer {
+            // Nach dem Loslassen verschwindet das Rot zusammen mit der Zeile.
+            val out = width * 1.1f
+            alpha = if (gone) ((out + x.value) / (out + left).coerceAtLeast(1f)).coerceIn(0f, 1f) else (x.value.absoluteValue / 60f).coerceIn(0f, 1f)
+        }.clip(shape).background(c.error).padding(end = 22.dp), Alignment.CenterEnd) {
             Icon(Ic.Trash, null, Modifier.size(22.dp).graphicsLayer { scaleX = pop; scaleY = pop }, c.onError)
         }
         Row(
-            Modifier.fillMaxWidth().graphicsLayer { translationX = x.value }
+            Modifier.fillMaxWidth().onSizeChanged { width = it.width }.graphicsLayer { translationX = x.value }
                 .draggable(rememberDraggableState { d ->
-                    scope.launch { x.snapTo((x.value + d).coerceAtMost(0f)) }
-                    val now = x.value + d < -220f
+                    x.to((x.value + d).coerceAtMost(0f))
+                    val now = x.value < -width * 0.24f
                     if (now != armed) { armed = now; haptics.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate) }
-                }, Orientation.Horizontal, onDragStopped = { v ->
-                    if (armed || v < -2200f) { x.animateTo(-1600f, Springs.snappy(), v); vm.remove(listOf(i)) } else x.animateTo(0f, Springs.bouncy(), v)
+                }, Orientation.Horizontal, enabled = !gone, onDragStopped = { v ->
+                    if (gone) return@draggable
+                    if (armed || v < -2200f) { left = x.value; gone = true; x.settle(scope, -width * 1.1f, tween(200, easing = LinearOutSlowInEasing)) { vm.remove(listOf(i)) } }
+                    else x.settle(scope, 0f, Springs.bouncy(), v)
                 })
                 .background(c.surfaceContainerLowest, shape).divider(!last, 53.dp)
                 .pressable(scale = 0.985f, haptic = HapticFeedbackType.Confirm) { vm.toggle(i) }
@@ -350,6 +392,62 @@ private fun ListTray(l: ShoppingListSummary, vm: ShoppingVm, done: List<Shopping
     Column(Modifier.padding(24.dp)) {
         TrayTitle(l.name ?: "Liste")
         if (done.isNotEmpty()) MenuRow(Ic.ListChecks, "Erledigtes entfernen") { vm.remove(done); tray.close() }
+        MenuRow(Ic.Tags, "Kategorien", chevron = true) { tray.open { LabelsTray(vm) } }
         MenuRow(Ic.Trash, if (sure) "Liste wirklich löschen?" else "Liste löschen", MaterialTheme.colorScheme.error) { if (sure) { vm.deleteList(l.id); tray.close() } else sure = true }
+    }
+}
+
+@Composable
+private fun MLabel?.tint(): Color = remember(this?.color) { runCatching { Color(this!!.color.toColorInt()) }.getOrNull() } ?: MaterialTheme.colorScheme.outline
+
+/** Alle Kategorien der Einkaufsliste. */
+@Composable
+private fun LabelsTray(vm: ShoppingVm) {
+    val tray = LocalTray.current
+    LaunchedEffect(Unit) { vm.loadLabels() }
+    fun edit(l: MLabel) = tray.open { LabelTray(l, vm) { tray.open { LabelsTray(vm) } } }
+    Column(Modifier.padding(24.dp)) {
+        TrayTitle("Kategorien")
+        Column(Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState())) {
+            vm.labels?.forEach { l -> MenuRow(Ic.Tag, l.name, trailing = { Box(Modifier.size(12.dp).clip(CircleShape).background(l.tint())) }, chevron = true) { edit(l) } }
+        }
+        MenuRow(Ic.Plus, "Neue Kategorie", MaterialTheme.colorScheme.primary) { edit(MLabel(color = LabelColors.first())) }
+    }
+}
+
+private val LabelColors = listOf("#3FA35B", "#8DB600", "#E0A100", "#F26B21", "#E5484D", "#D6409F", "#8E4EC6", "#4B8FD9", "#12A594", "#A07553", "#959595")
+
+/** Name und Farbe einer Kategorie. Sie gelten in ganz Mealie. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun LabelTray(l: MLabel, vm: ShoppingVm, back: (() -> Unit)? = null) {
+    val tray = LocalTray.current
+    val c = MaterialTheme.colorScheme
+    val new = l.id.isEmpty()
+    var name by remember { mutableStateOf(l.name) }
+    var color by remember { mutableStateOf(l.color) }
+    var sure by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { if (vm.labels == null) vm.loadLabels() }
+    val taken = vm.labels.orEmpty().any { it.id != l.id && it.name.equals(name.trim(), true) }
+    val ok = name.isNotBlank() && !taken && (new || name.trim() != l.name || color != l.color)
+    fun leave() { if (back != null) back() else tray.close() }
+    fun save() { if (ok) { vm.saveLabel(l.copy(name = name.trim(), color = color)); leave() } }
+    Column(Modifier.padding(24.dp), Arrangement.spacedBy(16.dp)) {
+        Text(if (new) "Neue Kategorie" else "Kategorie", style = MaterialTheme.typography.headlineMedium)
+        Field(name, { name = it }, "Backen, Getränke …", actions = KeyboardActions(onDone = { save() }), keyboard = KeyboardOptions(KeyboardCapitalization.Sentences, imeAction = ImeAction.Done))
+        if (taken) Text("Diese Kategorie gibt es schon.", style = MaterialTheme.typography.bodySmall, color = c.error)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            // Eine eigene Farbe aus Mealie bleibt wählbar.
+            (listOfNotNull(l.color.takeIf { x -> x.isNotBlank() && LabelColors.none { it.equals(x, true) } }) + LabelColors).forEach { x ->
+                val on by animateFloatAsState(if (x.equals(color, true)) 1f else 0f, Springs.bouncy(), label = "color")
+                val col = MLabel(color = x).tint()
+                Box(
+                    Modifier.size(38.dp).pressable(corner = 19.dp, haptic = HapticFeedbackType.SegmentTick, label = "Farbe") { color = x }
+                        .border(2.dp, col.copy(alpha = on.coerceIn(0f, 1f)), CircleShape).graphicsLayer { val s = 1f - 0.26f * on; scaleX = s; scaleY = s }.clip(CircleShape).background(col),
+                )
+            }
+        }
+        PillButton(if (new) "Anlegen" else "Speichern", Modifier.fillMaxWidth(), enabled = ok) { save() }
+        if (!new) MenuRow(Ic.Trash, if (sure) "Wirklich löschen?" else "Kategorie löschen", c.error, sub = if (sure) "Die Lebensmittel bleiben und stehen dann unter Sonstiges." else null) { if (sure) { vm.deleteLabel(l); leave() } else sure = true }
     }
 }

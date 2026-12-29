@@ -25,15 +25,6 @@ object Ic {
         }.build()
     }
 
-    /** Gefüllte Form mit ausgesparten Linien – für das aktive Symbol in der Leiste. */
-    private fun solid(name: String, fill: List<String>, cut: List<String>, line: List<String> = emptyList()): Lazy<ImageVector> = lazy(LazyThreadSafetyMode.NONE) {
-        ImageVector.Builder(name, 24.dp, 24.dp, 24f, 24f).apply {
-            fill.forEach { addPath(addPathNodes(it), fill = SolidColor(Color.Black), stroke = SolidColor(Color.Black), strokeLineWidth = 1.7f, strokeLineCap = StrokeCap.Round, strokeLineJoin = StrokeJoin.Round) }
-            line.forEach { addPath(addPathNodes(it), stroke = SolidColor(Color.Black), strokeLineWidth = 1.7f, strokeLineCap = StrokeCap.Round, strokeLineJoin = StrokeJoin.Round) }
-            cut.forEach { addPath(addPathNodes(it), stroke = SolidColor(Color.White), strokeLineWidth = 1.7f, strokeLineCap = StrokeCap.Round, strokeLineJoin = StrokeJoin.Round) }
-        }.build()
-    }
-
     val Search: ImageVector by icon("Search", "m21 21-4.34-4.34", "M3 11a8 8 0 1 0 16 0a8 8 0 1 0 -16 0")
     val Plus: ImageVector by icon("Plus", "M5 12h14", "M12 5v14")
     val Minus: ImageVector by icon("Minus", "M5 12h14")
@@ -48,12 +39,8 @@ object Ic {
     val Users: ImageVector by icon("Users", "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2", "M16 3.128a4 4 0 0 1 0 7.744", "M22 21v-2a4 4 0 0 0-3-3.87", "M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0")
     val ChefHat: ImageVector by icon("ChefHat", "M10 11v5", "M14 11v5", "M6 12.65c0-.457-.316-.844-.727-1.041A4 4 0 0 1 7.52 4.034a1.53 1.53 0 0 0 1.367-.547 4 4 0 0 1 6.225 0 1.53 1.53 0 0 0 1.367.547 4 4 0 0 1 2.248 7.575c-.411.197-.727.584-.727 1.04V19a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z", "M6 16h12")
     val CalendarDays: ImageVector by icon("CalendarDays", "M8 2v3", "M16 2v3", "M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2z", "M3 9h18", "M8 13h.01", "M12 13h.01", "M16 13h.01", "M8 17h.01", "M12 17h.01", "M16 17h.01")
-    val ShoppingBasket: ImageVector by icon("ShoppingBasket", "m15 11-1 9", "m19 11-4-7", "M2 11h20", "m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4", "M4.5 15.5h15", "m5 11 4-7", "m9 11 1 9")
+    val ShoppingBasket: ImageVector by icon("ShoppingBasket", "M4.1 9.5h15.8a1.6 1.6 0 0 1 1.57 1.91l-1.42 7.1A3.1 3.1 0 0 1 17 21H7a3.1 3.1 0 0 1-3.04-2.49l-1.42-7.1A1.6 1.6 0 0 1 4.1 9.5z", "M7 9.5 10 3.5", "M17 9.5 14 3.5", "M9.3 13.5v3.5", "M14.7 13.5v3.5")
     val BookOpen: ImageVector by icon("BookOpen", "M12 5v16", "M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z")
-    val BookSolid: ImageVector by solid("BookSolid", listOf("M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"), listOf("M12 6.6v12.6"))
-    val CalendarSolid: ImageVector by solid("CalendarSolid", listOf("M8 2v3", "M16 2v3", "M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2z"), listOf("M6 9h12", "M8 13h.01", "M12 13h.01", "M16 13h.01", "M8 17h.01", "M12 17h.01", "M16 17h.01"))
-    val BasketSolid: ImageVector by solid("BasketSolid", listOf("m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4z", "M2 11h20"), listOf("M9.2 14.2l.4 2.8", "M14.8 14.2l-.4 2.8"), listOf("m19 11-4-7", "m5 11 4-7"))
-    val UserSolid: ImageVector by solid("UserSolid", listOf("M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2z", "M8 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"), emptyList())
     val User: ImageVector by icon("User", "M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2", "M8 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0")
     val Sparkles: ImageVector by icon("Sparkles", "M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z", "M20 2v4", "M22 4h-4", "M2 20a2 2 0 1 0 4 0a2 2 0 1 0 -4 0")
     val Link: ImageVector by icon("Link", "m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13", "m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11", "m9 15 6-6")
@@ -116,9 +103,3 @@ object Ic {
     val Palette: ImageVector by icon("Palette", "M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z", "M13 6.5a0.5 0.5 0 1 0 1 0a0.5 0.5 0 1 0 -1 0", "M17 10.5a0.5 0.5 0 1 0 1 0a0.5 0.5 0 1 0 -1 0", "M6 12.5a0.5 0.5 0 1 0 1 0a0.5 0.5 0 1 0 -1 0", "M8 7.5a0.5 0.5 0 1 0 1 0a0.5 0.5 0 1 0 -1 0")
     val CloudOff: ImageVector by icon("CloudOff", "M10.94 5.274A7 7 0 0 1 15.71 10h1.79a4.5 4.5 0 0 1 4.222 6.057", "M18.796 18.81A4.5 4.5 0 0 1 17.5 19H9A7 7 0 0 1 5.79 5.78", "m2 2 20 20")
 }
-
-/** Färbt Schwarz als [ink] und Weiß als [paper] ein. */
-fun ImageVector.tinted(ink: Color, paper: Color): ImageVector = ImageVector.Builder(name, defaultWidth, defaultHeight, viewportWidth, viewportHeight).apply {
-    fun map(b: androidx.compose.ui.graphics.Brush?) = (b as? SolidColor)?.let { SolidColor(if (it.value == Color.White) paper else ink) }
-    root.forEach { n -> if (n is androidx.compose.ui.graphics.vector.VectorPath) addPath(n.pathData, fill = map(n.fill), stroke = map(n.stroke), strokeLineWidth = n.strokeLineWidth, strokeLineCap = n.strokeLineCap, strokeLineJoin = n.strokeLineJoin) }
-}.build()

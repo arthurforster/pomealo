@@ -1,0 +1,55 @@
+package app.mealie.client.ui.motion
+
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.MutableTransitionState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.layout.Column
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.unit.IntSize
+
+/**
+ * Spalte, in der entfernte Einträge in sich zusammenfallen und neue sich ihren Platz öffnen.
+ * [content] erhält `true`, solange der Eintrag zur Liste gehört, und `false`, während er verschwindet.
+ */
+@Composable
+fun <T> CollapsingColumn(items: List<T>, id: (T) -> Any, content: @Composable (T, Boolean) -> Unit) {
+    var leaving by remember { mutableStateOf<List<Pair<Int, T>>>(emptyList()) }
+    val last = remember { arrayOf(items) }
+    val first = remember { booleanArrayOf(true) }
+    val ids = items.mapTo(HashSet(), id)
+    if (last[0] != items) {
+        // Wer gerade noch da war und jetzt fehlt, bleibt an seinem Platz, bis er eingeklappt ist.
+        val known = leaving.mapTo(HashSet()) { id(it.second) }
+        leaving = leaving.filter { id(it.second) !in ids } + last[0].withIndex().filter { (_, e) -> id(e) !in ids && id(e) !in known }.map { it.index to it.value }
+        last[0] = items
+    }
+    val all = items.toMutableList().apply { leaving.sortedBy { it.first }.forEach { (i, e) -> if (id(e) !in ids) add(i.coerceAtMost(size), e) } }
+    Column {
+        all.forEach { e ->
+            key(id(e)) {
+                val here = id(e) in ids
+                val state = remember { MutableTransitionState(first[0]) }
+                state.targetState = here
+                AnimatedVisibility(
+                    state,
+                    enter = expandVertically(spring(0.86f, 420f, IntSize(1, 1)), Alignment.CenterVertically) + fadeIn(Springs.fade()),
+                    exit = shrinkVertically(spring(1f, 420f, IntSize(1, 1)), Alignment.CenterVertically) + scaleOut(spring(1f, 420f), 0.55f) + fadeOut(spring(1f, 520f)),
+                ) { content(e, here) }
+                if (!here && state.isIdle && !state.currentState) LaunchedEffect(Unit) { leaving = leaving.filterNot { id(it.second) == id(e) } }
+            }
+        }
+    }
+    LaunchedEffect(Unit) { first[0] = false }
+}

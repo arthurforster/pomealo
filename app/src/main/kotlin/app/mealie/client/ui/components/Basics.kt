@@ -305,10 +305,10 @@ fun SectionTitle(text: String, modifier: Modifier = Modifier, action: String? = 
 }
 
 @Composable
-fun Empty(icon: ImageVector, title: String, text: String, modifier: Modifier = Modifier, action: String? = null, onAction: () -> Unit = {}) {
+fun Empty(icon: ImageVector, title: String, text: String, modifier: Modifier = Modifier, action: String? = null, wait: Long = 0, onAction: () -> Unit = {}) {
     val pop = remember { Animatable(0f) }
-    LaunchedEffect(Unit) { pop.animateTo(1f, Springs.bouncy()) }
-    Column(modifier.fillMaxWidth().padding(32.dp), Arrangement.spacedBy(10.dp), Alignment.CenterHorizontally) {
+    LaunchedEffect(Unit) { kotlinx.coroutines.delay(wait); pop.animateTo(1f, Springs.bouncy()) }
+    Column(modifier.fillMaxWidth().graphicsLayer { alpha = (pop.value * 1.4f).coerceIn(0f, 1f) }.padding(32.dp), Arrangement.spacedBy(10.dp), Alignment.CenterHorizontally) {
         Box(
             Modifier.graphicsLayer { scaleX = pop.value; scaleY = pop.value; rotationZ = (1f - pop.value) * -30f }
                 .size(84.dp).background(if (LocalOnCard.current) MaterialTheme.colorScheme.surfaceContainer else MaterialTheme.colorScheme.surfaceContainerLowest, CircleShape),

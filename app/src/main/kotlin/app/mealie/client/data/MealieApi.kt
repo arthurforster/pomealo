@@ -381,6 +381,17 @@ class MealieApi(private val session: SessionStore) {
     suspend fun createShoppingList(name: String): ShoppingListSummary = parse(send("POST", "households/shopping/lists", buildJsonObject { put("name", name) }))
     suspend fun deleteShoppingList(id: String) { send("DELETE", "households/shopping/lists/$id") }
 
+    suspend fun labels(): List<MLabel> = get<Page<MLabel>>("groups/labels", "perPage" to "-1", "orderBy" to "name", "orderDirection" to "asc").items
+    /** Ohne Kennung wird die Kategorie neu angelegt. */
+    suspend fun saveLabel(l: MLabel) {
+        val new = l.id.isEmpty()
+        send(if (new) "POST" else "PUT", if (new) "groups/labels" else "groups/labels/${l.id}", buildJsonObject {
+            put("name", l.name); put("color", l.color)
+            if (!new) { put("id", l.id); put("groupId", l.groupId) }
+        })
+    }
+    suspend fun deleteLabel(id: String) { send("DELETE", "groups/labels/$id") }
+
     suspend fun addShoppingItem(listId: String, parsed: Ingredient?, text: String): ShoppingChange {
         val food = parsed?.food?.takeIf { it.id != null }
         return parse(send("POST", "households/shopping/items", buildJsonObject {

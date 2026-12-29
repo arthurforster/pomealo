@@ -88,6 +88,7 @@ import app.mealie.client.ui.components.PillButton
 import app.mealie.client.ui.components.RoundButton
 import app.mealie.client.ui.components.anchor
 import app.mealie.client.ui.motion.MorphText
+import app.mealie.client.ui.motion.CollapsingColumn
 import app.mealie.client.ui.motion.Springs
 import app.mealie.client.ui.motion.pressable
 import app.mealie.client.ui.route
@@ -141,13 +142,25 @@ class PlanVm(val store: Store) : ViewModel() {
         entries.remove(e.id)
         viewModelScope.launch { runCatching { store.api.deletePlan(e.id) }.onSuccess { store.touchPlan() }.onFailure { entries[e.id] = e; store.fail(it) } }
     }
-    fun dice(day: LocalDate, type: MealType = MealType.Dinner) {
-        viewModelScope.launch { runCatching { store.api.randomPlan(day.toString(), type) }.onSuccess { entries[it.id] = it; store.touchPlan() }.onFailure(store::fail) }
+    /** Mealie würfelt ohne Gedächtnis. Was an dem Tag schon steht, wird deshalb ein paar Mal neu gezogen. */
+    private suspend fun roll(date: String, type: MealType): PlanEntry {
+        val there = entries.values.filter { it.date == date }.mapNotNullTo(HashSet()) { it.recipeId }
+        var e = store.api.randomPlan(date, type)
+        repeat(4) {
+            if (e.recipeId !in there) return e
+            val old = e
+            e = store.api.randomPlan(date, type)
+            runCatching { store.api.deletePlan(old.id) }
+        }
+        return e
+    }
+    fun dice(day: LocalDate, type: MealType) {
+        viewModelScope.launch { runCatching { roll(day.toString(), type) }.onSuccess { entries[it.id] = it; store.touchPlan() }.onFailure(store::fail) }
     }
     /** Neu würfeln: altes Gericht raus, neues rein. */
     fun reroll(e: PlanEntry) {
         viewModelScope.launch {
-            runCatching { store.api.randomPlan(e.date, e.entryType) }.onSuccess { entries[it.id] = it; entries.remove(e.id); runCatching { store.api.deletePlan(e.id) }; store.touchPlan() }.onFailure(store::fail)
+            runCatching { roll(e.date, e.entryType) }.onSuccess { entries[it.id] = it; entries.remove(e.id); runCatching { store.api.deletePlan(e.id) }; store.touchPlan() }.onFailure(store::fail)
         }
     }
 }
@@ -218,18 +231,18 @@ fun PlanTab() {
                     Modifier.fillMaxWidth().onGloballyPositioned { days[i] = it.boundsInRoot(); tops[i] = it.positionInParent().y }
                         .graphicsLayer { val s = 1f + 0.018f * glow; scaleX = s; scaleY = s }
                         .clip(CardShape).background(c.surfaceContainerLowest).drawBehind { drawRect(c.primaryContainer, alpha = glow) }.padding(16.dp),
-                    Arrangement.spacedBy(10.dp),
                 ) { CompositionLocalProvider(LocalOnCard provides true) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text(day.dayName(), Modifier.weight(1f), if (day == today) c.primary else c.onSurface, style = MaterialTheme.typography.titleLarge)
-                        RoundButton(Ic.Dices, "Zufälliges Gericht", size = 36.dp) { vm.dice(day) }
+                        val d = remember { Anchor() }
+                        RoundButton(Ic.Dices, "Zufälliges Gericht", Modifier.anchor(d), size = 36.dp) { tray.open(d.rect) { DiceTray(day, vm) } }
                         val a = remember { Anchor() }
                         RoundButton(Ic.Plus, "Gericht einplanen", Modifier.anchor(a), size = 36.dp) { tray.open(a.rect) { PickTray(day, vm) } }
                     }
-                    entries.forEach { e ->
-                        key(e.id) {
+                    key(day) {
+                        CollapsingColumn(entries, { it.id }) { e, here ->
                             PlanRow(
-                                e, hidden = drag?.entry?.id == e.id, vm,
+                                e, if (drag?.entry?.id == e.id) (if (here) 0.12f else 0f) else if (!here && vm.entries[e.id] != null) 0f else 1f, vm,
                                 onLift = { r -> finger[0] = r.topLeft; drag = Drag(e, r); over = day; haptics.performHapticFeedback(HapticFeedbackType.LongPress); scope.launch { pos.snapTo(r.topLeft); lift.animateTo(1f, Springs.bouncy()) } },
                                 onDrag = { d ->
                                     finger[0] += d
@@ -301,7 +314,7 @@ private fun WeekStrip(m: LocalDate, today: LocalDate, vm: PlanVm, onDay: (Int) -
 }
 
 @Composable
-private fun PlanRow(e: PlanEntry, hidden: Boolean, vm: PlanVm, onLift: (Rect) -> Unit, onDrag: (Offset) -> Unit, onDrop: () -> Unit) {
+private fun PlanRow(e: PlanEntry, visible: Float, vm: PlanVm, onLift: (Rect) -> Unit, onDrag: (Offset) -> Unit, onDrop: () -> Unit) {
     val nav = LocalNav.current
     val tray = LocalTray.current
     var rect by remember { mutableStateOf(Rect.Zero) }
@@ -310,7 +323,7 @@ private fun PlanRow(e: PlanEntry, hidden: Boolean, vm: PlanVm, onLift: (Rect) ->
     val pop = remember { Animatable(0.7f) }
     LaunchedEffect(Unit) { pop.animateTo(1f, Springs.bouncy()) }
     Box(
-        Modifier.onGloballyPositioned { rect = it.boundsInRoot() }.graphicsLayer { alpha = if (hidden) 0.12f else pop.value.coerceIn(0f, 1f); scaleX = pop.value; scaleY = pop.value }
+        Modifier.padding(top = 10.dp).onGloballyPositioned { rect = it.boundsInRoot() }.graphicsLayer { alpha = visible * pop.value.coerceIn(0f, 1f); scaleX = pop.value; scaleY = pop.value }
             .pointerInput(e.id) { detectDragGesturesAfterLongPress({ lift(rect) }, { drop() }, { drop() }) { ch, d -> ch.consume(); dragBy(d) } }
             .pressable(scale = 0.97f) { e.recipe?.let { nav.go(it.route("plan${e.id}")) } },
     ) { PlanCard(e, Modifier.anchor(a).then(pressIcon { tray.open(a.rect) { EntryTray(e, vm) } })) }
@@ -340,6 +353,19 @@ private fun EntryTray(e: PlanEntry, vm: PlanVm) {
         MenuRow(Ic.Dices, "Neu würfeln", modifier = Modifier.padding(top = 8.dp)) { vm.reroll(e); tray.close() }
         if (e.recipeId != null) MenuRow(Ic.ShoppingBasket, "Auf die Einkaufsliste") { tray.open { ToShoppingTray(listOf(e.recipeId to e.recipeScale)) } }
         MenuRow(Ic.Trash, "Aus dem Plan nehmen", MaterialTheme.colorScheme.error) { vm.remove(e); tray.close() }
+    }
+}
+
+/** Ein Tipp auf die Mahlzeit würfelt sofort. */
+@Composable
+private fun DiceTray(day: LocalDate, vm: PlanVm) {
+    val tray = LocalTray.current
+    Column(Modifier.padding(24.dp), Arrangement.spacedBy(6.dp)) {
+        Text("Was wird gewürfelt?", style = MaterialTheme.typography.headlineMedium)
+        Text("Ein zufälliges Rezept für ${day.dayName().let { if (it == "Heute" || it == "Morgen") it.lowercase() else it }}", Modifier.padding(bottom = 10.dp), MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            MealType.entries.forEach { t -> Chip(t.label, false) { vm.dice(day, t); tray.close() } }
+        }
     }
 }
 

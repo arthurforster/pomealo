@@ -187,7 +187,7 @@ data class Food(
 }
 
 @Serializable
-data class MLabel(val id: String = "", val name: String = "", val color: String = "")
+data class MLabel(val id: String = "", val name: String = "", val color: String = "", val groupId: String = "")
 
 @Serializable
 data class Step(

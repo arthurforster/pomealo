@@ -62,6 +62,9 @@ import androidx.compose.ui.unit.dp
 import app.mealie.client.ui.motion.Springs
 import app.mealie.client.ui.motion.lerp
 import kotlinx.coroutines.CancellationException
+import app.mealie.client.ui.motion.Slide
+import androidx.compose.animation.core.spring
+import androidx.compose.ui.layout.onSizeChanged
 import kotlinx.coroutines.launch
 
 /**
@@ -98,7 +101,7 @@ fun TrayHost(state: TrayState, haze: HazeState) {
     key(state.generation) {
         val scope = rememberCoroutineScope()
         val p = remember { Animatable(0f) }
-        val drag = remember { Animatable(0f) }
+        val drag = remember { Slide() }
         var bounds by remember { mutableStateOf(Rect.Zero) }
         val surface = MaterialTheme.colorScheme.surfaceContainerLowest
         val tint = spec.tint ?: surface
@@ -110,10 +113,17 @@ fun TrayHost(state: TrayState, haze: HazeState) {
             }
         }
 
+        var screen by remember { mutableIntStateOf(0) }
+        var thrown by remember { mutableStateOf<Float?>(null) }
+        fun away() = (screen - bounds.top).coerceAtLeast(1f)
         LaunchedEffect(state.isOpen) {
-            if (state.isOpen) p.animateTo(1f, Springs.smooth())
-            else {
-                launch { drag.animateTo(0f, Springs.snappy()) }
+            if (state.isOpen) { thrown = null; drag.settle(scope, 0f, Springs.smooth()); p.animateTo(1f, Springs.smooth()) }
+            else if (thrown != null) {
+                // Nach unten gewischt: Sie gleitet mit dem Schwung des Fingers weiter hinaus, statt zum Knopf zurückzukehren.
+                drag.settle(scope, away() * 1.1f, spring(1f, 300f, 1f), thrown!!.coerceAtLeast(0f)).join()
+                p.snapTo(0f); drag.to(0f); state.cleared()
+            } else {
+                drag.settle(scope, 0f, Springs.snappy())
                 p.animateTo(0f, Springs.snappy()); state.cleared()
             }
         }
@@ -122,15 +132,15 @@ fun TrayHost(state: TrayState, haze: HazeState) {
             catch (_: CancellationException) { scope.launch { p.animateTo(1f, Springs.smooth()) } }
         }
         fun settle(v: Float) {
-            if (drag.value > bounds.height * 0.28f || v > 1400f) state.close()
-            else scope.launch { drag.animateTo(0f, Springs.smooth(), v) }
+            if (drag.value > bounds.height * 0.28f || v > 1400f) { thrown = v; state.close() }
+            else drag.settle(scope, 0f, Springs.smooth(), v)
         }
-        fun pull(dy: Float) { scope.launch { drag.snapTo((drag.value + if (drag.value <= 0f && dy < 0f) dy * 0.12f else dy).coerceAtLeast(-28f)) } }
+        fun pull(dy: Float) { drag.to((drag.value + if (drag.value <= 0f && dy < 0f) dy * 0.12f else dy).coerceAtLeast(-28f)) }
         val nested = remember {
             object : NestedScrollConnection {
                 override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
                     if (drag.value > 0f && available.y < 0f) {
-                        val use = maxOf(available.y, -drag.value); scope.launch { drag.snapTo(drag.value + use) }; return Offset(0f, use)
+                        val use = maxOf(available.y, -drag.value); drag.to(drag.value + use); return Offset(0f, use)
                     }
                     return Offset.Zero
                 }
@@ -145,8 +155,8 @@ fun TrayHost(state: TrayState, haze: HazeState) {
 
         Box(Modifier.fillMaxSize()) {
             Box(
-                Modifier.fillMaxSize()
-                    .drawBehind { drawRect(Color.Black, alpha = 0.34f * p.value.coerceIn(0f, 1f) * (1f - (drag.value / (bounds.height * 1.4f + 1f)).coerceIn(0f, 0.7f))) }
+                Modifier.fillMaxSize().onSizeChanged { screen = it.height }
+                    .drawBehind { drawRect(Color.Black, alpha = 0.34f * p.value.coerceIn(0f, 1f) * (1f - (drag.value / away()).coerceIn(0f, 1f))) }
                     .then(if (state.isOpen) Modifier.pointerInput(Unit) { detectTapGestures { state.close() } } else Modifier),
             )
             Box(
