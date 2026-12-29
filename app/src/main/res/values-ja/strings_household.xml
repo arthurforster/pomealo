@@ -16,6 +16,10 @@
     <string name="profile_security">セキュリティ</string>
     <string name="profile_password">パスワードを変更</string>
     <string name="profile_tokens">デバイスとAPIトークン</string>
+    <string name="profile_delete_text">アカウントはPomealoではなく、お使いのMealieサーバーにあります。削除できるのはそのサーバーの管理者だけです。管理者に依頼を送ってください。</string>
+    <string name="profile_delete_request">依頼を送る</string>
+    <string name="profile_delete_more">削除される内容</string>
+    <string name="profile_delete_message">%2$sにある私のMealieアカウント「%1$s」と、それに関連するすべてのデータを削除してください。</string>
     <string name="password_new">新しいパスワード</string>
     <string name="password_again">もう一度入力</string>
     <string name="password_mismatch">パスワードが一致していません。</string>

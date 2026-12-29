@@ -16,8 +16,8 @@ android {
         applicationId = "app.pomealo"
         minSdk = 26
         targetSdk = 37
-        versionCode = 7
-        versionName = "1.2.1"
+        versionCode = 8
+        versionName = "1.3.0"
     }
 
     // Key and password only exist locally in signing/, never in the repository.
@@ -79,6 +79,9 @@ android {
                 .map { it.removePrefix("values-") }
                 .filter { it.matches(Regex("""[a-z]{2,3}(-r[A-Z]{2})?|b\+.+""")) }
     }
+    // Google Play would only deliver the phone's languages. The app is small, so everybody gets all of
+    // them and the language can be changed without a connection.
+    bundle { language { enableSplit = false } }
     testOptions.unitTests {
         isIncludeAndroidResources = true
         all { t ->

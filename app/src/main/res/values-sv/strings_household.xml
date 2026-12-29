@@ -15,6 +15,10 @@
     <string name="profile_security">Säkerhet</string>
     <string name="profile_password">Byt lösenord</string>
     <string name="profile_tokens">Enheter och API-nycklar</string>
+    <string name="profile_delete_text">Ditt konto finns på din Mealie-server, inte hos Pomealo. Bara en administratör för servern kan radera det. Skicka en begäran.</string>
+    <string name="profile_delete_request">Skicka begäran</string>
+    <string name="profile_delete_more">Vad raderas?</string>
+    <string name="profile_delete_message">Radera mitt Mealie-konto ”%1$s” på %2$s och allt som hör till det, tack.</string>
     <string name="password_new">Nytt lösenord</string>
     <string name="password_again">En gång till</string>
     <string name="password_mismatch">De två stämmer inte överens än.</string>

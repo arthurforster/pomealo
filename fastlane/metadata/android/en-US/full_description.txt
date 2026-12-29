@@ -1,0 +1,25 @@
+Pomealo brings your own Mealie server to your phone: fast, clear and animated with care.
+
+You need a Mealie server running version 3.0 or newer. Mealie is a recipe manager you host yourself. Enter the address, sign in, and you stay signed in.
+
+RECIPES
+• Search, filter, rate and edit everything
+• Scale the servings and see all the times at a glance
+• Have recipes read from links, photos, texts and documents. Your Mealie server does the reading, with the AI provider you choose.
+
+COOKING
+• Step by step, with large text
+• Timers that ring even when the app is closed
+
+PLANNING AND SHOPPING
+• Drag meals from day to day, or roll the dice
+• Put recipes or whole weeks on the shopping list
+• Several lists, sorted by category
+
+YOUR SERVER, YOUR DATA
+• Manage cookbooks, foods, households, users and backups without opening the browser
+• No ads and no tracking: the app talks to your server and nobody else
+• 22 languages, light and dark
+• Open source under the GPL-3.0
+
+Pomealo is an unofficial app and not affiliated with the Mealie project. Some features depend on the version of your server.

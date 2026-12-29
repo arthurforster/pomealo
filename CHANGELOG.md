@@ -2,6 +2,17 @@
 
 What changed in each version of Pomealo, newest first. Version numbers follow the pattern major.minor.patch: large rebuilds, new features, improvements.
 
+## 1.3.0 – 2026-12-29
+
+Gets Pomealo ready for Google Play.
+
+### Added
+- “Delete account” in the profile: prepares a message to the admin of your server, because Mealie only lets admins delete accounts
+- Privacy policy, in English and German, linked under “More”
+
+### Changed
+- Timers ring to the second while the app is running, without any permission. For timers that ring on time when the app is closed, Pomealo now asks once to be allowed to set alarms. The permission used so far is reserved for alarm clocks on Google Play
+
 ## 1.2.1 – 2026-12-29
 
 ### Changed

@@ -11,7 +11,7 @@
 ![22 Sprachen](https://img.shields.io/badge/Sprachen-22-E2501C)
 [![Lizenz: GPL-3.0](https://img.shields.io/badge/Lizenz-GPL--3.0-E2501C)](LICENSE)
 
-[English](README.md) · **Deutsch**
+[English](README.md) · **Deutsch** · [Datenschutz](PRIVACY.de.md)
 
 <img src="docs/screenshots/home.webp" width="24%" alt="Startseite mit dem Gericht von heute und Kochbüchern">
 <img src="docs/screenshots/recipe.webp" width="24%" alt="Rezept mit Foto, Zeiten und Bewertung">
@@ -70,6 +70,8 @@ Die APK liegt danach in `app/build/outputs/apk/release/`. Der Signaturschlüssel
 | `ui/art` | gezeichnetes Obst und seine Physik |
 | `ui/theme` | Farben, Glas, weiche Ecken, Symbole |
 | `ui/components`, `ui/screens` | Bausteine und Bildschirme |
+
+Texte und Bilder für Google Play liegen in `fastlane/metadata/android`, ein Ordner je Sprache.
 
 Wie sich alles bewegt und warum, mit allen Werten: [ANIMATIONS.md](ANIMATIONS.md) (Englisch).
 

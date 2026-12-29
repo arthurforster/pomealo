@@ -11,7 +11,7 @@
 ![22 languages](https://img.shields.io/badge/languages-22-E2501C)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-E2501C)](LICENSE)
 
-**English** · [Deutsch](README.de.md)
+**English** · [Deutsch](README.de.md) · [Privacy](PRIVACY.md)
 
 <img src="docs/screenshots/home.webp" width="24%" alt="Home page with today's meal and cookbooks">
 <img src="docs/screenshots/recipe.webp" width="24%" alt="Recipe with photo, times and rating">
@@ -70,6 +70,8 @@ The APK ends up in `app/build/outputs/apk/release/`. Put your signing key in `si
 | `ui/art` | drawn fruit and its physics |
 | `ui/theme` | colours, glass, soft corners, icons |
 | `ui/components`, `ui/screens` | building blocks and screens |
+
+Texts and pictures for Google Play are in `fastlane/metadata/android`, one folder per language.
 
 How everything moves and why, with all values: [ANIMATIONS.md](ANIMATIONS.md). What changed in each version: [CHANGELOG.md](CHANGELOG.md). Want to help? See [CONTRIBUTING.md](CONTRIBUTING.md).
 

@@ -80,7 +80,19 @@ import java.util.Locale
  */
 private const val SUPPORT_PAGE = "https://ko-fi.com/arthurforster"
 
-private fun Context.openPage(url: String) {
+private const val PRIVACY_PAGE = "https://github.com/arthurforster/pomealo/blob/main/PRIVACY"
+
+/**
+ * The privacy policy, in German or English. Google Play wants it to be reachable from within the
+ * app as well.
+ */
+internal fun privacyPage(aboutDeletion: Boolean = false): String {
+    val german = Locale.getDefault().language == "de"
+    val heading = if (german) "#konto-löschen" else "#deleting-your-account"
+    return PRIVACY_PAGE + (if (german) ".de.md" else ".md") + if (aboutDeletion) heading else ""
+}
+
+internal fun Context.openPage(url: String) {
     runCatching { CustomTabsIntent.Builder().build().launchUrl(this, url.toUri()) }
 }
 
@@ -108,6 +120,7 @@ fun MoreTab() {
             ThemePicker()
             if (Build.VERSION.SDK_INT >= 33) LanguageRow()
             SupportSection()
+            PrivacyRow()
             Spacer(Modifier.height(24.dp))
             SignOutButton()
             Imprint(version)
@@ -373,6 +386,21 @@ private fun SupportSection() {
             chevron = true,
         ) {
             context.openPage(SUPPORT_PAGE)
+        }
+    }
+}
+
+@Composable
+private fun PrivacyRow() {
+    val context = LocalContext.current
+    Group(Modifier.padding(top = 10.dp)) {
+        MenuRow(
+            Ic.ShieldCheck,
+            stringResource(R.string.more_privacy),
+            duo = Tile.Green,
+            chevron = true,
+        ) {
+            context.openPage(privacyPage())
         }
     }
 }

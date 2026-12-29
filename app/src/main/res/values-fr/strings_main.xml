@@ -13,6 +13,8 @@
     <string name="timer_channel_running">Minuteurs en cours</string>
     <string name="timer_channel_done">Minuteur terminé</string>
     <string name="timer_done_named">Minuteur terminé : %1$s</string>
+    <string name="timer_exact_title">Des minuteurs à la seconde près</string>
+    <string name="timer_exact_text">Android peut faire sonner vos minuteurs avec quelques minutes de retard. Autorisez les alarmes pour Pomealo et ils sonneront à la seconde près.</string>
 
     <string name="share_label">Ajouter à Pomealo</string>
 

@@ -1,0 +1,25 @@
+Pomealo zet je eigen Mealie-server op je telefoon: snel, overzichtelijk en met zorg geanimeerd.
+
+Je hebt een Mealie-server met versie 3.0 of nieuwer nodig. Mealie is een receptenbeheerder die je zelf host. Vul het adres in, log in, en je blijft ingelogd.
+
+RECEPTEN
+• Zoek, filter, beoordeel en bewerk alles
+• Pas de porties aan en zie alle tijden in één oogopslag
+• Laat recepten lezen uit links, foto’s, teksten en documenten. Je Mealie-server doet dat, met de AI-aanbieder die jij kiest.
+
+KOKEN
+• Stap voor stap, in grote letters
+• Timers die ook afgaan als de app gesloten is
+
+PLANNEN EN BOODSCHAPPEN
+• Sleep gerechten van dag naar dag of gooi de dobbelsteen
+• Zet recepten of hele weken op de boodschappenlijst
+• Meerdere lijsten, gesorteerd op categorie
+
+JOUW SERVER, JOUW GEGEVENS
+• Beheer kookboeken, levensmiddelen, huishoudens, gebruikers en back-ups zonder de browser te openen
+• Geen advertenties en geen tracking: de app praat alleen met jouw server
+• 22 talen, licht en donker
+• Open source onder de GPL-3.0
+
+Pomealo is een onofficiële app en is niet verbonden aan het Mealie-project. Sommige functies hangen af van de versie van je server.

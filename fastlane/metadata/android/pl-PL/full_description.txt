@@ -1,0 +1,25 @@
+Pomealo przenosi Twój własny serwer Mealie na telefon: szybko, przejrzyście i z dopracowanymi animacjami.
+
+Potrzebujesz serwera Mealie w wersji 3.0 lub nowszej. Mealie to menedżer przepisów, który hostujesz samodzielnie. Wpisz adres, zaloguj się, a aplikacja Cię zapamięta.
+
+PRZEPISY
+• Szukaj, filtruj, oceniaj i edytuj wszystko
+• Przeliczaj porcje i sprawdzaj wszystkie czasy jednym spojrzeniem
+• Wczytuj przepisy z linków, zdjęć, tekstów i dokumentów. Zajmuje się tym Twój serwer Mealie z wybranym przez Ciebie dostawcą AI.
+
+GOTOWANIE
+• Krok po kroku, dużą czcionką
+• Minutniki, które dzwonią nawet po zamknięciu aplikacji
+
+PLANOWANIE I ZAKUPY
+• Przeciągaj dania między dniami albo rzuć kostką
+• Dodawaj przepisy lub całe tygodnie do listy zakupów
+• Wiele list posortowanych według kategorii
+
+TWÓJ SERWER, TWOJE DANE
+• Zarządzaj książkami kucharskimi, produktami, gospodarstwami domowymi, użytkownikami i kopiami zapasowymi bez otwierania przeglądarki
+• Bez reklam i śledzenia: aplikacja łączy się tylko z Twoim serwerem
+• 22 języki, jasny i ciemny motyw
+• Otwarty kod na licencji GPL-3.0
+
+Pomealo to nieoficjalna aplikacja, niezwiązana z projektem Mealie. Niektóre funkcje zależą od wersji Twojego serwera.

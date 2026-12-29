@@ -13,6 +13,8 @@
     <string name="timer_channel_running">Запущенные таймеры</string>
     <string name="timer_channel_done">Таймер сработал</string>
     <string name="timer_done_named">%1$s: время вышло</string>
+    <string name="timer_exact_title">Таймеры с точностью до секунды</string>
+    <string name="timer_exact_text">Android может включать таймеры с опозданием на несколько минут. Разрешите Pomealo будильники, и они будут срабатывать с точностью до секунды.</string>
 
     <string name="share_label">Сохранить в Pomealo</string>
 

@@ -11,6 +11,8 @@
     <string name="timer_channel_running">Pågående timers</string>
     <string name="timer_channel_done">Timern har gått ut</string>
     <string name="timer_done_named">Klart: %1$s</string>
+    <string name="timer_exact_title">Timrar på sekunden</string>
+    <string name="timer_exact_text">Android kan låta dina timrar ringa några minuter för sent. Tillåt alarm för Pomealo så ringer de på sekunden.</string>
     <string name="share_label">Spara i Pomealo</string>
     <string name="favorite_remove">Ta bort från favoriter</string>
     <string name="favorite_add">Lägg till i favoriter</string>

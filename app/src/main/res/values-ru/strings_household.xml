@@ -16,6 +16,10 @@
     <string name="profile_security">Безопасность</string>
     <string name="profile_password">Изменить пароль</string>
     <string name="profile_tokens">Устройства и API-токены</string>
+    <string name="profile_delete_text">Ваш аккаунт хранится на вашем сервере Mealie, а не в Pomealo. Удалить его может только администратор этого сервера. Отправьте ему запрос.</string>
+    <string name="profile_delete_request">Отправить запрос</string>
+    <string name="profile_delete_more">Что будет удалено?</string>
+    <string name="profile_delete_message">Пожалуйста, удалите мой аккаунт Mealie «%1$s» на %2$s и всё, что к нему относится.</string>
     <string name="password_new">Новый пароль</string>
     <string name="password_again">Ещё раз</string>
     <string name="password_mismatch">Пароли пока не совпадают.</string>

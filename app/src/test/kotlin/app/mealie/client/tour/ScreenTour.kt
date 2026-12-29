@@ -33,6 +33,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowAlarmManager
 
 /**
  * Uses the real app without an emulator against a real Mealie test server and saves screenshots.
@@ -136,6 +137,12 @@ class ScreenTour {
             }
             "until" -> until(rest) { all(rest).isNotEmpty() }
             "gone" -> until(rest) { all(rest).isEmpty() }
+            // Notifications allowed, exact alarms not, as on a new phone.
+            "timers" -> {
+                shadowOf(RuntimeEnvironment.getApplication())
+                    .grantPermissions(android.Manifest.permission.POST_NOTIFICATIONS)
+                ShadowAlarmManager.setCanScheduleExactAlarms(false)
+            }
             "back" -> {
                 scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
                 pump(700)

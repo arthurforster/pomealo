@@ -15,6 +15,10 @@
     <string name="profile_security">Zabezpečení</string>
     <string name="profile_password">Změnit heslo</string>
     <string name="profile_tokens">Zařízení a API tokeny</string>
+    <string name="profile_delete_text">Váš účet je na vašem serveru Mealie, ne u Pomealo. Smazat ho může jen správce tohoto serveru. Pošlete mu žádost.</string>
+    <string name="profile_delete_request">Odeslat žádost</string>
+    <string name="profile_delete_more">Co se smaže?</string>
+    <string name="profile_delete_message">Prosím o smazání mého účtu Mealie „%1$s“ na %2$s a všeho, co k němu patří.</string>
     <string name="password_new">Nové heslo</string>
     <string name="password_again">Ještě jednou</string>
     <string name="password_mismatch">Hesla se zatím neshodují.</string>

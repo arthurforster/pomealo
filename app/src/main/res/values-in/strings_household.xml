@@ -15,6 +15,10 @@
     <string name="profile_security">Keamanan</string>
     <string name="profile_password">Ubah kata sandi</string>
     <string name="profile_tokens">Perangkat dan token API</string>
+    <string name="profile_delete_text">Akunmu ada di server Mealie-mu, bukan di Pomealo. Hanya admin server itu yang bisa menghapusnya. Kirim permintaan kepadanya.</string>
+    <string name="profile_delete_request">Kirim permintaan</string>
+    <string name="profile_delete_more">Apa saja yang dihapus?</string>
+    <string name="profile_delete_message">Tolong hapus akun Mealie saya “%1$s” di %2$s beserta semua yang terkait dengannya.</string>
     <string name="password_new">Kata sandi baru</string>
     <string name="password_again">Sekali lagi</string>
     <string name="password_mismatch">Keduanya belum sama.</string>

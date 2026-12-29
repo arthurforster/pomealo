@@ -15,6 +15,10 @@
     <string name="profile_security">Güvenlik</string>
     <string name="profile_password">Şifre değiştir</string>
     <string name="profile_tokens">Cihazlar ve API anahtarları</string>
+    <string name="profile_delete_text">Hesabın Pomealo’da değil, kendi Mealie sunucunda. Onu yalnızca bu sunucunun bir yöneticisi silebilir. Ona bir istek gönder.</string>
+    <string name="profile_delete_request">İstek gönder</string>
+    <string name="profile_delete_more">Neler silinir?</string>
+    <string name="profile_delete_message">Lütfen %2$s adresindeki “%1$s” adlı Mealie hesabımı ve ona ait her şeyi sil.</string>
     <string name="password_new">Yeni şifre</string>
     <string name="password_again">Bir kez daha</string>
     <string name="password_mismatch">İkisi henüz aynı değil.</string>

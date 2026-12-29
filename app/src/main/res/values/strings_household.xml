@@ -33,6 +33,14 @@
     <string name="profile_password">Change password</string>
     <!-- Row. -->
     <string name="profile_tokens">Devices and API tokens</string>
+    <!-- Explanation below the title “Delete account”. -->
+    <string name="profile_delete_text">Your account is on your Mealie server, not with Pomealo. Only an admin of that server can delete it. Send them a request.</string>
+    <!-- Button: opens the share sheet with the message below. -->
+    <string name="profile_delete_request">Send request</string>
+    <!-- Button that opens a web page about it. -->
+    <string name="profile_delete_more">What gets deleted?</string>
+    <!-- The message to the admin. The placeholders are the username and the address of the server. -->
+    <string name="profile_delete_message">Please delete my Mealie account “%1$s” on %2$s and everything that belongs to it.</string>
     <!-- Text field. -->
     <string name="password_new">New password</string>
     <!-- Text field: type the same password again. -->

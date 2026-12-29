@@ -11,6 +11,8 @@
     <string name="timer_channel_running">Běžící časovače</string>
     <string name="timer_channel_done">Časovač doběhl</string>
     <string name="timer_done_named">Hotovo: %1$s</string>
+    <string name="timer_exact_title">Časovače na vteřinu přesně</string>
+    <string name="timer_exact_text">Android může časovače spouštět s několikaminutovým zpožděním. Povolte Pomealu budíky a zazvoní na vteřinu přesně.</string>
     <string name="share_label">Uložit do Pomealo</string>
     <string name="favorite_remove">Odebrat z oblíbených</string>
     <string name="favorite_add">Přidat do oblíbených</string>

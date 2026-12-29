@@ -11,6 +11,8 @@
     <string name="timer_channel_running">Aktywne minutniki</string>
     <string name="timer_channel_done">Koniec odliczania</string>
     <string name="timer_done_named">Gotowe: %1$s</string>
+    <string name="timer_exact_title">Minutniki co do sekundy</string>
+    <string name="timer_exact_text">Android może uruchamiać minutniki z kilkuminutowym opóźnieniem. Zezwól Pomealo na alarmy, a zadzwonią co do sekundy.</string>
     <string name="share_label">Zapisz w Pomealo</string>
     <string name="favorite_remove">Usuń z ulubionych</string>
     <string name="favorite_add">Dodaj do ulubionych</string>

@@ -1,8 +1,10 @@
 package app.mealie.client.ui.screens
 
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
+import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.animateColorAsState
@@ -40,6 +42,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.mealie.client.R
 import app.mealie.client.data.CookTimer
@@ -73,18 +76,56 @@ import java.time.LocalDate
 import java.time.format.TextStyle
 import kotlinx.coroutines.launch
 
-/** Asks for permission to notify when the first timer starts, not before. */
+/** Asks for what a timer needs in order to ring when the first one starts, not before. */
 @Composable
-fun rememberNotificationAsk(): () -> Unit {
-    if (Build.VERSION.SDK_INT < 33) return {}
-    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
+fun rememberTimerAsk(): () -> Unit {
+    val app = LocalApp.current
+    val tray = LocalTray.current
     val ctx = LocalContext.current
+    fun askForExact() {
+        if (app.timers.shouldAskForExact()) tray.open { ExactTimersTray() }
+    }
+    val launcher =
+        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { allowed ->
+            if (allowed) askForExact()
+        }
     return {
         if (
-            ctx.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) !=
-                PackageManager.PERMISSION_GRANTED
+            Build.VERSION.SDK_INT >= 33 &&
+                ctx.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) !=
+                    PackageManager.PERMISSION_GRANTED
         )
             launcher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        else askForExact()
+    }
+}
+
+@Composable
+private fun ExactTimersTray() {
+    val tray = LocalTray.current
+    val context = LocalContext.current
+    Column(Modifier.padding(24.dp), Arrangement.spacedBy(12.dp)) {
+        Text(
+            stringResource(R.string.timer_exact_title),
+            style = MaterialTheme.typography.headlineMedium,
+        )
+        Text(
+            stringResource(R.string.timer_exact_text),
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        PillButton(stringResource(R.string.login_open_settings), Modifier.fillMaxWidth()) {
+            tray.close()
+            if (Build.VERSION.SDK_INT >= 31)
+                runCatching {
+                    context.startActivity(
+                        Intent(
+                            Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,
+                            "package:${context.packageName}".toUri(),
+                        )
+                    )
+                }
+        }
     }
 }
 

@@ -13,6 +13,8 @@
     <string name="timer_channel_running">Temporizadores en marcha</string>
     <string name="timer_channel_done">Temporizador terminado</string>
     <string name="timer_done_named">Tiempo cumplido: %1$s</string>
+    <string name="timer_exact_title">Temporizadores al segundo</string>
+    <string name="timer_exact_text">Android puede hacer que tus temporizadores suenen unos minutos tarde. Permite las alarmas para Pomealo y sonarán al segundo.</string>
 
     <string name="share_label">Guardar en Pomealo</string>
 

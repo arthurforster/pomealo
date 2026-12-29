@@ -61,6 +61,8 @@
     <string name="more_support">Support Pomealo</string>
     <!-- Arthur is the developer. -->
     <string name="more_support_sub">Buy Arthur a coffee</string>
+    <!-- Row that opens the privacy policy in the browser. -->
+    <string name="more_privacy">Privacy policy</string>
     <!-- Button. -->
     <string name="more_sign_out">Sign out</string>
     <!-- Title of the confirmation. -->

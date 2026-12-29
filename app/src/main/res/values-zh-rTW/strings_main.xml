@@ -13,6 +13,8 @@
     <string name="timer_channel_running">執行中的計時器</string>
     <string name="timer_channel_done">計時結束</string>
     <string name="timer_done_named">%1$s：時間到</string>
+    <string name="timer_exact_title">計時器分秒不差</string>
+    <string name="timer_exact_text">Android 可能會讓計時器晚幾分鐘才響。允許 Pomealo 設定鬧鐘，就能準時響鈴。</string>
 
     <string name="share_label">存到 Pomealo</string>
 

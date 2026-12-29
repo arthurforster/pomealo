@@ -11,6 +11,8 @@
     <string name="timer_channel_running">المؤقتات الجارية</string>
     <string name="timer_channel_done">انتهاء المؤقت</string>
     <string name="timer_done_named">%1$s: انتهى الوقت</string>
+    <string name="timer_exact_title">مؤقتات دقيقة بالثانية</string>
+    <string name="timer_exact_text">قد يؤخر Android رنين مؤقتاتك بضع دقائق. اسمح لتطبيق Pomealo بالمنبهات لترن في موعدها بالثانية.</string>
     <string name="share_label">حفظ في Pomealo</string>
     <string name="favorite_remove">إزالة من المفضلة</string>
     <string name="favorite_add">إضافة إلى المفضلة</string>

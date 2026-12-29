@@ -7,9 +7,9 @@
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
-    <!-- Cooking timers have to ring to the second. -->
-    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
-    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
+    <!-- Cooking timers have to ring to the second. From Android 14 on, people are asked for this. The
+         variant that needs no asking, USE_EXACT_ALARM, is reserved for alarm clocks on Google Play. -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
 
     <queries>
         <intent><action android:name="android.support.customtabs.action.CustomTabsService" /></intent>
@@ -58,7 +58,11 @@
             </intent-filter>
         </activity>
 
-        <receiver android:name=".data.TimerReceiver" android:exported="false" />
+        <receiver android:name=".data.TimerReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+            </intent-filter>
+        </receiver>
 
         <provider
             android:name="androidx.core.content.FileProvider"

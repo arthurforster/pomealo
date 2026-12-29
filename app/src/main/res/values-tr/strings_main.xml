@@ -11,6 +11,8 @@
     <string name="timer_channel_running">Çalışan zamanlayıcılar</string>
     <string name="timer_channel_done">Süresi dolan zamanlayıcılar</string>
     <string name="timer_done_named">Süre doldu: %1$s</string>
+    <string name="timer_exact_title">Saniyesi saniyesine zamanlayıcılar</string>
+    <string name="timer_exact_text">Android, zamanlayıcılarını birkaç dakika geç çaldırabilir. Pomealo için alarmlara izin ver, saniyesi saniyesine çalsınlar.</string>
     <string name="share_label">Pomealo’ya kaydet</string>
     <string name="favorite_remove">Favorilerden çıkar</string>
     <string name="favorite_add">Favorilere ekle</string>

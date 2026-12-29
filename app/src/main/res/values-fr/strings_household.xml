@@ -16,6 +16,10 @@
     <string name="profile_security">Sécurité</string>
     <string name="profile_password">Changer le mot de passe</string>
     <string name="profile_tokens">Appareils et jetons d’API</string>
+    <string name="profile_delete_text">Votre compte se trouve sur votre serveur Mealie, pas chez Pomealo. Seul un administrateur de ce serveur peut le supprimer. Envoyez-lui une demande.</string>
+    <string name="profile_delete_request">Envoyer la demande</string>
+    <string name="profile_delete_more">Qu’est-ce qui est supprimé ?</string>
+    <string name="profile_delete_message">Merci de supprimer mon compte Mealie « %1$s » sur %2$s et tout ce qui s’y rattache.</string>
     <string name="password_new">Nouveau mot de passe</string>
     <string name="password_again">Encore une fois</string>
     <string name="password_mismatch">Les deux ne correspondent pas encore.</string>

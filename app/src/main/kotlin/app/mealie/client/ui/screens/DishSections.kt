@@ -329,7 +329,7 @@ private fun Tools(recipe: Recipe) {
 private fun StepRow(index: Int, step: Step, recipe: Recipe, scale: Double) {
     val app = LocalApp.current
     val c = MaterialTheme.colorScheme
-    val askNotifications = rememberNotificationAsk()
+    val askForTimer = rememberTimerAsk()
     Column {
         if (!step.title.isNullOrBlank())
             Text(
@@ -363,7 +363,7 @@ private fun StepRow(index: Int, step: Step, recipe: Recipe, scale: Double) {
                     step.summary?.takeIf { it.isNotBlank() }
                         ?: stringResource(R.string.dish_step, index + 1)
                 StepText(step.text, MaterialTheme.typography.bodyLarge.written) { seconds, _ ->
-                    askNotifications()
+                    askForTimer()
                     app.timers.start(
                         "${recipe.slug}-$index-$seconds",
                         timerLabel,

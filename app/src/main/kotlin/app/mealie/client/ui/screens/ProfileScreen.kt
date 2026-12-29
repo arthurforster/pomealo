@@ -32,6 +32,7 @@ import app.mealie.client.data.attempt
 import app.mealie.client.data.list
 import app.mealie.client.data.name
 import app.mealie.client.data.rememberPhotoPicker
+import app.mealie.client.data.shareText
 import app.mealie.client.data.str
 import app.mealie.client.data.with
 import app.mealie.client.ui.LocalApp
@@ -42,6 +43,7 @@ import app.mealie.client.ui.components.Anchor
 import app.mealie.client.ui.components.Caption
 import app.mealie.client.ui.components.Group
 import app.mealie.client.ui.components.LoadPage
+import app.mealie.client.ui.components.PillButton
 import app.mealie.client.ui.components.SaveButton
 import app.mealie.client.ui.components.TextRow
 import app.mealie.client.ui.components.anchor
@@ -117,6 +119,7 @@ fun ProfileScreen() {
         item("fields") { ProfileFields(now) { draft = it } }
         item("mine") { OwnRecipes(self.str("id")) }
         item("safe") { Security(self) }
+        item("delete") { DeleteAccount(self.str("username")) }
     }
 }
 
@@ -238,6 +241,68 @@ private fun Security(self: JsonObject) {
             chevron = true,
         ) {
             nav.go(Route.Panel(Route.Sub.Tokens))
+        }
+    }
+}
+
+/**
+ * Mealie only lets admins delete accounts, so all the app can do is ask one. Google Play demands a
+ * way to do so wherever accounts can be created.
+ */
+@Composable
+private fun DeleteAccount(username: String) {
+    val tray = LocalTray.current
+    val anchor = remember { Anchor() }
+    Group(Modifier.padding(top = 14.dp)) {
+        MenuRow(
+            Ic.Trash,
+            stringResource(R.string.users_delete),
+            MaterialTheme.colorScheme.error,
+            modifier = Modifier.anchor(anchor),
+        ) {
+            tray.open(anchor.rect) { DeleteAccountTray(username) }
+        }
+    }
+}
+
+@Composable
+private fun DeleteAccountTray(username: String) {
+    val app = LocalApp.current
+    val tray = LocalTray.current
+    val context = LocalContext.current
+    val c = MaterialTheme.colorScheme
+    val request =
+        stringResource(
+            R.string.profile_delete_message,
+            username,
+            app.session.baseUrl.orEmpty(),
+        )
+    Column(Modifier.padding(24.dp), Arrangement.spacedBy(12.dp)) {
+        Text(
+            stringResource(R.string.users_delete),
+            style = MaterialTheme.typography.headlineMedium,
+        )
+        Text(
+            stringResource(R.string.profile_delete_text),
+            style = MaterialTheme.typography.bodyLarge,
+            color = c.onSurfaceVariant,
+        )
+        PillButton(
+            stringResource(R.string.profile_delete_request),
+            Modifier.fillMaxWidth(),
+            container = c.error,
+            content = c.onError,
+        ) {
+            tray.close()
+            shareText(context, request)
+        }
+        PillButton(
+            stringResource(R.string.profile_delete_more),
+            Modifier.fillMaxWidth(),
+            container = c.surfaceContainer,
+            content = c.onSurface,
+        ) {
+            context.openPage(privacyPage(aboutDeletion = true))
         }
     }
 }

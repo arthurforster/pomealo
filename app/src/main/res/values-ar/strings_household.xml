@@ -15,6 +15,10 @@
     <string name="profile_security">الأمان</string>
     <string name="profile_password">تغيير كلمة المرور</string>
     <string name="profile_tokens">الأجهزة ورموز API</string>
+    <string name="profile_delete_text">حسابك موجود على خادم Mealie الخاص بك، وليس لدى Pomealo. لا يمكن حذفه إلا لأحد مشرفي هذا الخادم. أرسل إليه طلبًا.</string>
+    <string name="profile_delete_request">إرسال الطلب</string>
+    <string name="profile_delete_more">ما الذي سيُحذف؟</string>
+    <string name="profile_delete_message">يرجى حذف حسابي في Mealie «%1$s» على %2$s وكل ما يتعلق به.</string>
     <string name="password_new">كلمة المرور الجديدة</string>
     <string name="password_again">مرة أخرى</string>
     <string name="password_mismatch">كلمتا المرور غير متطابقتين بعد.</string>

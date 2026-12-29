@@ -33,6 +33,7 @@
     <string name="more_thanks">说声谢谢</string>
     <string name="more_support">支持 Pomealo</string>
     <string name="more_support_sub">请 Arthur 喝杯咖啡</string>
+    <string name="more_privacy">隐私权政策</string>
     <string name="more_sign_out">退出登录</string>
     <string name="more_sign_out_title">确定要退出登录吗？</string>
     <string name="more_sign_out_text">你的食谱会保留在服务器上。</string>

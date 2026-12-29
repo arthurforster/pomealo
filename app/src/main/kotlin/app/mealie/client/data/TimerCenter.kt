@@ -47,6 +47,8 @@ class TimerCenter(private val context: Context) {
     private val prefs = context.getSharedPreferences("timers", Context.MODE_PRIVATE)
     private val ser = ListSerializer(CookTimer.serializer())
     private val alarms = context.getSystemService(AlarmManager::class.java)
+    /** Alarms that only ring while the app is running, by the id of their timer. */
+    private val bells = mutableMapOf<Int, AlarmManager.OnAlarmListener>()
     private val _timers = MutableStateFlow(load())
     val timers: StateFlow<List<CookTimer>> = _timers
 
@@ -148,14 +150,36 @@ class TimerCenter(private val context: Context) {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
 
-    private fun schedule(t: CookTimer) {
-        val exact = Build.VERSION.SDK_INT < 31 || alarms.canScheduleExactAlarms()
-        if (exact)
-            alarms.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t.endsAt, alarmIntent(t))
-        else alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t.endsAt, alarmIntent(t))
+    private fun canBeExact() = Build.VERSION.SDK_INT < 31 || alarms.canScheduleExactAlarms()
+
+    /** True once in the app's life, and only if timers might ring late without the permission. */
+    fun shouldAskForExact(): Boolean {
+        if (canBeExact() || prefs.getBoolean(ASKED, false)) return false
+        prefs.edit { putBoolean(ASKED, true) }
+        return true
     }
 
-    private fun cancelAlarm(t: CookTimer) = alarms.cancel(alarmIntent(t))
+    private fun schedule(t: CookTimer) {
+        cancelAlarm(t)
+        if (canBeExact()) {
+            alarms.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t.endsAt, alarmIntent(t))
+            return
+        }
+        // This one may come minutes late, but it also comes if the app is gone by then. As long as
+        // the app is running, a listener rings to the second without any permission.
+        alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t.endsAt, alarmIntent(t))
+        val bell = AlarmManager.OnAlarmListener { onAlarm(t.id) }
+        bells[t.id] = bell
+        alarms.setExact(AlarmManager.RTC_WAKEUP, t.endsAt, "timer", bell, null)
+    }
+
+    private fun cancelAlarm(t: CookTimer) {
+        alarms.cancel(alarmIntent(t))
+        bells.remove(t.id)?.let(alarms::cancel)
+    }
+
+    /** Sets all alarms again after the permission for exact ones was given. */
+    fun reschedule() = _timers.value.filter { !it.paused && !it.done() }.forEach(::schedule)
 
     private fun open() =
         PendingIntent.getActivity(
@@ -200,6 +224,8 @@ class TimerCenter(private val context: Context) {
 
     fun onAlarm(id: Int) {
         val t = _timers.value.firstOrNull { it.id == id } ?: return
+        // Whichever alarm came first, the other one must not ring again.
+        cancelAlarm(t)
         if (canNotify()) {
             NotificationManagerCompat.from(context)
                 .notify(
@@ -221,6 +247,7 @@ class TimerCenter(private val context: Context) {
     private companion object {
         const val RUNNING = "timer_running"
         const val DONE = "timer_done"
+        const val ASKED = "askedForExact"
 
         /** Id of the notification for running timers. Finished ones use their own, from 101 up. */
         const val COUNTDOWN = 1
@@ -229,6 +256,9 @@ class TimerCenter(private val context: Context) {
 
 class TimerReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        (context.applicationContext as MealieApp).timers.onAlarm(intent.getIntExtra("id", 0))
+        val timers = (context.applicationContext as MealieApp).timers
+        if (intent.action == AlarmManager.ACTION_SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED)
+            timers.reschedule()
+        else timers.onAlarm(intent.getIntExtra("id", 0))
     }
 }

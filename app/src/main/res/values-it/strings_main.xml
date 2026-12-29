@@ -13,6 +13,8 @@
     <string name="timer_channel_running">Timer in corso</string>
     <string name="timer_channel_done">Timer scaduto</string>
     <string name="timer_done_named">Tempo scaduto: %1$s</string>
+    <string name="timer_exact_title">Timer precisi al secondo</string>
+    <string name="timer_exact_text">Android può far suonare i timer con qualche minuto di ritardo. Consenti le sveglie per Pomealo e suoneranno al secondo.</string>
 
     <string name="share_label">Salva in Pomealo</string>
 

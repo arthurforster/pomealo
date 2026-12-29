@@ -15,6 +15,10 @@
     <string name="profile_security">सुरक्षा</string>
     <string name="profile_password">पासवर्ड बदलें</string>
     <string name="profile_tokens">डिवाइस और API टोकन</string>
+    <string name="profile_delete_text">आपका खाता आपके Mealie सर्वर पर है, Pomealo के पास नहीं। उसे सिर्फ़ उस सर्वर का एडमिन मिटा सकता है। उसे अनुरोध भेजें।</string>
+    <string name="profile_delete_request">अनुरोध भेजें</string>
+    <string name="profile_delete_more">क्या-क्या मिटेगा?</string>
+    <string name="profile_delete_message">कृपया %2$s पर मेरा Mealie खाता “%1$s” और उससे जुड़ा सब कुछ मिटा दें।</string>
     <string name="password_new">नया पासवर्ड</string>
     <string name="password_again">एक बार और</string>
     <string name="password_mismatch">दोनों अभी एक जैसे नहीं हैं।</string>

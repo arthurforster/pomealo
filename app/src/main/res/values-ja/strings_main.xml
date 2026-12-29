@@ -13,6 +13,8 @@
     <string name="timer_channel_running">動作中のタイマー</string>
     <string name="timer_channel_done">タイマーの終了</string>
     <string name="timer_done_named">%1$s：時間になりました</string>
+    <string name="timer_exact_title">秒単位で正確なタイマー</string>
+    <string name="timer_exact_text">Androidの仕様で、タイマーが数分遅れて鳴ることがあります。Pomealoにアラームを許可すると、時間ぴったりに鳴ります。</string>
 
     <string name="share_label">Pomealoに保存</string>
 

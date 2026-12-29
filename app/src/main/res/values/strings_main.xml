@@ -27,6 +27,9 @@
     <string name="timer_channel_done">Timer finished</string>
     <!-- Title of the notification when a timer rings. The placeholder is the name of the timer, for example “Step 3” or “Pasta”. -->
     <string name="timer_done_named">%1$s is done</string>
+    <!-- Title of the sheet that asks for the permission to set exact alarms. -->
+    <string name="timer_exact_title">Timers right on time</string>
+    <string name="timer_exact_text">Android may let your timers ring a few minutes late. Allow alarms for Pomealo and they ring to the second.</string>
 
     <!-- Name of the app’s entry in Android’s share sheet, for example when sharing a web page from the browser. -->
     <!-- Verb phrase. Android shows it below the app icon, space is tight. -->

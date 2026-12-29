@@ -1,0 +1,25 @@
+Pomealo přenese váš vlastní server Mealie do telefonu: rychle, přehledně a s pečlivými animacemi.
+
+Potřebujete server Mealie verze 3.0 nebo novější. Mealie je správce receptů, který si provozujete sami. Zadejte adresu, přihlaste se a zůstanete přihlášeni.
+
+RECEPTY
+• Vše hledejte, filtrujte, hodnoťte a upravujte
+• Přepočítejte porce a mějte všechny časy na očích
+• Nechte si načíst recepty z odkazů, fotek, textů a dokumentů. Postará se o to váš server Mealie s poskytovatelem AI, kterého si vyberete.
+
+VAŘENÍ
+• Krok za krokem, velkým písmem
+• Časovače, které zazvoní i při zavřené aplikaci
+
+PLÁNOVÁNÍ A NÁKUPY
+• Přetahujte jídla mezi dny nebo hoďte kostkou
+• Přidejte recepty nebo celé týdny na nákupní seznam
+• Více seznamů seřazených podle kategorií
+
+VÁŠ SERVER, VAŠE DATA
+• Spravujte kuchařky, potraviny, domácnosti, uživatele a zálohy bez otevírání prohlížeče
+• Žádné reklamy ani sledování: aplikace komunikuje jen s vaším serverem
+• 22 jazyků, světlý i tmavý vzhled
+• Otevřený kód pod licencí GPL-3.0
+
+Pomealo je neoficiální aplikace a není spojena s projektem Mealie. Některé funkce závisejí na verzi vašeho serveru.

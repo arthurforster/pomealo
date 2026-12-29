@@ -11,6 +11,8 @@
     <string name="timer_channel_running">Aktive tidtakere</string>
     <string name="timer_channel_done">Tidtaker ferdig</string>
     <string name="timer_done_named">%1$s er ferdig</string>
+    <string name="timer_exact_title">Tidtakere på sekundet</string>
+    <string name="timer_exact_text">Android kan la tidtakerne dine ringe noen minutter for sent. Tillat alarmer for Pomealo, så ringer de på sekundet.</string>
     <string name="share_label">Lagre i Pomealo</string>
     <string name="favorite_remove">Fjern fra favoritter</string>
     <string name="favorite_add">Legg til i favoritter</string>

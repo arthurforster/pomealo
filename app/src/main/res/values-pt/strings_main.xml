@@ -13,6 +13,8 @@
     <string name="timer_channel_running">Timers em andamento</string>
     <string name="timer_channel_done">Timer encerrado</string>
     <string name="timer_done_named">Tempo esgotado: %1$s</string>
+    <string name="timer_exact_title">Timers no segundo exato</string>
+    <string name="timer_exact_text">O Android pode fazer seus timers tocarem com alguns minutos de atraso. Permita alarmes para o Pomealo e eles tocarão no segundo exato.</string>
 
     <string name="share_label">Salvar no Pomealo</string>
 

@@ -16,6 +16,10 @@
     <string name="profile_security">安全</string>
     <string name="profile_password">更改密码</string>
     <string name="profile_tokens">设备和 API 令牌</string>
+    <string name="profile_delete_text">你的账号保存在你的 Mealie 服务器上，而不在 Pomealo。只有该服务器的管理员可以删除它。请向管理员发送请求。</string>
+    <string name="profile_delete_request">发送请求</string>
+    <string name="profile_delete_more">会删除哪些内容？</string>
+    <string name="profile_delete_message">请删除我在 %2$s 上的 Mealie 账号“%1$s”以及所有相关内容。</string>
     <string name="password_new">新密码</string>
     <string name="password_again">再输入一次</string>
     <string name="password_mismatch">两次输入的密码还不一致。</string>

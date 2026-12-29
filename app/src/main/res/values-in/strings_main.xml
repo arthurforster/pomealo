@@ -11,6 +11,8 @@
     <string name="timer_channel_running">Timer berjalan</string>
     <string name="timer_channel_done">Timer selesai</string>
     <string name="timer_done_named">%1$s selesai</string>
+    <string name="timer_exact_title">Timer tepat sampai detiknya</string>
+    <string name="timer_exact_text">Android bisa membuat timermu berbunyi terlambat beberapa menit. Izinkan alarm untuk Pomealo supaya berbunyi tepat sampai detiknya.</string>
     <string name="share_label">Simpan ke Pomealo</string>
     <string name="favorite_remove">Hapus dari favorit</string>
     <string name="favorite_add">Tambah ke favorit</string>

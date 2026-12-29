@@ -16,6 +16,10 @@
     <string name="profile_security">보안</string>
     <string name="profile_password">비밀번호 변경</string>
     <string name="profile_tokens">기기 및 API 토큰</string>
+    <string name="profile_delete_text">계정은 Pomealo가 아니라 사용 중인 Mealie 서버에 있어요. 그 서버의 관리자만 삭제할 수 있으니 요청을 보내세요.</string>
+    <string name="profile_delete_request">요청 보내기</string>
+    <string name="profile_delete_more">무엇이 삭제되나요?</string>
+    <string name="profile_delete_message">%2$s에 있는 제 Mealie 계정 ‘%1$s’과(와) 관련된 모든 데이터를 삭제해 주세요.</string>
     <string name="password_new">새 비밀번호</string>
     <string name="password_again">한 번 더 입력</string>
     <string name="password_mismatch">두 비밀번호가 아직 일치하지 않아요.</string>

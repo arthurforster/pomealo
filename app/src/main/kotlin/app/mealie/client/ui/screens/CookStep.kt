@@ -64,7 +64,7 @@ internal fun CookStep(
 ) {
     val app = LocalApp.current
     val c = MaterialTheme.colorScheme
-    val askNotifications = rememberNotificationAsk()
+    val askForTimer = rememberTimerAsk()
     val timers by app.timers.timers.collectAsStateWithLifecycle()
     val prefix = "${recipe.slug}-$index-"
     val label =
@@ -75,7 +75,7 @@ internal fun CookStep(
         }
     val timer = timers.firstOrNull { it.key.startsWith(prefix) }
     fun start(duration: Long) {
-        askNotifications()
+        askForTimer()
         app.timers.start("$prefix$duration", label, recipe.name, duration)
         slosh.kick(5f)
     }

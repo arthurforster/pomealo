@@ -13,6 +13,8 @@
     <string name="timer_channel_running">Laufende Timer</string>
     <string name="timer_channel_done">Timer abgelaufen</string>
     <string name="timer_done_named">%1$s ist fertig</string>
+    <string name="timer_exact_title">Timer auf die Sekunde</string>
+    <string name="timer_exact_text">Android lässt deine Timer sonst manchmal ein paar Minuten zu spät klingeln. Erlaube Pomealo Wecker, dann klingeln sie auf die Sekunde genau.</string>
 
     <string name="share_label">In Pomealo speichern</string>
 

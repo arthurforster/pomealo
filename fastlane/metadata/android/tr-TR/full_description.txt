@@ -1,0 +1,25 @@
+Pomealo kendi Mealie sunucunu telefonuna getirir: hızlı, sade ve özenle canlandırılmış.
+
+3.0 veya daha yeni sürümlü bir Mealie sunucusu gerekir. Mealie, kendin barındırdığın bir tarif yöneticisidir. Adresi gir, oturum aç ve oturumun açık kalsın.
+
+TARİFLER
+• Her şeyi ara, filtrele, puanla ve düzenle
+• Porsiyonları ayarla, tüm süreleri bir bakışta gör
+• Bağlantılardan, fotoğraflardan, metinlerden ve belgelerden tarif okut. Bunu Mealie sunucun, seçtiğin yapay zekâ sağlayıcısıyla yapar.
+
+PİŞİRME
+• Adım adım, büyük yazıyla
+• Uygulama kapalıyken bile çalan zamanlayıcılar
+
+PLANLAMA VE ALIŞVERİŞ
+• Yemekleri günler arasında sürükle ya da zar at
+• Tarifleri veya tüm haftaları alışveriş listesine ekle
+• Kategoriye göre sıralanmış birden çok liste
+
+SENİN SUNUCUN, SENİN VERİLERİN
+• Yemek kitaplarını, gıdaları, haneleri, kullanıcıları ve yedekleri tarayıcıyı açmadan yönet
+• Reklam yok, izleme yok: uygulama yalnızca senin sunucunla konuşur
+• 22 dil, açık ve koyu tema
+• GPL-3.0 lisanslı açık kaynak
+
+Pomealo resmî olmayan bir uygulamadır ve Mealie projesiyle bağlantısı yoktur. Bazı özellikler sunucunun sürümüne bağlıdır.

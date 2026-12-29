@@ -13,6 +13,8 @@
     <string name="timer_channel_running">실행 중인 타이머</string>
     <string name="timer_channel_done">타이머 종료</string>
     <string name="timer_done_named">%1$s: 시간이 다 됐어요</string>
+    <string name="timer_exact_title">초 단위로 정확한 타이머</string>
+    <string name="timer_exact_text">Android에서는 타이머가 몇 분 늦게 울릴 수 있어요. Pomealo에 알람을 허용하면 정확한 시간에 울려요.</string>
 
     <string name="share_label">Pomealo에 저장</string>
 

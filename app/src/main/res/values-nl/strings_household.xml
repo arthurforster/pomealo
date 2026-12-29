@@ -15,6 +15,10 @@
     <string name="profile_security">Beveiliging</string>
     <string name="profile_password">Wachtwoord wijzigen</string>
     <string name="profile_tokens">Apparaten en API-tokens</string>
+    <string name="profile_delete_text">Je account staat op je Mealie-server, niet bij Pomealo. Alleen een beheerder van die server kan het verwijderen. Stuur een verzoek.</string>
+    <string name="profile_delete_request">Verzoek sturen</string>
+    <string name="profile_delete_more">Wat wordt er verwijderd?</string>
+    <string name="profile_delete_message">Verwijder alsjeblieft mijn Mealie-account “%1$s” op %2$s en alles wat erbij hoort.</string>
     <string name="password_new">Nieuw wachtwoord</string>
     <string name="password_again">Nog een keer</string>
     <string name="password_mismatch">De twee komen nog niet overeen.</string>

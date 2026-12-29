@@ -15,6 +15,10 @@
     <string name="profile_security">Sikkerhed</string>
     <string name="profile_password">Skift adgangskode</string>
     <string name="profile_tokens">Enheder og API-tokens</string>
+    <string name="profile_delete_text">Din konto ligger på din Mealie-server, ikke hos Pomealo. Kun en administrator af serveren kan slette den. Send en anmodning.</string>
+    <string name="profile_delete_request">Send anmodning</string>
+    <string name="profile_delete_more">Hvad bliver slettet?</string>
+    <string name="profile_delete_message">Slet venligst min Mealie-konto ”%1$s” på %2$s og alt, hvad der hører til den.</string>
     <string name="password_new">Ny adgangskode</string>
     <string name="password_again">En gang til</string>
     <string name="password_mismatch">De to er ikke ens endnu.</string>

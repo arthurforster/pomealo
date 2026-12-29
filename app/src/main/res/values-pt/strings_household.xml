@@ -16,6 +16,10 @@
     <string name="profile_security">Segurança</string>
     <string name="profile_password">Mudar senha</string>
     <string name="profile_tokens">Dispositivos e tokens de API</string>
+    <string name="profile_delete_text">Sua conta fica no seu servidor Mealie, não no Pomealo. Só um administrador desse servidor pode excluí-la. Envie uma solicitação a ele.</string>
+    <string name="profile_delete_request">Enviar solicitação</string>
+    <string name="profile_delete_more">O que é excluído?</string>
+    <string name="profile_delete_message">Por favor, exclua minha conta do Mealie “%1$s” em %2$s e tudo o que pertence a ela.</string>
     <string name="password_new">Nova senha</string>
     <string name="password_again">Mais uma vez</string>
     <string name="password_mismatch">As duas ainda não são iguais.</string>

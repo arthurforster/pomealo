@@ -1,0 +1,25 @@
+Pomealo membawa server Mealie milikmu ke ponsel: cepat, rapi, dan dianimasikan dengan cermat.
+
+Kamu perlu server Mealie versi 3.0 atau lebih baru. Mealie adalah pengelola resep yang kamu hosting sendiri. Masukkan alamat, masuk, dan kamu tetap masuk.
+
+RESEP
+• Cari, filter, beri nilai, dan edit semuanya
+• Sesuaikan porsi dan lihat semua waktu sekilas
+• Biarkan resep dibaca dari tautan, foto, teks, dan dokumen. Server Mealie-mu yang mengerjakannya, dengan penyedia AI pilihanmu.
+
+MEMASAK
+• Langkah demi langkah dengan huruf besar
+• Timer yang tetap berbunyi saat aplikasi ditutup
+
+RENCANA DAN BELANJA
+• Seret hidangan dari hari ke hari atau lempar dadu
+• Masukkan resep atau seminggu penuh ke daftar belanja
+• Beberapa daftar, diurutkan menurut kategori
+
+SERVERMU, DATAMU
+• Kelola buku resep, bahan makanan, rumah tangga, pengguna, dan cadangan tanpa membuka browser
+• Tanpa iklan dan tanpa pelacakan: aplikasi hanya berbicara dengan servermu
+• 22 bahasa, terang dan gelap
+• Sumber terbuka dengan lisensi GPL-3.0
+
+Pomealo adalah aplikasi tidak resmi dan tidak berafiliasi dengan proyek Mealie. Beberapa fitur bergantung pada versi servermu.

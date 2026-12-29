@@ -11,6 +11,8 @@
     <string name="timer_channel_running">Lopende timers</string>
     <string name="timer_channel_done">Timer afgelopen</string>
     <string name="timer_done_named">%1$s is klaar</string>
+    <string name="timer_exact_title">Timers op de seconde</string>
+    <string name="timer_exact_text">Android laat je timers soms een paar minuten te laat afgaan. Sta wekkers toe voor Pomealo, dan gaan ze op de seconde af.</string>
     <string name="share_label">Opslaan in Pomealo</string>
     <string name="favorite_remove">Uit favorieten halen</string>
     <string name="favorite_add">Aan favorieten toevoegen</string>
