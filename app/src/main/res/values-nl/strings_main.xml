@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_recipes">Recepten</string>
+    <string name="tab_plan">Planner</string>
+    <string name="tab_shopping">Lijst</string>
+    <string name="tab_more">Meer</string>
+    <string name="dock_create">Recept toevoegen</string>
+    <string name="island_import_done">Recept is klaar</string>
+    <string name="island_import_failed">Importeren is niet gelukt</string>
+    <string name="timer_finished">Klaar</string>
+    <string name="timer_channel_running">Lopende timers</string>
+    <string name="timer_channel_done">Timer afgelopen</string>
+    <string name="timer_done_named">%1$s is klaar</string>
+    <string name="share_label">Opslaan in Pomealo</string>
+    <string name="favorite_remove">Uit favorieten halen</string>
+    <string name="favorite_add">Aan favorieten toevoegen</string>
+    <string name="rating_stars">%1$d van 5 sterren</string>
+</resources>

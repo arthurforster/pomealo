@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_recipes">Oppskrifter</string>
+    <string name="tab_plan">Plan</string>
+    <string name="tab_shopping">Innkjøp</string>
+    <string name="tab_more">Mer</string>
+    <string name="dock_create">Legg til oppskrift</string>
+    <string name="island_import_done">Oppskriften er klar</string>
+    <string name="island_import_failed">Importen mislyktes</string>
+    <string name="timer_finished">Ferdig</string>
+    <string name="timer_channel_running">Aktive tidtakere</string>
+    <string name="timer_channel_done">Tidtaker ferdig</string>
+    <string name="timer_done_named">%1$s er ferdig</string>
+    <string name="share_label">Lagre i Pomealo</string>
+    <string name="favorite_remove">Fjern fra favoritter</string>
+    <string name="favorite_add">Legg til i favoritter</string>
+    <string name="rating_stars">%1$d av 5 stjerner</string>
+</resources>

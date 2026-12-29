@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="filter_field_category">Kategoria</string>
+    <string name="filter_field_tag">Tag</string>
+    <string name="filter_field_food">Składnik</string>
+    <string name="filter_field_food_label">Etykieta produktu</string>
+    <string name="filter_field_tool">Przybór kuchenny</string>
+    <string name="filter_field_household">Gospodarstwo domowe</string>
+    <string name="filter_field_owner">Właściciel</string>
+    <string name="filter_field_favorite">Kto ma w ulubionych</string>
+    <string name="filter_field_rating">Ocena</string>
+    <string name="filter_field_time">Czas całkowity</string>
+    <string name="filter_field_last_made">Ostatnio ugotowane</string>
+    <string name="filter_field_created">Utworzono</string>
+    <string name="filter_field_updated">Zmieniono</string>
+    <string name="filter_op_any_of">dowolne z nich</string>
+    <string name="filter_op_none_of">żadne z nich</string>
+    <string name="filter_op_all_of">wszystkie</string>
+    <string name="filter_op_longer_ago">dawniej niż</string>
+    <string name="filter_op_in_last">w ciągu ostatnich</string>
+    <string name="filter_op_never">nigdy</string>
+    <string name="filter_op_ever">chociaż raz</string>
+    <string name="filter_op_from">od</string>
+    <string name="filter_op_until">do</string>
+    <string name="filter_op_on">w dniu</string>
+    <string name="filter_op_not_on">inny dzień niż</string>
+    <string name="filter_op_after">po</string>
+    <string name="filter_op_before">przed</string>
+    <string name="filter_op_at_least">co najmniej</string>
+    <string name="filter_op_at_most">najwyżej</string>
+    <string name="filter_op_exactly">dokładnie</string>
+    <string name="filter_op_not">nie</string>
+    <string name="filter_op_more">więcej niż</string>
+    <string name="filter_op_less">mniej niż</string>
+    <string name="filter_op_unset">nie podano</string>
+    <string name="filter_op_set">podano</string>
+    <string name="filter_line_any_of">dowolne z: %1$s</string>
+    <string name="filter_line_none_of">żadne z: %1$s</string>
+    <string name="filter_line_all_of">wszystkie z: %1$s</string>
+    <plurals name="filter_line_longer_ago">
+        <item quantity="one">dawniej niż %1$d dzień temu</item>
+        <item quantity="few">dawniej niż %1$d dni temu</item>
+        <item quantity="many">dawniej niż %1$d dni temu</item>
+        <item quantity="other">dawniej niż %1$d dnia temu</item>
+    </plurals>
+    <plurals name="filter_line_in_last">
+        <item quantity="one">w ciągu ostatniego %1$d dnia</item>
+        <item quantity="few">w ciągu ostatnich %1$d dni</item>
+        <item quantity="many">w ciągu ostatnich %1$d dni</item>
+        <item quantity="other">w ciągu ostatnich %1$d dnia</item>
+    </plurals>
+    <string name="filter_line_from">od %1$s</string>
+    <string name="filter_line_until">do %1$s</string>
+    <string name="filter_line_on">w dniu %1$s</string>
+    <string name="filter_line_not_on">inny dzień niż %1$s</string>
+    <string name="filter_line_after">po %1$s</string>
+    <string name="filter_line_before">przed %1$s</string>
+    <string name="filter_line_at_least">co najmniej %1$s</string>
+    <string name="filter_line_at_most">najwyżej %1$s</string>
+    <string name="filter_line_exactly">dokładnie %1$s</string>
+    <string name="filter_line_not">nie %1$s</string>
+    <string name="filter_line_more">więcej niż %1$s</string>
+    <string name="filter_line_less">mniej niż %1$s</string>
+    <plurals name="filter_stars">
+        <item quantity="one">%1$s gwiazdka</item>
+        <item quantity="few">%1$s gwiazdki</item>
+        <item quantity="many">%1$s gwiazdek</item>
+        <item quantity="other">%1$s gwiazdki</item>
+    </plurals>
+    <string name="filter_or">lub</string>
+    <string name="filter_and">i</string>
+    <string name="filter_custom">Własny warunek</string>
+    <string name="filter_remove">Usuń warunek</string>
+    <string name="filter_add">Warunek</string>
+    <string name="filter_bad">Mealie nie rozumie tego filtra.</string>
+    <plurals name="filter_matches_all">
+        <item quantity="one">Bez warunków pasuje jedyny przepis.</item>
+        <item quantity="few">Bez warunków pasują wszystkie %1$d przepisy.</item>
+        <item quantity="many">Bez warunków pasuje wszystkie %1$d przepisów.</item>
+        <item quantity="other">Bez warunków pasują wszystkie przepisy (%1$d).</item>
+    </plurals>
+    <plurals name="filter_matches">
+        <item quantity="one">Pasuje %1$d przepis.</item>
+        <item quantity="few">Pasują %1$d przepisy.</item>
+        <item quantity="many">Pasuje %1$d przepisów.</item>
+        <item quantity="other">Pasuje %1$d przepisu.</item>
+    </plurals>
+    <string name="filter_as_rules">Po kolei</string>
+    <string name="filter_as_text">Jako tekst</string>
+    <string name="filter_not_splittable">Tego tekstu nie da się podzielić na warunki</string>
+    <string name="filter_hint_stars">Gwiazdki od 0 do 5</string>
+    <string name="filter_hint_time">Na przykład 30 min lub 1 godz. 15 min</string>
+    <string name="filter_hint_days">Liczba dni</string>
+    <string name="filter_hint_date">Dzień, miesiąc i rok, na przykład %1$s</string>
+</resources>

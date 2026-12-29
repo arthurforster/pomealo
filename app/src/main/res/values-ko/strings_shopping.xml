@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shopping_title">장보기</string>
+    <string name="shopping_all_done">모두 담았어요</string>
+    <plurals name="shopping_left">
+        <item quantity="other">%1$d개 남음</item>
+    </plurals>
+    <string name="shopping_unnamed">목록</string>
+    <string name="shopping_new_list">새 목록</string>
+    <string name="shopping_hint">예: 500g 밀가루, 2개 레몬</string>
+    <string name="shopping_add">추가</string>
+    <string name="shopping_edit_label">라벨 수정</string>
+    <string name="label_color">색상</string>
+    <string name="shopping_no_list">아직 목록이 없어요</string>
+    <string name="shopping_no_list_text">목록을 만들면 레시피에서 바로 재료를 추가할 수 있어요.</string>
+    <string name="shopping_empty">살 것이 없어요</string>
+    <string name="shopping_empty_text">위에 입력하거나 레시피에서 재료를 추가하세요.</string>
+    <string name="shopping_just_added">방금 추가함</string>
+    <string name="shopping_other">기타</string>
+    <string name="shopping_in_cart">장바구니(%1$d)</string>
+    <string name="shopping_tidy">비우기</string>
+    <string name="shopping_tip">항목을 길게 누르면 수정할 수 있어요.</string>
+
+    <string name="shopping_name_hint">시장, 마트…</string>
+    <string name="shopping_create">만들기</string>
+
+    <string name="list_remove_done">체크한 항목 삭제</string>
+    <string name="list_check_all">모두 체크</string>
+    <string name="list_uncheck_all">모두 체크 해제</string>
+    <string name="list_recipes">이 목록의 레시피</string>
+    <string name="list_share">텍스트로 공유</string>
+    <string name="list_rename">이름 변경</string>
+    <string name="list_order">라벨 순서</string>
+    <string name="list_labels">라벨</string>
+    <string name="list_delete">목록 삭제</string>
+    <string name="list_delete_title">‘%1$s’ 삭제할까요?</string>
+    <plurals name="list_delete_left">
+        <item quantity="other">아직 %1$d개 항목이 남아 있어요.</item>
+    </plurals>
+    <string name="list_recipes_empty">목록에 남은 레시피가 없어요.</string>
+    <string name="list_recipe_less">1회분 빼기</string>
+    <string name="list_recipe_more">1회분 추가</string>
+
+    <string name="item_amount">수량</string>
+    <string name="item_unit">단위</string>
+    <string name="item_unit_none">없음</string>
+    <string name="item_unit_clear">단위 없음</string>
+    <string name="item_food">식품</string>
+    <string name="item_food_none">없음</string>
+    <string name="item_text">텍스트</string>
+    <string name="item_note">메모</string>
+    <string name="item_label">라벨</string>
+    <string name="item_remember">‘%1$s’에 항상 적용</string>
+    <string name="item_remember_sub">앞으로 항상 이 라벨에 표시돼요</string>
+    <string name="item_remove">목록에서 빼기</string>
+
+    <string name="label_new">새 라벨</string>
+    <string name="label_hint">베이킹, 음료…</string>
+    <string name="label_taken">이미 있는 라벨이에요.</string>
+    <string name="label_save">저장</string>
+    <string name="label_delete">라벨 삭제</string>
+    <string name="label_delete_sure">정말 삭제할까요?</string>
+    <string name="label_delete_text">식품은 그대로 남고 ‘기타’에 표시돼요.</string>
+</resources>

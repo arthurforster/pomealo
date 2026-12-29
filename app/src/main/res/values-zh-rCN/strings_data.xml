@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="books_title">食谱合集</string>
+    <string name="books_new">新建食谱合集</string>
+    <string name="books_empty">还没有食谱合集</string>
+    <string name="books_empty_text">食谱合集会自动收集所有符合条件的食谱。</string>
+    <string name="books_create">创建食谱合集</string>
+    <string name="books_public">公开</string>
+    <string name="books_public_sub">群组和家庭都公开时，无需登录即可查看</string>
+    <string name="books_move">移动</string>
+    <string name="books_others">来自其他家庭</string>
+    <string name="book_title">食谱合集</string>
+    <string name="book_name_hint">周日晚餐</string>
+    <string name="book_recipes">收录这些食谱</string>
+    <string name="book_open">查看食谱合集</string>
+    <string name="book_pdf">导出为 PDF</string>
+    <string name="book_pdf_sub">所有食谱汇成一个文档</string>
+    <string name="book_pdf_busy">Mealie 正在排版，请稍等片刻</string>
+    <string name="book_pdf_save">保存</string>
+    <string name="book_delete">删除食谱合集</string>
+    <string name="book_delete_title">删除“%1$s”？</string>
+    <string name="book_delete_text">其中的食谱都会保留。</string>
+
+    <string name="data_categories">分类</string>
+    <string name="data_category">分类</string>
+    <string name="data_category_new">新建分类</string>
+    <string name="data_category_hint">汤羹、甜点……</string>
+    <string name="data_category_stays">食谱会保留，只是不再属于这个分类。</string>
+    <string name="data_tags">标签</string>
+    <string name="data_tag">标签</string>
+    <string name="data_tag_new">新建标签</string>
+    <string name="data_tag_hint">快手菜、素食……</string>
+    <string name="data_tag_stays">食谱会保留，只是不再带有这个标签。</string>
+    <string name="data_tools">用具</string>
+    <string name="data_tool">用具</string>
+    <string name="data_tool_new">新建用具</string>
+    <string name="data_tool_hint">烤箱、搅拌机……</string>
+    <string name="data_tool_stays">食谱会保留，只是不再列出这个用具。</string>
+    <string name="data_foods">食品</string>
+    <string name="data_food">食品</string>
+    <string name="data_food_new">新建食品</string>
+    <string name="data_food_hint">面粉、番茄……</string>
+    <string name="data_food_stays">食谱和购物清单里将不再有它。</string>
+    <string name="data_units">单位</string>
+    <string name="data_unit">单位</string>
+    <string name="data_unit_new">新建单位</string>
+    <string name="data_unit_hint">克、汤匙……</string>
+    <string name="data_unit_stays">食谱和购物清单里将不再有它。</string>
+    <string name="data_labels">购物分类</string>
+    <string name="data_label">购物分类</string>
+    <string name="data_label_new">新建购物分类</string>
+    <string name="data_label_hint">烘焙、饮品……</string>
+    <string name="data_label_stays">食品会保留，并归到“其他”下。</string>
+
+    <string name="seed_foods_sub">常见食品，名称为简体中文</string>
+    <string name="seed_foods_text">Mealie 会添加许多常见食品，名称为简体中文。已有的内容会保留。</string>
+    <string name="seed_foods_done">食品已载入</string>
+    <string name="seed_units_sub">常用单位，名称为简体中文</string>
+    <string name="seed_units_text">Mealie 会添加许多常用单位，名称为简体中文。已有的内容会保留。</string>
+    <string name="seed_units_done">单位已载入</string>
+    <string name="seed_title">载入初始数据？</string>
+    <plurals name="seed_doubles">
+        <item quantity="other">你已经有 %1$d 个条目，因此可能会出现重复。</item>
+    </plurals>
+    <string name="seed_action">载入</string>
+    <string name="seed_row">载入初始数据</string>
+
+    <string name="data_select_stop">退出选择</string>
+    <plurals name="data_selected">
+        <item quantity="other">已选 %1$d 项</item>
+    </plurals>
+    <string name="data_assign_label">指定购物分类</string>
+    <plurals name="data_delete_many">
+        <item quantity="other">删除 %1$d 个条目？</item>
+    </plurals>
+    <string name="data_empty">这里还是空的</string>
+    <string name="data_empty_can">点按上方的加号，创建第一个条目。</string>
+    <string name="data_empty_cannot">还没有人在这里创建过内容。</string>
+    <string name="data_select_many">选择多项</string>
+    <string name="data_unused_delete">删除未使用的条目</string>
+    <string name="data_unused_none">所有条目都在使用中</string>
+    <plurals name="data_unused_title">
+        <item quantity="other">删除 %1$d 个未使用的条目？</item>
+    </plurals>
+    <plurals name="data_unused_text">
+        <item quantity="other">没有食谱用到：%2$s。</item>
+    </plurals>
+    <plurals name="data_unused_done">
+        <item quantity="other">已移除 %1$d 项</item>
+    </plurals>
+    <plurals name="data_label_for">
+        <item quantity="other">%1$d 种食品的购物分类</item>
+    </plurals>
+    <string name="data_label_clear">无购物分类</string>
+    <plurals name="data_changed">
+        <item quantity="other">已更改 %1$d 项</item>
+    </plurals>
+
+    <string name="data_plural">复数形式</string>
+    <string name="data_abbreviation">缩写</string>
+    <string name="data_abbreviation_hint">匙</string>
+    <string name="data_abbreviation_plural">复数缩写</string>
+    <string name="data_shopping_label">购物分类</string>
+    <string name="data_label_none">无</string>
+    <string name="data_on_hand">家中常备</string>
+    <string name="data_on_hand_sub">不会加到购物清单</string>
+    <string name="data_use_abbreviation">显示缩写</string>
+    <string name="data_fraction">显示为分数</string>
+    <string name="data_fraction_sub">½ 而不是 0.5</string>
+    <string name="data_standard">等于</string>
+    <string name="data_standard_sub">方便 Mealie 换算</string>
+    <string name="data_standard_unset">未设置</string>
+    <string name="data_standard_value">%1$s %2$s</string>
+    <string name="data_standard_of">1 %1$s等于……</string>
+    <string name="data_standard_hint">数量，例如 15</string>
+    <string name="data_done">完成</string>
+    <string name="data_taken">已经有同名条目了。</string>
+    <string name="data_have_tool">我们家有</string>
+    <string name="data_aliases">别名</string>
+    <string name="data_alias_hint">再加一个别名</string>
+    <string name="data_alias_add">添加</string>
+    <string name="data_substitutes">可以替换为</string>
+    <string name="data_substitute_note">相关备注</string>
+    <string name="data_substitute">替代食材</string>
+    <string name="data_create">创建</string>
+    <plurals name="data_see_recipes">
+        <item quantity="other">查看 %1$d 个食谱</item>
+    </plurals>
+    <string name="data_merge_with">合并到……</string>
+    <string name="data_merge">合并</string>
+    <string name="data_merge_title">确定合并？</string>
+    <string name="data_merge_text">所有“%1$s”都会变成“%2$s”。之后，“%1$s”将不复存在。</string>
+    <string name="data_delete_title">删除“%1$s”？</string>
+    <string name="data_assign_title">购物分类</string>
+
+    <string name="unit_gram">克</string>
+    <string name="unit_kilogram">千克</string>
+    <string name="unit_milliliter">毫升</string>
+    <string name="unit_liter">升</string>
+    <string name="unit_ounce">盎司</string>
+    <string name="unit_pound">磅</string>
+    <string name="unit_fluid_ounce">液量盎司</string>
+    <string name="unit_cup">杯</string>
+</resources>

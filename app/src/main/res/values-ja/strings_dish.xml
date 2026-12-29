@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dish_not_loaded">レシピを読み込めませんでした</string>
+    <string name="dish_to_shopping">買い物リストに追加</string>
+    <string name="dish_steps">作り方</string>
+    <string name="dish_timeline">タイムライン</string>
+    <string name="dish_last_made">前回作った日：%1$s</string>
+    <string name="dish_never_made">まだ作っていません</string>
+    <string name="dish_plan">献立に追加</string>
+    <string name="dish_cook">料理を始める</string>
+
+    <string name="dish_time_prep">準備 %1$s</string>
+    <string name="dish_time_cook">調理 %1$s</string>
+    <string name="dish_time_total">合計 %1$s</string>
+
+    <string name="dish_you_need">用意するもの</string>
+    <string name="dish_ingredients">材料</string>
+    <string name="dish_fewer">減らす</string>
+    <string name="dish_more_servings">増やす</string>
+    <string name="dish_substitute">または%1$s</string>
+    <string name="dish_assets">添付ファイル</string>
+    <string name="dish_step">ステップ%1$d</string>
+
+    <string name="nutrition_per_serving">1人前あたり</string>
+    <string name="nutrition_carbs_short">炭水化物</string>
+    <string name="nutrition_protein_short">タンパク質</string>
+    <string name="nutrition_fat_short">脂質</string>
+    <string name="nutrition_kcal">kcal</string>
+    <string name="nutrition_grams">%1$s g</string>
+    <string name="dish_source">元のレシピ：%1$s</string>
+    <string name="dish_source_site">元のレシピをWebサイトで見る</string>
+
+    <string name="cook_close">調理モードを終了</string>
+    <string name="cook_all_ingredients">すべての材料</string>
+    <string name="cook_previous">前のステップ</string>
+    <string name="cook_next">次のステップ</string>
+    <string name="cook_almost">あと少し</string>
+    <string name="cook_to_recipe">レシピに戻る</string>
+    <string name="cook_step">ステップ%1$d</string>
+    <string name="cook_ingredients">材料</string>
+
+    <string name="cook_timer_label">タイマー</string>
+    <string name="cook_timer_start">タイマーを開始</string>
+    <string name="cook_timer_stop">タップで停止</string>
+    <string name="cook_timer_paused">一時停止中</string>
+    <string name="cook_timer_pause">タップで一時停止</string>
+    <string name="timer_add_minute">+1分</string>
+
+    <string name="cook_enjoy">いただきます！</string>
+    <string name="cook_all_done">できあがり？</string>
+    <string name="cook_how_was_it">お味はいかがでしたか？</string>
+    <string name="cook_hold">ボタンを長押しすると、料理が完成します。</string>
+    <string name="cook_finish">料理を完成させる</string>
+
+    <string name="comments_title">コメント</string>
+    <string name="comments_title_count">コメント（%1$d）</string>
+    <string name="comments_change">コメントを編集</string>
+    <string name="comments_hint">コツや感想を書く</string>
+    <string name="comments_send">送信</string>
+    <string name="comments_delete_title">コメントを削除しますか？</string>
+    <string name="comments_quote">「%1$s」</string>
+    <string name="comments_edit">コメント</string>
+    <string name="comments_edit_hint">コツや感想</string>
+
+    <string name="menu_made">これを作りました</string>
+    <string name="menu_made_sub">メモと写真で記録</string>
+    <string name="menu_timeline">タイムライン</string>
+    <string name="menu_share_link">リンクを共有</string>
+    <string name="menu_export">印刷とエクスポート</string>
+    <string name="menu_duplicate">複製</string>
+
+    <string name="copy_name">%1$s（コピー）</string>
+    <string name="copy_hint">コピーの名前</string>
+    <string name="copy_create">コピーを作成</string>
+    <string name="copy_done">コピーを作成しました</string>
+
+    <string name="dish_delete_title">レシピを削除しますか？</string>
+    <string name="dish_delete_text">「%1$s」が、写真、コメント、タイムラインも含めて全員の画面から消えます。この操作は元に戻せません。</string>
+    <string name="dish_deleted">レシピを削除しました</string>
+
+    <string name="share_delete_title">リンクを削除しますか？</string>
+    <string name="share_delete_text">このリンクでは「%1$s」を見られなくなります。</string>
+    <string name="share_text">期限が切れるまで、リンクを知っている人は誰でもログインなしでレシピを見られます。</string>
+    <string name="share_day">1日</string>
+    <string name="share_week">1週間</string>
+    <string name="share_month">1か月</string>
+    <string name="share_year">1年</string>
+    <string name="share_create">リンクを作成</string>
+    <string name="share_active">有効なリンク</string>
+    <string name="share_expired">期限切れ</string>
+    <string name="share_until">%1$sまで有効</string>
+    <string name="share_created">作成日：%1$s</string>
+    <string name="share_delete">リンクを削除</string>
+
+    <string name="export_title">エクスポート</string>
+    <string name="export_archive">Mealieアーカイブ</string>
+    <string name="export_photo">写真も含める</string>
+    <string name="export_archive_text">写真と添付ファイルも含まれます。どのMealieでもインポートできます。</string>
+    <string name="export_json_text">すべての情報をテキストで書き出します。自作のスクリプトなどに使えます。</string>
+    <string name="export_print">印刷</string>
+    <string name="export_save">保存</string>
+
+    <string name="made_today">今日作った</string>
+    <string name="made_yesterday">昨日作った</string>
+    <string name="made_on">%1$sに作った</string>
+    <string name="made_note">どうでしたか？（任意）</string>
+    <string name="made_also">「%1$s」も記録</string>
+    <string name="made_save">記録する</string>
+    <string name="made_part_of">「%1$s」用</string>
+    <string name="made_done">記録しました。いただきます！</string>
+
+    <string name="photo_remove">写真を削除</string>
+    <string name="photo_camera">カメラ</string>
+    <string name="photo_gallery">ギャラリー</string>
+
+    <string name="to_list_done">材料をリストに追加しました</string>
+    <string name="to_list_title">どのリストに追加しますか？</string>
+    <string name="to_list_unnamed">リスト</string>
+    <string name="to_list_adding">追加中</string>
+    <string name="to_list_new">新しいリストを作成</string>
+    <string name="to_list_default_name">買い物</string>
+    <string name="to_list_choose">材料を選ぶ</string>
+    <string name="to_list_need">必要なものは？</string>
+    <string name="to_list_ingredient">材料</string>
+    <plurals name="to_list_done_many">
+        <item quantity="other">レシピ%1$d件の材料を追加しました</item>
+    </plurals>
+    <plurals name="to_list_picked">
+        <item quantity="other">材料%1$d品中%2$d品</item>
+    </plurals>
+
+    <string name="to_plan_today">今日作る</string>
+    <string name="to_plan_tomorrow">明日作る</string>
+    <string name="to_plan_on">%1$sに作る</string>
+    <string name="to_plan_add">献立に追加</string>
+    <string name="to_plan_done">献立に追加しました：%1$s、%2$s</string>
+
+    <plurals name="timers_title">
+        <item quantity="other">タイマー%1$d件</item>
+    </plurals>
+    <string name="timers_resume">再開</string>
+    <string name="timers_pause">一時停止</string>
+    <string name="timers_remove">タイマーを削除</string>
+
+    <string name="meal_breakfast">朝食</string>
+    <string name="meal_lunch">昼食</string>
+    <string name="meal_dinner">夕食</string>
+    <string name="meal_side">副菜</string>
+    <string name="meal_snack">おやつ</string>
+    <string name="meal_drink">飲み物</string>
+    <string name="meal_dessert">デザート</string>
+</resources>

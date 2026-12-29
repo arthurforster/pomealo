@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shopping_title">Indkøb</string>
+    <string name="shopping_all_done">Alt er i kurven</string>
+    <plurals name="shopping_left">
+        <item quantity="one">%1$d ting tilbage</item>
+        <item quantity="other">%1$d ting tilbage</item>
+    </plurals>
+    <string name="shopping_unnamed">Liste</string>
+    <string name="shopping_new_list">Ny liste</string>
+    <string name="shopping_hint">For eksempel: 500 g mel, 2 citroner</string>
+    <string name="shopping_add">Tilføj</string>
+    <string name="shopping_edit_label">Redigér etiket</string>
+    <string name="label_color">Farve</string>
+    <string name="shopping_no_list">Ingen liste endnu</string>
+    <string name="shopping_no_list_text">Opret en liste, så kan du tilføje ingredienser direkte fra opskrifter.</string>
+    <string name="shopping_empty">Intet at købe</string>
+    <string name="shopping_empty_text">Skriv noget ovenfor, eller tilføj ingredienser fra en opskrift.</string>
+    <string name="shopping_just_added">Lige tilføjet</string>
+    <string name="shopping_other">Andet</string>
+    <string name="shopping_in_cart">I kurven (%1$d)</string>
+    <string name="shopping_tidy">Ryd</string>
+    <string name="shopping_tip">Hold en vare nede for at redigere den.</string>
+    <string name="shopping_name_hint">Torvet, apoteket …</string>
+    <string name="shopping_create">Opret</string>
+    <string name="list_remove_done">Fjern afkrydsede varer</string>
+    <string name="list_check_all">Kryds alle af</string>
+    <string name="list_uncheck_all">Fjern alle krydser</string>
+    <string name="list_recipes">Opskrifter på listen</string>
+    <string name="list_share">Del som tekst</string>
+    <string name="list_rename">Omdøb</string>
+    <string name="list_order">Etiketternes rækkefølge</string>
+    <string name="list_labels">Etiketter</string>
+    <string name="list_delete">Slet liste</string>
+    <string name="list_delete_title">Vil du slette ”%1$s”?</string>
+    <plurals name="list_delete_left">
+        <item quantity="one">Der er stadig %1$d vare på den.</item>
+        <item quantity="other">Der er stadig %1$d varer på den.</item>
+    </plurals>
+    <string name="list_recipes_empty">Der er ikke flere opskrifter på listen.</string>
+    <string name="list_recipe_less">En færre</string>
+    <string name="list_recipe_more">En mere</string>
+    <string name="item_amount">Mængde</string>
+    <string name="item_unit">Enhed</string>
+    <string name="item_unit_none">Ingen</string>
+    <string name="item_unit_clear">Ingen enhed</string>
+    <string name="item_food">Fødevare</string>
+    <string name="item_food_none">Ingen</string>
+    <string name="item_text">Tekst</string>
+    <string name="item_note">Note</string>
+    <string name="item_label">Etiket</string>
+    <string name="item_remember">Husk for %1$s</string>
+    <string name="item_remember_sub">Kommer fremover altid under denne etiket</string>
+    <string name="item_remove">Fjern fra listen</string>
+    <string name="label_new">Ny etiket</string>
+    <string name="label_hint">Bagning, drikkevarer …</string>
+    <string name="label_taken">Etiketten findes allerede.</string>
+    <string name="label_save">Gem</string>
+    <string name="label_delete">Slet etiket</string>
+    <string name="label_delete_sure">Er du sikker?</string>
+    <string name="label_delete_text">Fødevarerne bliver og står så under Andet.</string>
+</resources>

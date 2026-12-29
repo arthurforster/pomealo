@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_greeting">Co dnes uvaříte?</string>
+    <string name="home_greeting_named">Co dnes uvaří %1$s?</string>
+    <plurals name="home_recipes_waiting">
+        <item quantity="one">Čeká %1$d recept.</item>
+        <item quantity="few">Čekají %1$d recepty.</item>
+        <item quantity="other">Čeká %1$d receptů.</item>
+    </plurals>
+    <string name="home_filter">Filtr</string>
+    <string name="home_favorites">Oblíbené</string>
+    <string name="home_your_favorites">Vaše oblíbené</string>
+    <string name="home_selection">Výběr</string>
+    <string name="home_filter_empty">Těmto filtrům nevyhovuje žádný recept.</string>
+    <string name="home_filter_clear">Zrušit filtry</string>
+    <string name="home_empty">Zatím žádné recepty</string>
+    <string name="home_empty_text">Klepněte na plus a přidejte první jídlo, třeba z fotky nebo odkazu.</string>
+    <string name="home_today">Dnes</string>
+    <string name="home_cookbooks">Kuchařky</string>
+    <plurals name="recipes_count">
+        <item quantity="one">%1$d recept</item>
+        <item quantity="few">%1$d recepty</item>
+        <item quantity="other">%1$d receptů</item>
+    </plurals>
+    <string name="sort_newest">Od nejnovějších</string>
+    <string name="sort_name">Od A do Z</string>
+    <string name="sort_rating">Nejlépe hodnocené</string>
+    <string name="sort_last_made">Naposledy uvařené</string>
+    <string name="sort_random">Překvapte mě</string>
+    <string name="search_title">Hledání</string>
+    <string name="search_hint">Jídlo, ingredience, štítek</string>
+    <string name="search_latest">Nejnovější recepty</string>
+    <plurals name="search_hits">
+        <item quantity="one">%1$d výsledek</item>
+        <item quantity="few">%1$d výsledky</item>
+        <item quantity="other">%1$d výsledků</item>
+    </plurals>
+    <string name="search_none">Žádné výsledky</string>
+    <string name="search_none_text">Zkuste ingredienci nebo kratší slovo.</string>
+    <string name="book_empty">Zatím prázdná</string>
+    <string name="book_empty_text">Podmínky této kuchařky teď nesplňuje žádný recept.</string>
+    <string name="filter_title">Filtrovat</string>
+    <string name="filter_reset">Resetovat</string>
+    <string name="filter_sort">Seřadit podle</string>
+    <string name="filter_time">Čas</string>
+    <string name="filter_up_to_minutes">do %1$d min</string>
+    <string name="filter_rating">Hodnocení</string>
+    <string name="filter_stars_from">%1$d+</string>
+    <string name="filter_category">Kategorie</string>
+    <string name="filter_tags">Štítky</string>
+    <plurals name="filter_show">
+        <item quantity="one">Zobrazit %1$d recept</item>
+        <item quantity="few">Zobrazit %1$d recepty</item>
+        <item quantity="other">Zobrazit %1$d receptů</item>
+    </plurals>
+    <string name="filter_show_plain">Zobrazit recepty</string>
+    <string name="manage_title">Správa receptů</string>
+    <string name="manage_select">Vybrat</string>
+    <string name="manage_select_none">Zrušit výběr</string>
+    <string name="manage_select_all">Vybrat vše</string>
+    <string name="manage_change">Změnit</string>
+    <string name="manage_empty_text">Tomuto výběru neodpovídají žádné recepty.</string>
+    <plurals name="manage_selected">
+        <item quantity="one">Vybráno: %1$d</item>
+        <item quantity="few">Vybráno: %1$d</item>
+        <item quantity="other">Vybráno: %1$d</item>
+    </plurals>
+    <string name="bulk_sort">Přidat kategorie a štítky</string>
+    <string name="bulk_settings">Nastavení</string>
+    <string name="bulk_export">Exportovat</string>
+    <string name="bulk_export_sub">Všechno pohromadě v jednom souboru zip</string>
+    <plurals name="bulk_delete_title">
+        <item quantity="one">Smazat %1$d recept?</item>
+        <item quantity="few">Smazat %1$d recepty?</item>
+        <item quantity="other">Smazat %1$d receptů?</item>
+    </plurals>
+    <string name="bulk_delete_text">%1$s. Nejde to vrátit zpět.</string>
+    <string name="bulk_sort_title">Zařadit</string>
+    <string name="bulk_sort_text">Vybrané se k receptům přidá. Co už mají, zůstane.</string>
+    <plurals name="bulk_apply">
+        <item quantity="one">Použít na %1$d recept</item>
+        <item quantity="few">Použít na %1$d recepty</item>
+        <item quantity="other">Použít na %1$d receptů</item>
+    </plurals>
+    <plurals name="bulk_sorted">
+        <item quantity="one">Zařazen %1$d recept</item>
+        <item quantity="few">Zařazeny %1$d recepty</item>
+        <item quantity="other">Zařazeno %1$d receptů</item>
+    </plurals>
+    <string name="bulk_settings_text">Platí pro všechny vybrané recepty a nahradí jejich současné nastavení.</string>
+    <string name="bulk_settings_done">Nastavení použito</string>
+    <string name="exports_title">Exporty</string>
+    <string name="exports_delete_all">Smazat vše</string>
+    <string name="exports_delete_title">Smazat všechny exporty?</string>
+    <string name="exports_delete_text">Zmizí jen soubory zip, vaše recepty zůstanou.</string>
+    <string name="exports_empty">Žádné exporty</string>
+    <string name="exports_empty_text">Ve „Správě receptů“ vyberte, co si chcete vzít s sebou.</string>
+    <string name="exports_text">Mealie uchovává soubory jen krátce. Klepnutím si soubor uložíte.</string>
+    <string name="exports_row">Recepty · %1$s</string>
+    <string name="exports_until">K dispozici do: %1$s</string>
+    <string name="exports_file">recepty-%1$s.zip</string>
+    <string name="finder_title">Co máte doma?</string>
+    <string name="finder_add">Přidat ingredienci</string>
+    <plurals name="finder_results">
+        <item quantity="one">%1$d nápad</item>
+        <item quantity="few">%1$d nápady</item>
+        <item quantity="other">%1$d nápadů</item>
+    </plurals>
+    <string name="finder_searching">Hledání</string>
+    <string name="finder_less">Méně</string>
+    <string name="finder_more">Více</string>
+    <string name="finder_missing_none">nic nechybí</string>
+    <plurals name="finder_missing">
+        <item quantity="one">chybí %1$d</item>
+        <item quantity="few">chybí %1$d</item>
+        <item quantity="other">chybí %1$d</item>
+    </plurals>
+    <string name="finder_start">Ze zbytků budou recepty</string>
+    <string name="finder_start_text">Vyberte, co máte v lednici. Mealie ukáže jako první recepty, ke kterým toho chybí nejméně.</string>
+    <string name="finder_none">Zatím nic</string>
+    <string name="finder_none_text">Povolte více chybějících ingrediencí nebo přidejte další.</string>
+    <string name="finder_have_all">Máte všechno</string>
+    <string name="finder_lacks">Chybí: %1$s</string>
+    <plurals name="finder_lacks_more">
+        <item quantity="one">%1$d další</item>
+        <item quantity="few">%1$d další</item>
+        <item quantity="other">%1$d dalších</item>
+    </plurals>
+    <string name="sorting_hint">Kategorie a štítky (nepovinné)</string>
+    <string name="timeline_title">Časová osa</string>
+    <string name="timeline_add">Zapsat jako uvařené</string>
+    <string name="timeline_all">Vše</string>
+    <string name="timeline_made">Uvařeno</string>
+    <string name="timeline_changes">Změny</string>
+    <string name="timeline_empty">Zatím se nic nestalo</string>
+    <string name="timeline_empty_text">Po vaření si zapište, jak to dopadlo. S poznámkou i fotkou.</string>
+    <string name="timeline_delete_title">Smazat záznam?</string>
+    <string name="timeline_delete_text">„%1$s“ (%2$s) zmizí z časové osy.</string>
+    <string name="timeline_edit">Upravit záznam</string>
+    <string name="timeline_delete">Smazat záznam</string>
+    <string name="timeline_cooked">Uvařeno, u plotny %1$s</string>
+    <string name="timeline_cooked_someone">Někdo to uvařil</string>
+</resources>

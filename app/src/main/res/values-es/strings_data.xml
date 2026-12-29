@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="books_title">Recetarios</string>
+    <string name="books_new">Nuevo recetario</string>
+    <string name="books_empty">Aún no hay recetarios</string>
+    <string name="books_empty_text">Un recetario reúne por sí solo todas las recetas que cumplen sus condiciones.</string>
+    <string name="books_create">Crear recetario</string>
+    <string name="books_public">Público</string>
+    <string name="books_public_sub">Visible sin iniciar sesión si el grupo y la casa son públicos</string>
+    <string name="books_move">Mover</string>
+    <string name="books_others">De otras casas</string>
+    <string name="book_title">Recetario</string>
+    <string name="book_name_hint">Comidas de domingo</string>
+    <string name="book_recipes">Incluye estas recetas</string>
+    <string name="book_open">Ver recetario</string>
+    <string name="book_pdf">Como PDF</string>
+    <string name="book_pdf_sub">Todas las recetas en un documento</string>
+    <string name="book_pdf_busy">Mealie está preparando las páginas, tardará un momento</string>
+    <string name="book_pdf_save">Guardar</string>
+    <string name="book_delete">Eliminar recetario</string>
+    <string name="book_delete_title">¿Eliminar “%1$s”?</string>
+    <string name="book_delete_text">Todas sus recetas se conservan.</string>
+
+    <string name="data_categories">Categorías</string>
+    <string name="data_category">Categoría</string>
+    <string name="data_category_new">Nueva categoría</string>
+    <string name="data_category_hint">Sopas, postres…</string>
+    <string name="data_category_stays">Las recetas se conservan, solo pierden esta categoría.</string>
+    <string name="data_tags">Etiquetas</string>
+    <string name="data_tag">Etiqueta</string>
+    <string name="data_tag_new">Nueva etiqueta</string>
+    <string name="data_tag_hint">rápido, vegetariano…</string>
+    <string name="data_tag_stays">Las recetas se conservan, solo pierden esta etiqueta.</string>
+    <string name="data_tools">Utensilios</string>
+    <string name="data_tool">Utensilio</string>
+    <string name="data_tool_new">Nuevo utensilio</string>
+    <string name="data_tool_hint">Horno, sartén…</string>
+    <string name="data_tool_stays">Las recetas se conservan, solo pierden este utensilio.</string>
+    <string name="data_foods">Alimentos</string>
+    <string name="data_food">Alimento</string>
+    <string name="data_food_new">Nuevo alimento</string>
+    <string name="data_food_hint">Harina, tomate…</string>
+    <string name="data_food_stays">Faltará en las recetas y en las listas de compras.</string>
+    <string name="data_units">Unidades</string>
+    <string name="data_unit">Unidad</string>
+    <string name="data_unit_new">Nueva unidad</string>
+    <string name="data_unit_hint">Gramo, cucharada…</string>
+    <string name="data_unit_stays">Faltará en las recetas y en las listas de compras.</string>
+    <string name="data_labels">Etiquetas de compra</string>
+    <string name="data_label">Etiqueta de compra</string>
+    <string name="data_label_new">Nueva etiqueta de compra</string>
+    <string name="data_label_hint">Panadería, bebidas…</string>
+    <string name="data_label_stays">Los alimentos se conservan y aparecen en “Otros”.</string>
+
+    <string name="seed_foods_sub">Alimentos comunes en español</string>
+    <string name="seed_foods_text">Mealie añade muchos alimentos comunes en español. Lo que ya tienes se conserva.</string>
+    <string name="seed_foods_done">Alimentos cargados</string>
+    <string name="seed_units_sub">Unidades comunes en español</string>
+    <string name="seed_units_text">Mealie añade muchas unidades comunes en español. Lo que ya tienes se conserva.</string>
+    <string name="seed_units_done">Unidades cargadas</string>
+    <string name="seed_title">¿Cargar los datos iniciales?</string>
+    <plurals name="seed_doubles">
+        <item quantity="one">Ya tienes %1$d entrada, así que puede haber duplicados.</item>
+        <item quantity="other">Ya tienes %1$d entradas, así que puede haber duplicados.</item>
+    </plurals>
+    <string name="seed_action">Cargar</string>
+    <string name="seed_row">Cargar datos iniciales</string>
+
+    <string name="data_select_stop">Terminar selección</string>
+    <plurals name="data_selected">
+        <item quantity="one">%1$d seleccionado</item>
+        <item quantity="other">%1$d seleccionados</item>
+    </plurals>
+    <string name="data_assign_label">Asignar etiqueta de compra</string>
+    <plurals name="data_delete_many">
+        <item quantity="one">¿Eliminar %1$d entrada?</item>
+        <item quantity="other">¿Eliminar %1$d entradas?</item>
+    </plurals>
+    <string name="data_empty">Aún no hay nada aquí</string>
+    <string name="data_empty_can">Crea la primera entrada con el signo más de arriba.</string>
+    <string name="data_empty_cannot">Nadie ha creado nada aquí todavía.</string>
+    <string name="data_select_many">Seleccionar varios</string>
+    <string name="data_unused_delete">Eliminar lo que no se usa</string>
+    <string name="data_unused_none">Todo está en uso</string>
+    <plurals name="data_unused_title">
+        <item quantity="one">¿Eliminar %1$d entrada sin usar?</item>
+        <item quantity="other">¿Eliminar %1$d entradas sin usar?</item>
+    </plurals>
+    <plurals name="data_unused_text">
+        <item quantity="one">Ninguna receta usa %2$s.</item>
+        <item quantity="other">Ninguna receta usa %2$s.</item>
+    </plurals>
+    <plurals name="data_unused_done">
+        <item quantity="one">%1$d entrada eliminada</item>
+        <item quantity="other">%1$d entradas eliminadas</item>
+    </plurals>
+    <plurals name="data_label_for">
+        <item quantity="one">Etiqueta para %1$d alimento</item>
+        <item quantity="other">Etiqueta para %1$d alimentos</item>
+    </plurals>
+    <string name="data_label_clear">Sin etiqueta</string>
+    <plurals name="data_changed">
+        <item quantity="one">%1$d alimento modificado</item>
+        <item quantity="other">%1$d alimentos modificados</item>
+    </plurals>
+
+    <string name="data_plural">Plural</string>
+    <string name="data_abbreviation">Abreviatura</string>
+    <string name="data_abbreviation_hint">cda.</string>
+    <string name="data_abbreviation_plural">Abrev. plural</string>
+    <string name="data_shopping_label">Etiqueta de compra</string>
+    <string name="data_label_none">Ninguna</string>
+    <string name="data_on_hand">Siempre en casa</string>
+    <string name="data_on_hand_sub">No irá a la lista de compras</string>
+    <string name="data_use_abbreviation">Mostrar abreviatura</string>
+    <string name="data_fraction">Mostrar como fracción</string>
+    <string name="data_fraction_sub">½ en lugar de 0,5</string>
+    <string name="data_standard">Equivale a</string>
+    <string name="data_standard_sub">Para que Mealie pueda convertir</string>
+    <string name="data_standard_unset">Sin definir</string>
+    <string name="data_standard_value">%1$s %2$s</string>
+    <string name="data_standard_of">1 %1$s equivale a…</string>
+    <string name="data_standard_hint">Cantidad, por ejemplo 15</string>
+    <string name="data_done">Listo</string>
+    <string name="data_taken">Ya existe.</string>
+    <string name="data_have_tool">Lo tenemos</string>
+    <string name="data_aliases">Otros nombres</string>
+    <string name="data_alias_hint">Otro nombre</string>
+    <string name="data_alias_add">Añadir</string>
+    <string name="data_substitutes">Se puede sustituir por</string>
+    <string name="data_substitute_note">Nota al respecto</string>
+    <string name="data_substitute">Sustituto</string>
+    <string name="data_create">Crear</string>
+    <plurals name="data_see_recipes">
+        <item quantity="one">Ver %1$d receta</item>
+        <item quantity="other">Ver %1$d recetas</item>
+    </plurals>
+    <string name="data_merge_with">Combinar con…</string>
+    <string name="data_merge">Combinar</string>
+    <string name="data_merge_title">¿Combinar?</string>
+    <string name="data_merge_text">“%1$s” pasa a ser “%2$s” en todas partes. Después, “%1$s” deja de existir.</string>
+    <string name="data_delete_title">¿Eliminar “%1$s”?</string>
+    <string name="data_assign_title">Etiqueta de compra</string>
+
+    <string name="unit_gram">gramos</string>
+    <string name="unit_kilogram">kilogramos</string>
+    <string name="unit_milliliter">mililitros</string>
+    <string name="unit_liter">litros</string>
+    <string name="unit_ounce">onzas</string>
+    <string name="unit_pound">libras</string>
+    <string name="unit_fluid_ounce">onzas líquidas</string>
+    <string name="unit_cup">tazas</string>
+</resources>

@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="person_name">名前</string>
+    <string name="person_username">ユーザー名</string>
+    <string name="person_email">メールアドレス</string>
+    <string name="password_at_least">8文字以上。</string>
+
+    <string name="profile_title">プロフィール</string>
+    <string name="profile_photo">プロフィール写真</string>
+    <string name="profile_photo_gallery">ギャラリーから選ぶ</string>
+    <string name="profile_photo_camera">写真を撮る</string>
+    <string name="profile_change_photo">写真を変更</string>
+    <string name="profile_recipes">あなたのレシピ</string>
+    <string name="profile_favorites">お気に入りのレシピ</string>
+    <string name="profile_created">自分で作成したレシピ</string>
+    <string name="profile_security">セキュリティ</string>
+    <string name="profile_password">パスワードを変更</string>
+    <string name="profile_tokens">デバイスとAPIトークン</string>
+    <string name="password_new">新しいパスワード</string>
+    <string name="password_again">もう一度入力</string>
+    <string name="password_mismatch">パスワードが一致していません。</string>
+    <string name="password_changed">パスワードを変更しました</string>
+    <string name="password_current">現在のパスワード</string>
+    <string name="password_change">変更</string>
+    <string name="password_after">ブラウザではもう一度ログインが必要です。このアプリではログインしたままになります。</string>
+
+    <string name="tokens_title">デバイスとトークン</string>
+    <string name="tokens_new">新しいトークン</string>
+    <string name="tokens_empty">トークンはありません</string>
+    <string name="tokens_empty_text">トークンを使うと、Home AssistantなどのプログラムからMealieにアクセスできます。</string>
+    <string name="tokens_hint">トークンを持っている人は、あなたとして何でも操作できます。不要になったものは削除しましょう。</string>
+    <string name="tokens_delete_title">「%1$s」を削除しますか？</string>
+    <string name="tokens_delete_text">このトークンを使っているデバイスやプログラムは、すぐにアクセスできなくなります。</string>
+    <string name="tokens_since_here">このスマートフォン、%1$sから</string>
+    <string name="tokens_since">%1$sから</string>
+    <string name="tokens_name_hint">用途（例：Home Assistant）</string>
+    <string name="tokens_create">作成</string>
+    <string name="tokens_copy_now">今すぐコピーしてください</string>
+    <string name="tokens_copy_text">Mealieにトークンが表示されるのは、この一度だけです。</string>
+    <string name="tokens_copy">コピー</string>
+    <string name="tokens_copied">トークンをコピーしました</string>
+
+    <string name="right_organize">整理</string>
+    <string name="right_organize_sub">カテゴリ、タグ、食材、単位の変更</string>
+    <string name="right_invite">招待</string>
+    <string name="right_invite_sub">新しい人を世帯に招く</string>
+    <string name="right_household">世帯の管理</string>
+    <string name="right_household_sub">設定、通知、Webフック</string>
+    <string name="right_group">グループの管理</string>
+    <string name="right_group_sub">メンバーの権限とAIプロバイダー</string>
+
+    <string name="members_title">メンバー</string>
+    <string name="members_all_rights">すべての権限あり</string>
+    <string name="members_no_rights">一緒に料理</string>
+    <string name="members_self">自分の権限は自分では変更できません。</string>
+    <string name="members_admin">管理者は常にすべての操作ができます。</string>
+    <string name="members_need_group">権限を変更できるのは、グループを管理している人です。</string>
+
+    <string name="invite_title">招待</string>
+    <string name="invite_sent">招待を送信しました</string>
+    <string name="invite_no_mail">Mealieからメールを送れません。リンクを直接共有してください。</string>
+    <string name="invite_household">世帯</string>
+    <string name="invite_valid_for">招待できる人数</string>
+    <string name="invite_less">減らす</string>
+    <string name="invite_more">増やす</string>
+    <string name="invite_create_link">リンクを作成</string>
+    <string name="invite_ready">招待リンク</string>
+    <string name="invite_text">リンクを開いてアカウントを作れば、すぐに一緒に料理を始められます。Pomealoのアドレス欄に貼り付けることもできます。</string>
+    <string name="invite_mail_hint">またはメールで送る…</string>
+
+    <string name="house_week">週</string>
+    <string name="house_week_start">週の始まり</string>
+    <string name="house_week_start_title">週の始まりの曜日</string>
+    <string name="house_visibility">公開範囲</string>
+    <string name="house_private">非公開の世帯</string>
+    <string name="house_private_sub">ログインしないと何も見られません。共有リンクはそのまま使えます。</string>
+    <string name="house_lock">他の世帯による変更を防ぐ</string>
+    <string name="house_lock_sub">他の世帯は、レシピを見られますが変更はできません</string>
+    <string name="house_new_recipes">新しいレシピの初期設定</string>
+    <string name="house_new_public">公開</string>
+    <string name="house_new_nutrition">栄養情報を表示</string>
+    <string name="house_new_assets">添付ファイルを表示</string>
+    <string name="house_new_landscape">横向き表示</string>
+    <string name="house_new_landscape_sub">ブラウザのみ</string>
+    <string name="house_new_comments">コメントなし</string>
+
+    <string name="group_page_title">グループ</string>
+    <string name="group_page_text">グループは複数の世帯をつなぎ、レシピ、カテゴリ、食材を共有します。</string>
+    <string name="group_page_private_sub">ログインしないと何も見られません。公開レシピも同様です</string>
+    <string name="group_page_storage">ストレージとAI</string>
+    <string name="group_page_used">使用中のストレージ</string>
+    <string name="group_page_ai">AIプロバイダー</string>
+    <string name="group_page_prompts">AIへの指示</string>
+    <string name="group_page_prompts_sub">タスクごとにMealieがAIに伝える内容</string>
+    <string name="group_private">非公開グループ</string>
+    <string name="mealie_news">Mealieからのお知らせ</string>
+    <string name="mealie_news_sub">新しいバージョンの案内をブラウザに表示</string>
+    <plurals name="people_count">
+        <item quantity="other">%1$d人</item>
+    </plurals>
+    <plurals name="households_count">
+        <item quantity="other">%1$d世帯</item>
+    </plurals>
+    <string name="person_is_you">%1$s（あなた）</string>
+    <string name="two_facts">%1$s · %2$s</string>
+
+    <string name="households_title">世帯</string>
+    <string name="households_new">新しい世帯</string>
+    <string name="households_name">名前</string>
+    <string name="households_group">グループ</string>
+    <string name="households_hint">同じグループの世帯はレシピを共有します。献立と買い物リストは世帯ごとに分かれています。</string>
+    <string name="households_one">世帯</string>
+    <string name="households_delete">世帯を削除</string>
+    <string name="households_delete_title">「%1$s」を削除しますか？</string>
+    <string name="households_delete_text">この世帯の献立、買い物リスト、料理本も失われます。</string>
+    <plurals name="households_not_empty">
+        <item quantity="other">この世帯にはまだ%1$d人います。削除できるのは、誰もいない世帯だけです。</item>
+    </plurals>
+    <string name="groups_title">グループ</string>
+    <string name="groups_new">新しいグループ</string>
+    <string name="groups_hint">グループはそれぞれ独立しています。レシピ、カテゴリ、食材は、そのグループの世帯だけが見られます。</string>
+    <string name="groups_delete_text">このグループのレシピ、世帯、カテゴリ、食材がすべて失われます。</string>
+    <string name="groups_private_sub">ログインしないと何も見られません</string>
+    <string name="groups_delete">グループを削除</string>
+    <string name="groups_not_empty">グループを削除できるのは、誰もいなくなってからです。</string>
+
+    <string name="users_title">ユーザー</string>
+    <string name="users_invite">リンクで招待</string>
+    <string name="users_invitations">未使用の招待</string>
+    <string name="users_unlock">アカウントのロックを解除</string>
+    <string name="users_unlock_sub">パスワードを何度も間違えると、アカウントがしばらくロックされます</string>
+    <string name="users_unlocked_none">ロックされたアカウントはありません</string>
+    <plurals name="users_unlocked">
+        <item quantity="other">%1$d件のアカウントのロックを解除しました</item>
+    </plurals>
+    <string name="users_new">新しいユーザー</string>
+    <string name="users_admin">管理者</string>
+    <string name="users_no_invitations">未使用の招待はありません。</string>
+    <string name="users_invitation">招待</string>
+    <plurals name="users_invitation_left">
+        <item quantity="other">残り%1$d人</item>
+    </plurals>
+    <string name="users_one">ユーザー</string>
+    <string name="users_created">ユーザーを作成しました</string>
+    <string name="users_password">パスワード</string>
+    <string name="users_password_hint">8文字以上</string>
+    <string name="users_household">世帯</string>
+    <string name="users_choose">選択</string>
+    <string name="users_sign_in_by">ログイン方法</string>
+    <string name="users_rights">権限</string>
+    <string name="users_admin_self">自分の管理者権限は外せません</string>
+    <string name="users_admin_sub">ユーザーやバックアップの管理を含め、すべての操作ができます</string>
+    <string name="users_account">アカウント</string>
+    <string name="users_reset">パスワードをリセット</string>
+    <string name="users_reset_sub">新しいパスワードを設定するためのリンクを作成します</string>
+    <string name="users_reset_title">リセット用リンク</string>
+    <string name="users_reset_text">%1$sさんだけに送ってください。リンクを知っている人は誰でも、ブラウザやPomealoで新しいパスワードを設定できます。</string>
+    <string name="users_delete">アカウントを削除</string>
+    <string name="users_delete_title">%1$sさんのアカウントを削除しますか？</string>
+    <string name="users_delete_text">レシピはグループ内の別の人に引き継がれます。この人の買い物リスト、献立、コメントも削除されます。</string>
+</resources>

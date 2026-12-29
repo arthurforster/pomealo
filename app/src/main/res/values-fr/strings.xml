@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language_tag">fr</string>
+
+    <string name="action_cancel">Annuler</string>
+    <string name="action_delete">Supprimer</string>
+    <string name="action_save">Enregistrer</string>
+    <string name="action_search">Rechercher</string>
+    <string name="action_back">Retour</string>
+    <string name="action_retry">Réessayer</string>
+    <string name="action_apply">Appliquer</string>
+    <string name="action_share">Partager</string>
+    <string name="action_clear_input">Effacer</string>
+    <string name="action_more">Plus</string>
+    <string name="action_edit">Modifier</string>
+    <string name="action_remove">Retirer</string>
+    <string name="action_create">Créer</string>
+    <string name="action_send">Envoyer</string>
+    <string name="action_copy_link">Copier le lien</string>
+    <string name="action_share_link">Partager le lien</string>
+    <string name="action_open_recipe">Ouvrir la recette</string>
+    <string name="message_saved">Enregistré</string>
+    <string name="message_link_copied">Lien copié</string>
+
+    <string name="choose_search_or_create">Rechercher ou créer</string>
+    <string name="choose_create">Créer « %1$s »</string>
+    <string name="choose_selected">Sélectionné</string>
+    <string name="choose_nothing_found">Aucun résultat.</string>
+    <string name="choose_nothing_yet">Il n’y a encore rien à choisir ici.</string>
+
+    <string name="state_not_loaded">Chargement impossible</string>
+    <string name="state_offline">Pas de connexion</string>
+    <string name="state_nothing_found">Aucun résultat</string>
+
+    <string name="word_on">Activé</string>
+    <string name="word_off">Désactivé</string>
+    <string name="word_name">Nom</string>
+    <string name="word_note">Remarque</string>
+    <string name="word_title">Titre</string>
+    <string name="word_description">Description</string>
+    <string name="word_categories">Catégories</string>
+    <string name="word_tags">Étiquettes</string>
+    <string name="servings">Portions</string>
+    <plurals name="recipe_list_and_more">
+        <item quantity="one">%1$d autre</item>
+        <item quantity="other">%1$d autres</item>
+    </plurals>
+
+    <string name="duration_days">%1$d j</string>
+    <string name="duration_hours">%1$d h</string>
+    <string name="duration_minutes">%1$d min</string>
+    <string name="duration_seconds">%1$d s</string>
+
+    <string name="date_today">Aujourd’hui</string>
+    <string name="date_yesterday">Hier</string>
+    <string name="date_tomorrow">Demain</string>
+
+    <string name="file_saving">Enregistrement</string>
+    <string name="file_saved">Enregistré</string>
+    <string name="file_no_app">Aucune application de fichiers sur ce téléphone</string>
+    <string name="file_no_camera">Aucune application photo trouvée</string>
+</resources>

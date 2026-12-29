@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shopping_title">Spesa</string>
+    <string name="shopping_all_done">Tutto nel carrello</string>
+    <plurals name="shopping_left">
+        <item quantity="one">Manca %1$d cosa</item>
+        <item quantity="other">Mancano %1$d cose</item>
+    </plurals>
+    <string name="shopping_unnamed">Lista</string>
+    <string name="shopping_new_list">Nuova lista</string>
+    <string name="shopping_hint">Ad esempio: 500 g di farina, 2 limoni</string>
+    <string name="shopping_add">Aggiungi</string>
+    <string name="shopping_edit_label">Modifica etichetta</string>
+    <string name="label_color">Colore</string>
+    <string name="shopping_no_list">Ancora nessuna lista</string>
+    <string name="shopping_no_list_text">Crea una lista, poi potrai aggiungere gli ingredienti direttamente dalle ricette.</string>
+    <string name="shopping_empty">Niente da comprare</string>
+    <string name="shopping_empty_text">Scrivi qualcosa qui sopra o aggiungi gli ingredienti di una ricetta.</string>
+    <string name="shopping_just_added">Appena aggiunti</string>
+    <string name="shopping_other">Altro</string>
+    <string name="shopping_in_cart">Nel carrello (%1$d)</string>
+    <string name="shopping_tidy">Svuota</string>
+    <string name="shopping_tip">Tieni premuto un articolo per modificarlo.</string>
+
+    <string name="shopping_name_hint">Mercato, farmacia…</string>
+    <string name="shopping_create">Crea</string>
+
+    <string name="list_remove_done">Rimuovi gli articoli spuntati</string>
+    <string name="list_check_all">Spunta tutto</string>
+    <string name="list_uncheck_all">Togli tutte le spunte</string>
+    <string name="list_recipes">Ricette di questa lista</string>
+    <string name="list_share">Condividi come testo</string>
+    <string name="list_rename">Rinomina</string>
+    <string name="list_order">Ordine delle etichette</string>
+    <string name="list_labels">Etichette</string>
+    <string name="list_delete">Elimina lista</string>
+    <string name="list_delete_title">Eliminare “%1$s”?</string>
+    <plurals name="list_delete_left">
+        <item quantity="one">C’è ancora %1$d articolo.</item>
+        <item quantity="other">Ci sono ancora %1$d articoli.</item>
+    </plurals>
+    <string name="list_recipes_empty">Nella lista non ci sono più ricette.</string>
+    <string name="list_recipe_less">Una volta in meno</string>
+    <string name="list_recipe_more">Una volta in più</string>
+
+    <string name="item_amount">Quantità</string>
+    <string name="item_unit">Unità</string>
+    <string name="item_unit_none">Nessuna</string>
+    <string name="item_unit_clear">Nessuna unità</string>
+    <string name="item_food">Alimento</string>
+    <string name="item_food_none">Nessuno</string>
+    <string name="item_text">Testo</string>
+    <string name="item_note">Nota</string>
+    <string name="item_label">Etichetta</string>
+    <string name="item_remember">Ricorda per %1$s</string>
+    <string name="item_remember_sub">Starà sempre sotto questa etichetta</string>
+    <string name="item_remove">Rimuovi dalla lista</string>
+
+    <string name="label_new">Nuova etichetta</string>
+    <string name="label_hint">Dispensa, bevande…</string>
+    <string name="label_taken">Questa etichetta esiste già.</string>
+    <string name="label_save">Salva</string>
+    <string name="label_delete">Elimina etichetta</string>
+    <string name="label_delete_sure">Eliminare davvero?</string>
+    <string name="label_delete_text">Gli alimenti restano e finiscono sotto Altro.</string>
+</resources>

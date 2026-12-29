@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="more_title">その他</string>
+    <string name="more_profile">プロフィール</string>
+
+    <string name="more_stat_recipes">レシピ</string>
+    <string name="more_stat_tags">タグ</string>
+    <string name="more_stat_users">料理人</string>
+
+    <string name="more_kitchen">キッチン</string>
+    <string name="more_finder">あるもので作る</string>
+    <string name="more_finder_sub">家にある材料からレシピを提案</string>
+    <string name="more_timeline">タイムライン</string>
+    <string name="more_timeline_sub">最近作った料理と変更</string>
+    <string name="more_ai">AIプロバイダー</string>
+    <string name="more_browser">ブラウザでMealieを開く</string>
+    <string name="more_organize">整理</string>
+    <string name="more_manage_recipes">レシピの管理</string>
+    <string name="more_manage_recipes_sub">まとめて変更</string>
+    <string name="more_cookbooks">料理本</string>
+    <string name="more_sorting">カテゴリと材料</string>
+    <string name="more_home">わが家</string>
+    <string name="more_household">世帯</string>
+    <string name="more_household_sub">メンバー、献立のルール、カレンダー</string>
+    <string name="more_automation">自動化</string>
+    <string name="more_automation_sub">通知と他のプログラム</string>
+    <string name="more_import">レシピを移行</string>
+    <string name="more_import_sub">PaprikaやTandoorなどから</string>
+    <string name="more_admin">管理</string>
+    <string name="more_admin_sub">ユーザー、バックアップ、サーバー</string>
+    <string name="more_appearance">表示</string>
+    <string name="more_language">言語</string>
+    <string name="more_thanks">感謝を伝える</string>
+    <string name="more_support">Pomealoを応援</string>
+    <string name="more_support_sub">Arthurにコーヒーをごちそうする</string>
+    <string name="more_sign_out">ログアウト</string>
+    <string name="more_sign_out_title">ログアウトしますか？</string>
+    <string name="more_sign_out_text">レシピはサーバーに残ります。</string>
+    <string name="more_version">Pomealo %1$s</string>
+    <string name="more_version_server">Pomealo %1$s · サーバー %2$s</string>
+    <string name="more_developer">開発：Arthur Forster</string>
+
+    <string name="theme_system">システム</string>
+    <string name="theme_light">ライト</string>
+    <string name="theme_dark">ダーク</string>
+
+    <string name="hub_sorting">カテゴリと材料</string>
+    <string name="hub_recipes">レシピ</string>
+    <string name="hub_categories">カテゴリ</string>
+    <string name="hub_tags">タグ</string>
+    <string name="hub_tools">調理器具</string>
+    <string name="hub_ingredients">材料</string>
+    <string name="hub_foods">食材</string>
+    <string name="hub_units">単位</string>
+    <string name="hub_labels">ラベル</string>
+
+    <string name="hub_household">世帯</string>
+    <string name="hub_people">一緒に使う人</string>
+    <string name="hub_members">メンバー</string>
+    <string name="hub_members_sub">それぞれの権限</string>
+    <string name="hub_invite">招待する</string>
+    <string name="hub_planner">献立</string>
+    <string name="hub_rules">献立のルール</string>
+    <string name="hub_calendar">カレンダー連携</string>
+    <string name="hub_calendar_sub">献立をカレンダーに表示</string>
+    <string name="hub_settings">設定</string>
+    <string name="hub_household_settings">世帯</string>
+    <string name="hub_household_settings_sub">週の始まり、公開範囲、新しいレシピ</string>
+    <string name="hub_group">グループ</string>
+
+    <string name="hub_automation">自動化</string>
+    <string name="hub_automation_text">何か動きがあると、Mealieが他のプログラムにすぐ知らせます。</string>
+    <string name="hub_notifiers">通知</string>
+    <string name="hub_notifiers_sub">スマートフォン、チャット、メールに</string>
+    <string name="hub_webhooks">Webフック</string>
+    <string name="hub_webhooks_sub">毎日の献立を送信</string>
+    <string name="hub_actions">レシピ操作</string>
+    <string name="hub_actions_sub">レシピのメニューに独自の項目を追加</string>
+
+    <string name="hub_admin">管理</string>
+    <string name="hub_users">ユーザー</string>
+    <string name="hub_households">世帯</string>
+    <string name="hub_groups">グループ</string>
+    <string name="hub_server">サーバー</string>
+    <string name="hub_backups">バックアップ</string>
+    <string name="hub_maintenance">メンテナンス</string>
+    <string name="hub_status">サーバーの状態</string>
+    <string name="hub_status_sub">バージョン、チェック、メール</string>
+</resources>

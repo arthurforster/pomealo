@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="login_canceled">Connexion annulée</string>
+    <string name="login_wrong_link">Ce n’est pas le lien de l’e-mail. Copiez-le en entier et collez-le ici.</string>
+    <string name="login_error_address">%1$s (%2$s)</string>
+    <string name="login_address_title">Où se trouve\nvotre Mealie ?</string>
+    <string name="login_address_text">Saisissez l’adresse avec laquelle vous ouvrez Mealie dans le navigateur, ou collez votre invitation.</string>
+    <string name="login_address_hint">mealie.exemple.fr</string>
+    <string name="login_welcome">Quel plaisir\nde vous voir</string>
+    <string name="login_user">E-mail ou nom d’utilisateur</string>
+    <string name="login_api_token">Jeton d’API</string>
+    <string name="login_password">Mot de passe</string>
+    <string name="login_show_password">Afficher le mot de passe</string>
+    <string name="login_open_settings">Ouvrir les paramètres</string>
+    <string name="login_connect">Continuer</string>
+    <string name="login_connecting">Connexion au serveur</string>
+    <string name="login_sign_in">Se connecter</string>
+    <string name="login_signing_in">Connexion en cours</string>
+    <string name="login_oidc_later">« %1$s » fonctionne dans l’application à partir de Mealie %2$s. D’ici là, utilisez votre mot de passe ou un jeton d’API.</string>
+    <string name="login_oidc">Continuer avec %1$s</string>
+    <string name="login_forgot">Mot de passe oublié ?</string>
+    <string name="login_new_account">Créer un compte</string>
+    <string name="login_use_password">Se connecter avec un mot de passe</string>
+    <string name="login_use_token">Se connecter avec un jeton d’API</string>
+
+    <string name="register_title">Venez cuisiner avec nous</string>
+    <string name="register_invited">Vous avez une invitation. Créez un compte et c’est parti !</string>
+    <string name="register_text">Créez un compte et votre foyer.</string>
+    <string name="register_name">Votre nom</string>
+    <string name="register_user">Nom d’utilisateur</string>
+    <string name="register_mail">E-mail</string>
+    <string name="register_home">Nom de votre foyer</string>
+    <string name="register_seed">Commencer avec des aliments et des unités</string>
+    <string name="register_button">Créer le compte</string>
+
+    <string name="forgot_title">Mot de passe\noublié ?</string>
+    <string name="forgot_text">Mealie vous envoie un lien pour en choisir un nouveau.</string>
+    <string name="forgot_mail">Votre e-mail</string>
+    <string name="forgot_button">Envoyer le lien</string>
+    <string name="reset_title">Nouveau mot de passe</string>
+    <string name="reset_text">Regardez votre boîte de réception. Copiez le lien de l’e-mail et collez-le ici.</string>
+    <string name="reset_text_link">La connexion se fera ensuite toute seule.</string>
+    <string name="reset_link">Lien de l’e-mail</string>
+    <string name="reset_button">Enregistrer le mot de passe</string>
+    <string name="login_back">Retour à la connexion</string>
+</resources>

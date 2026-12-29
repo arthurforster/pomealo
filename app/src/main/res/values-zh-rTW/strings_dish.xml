@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dish_not_loaded">無法載入食譜</string>
+    <string name="dish_to_shopping">加入購物清單</string>
+    <string name="dish_steps">做法</string>
+    <string name="dish_timeline">時間軸</string>
+    <string name="dish_last_made">上次製作：%1$s</string>
+    <string name="dish_never_made">還沒做過</string>
+    <string name="dish_plan">加入用餐計畫</string>
+    <string name="dish_cook">開始下廚</string>
+
+    <string name="dish_time_prep">準備 %1$s</string>
+    <string name="dish_time_cook">烹飪 %1$s</string>
+    <string name="dish_time_total">共 %1$s</string>
+
+    <string name="dish_you_need">你需要</string>
+    <string name="dish_ingredients">食材</string>
+    <string name="dish_fewer">減少份量</string>
+    <string name="dish_more_servings">增加份量</string>
+    <string name="dish_substitute">或%1$s</string>
+    <string name="dish_assets">附件</string>
+    <string name="dish_step">步驟 %1$d</string>
+
+    <string name="nutrition_per_serving">每份</string>
+    <string name="nutrition_carbs_short">碳水</string>
+    <string name="nutrition_protein_short">蛋白質</string>
+    <string name="nutrition_fat_short">脂肪</string>
+    <string name="nutrition_kcal">大卡</string>
+    <string name="nutrition_grams">%1$s 公克</string>
+    <string name="dish_source">原文：%1$s</string>
+    <string name="dish_source_site">查看網站原文</string>
+
+    <string name="cook_close">結束烹飪模式</string>
+    <string name="cook_all_ingredients">所有食材</string>
+    <string name="cook_previous">上一步</string>
+    <string name="cook_next">下一步</string>
+    <string name="cook_almost">快完成了</string>
+    <string name="cook_to_recipe">返回食譜</string>
+    <string name="cook_step">步驟 %1$d</string>
+    <string name="cook_ingredients">食材</string>
+
+    <string name="cook_timer_label">計時器</string>
+    <string name="cook_timer_start">開始計時</string>
+    <string name="cook_timer_stop">輕觸停止</string>
+    <string name="cook_timer_paused">已暫停</string>
+    <string name="cook_timer_pause">輕觸暫停</string>
+    <string name="timer_add_minute">+1 分鐘</string>
+
+    <string name="cook_enjoy">開動囉！</string>
+    <string name="cook_all_done">都完成了嗎？</string>
+    <string name="cook_how_was_it">味道如何？</string>
+    <string name="cook_hold">按住按鈕，完成這道菜。</string>
+    <string name="cook_finish">完成這道菜</string>
+
+    <string name="comments_title">留言</string>
+    <string name="comments_title_count">留言（%1$d）</string>
+    <string name="comments_change">編輯留言</string>
+    <string name="comments_hint">分享小訣竅或下廚心得</string>
+    <string name="comments_send">送出</string>
+    <string name="comments_delete_title">要刪除留言嗎？</string>
+    <string name="comments_quote">「%1$s」</string>
+    <string name="comments_edit">留言</string>
+    <string name="comments_edit_hint">小訣竅或心得</string>
+
+    <string name="menu_made">我做了這道菜</string>
+    <string name="menu_made_sub">用備註和照片記錄下來</string>
+    <string name="menu_timeline">時間軸</string>
+    <string name="menu_share_link">分享連結</string>
+    <string name="menu_export">列印和匯出</string>
+    <string name="menu_duplicate">建立副本</string>
+
+    <string name="copy_name">%1$s（副本）</string>
+    <string name="copy_hint">副本名稱</string>
+    <string name="copy_create">建立副本</string>
+    <string name="copy_done">副本已建立</string>
+
+    <string name="dish_delete_title">要刪除食譜嗎？</string>
+    <string name="dish_delete_text">所有人都會看不到「%1$s」，照片、留言和時間軸也會一併刪除。這項操作無法復原。</string>
+    <string name="dish_deleted">食譜已刪除</string>
+
+    <string name="share_delete_title">要刪除連結嗎？</string>
+    <string name="share_delete_text">擁有這個連結的人將無法再查看「%1$s」。</string>
+    <string name="share_text">在連結過期之前，任何拿到連結的人都能查看食譜，不必登入。</string>
+    <string name="share_day">1 天</string>
+    <string name="share_week">1 週</string>
+    <string name="share_month">1 個月</string>
+    <string name="share_year">1 年</string>
+    <string name="share_create">建立連結</string>
+    <string name="share_active">有效的連結</string>
+    <string name="share_expired">已過期</string>
+    <string name="share_until">有效至%1$s</string>
+    <string name="share_created">建立日期：%1$s</string>
+    <string name="share_delete">刪除連結</string>
+
+    <string name="export_title">匯出</string>
+    <string name="export_archive">Mealie 封存檔</string>
+    <string name="export_photo">包含照片</string>
+    <string name="export_archive_text">包含照片和附件，可以重新匯入任何 Mealie。</string>
+    <string name="export_json_text">以文字形式儲存所有資訊，例如供你自己的指令碼使用。</string>
+    <string name="export_print">列印</string>
+    <string name="export_save">儲存</string>
+
+    <string name="made_today">今天做了</string>
+    <string name="made_yesterday">昨天做了</string>
+    <string name="made_on">%1$s做了</string>
+    <string name="made_note">做得如何？（選填）</string>
+    <string name="made_also">同時記錄「%1$s」</string>
+    <string name="made_save">記錄</string>
+    <string name="made_part_of">用於%1$s</string>
+    <string name="made_done">已記錄，開動囉！</string>
+
+    <string name="photo_remove">移除照片</string>
+    <string name="photo_camera">相機</string>
+    <string name="photo_gallery">相簿</string>
+
+    <string name="to_list_done">食材已加入清單</string>
+    <string name="to_list_title">要加到哪份清單？</string>
+    <string name="to_list_unnamed">清單</string>
+    <string name="to_list_adding">正在加入</string>
+    <string name="to_list_new">新增清單</string>
+    <string name="to_list_default_name">購物</string>
+    <string name="to_list_choose">選擇食材</string>
+    <string name="to_list_need">你需要哪些？</string>
+    <string name="to_list_ingredient">食材</string>
+    <plurals name="to_list_done_many">
+        <item quantity="other">已加入 %1$d 道食譜的食材</item>
+    </plurals>
+    <plurals name="to_list_picked">
+        <item quantity="other">已選 %2$d/%1$d 種食材</item>
+    </plurals>
+
+    <string name="to_plan_today">今天做</string>
+    <string name="to_plan_tomorrow">明天做</string>
+    <string name="to_plan_on">%1$s做</string>
+    <string name="to_plan_add">加入用餐計畫</string>
+    <string name="to_plan_done">已排入：%1$s，%2$s</string>
+
+    <plurals name="timers_title">
+        <item quantity="other">%1$d 個計時器</item>
+    </plurals>
+    <string name="timers_resume">繼續</string>
+    <string name="timers_pause">暫停</string>
+    <string name="timers_remove">移除計時器</string>
+
+    <string name="meal_breakfast">早餐</string>
+    <string name="meal_lunch">午餐</string>
+    <string name="meal_dinner">晚餐</string>
+    <string name="meal_side">配菜</string>
+    <string name="meal_snack">點心</string>
+    <string name="meal_drink">飲品</string>
+    <string name="meal_dessert">甜點</string>
+</resources>

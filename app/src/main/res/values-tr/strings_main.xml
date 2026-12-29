@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_recipes">Tarifler</string>
+    <string name="tab_plan">Plan</string>
+    <string name="tab_shopping">Alışveriş</string>
+    <string name="tab_more">Diğer</string>
+    <string name="dock_create">Tarif ekle</string>
+    <string name="island_import_done">Tarif hazır</string>
+    <string name="island_import_failed">İçe aktarılamadı</string>
+    <string name="timer_finished">Bitti</string>
+    <string name="timer_channel_running">Çalışan zamanlayıcılar</string>
+    <string name="timer_channel_done">Süresi dolan zamanlayıcılar</string>
+    <string name="timer_done_named">Süre doldu: %1$s</string>
+    <string name="share_label">Pomealo’ya kaydet</string>
+    <string name="favorite_remove">Favorilerden çıkar</string>
+    <string name="favorite_add">Favorilere ekle</string>
+    <string name="rating_stars">5 üzerinden %1$d yıldız</string>
+</resources>

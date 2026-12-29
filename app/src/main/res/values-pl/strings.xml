@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language_tag">pl</string>
+    <string name="action_cancel">Anuluj</string>
+    <string name="action_delete">Usuń</string>
+    <string name="action_save">Zapisz</string>
+    <string name="action_search">Szukaj</string>
+    <string name="action_back">Wstecz</string>
+    <string name="action_retry">Spróbuj ponownie</string>
+    <string name="action_apply">Zastosuj</string>
+    <string name="action_share">Udostępnij</string>
+    <string name="action_clear_input">Wyczyść</string>
+    <string name="action_more">Więcej</string>
+    <string name="action_edit">Edytuj</string>
+    <string name="action_remove">Usuń</string>
+    <string name="action_create">Utwórz</string>
+    <string name="action_send">Wyślij</string>
+    <string name="action_copy_link">Kopiuj link</string>
+    <string name="action_share_link">Udostępnij link</string>
+    <string name="action_open_recipe">Otwórz przepis</string>
+    <string name="message_saved">Zapisano</string>
+    <string name="message_link_copied">Skopiowano link</string>
+    <string name="choose_search_or_create">Wyszukaj lub dodaj</string>
+    <string name="choose_create">Dodaj „%1$s”</string>
+    <string name="choose_selected">Wybrano</string>
+    <string name="choose_nothing_found">Nic nie znaleziono.</string>
+    <string name="choose_nothing_yet">Na razie nie ma z czego wybierać.</string>
+    <string name="state_not_loaded">Nie udało się wczytać</string>
+    <string name="state_offline">Brak połączenia</string>
+    <string name="state_nothing_found">Nic nie znaleziono</string>
+    <string name="word_on">Włączone</string>
+    <string name="word_off">Wyłączone</string>
+    <string name="word_name">Nazwa</string>
+    <string name="word_note">Notatka</string>
+    <string name="word_title">Tytuł</string>
+    <string name="word_description">Opis</string>
+    <string name="word_categories">Kategorie</string>
+    <string name="word_tags">Tagi</string>
+    <string name="servings">Porcje</string>
+    <plurals name="recipe_list_and_more">
+        <item quantity="one">%1$d inny</item>
+        <item quantity="few">%1$d inne</item>
+        <item quantity="many">%1$d innych</item>
+        <item quantity="other">%1$d innego</item>
+    </plurals>
+    <string name="duration_days">%1$d d</string>
+    <string name="duration_hours">%1$d godz.</string>
+    <string name="duration_minutes">%1$d min</string>
+    <string name="duration_seconds">%1$d s</string>
+    <string name="date_today">Dzisiaj</string>
+    <string name="date_yesterday">Wczoraj</string>
+    <string name="date_tomorrow">Jutro</string>
+    <string name="file_saving">Zapisywanie</string>
+    <string name="file_saved">Zapisano</string>
+    <string name="file_no_app">Na tym telefonie brakuje aplikacji do plików</string>
+    <string name="file_no_camera">Nie znaleziono aplikacji aparatu</string>
+</resources>

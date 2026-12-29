@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="filter_field_category">分类</string>
+    <string name="filter_field_tag">标签</string>
+    <string name="filter_field_food">食材</string>
+    <string name="filter_field_food_label">食材的购物分类</string>
+    <string name="filter_field_tool">用具</string>
+    <string name="filter_field_household">家庭</string>
+    <string name="filter_field_owner">所有者</string>
+    <string name="filter_field_favorite">收藏者</string>
+    <string name="filter_field_rating">评分</string>
+    <string name="filter_field_time">总时间</string>
+    <string name="filter_field_last_made">上次制作</string>
+    <string name="filter_field_created">创建日期</string>
+    <string name="filter_field_updated">修改日期</string>
+
+    <string name="filter_op_any_of">包含任一</string>
+    <string name="filter_op_none_of">不包含</string>
+    <string name="filter_op_all_of">包含全部</string>
+    <string name="filter_op_longer_ago">超过几天前</string>
+    <string name="filter_op_in_last">最近几天内</string>
+    <string name="filter_op_never">从未做过</string>
+    <string name="filter_op_ever">做过</string>
+    <string name="filter_op_from">不早于</string>
+    <string name="filter_op_until">不晚于</string>
+    <string name="filter_op_on">当天</string>
+    <string name="filter_op_not_on">非当天</string>
+    <string name="filter_op_after">晚于</string>
+    <string name="filter_op_before">早于</string>
+    <string name="filter_op_at_least">至少</string>
+    <string name="filter_op_at_most">最多</string>
+    <string name="filter_op_exactly">正好</string>
+    <string name="filter_op_not">不是</string>
+    <string name="filter_op_more">多于</string>
+    <string name="filter_op_less">少于</string>
+    <string name="filter_op_unset">未设置</string>
+    <string name="filter_op_set">已设置</string>
+
+    <string name="filter_line_any_of">包含任一：%1$s</string>
+    <string name="filter_line_none_of">不包含：%1$s</string>
+    <string name="filter_line_all_of">包含全部：%1$s</string>
+    <plurals name="filter_line_longer_ago">
+        <item quantity="other">超过 %1$d 天前</item>
+    </plurals>
+    <plurals name="filter_line_in_last">
+        <item quantity="other">最近 %1$d 天内</item>
+    </plurals>
+    <string name="filter_line_from">不早于%1$s</string>
+    <string name="filter_line_until">不晚于%1$s</string>
+    <string name="filter_line_on">在%1$s</string>
+    <string name="filter_line_not_on">不在%1$s</string>
+    <string name="filter_line_after">晚于%1$s</string>
+    <string name="filter_line_before">早于%1$s</string>
+    <string name="filter_line_at_least">至少 %1$s</string>
+    <string name="filter_line_at_most">最多 %1$s</string>
+    <string name="filter_line_exactly">正好 %1$s</string>
+    <string name="filter_line_not">不是 %1$s</string>
+    <string name="filter_line_more">多于 %1$s</string>
+    <string name="filter_line_less">少于 %1$s</string>
+    <plurals name="filter_stars">
+        <item quantity="other">%1$s 星</item>
+    </plurals>
+
+    <string name="filter_or">或</string>
+    <string name="filter_and">且</string>
+    <string name="filter_custom">自定义条件</string>
+    <string name="filter_remove">移除条件</string>
+    <string name="filter_add">条件</string>
+    <string name="filter_bad">Mealie 看不懂这个筛选条件。</string>
+    <plurals name="filter_matches_all">
+        <item quantity="other">不设条件时，全部 %1$d 个食谱都符合。</item>
+    </plurals>
+    <plurals name="filter_matches">
+        <item quantity="other">%1$d 个食谱符合条件。</item>
+    </plurals>
+    <string name="filter_as_rules">逐条显示</string>
+    <string name="filter_as_text">显示为文本</string>
+    <string name="filter_not_splittable">这段文本无法拆分成条件</string>
+    <string name="filter_hint_stars">0 到 5 星</string>
+    <string name="filter_hint_time">例如 30 分钟或 1 小时 15 分钟</string>
+    <string name="filter_hint_days">天数</string>
+    <string name="filter_hint_date">年、月、日，例如 %1$s</string>
+</resources>

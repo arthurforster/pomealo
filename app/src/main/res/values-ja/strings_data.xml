@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="books_title">料理本</string>
+    <string name="books_new">新しい料理本</string>
+    <string name="books_empty">料理本はまだありません</string>
+    <string name="books_empty_text">料理本には、条件に合うレシピがすべて自動で集まります。</string>
+    <string name="books_create">料理本を作成</string>
+    <string name="books_public">公開</string>
+    <string name="books_public_sub">グループと世帯が公開なら、ログインなしで見られます</string>
+    <string name="books_move">移動</string>
+    <string name="books_others">他の世帯の料理本</string>
+    <string name="book_title">料理本</string>
+    <string name="book_name_hint">日曜日のごちそう</string>
+    <string name="book_recipes">この料理本に入るレシピ</string>
+    <string name="book_open">料理本を見る</string>
+    <string name="book_pdf">PDFにする</string>
+    <string name="book_pdf_sub">すべてのレシピを1つの書類に</string>
+    <string name="book_pdf_busy">Mealieがページを作成しています。少しお待ちください</string>
+    <string name="book_pdf_save">保存</string>
+    <string name="book_delete">料理本を削除</string>
+    <string name="book_delete_title">「%1$s」を削除しますか？</string>
+    <string name="book_delete_text">中のレシピはすべて残ります。</string>
+
+    <string name="data_categories">カテゴリ</string>
+    <string name="data_category">カテゴリ</string>
+    <string name="data_category_new">新しいカテゴリ</string>
+    <string name="data_category_hint">スープ、デザート…</string>
+    <string name="data_category_stays">レシピは残り、このカテゴリだけが外れます。</string>
+    <string name="data_tags">タグ</string>
+    <string name="data_tag">タグ</string>
+    <string name="data_tag_new">新しいタグ</string>
+    <string name="data_tag_hint">時短、ベジタリアン…</string>
+    <string name="data_tag_stays">レシピは残り、このタグだけが外れます。</string>
+    <string name="data_tools">調理器具</string>
+    <string name="data_tool">調理器具</string>
+    <string name="data_tool_new">新しい調理器具</string>
+    <string name="data_tool_hint">オーブン、ミキサー…</string>
+    <string name="data_tool_stays">レシピは残り、この調理器具だけが外れます。</string>
+    <string name="data_foods">食材</string>
+    <string name="data_food">食材</string>
+    <string name="data_food_new">新しい食材</string>
+    <string name="data_food_hint">小麦粉、トマト…</string>
+    <string name="data_food_stays">レシピと買い物リストからも消えます。</string>
+    <string name="data_units">単位</string>
+    <string name="data_unit">単位</string>
+    <string name="data_unit_new">新しい単位</string>
+    <string name="data_unit_hint">グラム、大さじ…</string>
+    <string name="data_unit_stays">レシピと買い物リストからも消えます。</string>
+    <string name="data_labels">ラベル</string>
+    <string name="data_label">ラベル</string>
+    <string name="data_label_new">新しいラベル</string>
+    <string name="data_label_hint">製菓材料、飲み物…</string>
+    <string name="data_label_stays">食材は残り、「その他」に表示されます。</string>
+
+    <string name="seed_foods_sub">よく使われる食材をまとめて追加</string>
+    <string name="seed_foods_text">Mealieが、よく使われる食材をまとめて追加します。名前が英語のものも含まれます。すでにある食材はそのまま残ります。</string>
+    <string name="seed_foods_done">食材を読み込みました</string>
+    <string name="seed_units_sub">よく使われる単位をまとめて追加</string>
+    <string name="seed_units_text">Mealieが、よく使われる単位をまとめて追加します。名前が英語のものも含まれます。すでにある単位はそのまま残ります。</string>
+    <string name="seed_units_done">単位を読み込みました</string>
+    <string name="seed_title">基本データを読み込みますか？</string>
+    <plurals name="seed_doubles">
+        <item quantity="other">すでに%1$d件登録されているため、重複することがあります。</item>
+    </plurals>
+    <string name="seed_action">読み込む</string>
+    <string name="seed_row">基本データを読み込む</string>
+
+    <string name="data_select_stop">選択を終了</string>
+    <plurals name="data_selected">
+        <item quantity="other">%1$d件選択中</item>
+    </plurals>
+    <string name="data_assign_label">ラベルを割り当てる</string>
+    <plurals name="data_delete_many">
+        <item quantity="other">%1$d件を削除しますか？</item>
+    </plurals>
+    <string name="data_empty">まだ何もありません</string>
+    <string name="data_empty_can">上のプラスボタンから最初の項目を追加しましょう。</string>
+    <string name="data_empty_cannot">まだ誰も項目を追加していません。</string>
+    <string name="data_select_many">複数選択</string>
+    <string name="data_unused_delete">未使用の項目を削除</string>
+    <string name="data_unused_none">すべて使われています</string>
+    <plurals name="data_unused_title">
+        <item quantity="other">未使用の項目%1$d件を削除しますか？</item>
+    </plurals>
+    <plurals name="data_unused_text">
+        <item quantity="other">どのレシピにも使われていません：%2$s</item>
+    </plurals>
+    <plurals name="data_unused_done">
+        <item quantity="other">%1$d件削除しました</item>
+    </plurals>
+    <plurals name="data_label_for">
+        <item quantity="other">食材%1$d件のラベル</item>
+    </plurals>
+    <string name="data_label_clear">ラベルなし</string>
+    <plurals name="data_changed">
+        <item quantity="other">%1$d件変更しました</item>
+    </plurals>
+
+    <string name="data_plural">複数形</string>
+    <string name="data_abbreviation">略称</string>
+    <string name="data_abbreviation_hint">大</string>
+    <string name="data_abbreviation_plural">略称の複数形</string>
+    <string name="data_shopping_label">買い物用ラベル</string>
+    <string name="data_label_none">なし</string>
+    <string name="data_on_hand">いつも家にある</string>
+    <string name="data_on_hand_sub">買い物リストに追加されません</string>
+    <string name="data_use_abbreviation">略称で表示</string>
+    <string name="data_fraction">分数で表示</string>
+    <string name="data_fraction_sub">0.5の代わりに½</string>
+    <string name="data_standard">換算</string>
+    <string name="data_standard_sub">Mealieが単位を換算できるようになります</string>
+    <string name="data_standard_unset">未設定</string>
+    <string name="data_standard_value">%1$s %2$s</string>
+    <string name="data_standard_of">「%1$s」1つ分は…</string>
+    <string name="data_standard_hint">量（例：15）</string>
+    <string name="data_done">完了</string>
+    <string name="data_taken">すでに登録されています。</string>
+    <string name="data_have_tool">家にある</string>
+    <string name="data_aliases">別名</string>
+    <string name="data_alias_hint">別名を追加</string>
+    <string name="data_alias_add">追加</string>
+    <string name="data_substitutes">代わりに使えるもの</string>
+    <string name="data_substitute_note">補足メモ</string>
+    <string name="data_substitute">代用品</string>
+    <string name="data_create">作成</string>
+    <plurals name="data_see_recipes">
+        <item quantity="other">レシピ%1$d件を見る</item>
+    </plurals>
+    <string name="data_merge_with">統合先を選ぶ…</string>
+    <string name="data_merge">統合</string>
+    <string name="data_merge_title">統合しますか？</string>
+    <string name="data_merge_text">「%1$s」がすべて「%2$s」に置き換わり、「%1$s」はなくなります。</string>
+    <string name="data_delete_title">「%1$s」を削除しますか？</string>
+    <string name="data_assign_title">ラベル</string>
+
+    <string name="unit_gram">グラム</string>
+    <string name="unit_kilogram">キログラム</string>
+    <string name="unit_milliliter">ミリリットル</string>
+    <string name="unit_liter">リットル</string>
+    <string name="unit_ounce">オンス</string>
+    <string name="unit_pound">ポンド</string>
+    <string name="unit_fluid_ounce">液量オンス</string>
+    <string name="unit_cup">カップ（米国）</string>
+</resources>

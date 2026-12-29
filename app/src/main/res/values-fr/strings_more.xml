@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="more_title">Plus</string>
+    <string name="more_profile">Profil</string>
+
+    <string name="more_stat_recipes">Recettes</string>
+    <string name="more_stat_tags">Étiquettes</string>
+    <string name="more_stat_users">En cuisine</string>
+
+    <string name="more_kitchen">Cuisine</string>
+    <string name="more_finder">Cuisiner avec ce qu’on a</string>
+    <string name="more_finder_sub">Des idées avec ce qu’il y a chez vous</string>
+    <string name="more_timeline">Historique</string>
+    <string name="more_timeline_sub">Derniers plats cuisinés et modifications</string>
+    <string name="more_ai">Fournisseurs d’IA</string>
+    <string name="more_browser">Mealie dans le navigateur</string>
+    <string name="more_organize">Organisation</string>
+    <string name="more_manage_recipes">Gérer les recettes</string>
+    <string name="more_manage_recipes_sub">En modifier plusieurs à la fois</string>
+    <string name="more_cookbooks">Livres de recettes</string>
+    <string name="more_sorting">Catégories et ingrédients</string>
+    <string name="more_home">À la maison</string>
+    <string name="more_household">Foyer</string>
+    <string name="more_household_sub">Personnes, règles du menu et calendrier</string>
+    <string name="more_automation">Automatisation</string>
+    <string name="more_automation_sub">Notifications et autres programmes</string>
+    <string name="more_import">Transférer des recettes</string>
+    <string name="more_import_sub">Depuis Paprika, Tandoor et d’autres</string>
+    <string name="more_admin">Administration</string>
+    <string name="more_admin_sub">Utilisateurs, sauvegardes et serveur</string>
+    <string name="more_appearance">Apparence</string>
+    <string name="more_language">Langue</string>
+    <string name="more_thanks">Dire merci</string>
+    <string name="more_support">Soutenir Pomealo</string>
+    <string name="more_support_sub">Offrez un café à Arthur</string>
+    <string name="more_sign_out">Se déconnecter</string>
+    <string name="more_sign_out_title">Se déconnecter ?</string>
+    <string name="more_sign_out_text">Vos recettes restent sur le serveur.</string>
+    <string name="more_version">Pomealo %1$s</string>
+    <string name="more_version_server">Pomealo %1$s · Serveur %2$s</string>
+    <string name="more_developer">Développé par Arthur Forster</string>
+
+    <string name="theme_system">Système</string>
+    <string name="theme_light">Clair</string>
+    <string name="theme_dark">Sombre</string>
+
+    <string name="hub_sorting">Catégories et ingrédients</string>
+    <string name="hub_recipes">Recettes</string>
+    <string name="hub_categories">Catégories</string>
+    <string name="hub_tags">Étiquettes</string>
+    <string name="hub_tools">Ustensiles</string>
+    <string name="hub_ingredients">Ingrédients</string>
+    <string name="hub_foods">Aliments</string>
+    <string name="hub_units">Unités</string>
+    <string name="hub_labels">Rayons</string>
+
+    <string name="hub_household">Foyer</string>
+    <string name="hub_people">Personnes</string>
+    <string name="hub_members">Membres</string>
+    <string name="hub_members_sub">Qui peut faire quoi</string>
+    <string name="hub_invite">Inviter quelqu’un</string>
+    <string name="hub_planner">Menus</string>
+    <string name="hub_rules">Règles du menu</string>
+    <string name="hub_calendar">Abonnement au calendrier</string>
+    <string name="hub_calendar_sub">Le menu dans votre calendrier</string>
+    <string name="hub_settings">Paramètres</string>
+    <string name="hub_household_settings">Foyer</string>
+    <string name="hub_household_settings_sub">Premier jour de la semaine, visibilité, nouvelles recettes</string>
+    <string name="hub_group">Groupe</string>
+
+    <string name="hub_automation">Automatisation</string>
+    <string name="hub_automation_text">Mealie prévient d’autres programmes dès qu’il se passe quelque chose.</string>
+    <string name="hub_notifiers">Notifications</string>
+    <string name="hub_notifiers_sub">Sur votre téléphone, dans un chat ou par e-mail</string>
+    <string name="hub_webhooks">Webhooks</string>
+    <string name="hub_webhooks_sub">Transmettent chaque jour le menu</string>
+    <string name="hub_actions">Actions de recette</string>
+    <string name="hub_actions_sub">Vos propres entrées dans les options de chaque recette</string>
+
+    <string name="hub_admin">Administration</string>
+    <string name="hub_users">Utilisateurs</string>
+    <string name="hub_households">Foyers</string>
+    <string name="hub_groups">Groupes</string>
+    <string name="hub_server">Serveur</string>
+    <string name="hub_backups">Sauvegardes</string>
+    <string name="hub_maintenance">Maintenance</string>
+    <string name="hub_status">État</string>
+    <string name="hub_status_sub">Version, vérifications et e-mail</string>
+</resources>

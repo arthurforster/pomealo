@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language_tag">id</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_delete">Hapus</string>
+    <string name="action_save">Simpan</string>
+    <string name="action_search">Cari</string>
+    <string name="action_back">Kembali</string>
+    <string name="action_retry">Coba lagi</string>
+    <string name="action_apply">Terapkan</string>
+    <string name="action_share">Bagikan</string>
+    <string name="action_clear_input">Kosongkan</string>
+    <string name="action_more">Opsi lainnya</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_remove">Hapus</string>
+    <string name="action_create">Buat</string>
+    <string name="action_send">Kirim</string>
+    <string name="action_copy_link">Salin link</string>
+    <string name="action_share_link">Bagikan link</string>
+    <string name="action_open_recipe">Buka resep</string>
+    <string name="message_saved">Tersimpan</string>
+    <string name="message_link_copied">Link disalin</string>
+    <string name="choose_search_or_create">Cari atau buat baru</string>
+    <string name="choose_create">Buat “%1$s”</string>
+    <string name="choose_selected">Dipilih</string>
+    <string name="choose_nothing_found">Tidak ada yang ditemukan.</string>
+    <string name="choose_nothing_yet">Belum ada pilihan di sini.</string>
+    <string name="state_not_loaded">Gagal dimuat</string>
+    <string name="state_offline">Tidak ada koneksi</string>
+    <string name="state_nothing_found">Tidak ada yang ditemukan</string>
+    <string name="word_on">Aktif</string>
+    <string name="word_off">Nonaktif</string>
+    <string name="word_name">Nama</string>
+    <string name="word_note">Catatan</string>
+    <string name="word_title">Judul</string>
+    <string name="word_description">Deskripsi</string>
+    <string name="word_categories">Kategori</string>
+    <string name="word_tags">Tag</string>
+    <string name="servings">Porsi</string>
+    <plurals name="recipe_list_and_more">
+        <item quantity="other">%1$d lainnya</item>
+    </plurals>
+    <string name="duration_days">%1$d hari</string>
+    <string name="duration_hours">%1$d jam</string>
+    <string name="duration_minutes">%1$d mnt</string>
+    <string name="duration_seconds">%1$d dtk</string>
+    <string name="date_today">Hari ini</string>
+    <string name="date_yesterday">Kemarin</string>
+    <string name="date_tomorrow">Besok</string>
+    <string name="file_saving">Menyimpan</string>
+    <string name="file_saved">Tersimpan</string>
+    <string name="file_no_app">HP ini tidak punya aplikasi untuk file</string>
+    <string name="file_no_camera">Aplikasi kamera tidak ditemukan</string>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="login_canceled">Innloggingen ble avbrutt</string>
+    <string name="login_wrong_link">Dette er ikke lenken fra e-posten. Kopier hele lenken og lim den inn her.</string>
+    <string name="login_error_address">%1$s (%2$s)</string>
+    <string name="login_address_title">Hvor finner vi\nMealie hos deg?</string>
+    <string name="login_address_text">Skriv inn adressen du bruker for å åpne Mealie i nettleseren, eller lim inn invitasjonen din.</string>
+    <string name="login_address_hint">mealie.example.com</string>
+    <string name="login_welcome">Godt\nå se deg</string>
+    <string name="login_user">E-post eller brukernavn</string>
+    <string name="login_api_token">API-token</string>
+    <string name="login_password">Passord</string>
+    <string name="login_show_password">Vis passord</string>
+    <string name="login_open_settings">Åpne innstillinger</string>
+    <string name="login_connect">Koble til</string>
+    <string name="login_connecting">Kobler til</string>
+    <string name="login_sign_in">Logg inn</string>
+    <string name="login_signing_in">Logger inn</string>
+    <string name="login_oidc_later">«%1$s» fungerer i appen fra Mealie %2$s. Bruk passordet ditt eller et API-token inntil da.</string>
+    <string name="login_oidc">Fortsett med %1$s</string>
+    <string name="login_forgot">Har du glemt passordet?</string>
+    <string name="login_new_account">Opprett ny konto</string>
+    <string name="login_use_password">Logg inn med passord</string>
+    <string name="login_use_token">Logg inn med API-token</string>
+    <string name="register_title">Bli med og lag mat</string>
+    <string name="register_invited">Du er invitert. Opprett en konto, så er du i gang.</string>
+    <string name="register_text">Opprett en konto og husholdningen din.</string>
+    <string name="register_name">Navnet ditt</string>
+    <string name="register_user">Brukernavn</string>
+    <string name="register_mail">E-post</string>
+    <string name="register_home">Navn på husholdningen</string>
+    <string name="register_seed">Start med matvarer og enheter</string>
+    <string name="register_button">Opprett konto</string>
+    <string name="forgot_title">Glemt\npassordet?</string>
+    <string name="forgot_text">Mealie sender deg en lenke, så du kan velge et nytt.</string>
+    <string name="forgot_mail">E-postadressen din</string>
+    <string name="forgot_button">Send lenke</string>
+    <string name="reset_title">Nytt passord</string>
+    <string name="reset_text">Sjekk innboksen din. Kopier lenken fra e-posten og lim den inn her.</string>
+    <string name="reset_text_link">Etterpå blir du logget inn med en gang.</string>
+    <string name="reset_link">Lenke fra e-posten</string>
+    <string name="reset_button">Lagre passord</string>
+    <string name="login_back">Tilbake til innlogging</string>
+</resources>

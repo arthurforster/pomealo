@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="filter_field_category">Kategori</string>
+    <string name="filter_field_tag">Mærkat</string>
+    <string name="filter_field_food">Ingrediens</string>
+    <string name="filter_field_food_label">Fødevareetiket</string>
+    <string name="filter_field_tool">Redskab</string>
+    <string name="filter_field_household">Husstand</string>
+    <string name="filter_field_owner">Tilhører</string>
+    <string name="filter_field_favorite">Favorit hos</string>
+    <string name="filter_field_rating">Bedømmelse</string>
+    <string name="filter_field_time">Total tid</string>
+    <string name="filter_field_last_made">Sidst lavet</string>
+    <string name="filter_field_created">Oprettet</string>
+    <string name="filter_field_updated">Ændret</string>
+    <string name="filter_op_any_of">en af dem</string>
+    <string name="filter_op_none_of">ingen af dem</string>
+    <string name="filter_op_all_of">alle sammen</string>
+    <string name="filter_op_longer_ago">længere siden end</string>
+    <string name="filter_op_in_last">inden for de seneste</string>
+    <string name="filter_op_never">aldrig</string>
+    <string name="filter_op_ever">mindst én gang</string>
+    <string name="filter_op_from">fra og med</string>
+    <string name="filter_op_until">til og med</string>
+    <string name="filter_op_on">den</string>
+    <string name="filter_op_not_on">ikke den</string>
+    <string name="filter_op_after">efter</string>
+    <string name="filter_op_before">før</string>
+    <string name="filter_op_at_least">mindst</string>
+    <string name="filter_op_at_most">højst</string>
+    <string name="filter_op_exactly">præcis</string>
+    <string name="filter_op_not">ikke</string>
+    <string name="filter_op_more">mere end</string>
+    <string name="filter_op_less">mindre end</string>
+    <string name="filter_op_unset">ikke angivet</string>
+    <string name="filter_op_set">angivet</string>
+    <string name="filter_line_any_of">en af disse: %1$s</string>
+    <string name="filter_line_none_of">ingen af disse: %1$s</string>
+    <string name="filter_line_all_of">alle disse: %1$s</string>
+    <plurals name="filter_line_longer_ago">
+        <item quantity="one">for mere end %1$d dag siden</item>
+        <item quantity="other">for mere end %1$d dage siden</item>
+    </plurals>
+    <plurals name="filter_line_in_last">
+        <item quantity="one">inden for den seneste dag</item>
+        <item quantity="other">inden for de seneste %1$d dage</item>
+    </plurals>
+    <string name="filter_line_from">fra og med %1$s</string>
+    <string name="filter_line_until">til og med %1$s</string>
+    <string name="filter_line_on">den %1$s</string>
+    <string name="filter_line_not_on">ikke den %1$s</string>
+    <string name="filter_line_after">efter %1$s</string>
+    <string name="filter_line_before">før %1$s</string>
+    <string name="filter_line_at_least">mindst %1$s</string>
+    <string name="filter_line_at_most">højst %1$s</string>
+    <string name="filter_line_exactly">præcis %1$s</string>
+    <string name="filter_line_not">ikke %1$s</string>
+    <string name="filter_line_more">mere end %1$s</string>
+    <string name="filter_line_less">mindre end %1$s</string>
+    <plurals name="filter_stars">
+        <item quantity="one">%1$s stjerne</item>
+        <item quantity="other">%1$s stjerner</item>
+    </plurals>
+    <string name="filter_or">eller</string>
+    <string name="filter_and">og</string>
+    <string name="filter_custom">Egen betingelse</string>
+    <string name="filter_remove">Fjern betingelse</string>
+    <string name="filter_add">Betingelse</string>
+    <string name="filter_bad">Mealie forstår ikke dette filter.</string>
+    <plurals name="filter_matches_all">
+        <item quantity="one">Uden en betingelse passer den ene opskrift.</item>
+        <item quantity="other">Uden en betingelse passer alle %1$d opskrifter.</item>
+    </plurals>
+    <plurals name="filter_matches">
+        <item quantity="one">%1$d opskrift passer.</item>
+        <item quantity="other">%1$d opskrifter passer.</item>
+    </plurals>
+    <string name="filter_as_rules">Enkeltvis</string>
+    <string name="filter_as_text">Som tekst</string>
+    <string name="filter_not_splittable">Teksten kan ikke deles op i betingelser</string>
+    <string name="filter_hint_stars">Stjerner fra 0 til 5</string>
+    <string name="filter_hint_time">For eksempel 30 min eller 1 t 15 min</string>
+    <string name="filter_hint_days">Antal dage</string>
+    <string name="filter_hint_date">Dag, måned og år, for eksempel %1$s</string>
+</resources>

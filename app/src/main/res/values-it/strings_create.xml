@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="create_link">Link o video</string>
+    <string name="create_photo">Foto</string>
+    <string name="create_document">Documento</string>
+    <string name="create_ai_hint">Nota per l’AI (facoltativa)</string>
+    <string name="create_text">Testo della ricetta</string>
+    <string name="create_text_hint">Incolla qui la ricetta, anche in disordine. Mealie riconosce ingredienti e passi.</string>
+    <string name="create_blank">La tua ricetta</string>
+    <string name="create_blank_hint">Come si chiama il tuo piatto?</string>
+    <string name="create_links">Tanti link</string>
+    <string name="create_links_hint">Un link per riga</string>
+    <string name="create_code">HTML o JSON</string>
+    <string name="create_code_hint">Codice sorgente della pagina o ricetta in JSON</string>
+
+    <string name="import_reading_archive">Lettura dell’archivio</string>
+    <string name="import_reading_code">Lettura del codice sorgente</string>
+    <string name="import_opening_page">Apertura della pagina</string>
+    <string name="import_preparing_photos">Preparazione delle foto</string>
+    <string name="import_preparing">Preparazione della ricetta</string>
+
+    <string name="import_failed_generic">Non è stato possibile creare la ricetta</string>
+    <string name="import_file_unreadable">Non è stato possibile aprire il file. Salvalo prima sul telefono, poi sceglilo qui.</string>
+    <string name="import_connection_lost">La connessione è caduta. Mealie continua sul server e la ricetta comparirà presto nella tua lista.</string>
+
+    <string name="create_ai_later">Mealie legge foto, testi e documenti dalla versione %1$s. Aggiorna il server e funzionerà anche qui.</string>
+    <string name="create_title">Nuova ricetta</string>
+    <string name="create_tile_link">Link</string>
+    <string name="create_tile_link_sub">Ricetta da un sito</string>
+    <string name="create_tile_photo">Foto</string>
+    <string name="create_tile_photo_sub">Libro, foglietto</string>
+    <string name="create_tile_video">Link, video</string>
+    <string name="create_tile_video_sub">Sito web, TikTok</string>
+    <string name="create_tile_text">Testo</string>
+    <string name="create_tile_text_sub">Incolla la ricetta</string>
+    <string name="create_tile_document">Documento</string>
+    <string name="create_tile_document_sub">PDF, Word, testo</string>
+    <string name="create_write">Scrivila tu</string>
+    <string name="create_more">Altri modi</string>
+    <string name="create_more_sub">Tanti link, codice sorgente, archivio Mealie</string>
+    <string name="create_ai_setup">Configura l’AI</string>
+    <string name="create_ai_setup_sub">Per foto, testi e video Mealie ha bisogno di un provider</string>
+    <string name="create_many_links">Tanti link in una volta</string>
+    <string name="create_many_links_sub">Mealie li recupera uno alla volta in background</string>
+    <string name="create_code_row">HTML o JSON</string>
+    <string name="create_code_row_sub">Se una pagina non si può importare da link</string>
+    <string name="create_archive">Archivio Mealie</string>
+    <string name="create_archive_sub">Una ricetta in un file zip</string>
+    <string name="create_file_unreadable">Non è stato possibile aprire il file</string>
+    <plurals name="create_fetching">
+        <item quantity="one">Mealie sta recuperando %1$d ricetta</item>
+        <item quantity="other">Mealie sta recuperando %1$d ricette</item>
+    </plurals>
+    <string name="create_take_photo">Scatta foto</string>
+    <string name="create_gallery">Galleria</string>
+    <string name="create_choose_file">Scegli un file</string>
+    <string name="create_paste">Incolla</string>
+    <string name="create_link_ai">Siti di ricette, YouTube, TikTok e Instagram. Se mancano dati strutturati, ci pensa l’AI.</string>
+    <string name="create_link_plain">Funziona con quasi tutti i siti di ricette. Per i video Mealie ha bisogno di un provider AI.</string>
+    <string name="create_translate">In italiano</string>
+    <string name="create_translate_to">Italiano</string>
+    <string name="create_with_tags">Crea i tag</string>
+    <string name="create_button">Crea ricetta</string>
+    <string name="create_button_fetch">Recupera ricetta</string>
+    <string name="create_button_fetch_none">Recupera ricette</string>
+    <plurals name="create_button_fetch_many">
+        <item quantity="one">Recupera %1$d ricetta</item>
+        <item quantity="other">Recupera %1$d ricette</item>
+    </plurals>
+    <string name="create_button_ai">Crea ricetta</string>
+    <string name="create_needs_provider">Per questo il tuo Mealie ha bisogno di un provider AI. Configuralo ora.</string>
+    <string name="create_wait">Intanto continua pure a curiosare. Ti avvisiamo appena è pronta.</string>
+    <string name="create_background">Lascia in background</string>
+    <string name="create_done_counts">%1$s, %2$s</string>
+    <plurals name="create_done_ingredients">
+        <item quantity="one">%1$d ingrediente</item>
+        <item quantity="other">%1$d ingredienti</item>
+    </plurals>
+    <plurals name="create_done_steps">
+        <item quantity="one">%1$d passo</item>
+        <item quantity="other">%1$d passi</item>
+    </plurals>
+    <string name="create_view">Vedi la ricetta</string>
+    <string name="create_another">Un’altra</string>
+    <string name="create_failed">Non ha funzionato</string>
+    <string name="create_try_again">Riprova</string>
+    <string name="create_file">File</string>
+
+    <string name="migrate_paprika">Esporta le tue ricette in Paprika e cambia l’estensione del file in .zip.</string>
+    <string name="migrate_tandoor">Esporta le tue ricette in Tandoor nel formato “Default”.</string>
+    <string name="migrate_copymethat">Esporta lì le tue ricette in HTML. Otterrai un file zip.</string>
+    <string name="migrate_plantoeat">Esporta lì le tue ricette.</string>
+    <string name="migrate_recipekeeper">Esporta lì le tue ricette in formato zip.</string>
+    <string name="migrate_myrecipebox">Esporta lì le tue ricette in formato CSV.</string>
+    <string name="migrate_nextcloud">Scarica da Nextcloud la cartella delle ricette in formato zip.</string>
+    <string name="migrate_cookn">Esporta un libro di cucina o un menu nel formato “Cook\'n” e cambia l’estensione del file in .zip.</string>
+    <string name="migrate_chowdown">Scarica il repository in formato zip.</string>
+    <string name="migrate_mealie_alpha">Esporta le ricette dalla vecchia installazione in formato zip.</string>
+    <string name="migrate_name_nextcloud">Nextcloud Cookbook</string>
+    <string name="migrate_name_mealie_alpha">Mealie prima della versione 1</string>
+    <string name="migrate_choose_zip">Scegli un file zip</string>
+    <string name="migrate_choose_csv">Scegli un file CSV</string>
+    <string name="migrate_choose_any">Scegli un file zip, CSV o di testo</string>
+    <string name="migrate_title">Trasferisci ricette</string>
+    <string name="migrate_text">Porta qui la tua raccolta da un altro programma. Quello che hai già in Mealie non cambia.</string>
+    <string name="migrate_afterwards">Dopo</string>
+    <string name="migrate_reports">Resoconti</string>
+    <string name="migrate_reports_sub">Cosa ha funzionato e cosa no</string>
+    <string name="migrate_exports">Esportazioni</string>
+    <string name="migrate_exports_sub">File zip da “Gestisci ricette”</string>
+    <string name="migrate_from">Da %1$s</string>
+    <string name="migrate_tag">Contrassegna le nuove ricette</string>
+    <string name="migrate_tag_sub">Ricevono tutte lo stesso tag, così le ritrovi facilmente</string>
+    <string name="migrate_busy">Trasferimento in corso, può volerci un po’</string>
+    <string name="migrate_start">Trasferisci</string>
+
+    <string name="report_links">Tanti link</string>
+    <string name="report_migration">Migrazione dati</string>
+    <string name="report_restore">Ripristino</string>
+    <string name="report_backup">Backup</string>
+    <string name="report_other">Resoconto</string>
+
+    <string name="report_running">Ancora in corso</string>
+    <string name="report_success">Tutto riuscito</string>
+    <string name="report_partial">Riuscito in parte</string>
+    <string name="report_failed">Non riuscito</string>
+    <string name="reports_title">Resoconti</string>
+    <string name="reports_empty">Ancora nessun resoconto</string>
+    <string name="reports_empty_text">Dopo un’importazione vedrai qui cosa ha funzionato e cosa no.</string>
+    <string name="report_line">%1$s · %2$s</string>
+    <string name="report_delete">Elimina resoconto</string>
+    <string name="report_delete_title">Eliminare il resoconto?</string>
+    <string name="report_delete_text">Sparirà solo questo resoconto (%1$s). Tutto quello che hai importato resta.</string>
+    <plurals name="report_done">
+        <item quantity="one">%1$d riuscito</item>
+        <item quantity="other">%1$d riusciti</item>
+    </plurals>
+    <string name="report_done_and_failed">%1$d riusciti, %2$d no</string>
+    <string name="report_server_works">Mealie continua sul server anche se lasci questa pagina.</string>
+    <string name="report_entry_ok">Riuscito</string>
+    <string name="report_entry_failed">Non riuscito</string>
+</resources>

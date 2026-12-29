@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_address">Dette er ikke en gyldig serveradresse</string>
+    <string name="error_invitation_expired">Invitasjonen gjelder ikke lenger. Be om en ny.</string>
+    <string name="error_link_expired">Lenken gjelder ikke lenger. Be om en ny.</string>
+    <string name="error_401">Innloggingen mislyktes eller er utløpt</string>
+    <string name="error_403">Dette har du ikke tillatelse til</string>
+    <string name="error_404">Ikke funnet</string>
+    <string name="error_413">Filen er for stor for serveren din</string>
+    <string name="error_422">En verdi mangler eller passer ikke. Se gjennom feltene en gang til.</string>
+    <string name="error_429">For mange forsøk. Vent litt</string>
+    <string name="error_500">Serveren har problemer akkurat nå (%1$d)</string>
+    <string name="error_code">Feil %1$d</string>
+    <string name="error_unknown_host">Fant ikke serveren. Er adressen riktig, og er du på nett?</string>
+    <string name="error_timeout">Serveren svarer ikke</string>
+    <string name="error_ssl">Kunne ikke opprette en sikker tilkobling</string>
+    <string name="error_no_connection">Får ikke kontakt med serveren</string>
+    <string name="error_interrupted">Tilkoblingen ble brutt</string>
+    <string name="error_unexpected">Uventet feil</string>
+    <string name="error_signed_out">Serveren din kjenner ikke lenger igjen denne innloggingen</string>
+    <string name="error_home_network">Mealie står på hjemmenettverket ditt. Tillat «Enheter i nærheten», så appen får kontakt.</string>
+    <string name="error_server_too_old">Du har fortsatt Mealie-versjon %1$s. Pomealo trenger minst %2$s.</string>
+</resources>

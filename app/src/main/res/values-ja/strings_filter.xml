@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="filter_field_category">カテゴリ</string>
+    <string name="filter_field_tag">タグ</string>
+    <string name="filter_field_food">材料</string>
+    <string name="filter_field_food_label">食材のラベル</string>
+    <string name="filter_field_tool">調理器具</string>
+    <string name="filter_field_household">世帯</string>
+    <string name="filter_field_owner">所有者</string>
+    <string name="filter_field_favorite">お気に入りに入れた人</string>
+    <string name="filter_field_rating">評価</string>
+    <string name="filter_field_time">合計時間</string>
+    <string name="filter_field_last_made">前回作った日</string>
+    <string name="filter_field_created">追加日</string>
+    <string name="filter_field_updated">変更日</string>
+
+    <string name="filter_op_any_of">いずれか</string>
+    <string name="filter_op_none_of">いずれも除く</string>
+    <string name="filter_op_all_of">すべて含む</string>
+    <string name="filter_op_longer_ago">指定日数より前</string>
+    <string name="filter_op_in_last">指定日数以内</string>
+    <string name="filter_op_never">作ったことがない</string>
+    <string name="filter_op_ever">作ったことがある</string>
+    <string name="filter_op_from">以降</string>
+    <string name="filter_op_until">まで</string>
+    <string name="filter_op_on">当日</string>
+    <string name="filter_op_not_on">当日を除く</string>
+    <string name="filter_op_after">より後</string>
+    <string name="filter_op_before">より前</string>
+    <string name="filter_op_at_least">以上</string>
+    <string name="filter_op_at_most">以下</string>
+    <string name="filter_op_exactly">ちょうど</string>
+    <string name="filter_op_not">以外</string>
+    <string name="filter_op_more">を超える</string>
+    <string name="filter_op_less">未満</string>
+    <string name="filter_op_unset">未設定</string>
+    <string name="filter_op_set">設定済み</string>
+
+    <string name="filter_line_any_of">%1$sのいずれか</string>
+    <string name="filter_line_none_of">%1$sを除く</string>
+    <string name="filter_line_all_of">%1$sをすべて含む</string>
+    <plurals name="filter_line_longer_ago">
+        <item quantity="other">%1$d日より前</item>
+    </plurals>
+    <plurals name="filter_line_in_last">
+        <item quantity="other">直近%1$d日以内</item>
+    </plurals>
+    <string name="filter_line_from">%1$s以降</string>
+    <string name="filter_line_until">%1$sまで</string>
+    <string name="filter_line_on">%1$s</string>
+    <string name="filter_line_not_on">%1$sを除く</string>
+    <string name="filter_line_after">%1$sより後</string>
+    <string name="filter_line_before">%1$sより前</string>
+    <string name="filter_line_at_least">%1$s以上</string>
+    <string name="filter_line_at_most">%1$s以下</string>
+    <string name="filter_line_exactly">ちょうど%1$s</string>
+    <string name="filter_line_not">%1$s以外</string>
+    <string name="filter_line_more">%1$sを超える</string>
+    <string name="filter_line_less">%1$s未満</string>
+    <plurals name="filter_stars">
+        <item quantity="other">星%1$s</item>
+    </plurals>
+
+    <string name="filter_or">または</string>
+    <string name="filter_and">かつ</string>
+    <string name="filter_custom">カスタム条件</string>
+    <string name="filter_remove">条件を削除</string>
+    <string name="filter_add">条件</string>
+    <string name="filter_bad">Mealieがこのフィルターを理解できません。</string>
+    <plurals name="filter_matches_all">
+        <item quantity="other">条件がない場合、%1$d件のレシピすべてが当てはまります。</item>
+    </plurals>
+    <plurals name="filter_matches">
+        <item quantity="other">%1$d件のレシピが当てはまります。</item>
+    </plurals>
+    <string name="filter_as_rules">1つずつ</string>
+    <string name="filter_as_text">テキストで</string>
+    <string name="filter_not_splittable">このテキストは条件に分けられません</string>
+    <string name="filter_hint_stars">星0〜5</string>
+    <string name="filter_hint_time">例：30分、1時間15分</string>
+    <string name="filter_hint_days">日数</string>
+    <string name="filter_hint_date">年、月、日の順に入力（例：%1$s）</string>
+</resources>

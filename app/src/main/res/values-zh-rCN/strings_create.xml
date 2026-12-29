@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="create_link">链接或视频</string>
+    <string name="create_photo">照片</string>
+    <string name="create_document">文档</string>
+    <string name="create_ai_hint">给 AI 的备注（可选）</string>
+    <string name="create_text">食谱文字</string>
+    <string name="create_text_hint">把食谱粘贴到这里，再乱也没关系。Mealie 会找出食材和步骤。</string>
+    <string name="create_blank">自己的食谱</string>
+    <string name="create_blank_hint">这道菜叫什么？</string>
+    <string name="create_links">多个链接</string>
+    <string name="create_links_hint">每行一个链接</string>
+    <string name="create_code">HTML 或 JSON</string>
+    <string name="create_code_hint">网页源代码或 JSON 格式的食谱</string>
+
+    <string name="import_reading_archive">正在读取归档</string>
+    <string name="import_reading_code">正在读取源代码</string>
+    <string name="import_opening_page">正在打开网页</string>
+    <string name="import_preparing_photos">正在准备照片</string>
+    <string name="import_preparing">正在准备食谱</string>
+
+    <string name="import_failed_generic">无法创建食谱</string>
+    <string name="import_file_unreadable">无法打开文件。请先把它保存到手机，再到这里选择。</string>
+    <string name="import_connection_lost">连接断开了。Mealie 会在服务器上继续处理，食谱很快会出现在你的列表里。</string>
+
+    <string name="create_ai_later">Mealie 从 %1$s 版起可以读取照片、文字和文档。更新服务器后，这里也能用。</string>
+    <string name="create_title">新食谱</string>
+    <string name="create_tile_link">链接</string>
+    <string name="create_tile_link_sub">来自网站的食谱</string>
+    <string name="create_tile_photo">照片</string>
+    <string name="create_tile_photo_sub">食谱书、手写纸条</string>
+    <string name="create_tile_video">链接、视频</string>
+    <string name="create_tile_video_sub">网站、TikTok</string>
+    <string name="create_tile_text">文字</string>
+    <string name="create_tile_text_sub">粘贴食谱</string>
+    <string name="create_tile_document">文档</string>
+    <string name="create_tile_document_sub">PDF、Word、文本</string>
+    <string name="create_write">自己写</string>
+    <string name="create_more">更多方式</string>
+    <string name="create_more_sub">多个链接、源代码、Mealie 归档</string>
+    <string name="create_ai_setup">设置 AI</string>
+    <string name="create_ai_setup_sub">Mealie 需要提供者才能处理照片、文字和视频</string>
+    <string name="create_many_links">一次添加多个链接</string>
+    <string name="create_many_links_sub">Mealie 会在后台逐个获取</string>
+    <string name="create_code_row">HTML 或 JSON</string>
+    <string name="create_code_row_sub">网页无法通过链接导入时使用</string>
+    <string name="create_archive">Mealie 归档</string>
+    <string name="create_archive_sub">zip 文件形式的单个食谱</string>
+    <string name="create_file_unreadable">无法打开文件</string>
+    <plurals name="create_fetching">
+        <item quantity="other">Mealie 正在获取 %1$d 个食谱</item>
+    </plurals>
+    <string name="create_take_photo">拍照</string>
+    <string name="create_gallery">相册</string>
+    <string name="create_choose_file">选择文件</string>
+    <string name="create_paste">粘贴</string>
+    <string name="create_link_ai">支持食谱网站、YouTube、TikTok 和 Instagram。如果缺少结构化数据，AI 会来帮忙。</string>
+    <string name="create_link_plain">适用于大多数食谱网站。处理视频时，Mealie 需要 AI 提供者。</string>
+    <string name="create_translate">译成中文</string>
+    <string name="create_translate_to">简体中文</string>
+    <string name="create_with_tags">创建标签</string>
+    <string name="create_button">创建食谱</string>
+    <string name="create_button_fetch">获取食谱</string>
+    <string name="create_button_fetch_none">获取食谱</string>
+    <plurals name="create_button_fetch_many">
+        <item quantity="other">获取 %1$d 个食谱</item>
+    </plurals>
+    <string name="create_button_ai">创建食谱</string>
+    <string name="create_needs_provider">需要先为你的 Mealie 添加 AI 提供者。现在就去设置。</string>
+    <string name="create_wait">你可以继续浏览，完成后会马上告诉你。</string>
+    <string name="create_background">在后台继续</string>
+    <string name="create_done_counts">%1$s，%2$s</string>
+    <plurals name="create_done_ingredients">
+        <item quantity="other">%1$d 种食材</item>
+    </plurals>
+    <plurals name="create_done_steps">
+        <item quantity="other">%1$d 个步骤</item>
+    </plurals>
+    <string name="create_view">查看食谱</string>
+    <string name="create_another">再来一个</string>
+    <string name="create_failed">没有成功</string>
+    <string name="create_try_again">重试</string>
+    <string name="create_file">文件</string>
+
+    <string name="migrate_paprika">在 Paprika 中导出食谱，然后把文件扩展名改成 .zip。</string>
+    <string name="migrate_tandoor">在 Tandoor 中以“Default”格式导出食谱。</string>
+    <string name="migrate_copymethat">在那里把食谱导出为 HTML，你会得到一个 zip 文件。</string>
+    <string name="migrate_plantoeat">在那里导出你的食谱。</string>
+    <string name="migrate_recipekeeper">在那里把食谱导出为 zip。</string>
+    <string name="migrate_myrecipebox">在那里把食谱导出为 CSV。</string>
+    <string name="migrate_nextcloud">从 Nextcloud 把食谱文件夹下载为 zip。</string>
+    <string name="migrate_cookn">以“Cook\'n”格式导出食谱书或菜单，然后把文件扩展名改成 .zip。</string>
+    <string name="migrate_chowdown">把代码仓库下载为 zip。</string>
+    <string name="migrate_mealie_alpha">从旧的安装中把食谱导出为 zip。</string>
+    <string name="migrate_name_nextcloud">Nextcloud Cookbook</string>
+    <string name="migrate_name_mealie_alpha">Mealie 1.0 之前的版本</string>
+    <string name="migrate_choose_zip">选择 zip 文件</string>
+    <string name="migrate_choose_csv">选择 CSV 文件</string>
+    <string name="migrate_choose_any">选择 zip、CSV 或文本文件</string>
+    <string name="migrate_title">搬运食谱</string>
+    <string name="migrate_text">把你在其他程序里的食谱搬过来。Mealie 里已有的内容不会变。</string>
+    <string name="migrate_afterwards">之后</string>
+    <string name="migrate_reports">报告</string>
+    <string name="migrate_reports_sub">哪些成功了，哪些没有</string>
+    <string name="migrate_exports">导出文件</string>
+    <string name="migrate_exports_sub">来自“管理食谱”的 zip 文件</string>
+    <string name="migrate_from">从 %1$s 搬来</string>
+    <string name="migrate_tag">标记新食谱</string>
+    <string name="migrate_tag_sub">它们都会带上专属标签，方便之后找到</string>
+    <string name="migrate_busy">正在搬运，可能需要一会儿</string>
+    <string name="migrate_start">开始搬运</string>
+
+    <string name="report_links">多个链接</string>
+    <string name="report_migration">数据迁移</string>
+    <string name="report_restore">恢复</string>
+    <string name="report_backup">备份</string>
+    <string name="report_other">报告</string>
+
+    <string name="report_running">仍在进行</string>
+    <string name="report_success">全部成功</string>
+    <string name="report_partial">部分成功</string>
+    <string name="report_failed">失败</string>
+    <string name="reports_title">报告</string>
+    <string name="reports_empty">还没有报告</string>
+    <string name="reports_empty_text">导入之后，你可以在这里看到哪些成功了，哪些没有。</string>
+    <string name="report_line">%1$s · %2$s</string>
+    <string name="report_delete">删除报告</string>
+    <string name="report_delete_title">删除报告？</string>
+    <string name="report_delete_text">只会删除%1$s的报告，导入的内容都会保留。</string>
+    <plurals name="report_done">
+        <item quantity="other">%1$d 项成功</item>
+    </plurals>
+    <string name="report_done_and_failed">%1$d 项成功，%2$d 项失败</string>
+    <string name="report_server_works">就算离开这个页面，Mealie 也会在服务器上继续处理。</string>
+    <string name="report_entry_ok">成功</string>
+    <string name="report_entry_failed">未成功</string>
+</resources>

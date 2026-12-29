@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="plan_week_title">Settimana %1$d</string>
+    <string name="plan_today">Oggi</string>
+    <string name="plan_to_current">Vai alla settimana corrente</string>
+    <string name="plan_previous">Settimana precedente</string>
+    <string name="plan_next">Settimana successiva</string>
+    <string name="plan_whole_week_card">In settimana</string>
+    <string name="plan_roll">Piatto a caso</string>
+    <string name="plan_add">Aggiungi un piatto</string>
+    <string name="plan_to_shopping">Aggiungi la settimana alla spesa</string>
+    <string name="plan_scaled">Quantità × %1$s</string>
+    <string name="plan_options">Opzioni</string>
+
+    <string name="plan_entry_note">Nota</string>
+    <string name="plan_whole_week">Tutta la settimana</string>
+    <string name="plan_amount">Quantità</string>
+    <string name="plan_amount_sub">Vale anche per la lista della spesa</string>
+    <string name="plan_less">Meno</string>
+    <string name="plan_more">Più</string>
+    <string name="plan_note_title_hint">Cena fuori</string>
+    <string name="plan_note_text_hint">Tavolo alle otto</string>
+    <string name="plan_move_up">Sposta su</string>
+    <string name="plan_move_down">Sposta giù</string>
+    <string name="plan_reroll">Tira di nuovo il dado</string>
+    <string name="plan_roll_recipe">Ricetta a caso</string>
+    <string name="plan_entry_to_shopping">Aggiungi alla lista della spesa</string>
+    <string name="plan_remove">Rimuovi dal piano alimentare</string>
+
+    <string name="plan_roll_title">Cosa sceglie il dado?</string>
+    <string name="plan_roll_today">Una ricetta a caso per oggi</string>
+    <string name="plan_roll_tomorrow">Una ricetta a caso per domani</string>
+    <string name="plan_roll_on">Una ricetta a caso per %1$s</string>
+    <string name="plan_roll_rules">Regole per il dado</string>
+
+    <string name="plan_pick_title">%1$s, %2$s</string>
+    <string name="plan_pick_title_week">%1$s, questa settimana</string>
+    <string name="plan_by_rules">Secondo le tue regole</string>
+    <string name="plan_pick_hint">Ricetta o nota</string>
+    <string name="plan_pick_note">Annota “%1$s”</string>
+
+    <string name="rules_title">Regole del piano alimentare</string>
+    <string name="rules_new">Nuova regola</string>
+    <string name="rules_empty">Ancora nessuna regola</string>
+    <string name="rules_empty_text">Ad esempio: il lunedì sera solo ricette sotto i 30 minuti. Il dado del piano alimentare le rispetterà.</string>
+    <string name="rules_create">Crea una regola</string>
+    <string name="rules_hint">Se più regole corrispondono, valgono tutte insieme.</string>
+    <string name="rules_all_recipes">Tutte le ricette</string>
+    <string name="rules_when">%1$s, %2$s</string>
+    <string name="rules_any_meal_inline">qualsiasi pasto</string>
+    <string name="rules_and">%1$s e %2$s</string>
+    <string name="rules_or">%1$s o %2$s</string>
+    <string name="rules_condition">%1$s: %2$s</string>
+    <string name="rule_title">Regola</string>
+    <string name="rule_day">Giorno</string>
+    <string name="rule_every_day">Ogni giorno</string>
+    <string name="rule_meal">Pasto</string>
+    <string name="rule_any_meal">Qualsiasi pasto</string>
+    <string name="rule_recipes">Ricette possibili</string>
+    <string name="rule_delete">Elimina regola</string>
+    <string name="rule_delete_title">Eliminare la regola?</string>
+    <string name="rule_delete_text">La regola “%1$s”. Le tue ricette restano.</string>
+    <string name="discard_title">Scartare le modifiche?</string>
+    <string name="discard_action">Scarta</string>
+
+    <string name="ical_title">Abbonamento al calendario</string>
+    <string name="ical_off">Il tuo piano alimentare nel calendario</string>
+    <string name="ical_off_text">Mealie crea un link segreto. Aggiungilo come abbonamento nella tua app calendario e il piano sarà sempre aggiornato accanto ai tuoi appuntamenti.</string>
+    <string name="ical_off_ask">Chiedi a chi gestisce la tua famiglia di attivare l’abbonamento.</string>
+    <string name="ical_turn_on">Attiva</string>
+    <string name="ical_what">Cosa va nel calendario</string>
+    <string name="ical_notes">Note del piano</string>
+    <string name="ical_times">Orari</string>
+    <string name="ical_all_day">Tutto il giorno</string>
+    <string name="ical_duration">Durata in minuti</string>
+    <string name="ical_name">Titolo nel calendario</string>
+    <string name="ical_name_hint">${type} è il pasto, ${title} il piatto.</string>
+    <string name="ical_subscribe">Abbonati nel calendario</string>
+    <string name="ical_no_app">Nessuna app trovata per questo. Il link è stato copiato.</string>
+    <string name="ical_copy">Copia link</string>
+    <string name="ical_copied">Link copiato</string>
+    <string name="ical_share">Condividi link</string>
+    <string name="ical_google">Google Calendar accetta nuovi abbonamenti solo dal computer, in “Altri calendari” e poi “Da URL”. Se cambi qualcosa qui, abbonati di nuovo al link.</string>
+    <string name="ical_new_link">Crea un nuovo link</string>
+    <string name="ical_new_link_title">Creare un nuovo link?</string>
+    <string name="ical_new_link_text">Il link attuale smette di funzionare. Tutti dovranno abbonarsi a quello nuovo.</string>
+    <string name="ical_new_link_action">Crea</string>
+    <string name="ical_turn_off">Disattiva abbonamento</string>
+    <string name="ical_turn_off_title">Disattivare l’abbonamento?</string>
+    <string name="ical_turn_off_text">I calendari che usano il link non riceveranno più nulla.</string>
+    <string name="ical_turn_off_action">Disattiva</string>
+
+    <string name="order_title">Ordine</string>
+    <string name="order_empty">Ancora nessuna etichetta</string>
+    <string name="order_empty_text">Crea prima delle etichette, poi potrai ordinarle qui come le corsie del tuo supermercato.</string>
+    <string name="order_text">Trascina le etichette nell’ordine in cui giri per il supermercato. Vale solo per questa lista.</string>
+    <string name="order_move">Sposta</string>
+</resources>

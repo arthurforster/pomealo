@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="filter_field_category">카테고리</string>
+    <string name="filter_field_tag">태그</string>
+    <string name="filter_field_food">재료</string>
+    <string name="filter_field_food_label">식품 라벨</string>
+    <string name="filter_field_tool">도구</string>
+    <string name="filter_field_household">소속 가구</string>
+    <string name="filter_field_owner">소유자</string>
+    <string name="filter_field_favorite">즐겨찾기한 사람</string>
+    <string name="filter_field_rating">평점</string>
+    <string name="filter_field_time">총 시간</string>
+    <string name="filter_field_last_made">마지막으로 만든 날</string>
+    <string name="filter_field_created">추가한 날</string>
+    <string name="filter_field_updated">변경한 날</string>
+
+    <string name="filter_op_any_of">하나 이상</string>
+    <string name="filter_op_none_of">모두 제외</string>
+    <string name="filter_op_all_of">모두 포함</string>
+    <string name="filter_op_longer_ago">지정 일수보다 오래됨</string>
+    <string name="filter_op_in_last">지정 일수 이내</string>
+    <string name="filter_op_never">만든 적 없음</string>
+    <string name="filter_op_ever">만든 적 있음</string>
+    <string name="filter_op_from">부터</string>
+    <string name="filter_op_until">까지</string>
+    <string name="filter_op_on">해당 날짜</string>
+    <string name="filter_op_not_on">해당 날짜 제외</string>
+    <string name="filter_op_after">다음 날부터</string>
+    <string name="filter_op_before">전날까지</string>
+    <string name="filter_op_at_least">이상</string>
+    <string name="filter_op_at_most">이하</string>
+    <string name="filter_op_exactly">정확히</string>
+    <string name="filter_op_not">제외</string>
+    <string name="filter_op_more">초과</string>
+    <string name="filter_op_less">미만</string>
+    <string name="filter_op_unset">설정 안 됨</string>
+    <string name="filter_op_set">설정됨</string>
+
+    <string name="filter_line_any_of">%1$s 중 하나 이상</string>
+    <string name="filter_line_none_of">%1$s 제외</string>
+    <string name="filter_line_all_of">%1$s 모두 포함</string>
+    <plurals name="filter_line_longer_ago">
+        <item quantity="other">%1$d일보다 오래됨</item>
+    </plurals>
+    <plurals name="filter_line_in_last">
+        <item quantity="other">최근 %1$d일 이내</item>
+    </plurals>
+    <string name="filter_line_from">%1$s부터</string>
+    <string name="filter_line_until">%1$s까지</string>
+    <string name="filter_line_on">%1$s</string>
+    <string name="filter_line_not_on">%1$s 제외</string>
+    <string name="filter_line_after">%1$s 다음 날부터</string>
+    <string name="filter_line_before">%1$s 전날까지</string>
+    <string name="filter_line_at_least">%1$s 이상</string>
+    <string name="filter_line_at_most">%1$s 이하</string>
+    <string name="filter_line_exactly">정확히 %1$s</string>
+    <string name="filter_line_not">%1$s 제외</string>
+    <string name="filter_line_more">%1$s 초과</string>
+    <string name="filter_line_less">%1$s 미만</string>
+    <plurals name="filter_stars">
+        <item quantity="other">별 %1$s개</item>
+    </plurals>
+
+    <string name="filter_or">또는</string>
+    <string name="filter_and">그리고</string>
+    <string name="filter_custom">사용자 지정 조건</string>
+    <string name="filter_remove">조건 삭제</string>
+    <string name="filter_add">조건</string>
+    <string name="filter_bad">Mealie가 이 필터를 이해하지 못해요.</string>
+    <plurals name="filter_matches_all">
+        <item quantity="other">조건이 없으면 레시피 %1$d개가 모두 해당돼요.</item>
+    </plurals>
+    <plurals name="filter_matches">
+        <item quantity="other">레시피 %1$d개가 조건에 맞아요.</item>
+    </plurals>
+    <string name="filter_as_rules">하나씩</string>
+    <string name="filter_as_text">텍스트로</string>
+    <string name="filter_not_splittable">이 텍스트는 조건으로 나눌 수 없어요</string>
+    <string name="filter_hint_stars">별 0~5개</string>
+    <string name="filter_hint_time">예: 30분 또는 1시간 15분</string>
+    <string name="filter_hint_days">일수</string>
+    <string name="filter_hint_date">연, 월, 일 순서로 입력하세요. 예: %1$s</string>
+</resources>

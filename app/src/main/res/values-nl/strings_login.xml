@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="login_canceled">Inloggen geannuleerd</string>
+    <string name="login_wrong_link">Dit is niet de link uit de e-mail. Kopieer de hele link en plak hem hier.</string>
+    <string name="login_error_address">%1$s (%2$s)</string>
+    <string name="login_address_title">Waar staat\nje Mealie?</string>
+    <string name="login_address_text">Vul het adres in waarmee je Mealie in de browser opent, of plak je uitnodiging.</string>
+    <string name="login_address_hint">mealie.voorbeeld.nl</string>
+    <string name="login_welcome">Fijn dat\nje er bent</string>
+    <string name="login_user">E-mailadres of gebruikersnaam</string>
+    <string name="login_api_token">API-token</string>
+    <string name="login_password">Wachtwoord</string>
+    <string name="login_show_password">Wachtwoord tonen</string>
+    <string name="login_open_settings">Instellingen openen</string>
+    <string name="login_connect">Verbinden</string>
+    <string name="login_connecting">Verbinden…</string>
+    <string name="login_sign_in">Inloggen</string>
+    <string name="login_signing_in">Inloggen…</string>
+    <string name="login_oidc_later">“%1$s” werkt in de app vanaf Mealie %2$s. Gebruik tot die tijd je wachtwoord of een API-token.</string>
+    <string name="login_oidc">Doorgaan met %1$s</string>
+    <string name="login_forgot">Wachtwoord vergeten?</string>
+    <string name="login_new_account">Nieuw account aanmaken</string>
+    <string name="login_use_password">Inloggen met wachtwoord</string>
+    <string name="login_use_token">Inloggen met API-token</string>
+    <string name="register_title">Kook gezellig mee</string>
+    <string name="register_invited">Je bent uitgenodigd. Maak een account aan en je kunt meteen beginnen.</string>
+    <string name="register_text">Maak een account en je huishouden aan.</string>
+    <string name="register_name">Je naam</string>
+    <string name="register_user">Gebruikersnaam</string>
+    <string name="register_mail">E-mailadres</string>
+    <string name="register_home">Naam van je huishouden</string>
+    <string name="register_seed">Beginnen met levensmiddelen en eenheden</string>
+    <string name="register_button">Account aanmaken</string>
+    <string name="forgot_title">Wachtwoord\nvergeten?</string>
+    <string name="forgot_text">Mealie stuurt je een link waarmee je een nieuw wachtwoord kiest.</string>
+    <string name="forgot_mail">Je e-mailadres</string>
+    <string name="forgot_button">Link versturen</string>
+    <string name="reset_title">Nieuw wachtwoord</string>
+    <string name="reset_text">Kijk in je mailbox. Kopieer de link uit de e-mail en plak hem hier.</string>
+    <string name="reset_text_link">Daarna ben je meteen ingelogd.</string>
+    <string name="reset_link">Link uit de e-mail</string>
+    <string name="reset_button">Wachtwoord opslaan</string>
+    <string name="login_back">Terug naar inloggen</string>
+</resources>

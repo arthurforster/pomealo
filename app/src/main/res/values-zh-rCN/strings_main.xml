@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_recipes">食谱</string>
+    <string name="tab_plan">计划</string>
+    <string name="tab_shopping">购物</string>
+    <string name="tab_more">更多</string>
+    <string name="dock_create">添加食谱</string>
+
+    <string name="island_import_done">食谱准备好了</string>
+    <string name="island_import_failed">导入没有成功</string>
+    <string name="timer_finished">时间到</string>
+
+    <string name="timer_channel_running">正在运行的计时器</string>
+    <string name="timer_channel_done">计时结束</string>
+    <string name="timer_done_named">%1$s：时间到</string>
+
+    <string name="share_label">保存到 Pomealo</string>
+
+    <string name="favorite_remove">从收藏夹移除</string>
+    <string name="favorite_add">加入收藏夹</string>
+    <string name="rating_stars">%1$d 星，满分 5 星</string>
+</resources>

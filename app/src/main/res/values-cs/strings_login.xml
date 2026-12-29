@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="login_canceled">Přihlášení zrušeno</string>
+    <string name="login_wrong_link">Tohle není odkaz z e-mailu. Zkopírujte ho celý a vložte ho sem.</string>
+    <string name="login_error_address">%1$s (%2$s)</string>
+    <string name="login_address_title">Kde běží\nvaše Mealie?</string>
+    <string name="login_address_text">Zadejte adresu, na které otevíráte Mealie v prohlížeči, nebo vložte pozvánku.</string>
+    <string name="login_address_hint">mealie.priklad.cz</string>
+    <string name="login_welcome">Rádi vás\nvidíme</string>
+    <string name="login_user">E-mail nebo uživatelské jméno</string>
+    <string name="login_api_token">API token</string>
+    <string name="login_password">Heslo</string>
+    <string name="login_show_password">Zobrazit heslo</string>
+    <string name="login_open_settings">Otevřít nastavení</string>
+    <string name="login_connect">Připojit</string>
+    <string name="login_connecting">Připojování</string>
+    <string name="login_sign_in">Přihlásit se</string>
+    <string name="login_signing_in">Přihlašování</string>
+    <string name="login_oidc_later">„%1$s“ funguje v aplikaci od Mealie %2$s. Do té doby použijte heslo nebo API token.</string>
+    <string name="login_oidc">Pokračovat přes %1$s</string>
+    <string name="login_forgot">Zapomenuté heslo?</string>
+    <string name="login_new_account">Vytvořit nový účet</string>
+    <string name="login_use_password">Přihlásit se heslem</string>
+    <string name="login_use_token">Přihlásit se API tokenem</string>
+    <string name="register_title">Pojďte vařit s námi</string>
+    <string name="register_invited">Máte pozvánku. Vytvořte si účet a jdeme na to.</string>
+    <string name="register_text">Vytvořte si účet a svou domácnost.</string>
+    <string name="register_name">Vaše jméno</string>
+    <string name="register_user">Uživatelské jméno</string>
+    <string name="register_mail">E-mail</string>
+    <string name="register_home">Název vaší domácnosti</string>
+    <string name="register_seed">Začít s potravinami a jednotkami</string>
+    <string name="register_button">Vytvořit účet</string>
+    <string name="forgot_title">Zapomenuté\nheslo?</string>
+    <string name="forgot_text">Mealie vám pošle odkaz, přes který si zvolíte nové.</string>
+    <string name="forgot_mail">Váš e-mail</string>
+    <string name="forgot_button">Poslat odkaz</string>
+    <string name="reset_title">Nové heslo</string>
+    <string name="reset_text">Podívejte se do schránky. Zkopírujte odkaz z e-mailu a vložte ho sem.</string>
+    <string name="reset_text_link">Potom vás rovnou přihlásíme.</string>
+    <string name="reset_link">Odkaz z e-mailu</string>
+    <string name="reset_button">Uložit heslo</string>
+    <string name="login_back">Zpět na přihlášení</string>
+</resources>

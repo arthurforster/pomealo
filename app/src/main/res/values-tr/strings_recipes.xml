@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_greeting">Bugün ne pişirsek?</string>
+    <string name="home_greeting_named">Bugün ne pişirsek, %1$s?</string>
+    <plurals name="home_recipes_waiting">
+        <item quantity="one">%1$d tarif seni bekliyor.</item>
+        <item quantity="other">%1$d tarif seni bekliyor.</item>
+    </plurals>
+    <string name="home_filter">Filtre</string>
+    <string name="home_favorites">Favoriler</string>
+    <string name="home_your_favorites">Favorilerin</string>
+    <string name="home_selection">Seçim</string>
+    <string name="home_filter_empty">Bu filtrelere uyan tarif yok.</string>
+    <string name="home_filter_clear">Filtreleri temizle</string>
+    <string name="home_empty">Henüz tarif yok</string>
+    <string name="home_empty_text">Artıya dokun ve ilk yemeğini ekle, örneğin bir fotoğraftan veya bağlantıdan.</string>
+    <string name="home_today">Bugün</string>
+    <string name="home_cookbooks">Yemek kitapları</string>
+    <plurals name="recipes_count">
+        <item quantity="one">%1$d tarif</item>
+        <item quantity="other">%1$d tarif</item>
+    </plurals>
+    <string name="sort_newest">Önce en yeni</string>
+    <string name="sort_name">A’dan Z’ye</string>
+    <string name="sort_rating">En yüksek puan</string>
+    <string name="sort_last_made">Son yapılan</string>
+    <string name="sort_random">Şaşırt beni</string>
+    <string name="search_title">Arama</string>
+    <string name="search_hint">Yemek, malzeme, etiket</string>
+    <string name="search_latest">En yeni tarifler</string>
+    <plurals name="search_hits">
+        <item quantity="one">%1$d sonuç</item>
+        <item quantity="other">%1$d sonuç</item>
+    </plurals>
+    <string name="search_none">Sonuç yok</string>
+    <string name="search_none_text">Bir malzeme veya daha kısa bir kelime dene.</string>
+    <string name="book_empty">Henüz boş</string>
+    <string name="book_empty_text">Şu anda bu yemek kitabının kurallarına uyan tarif yok.</string>
+    <string name="filter_title">Filtrele</string>
+    <string name="filter_reset">Sıfırla</string>
+    <string name="filter_sort">Sırala</string>
+    <string name="filter_time">Süre</string>
+    <string name="filter_up_to_minutes">en fazla %1$d dk</string>
+    <string name="filter_rating">Puan</string>
+    <string name="filter_stars_from">%1$d+</string>
+    <string name="filter_category">Kategori</string>
+    <string name="filter_tags">Etiketler</string>
+    <plurals name="filter_show">
+        <item quantity="one">%1$d tarifi göster</item>
+        <item quantity="other">%1$d tarifi göster</item>
+    </plurals>
+    <string name="filter_show_plain">Tarifleri göster</string>
+    <string name="manage_title">Tarifleri yönet</string>
+    <string name="manage_select">Seç</string>
+    <string name="manage_select_none">Seçimi temizle</string>
+    <string name="manage_select_all">Tümünü seç</string>
+    <string name="manage_change">Değiştir</string>
+    <string name="manage_empty_text">Bu seçim için tarif yok.</string>
+    <plurals name="manage_selected">
+        <item quantity="one">%1$d seçili</item>
+        <item quantity="other">%1$d seçili</item>
+    </plurals>
+    <string name="bulk_sort">Kategori ve etiket ekle</string>
+    <string name="bulk_settings">Ayarlar</string>
+    <string name="bulk_export">Dışa aktar</string>
+    <string name="bulk_export_sub">Hepsi tek bir zip dosyasında</string>
+    <plurals name="bulk_delete_title">
+        <item quantity="one">%1$d tarif silinsin mi?</item>
+        <item quantity="other">%1$d tarif silinsin mi?</item>
+    </plurals>
+    <string name="bulk_delete_text">%1$s. Bu işlem geri alınamaz.</string>
+    <string name="bulk_sort_title">Sınıflandır</string>
+    <string name="bulk_sort_text">Bunlar eklenir. Tariflerde zaten olanlar kalır.</string>
+    <plurals name="bulk_apply">
+        <item quantity="one">%1$d tarife uygula</item>
+        <item quantity="other">%1$d tarife uygula</item>
+    </plurals>
+    <plurals name="bulk_sorted">
+        <item quantity="one">%1$d tarif sınıflandırıldı</item>
+        <item quantity="other">%1$d tarif sınıflandırıldı</item>
+    </plurals>
+    <string name="bulk_settings_text">Seçili tüm tarifler için geçerli olur ve mevcut ayarlarının yerine geçer.</string>
+    <string name="bulk_settings_done">Ayarlar uygulandı</string>
+    <string name="exports_title">Dışa aktarmalar</string>
+    <string name="exports_delete_all">Tümünü sil</string>
+    <string name="exports_delete_title">Tüm dışa aktarmalar silinsin mi?</string>
+    <string name="exports_delete_text">Yalnızca zip dosyaları silinir, tariflerin kalır.</string>
+    <string name="exports_empty">Dışa aktarma yok</string>
+    <string name="exports_empty_text">Yanına almak istediklerini “Tarifleri yönet” altında seç.</string>
+    <string name="exports_text">Mealie dosyaları yalnızca kısa bir süre saklar. Kaydetmek için birine dokun.</string>
+    <string name="exports_row">Tarifler · %1$s</string>
+    <string name="exports_until">Son gün: %1$s</string>
+    <string name="exports_file">tarifler-%1$s.zip</string>
+    <string name="finder_title">Elinde ne var?</string>
+    <string name="finder_add">Malzeme ekle</string>
+    <plurals name="finder_results">
+        <item quantity="one">%1$d fikir</item>
+        <item quantity="other">%1$d fikir</item>
+    </plurals>
+    <string name="finder_searching">Aranıyor</string>
+    <string name="finder_less">Azalt</string>
+    <string name="finder_more">Artır</string>
+    <string name="finder_missing_none">eksik yok</string>
+    <plurals name="finder_missing">
+        <item quantity="one">%1$d eksik</item>
+        <item quantity="other">%1$d eksik</item>
+    </plurals>
+    <string name="finder_start">Artanlar tarife dönüşsün</string>
+    <string name="finder_start_text">Buzdolabında ne varsa seç. Mealie tariflerini en az eksiği olandan başlayarak sıralar.</string>
+    <string name="finder_none">Henüz bir şey çıkmadı</string>
+    <string name="finder_none_text">Birkaç eksik malzemeye daha izin ver veya başka malzeme ekle.</string>
+    <string name="finder_have_all">Her şey var</string>
+    <string name="finder_lacks">Eksik: %1$s</string>
+    <plurals name="finder_lacks_more">
+        <item quantity="one">%1$d tane daha</item>
+        <item quantity="other">%1$d tane daha</item>
+    </plurals>
+    <string name="sorting_hint">Sınıflandır (isteğe bağlı)</string>
+    <string name="timeline_title">Zaman çizelgesi</string>
+    <string name="timeline_add">Yapıldı olarak kaydet</string>
+    <string name="timeline_all">Tümü</string>
+    <string name="timeline_made">Yapılanlar</string>
+    <string name="timeline_changes">Değişiklikler</string>
+    <string name="timeline_empty">Henüz bir şey olmadı</string>
+    <string name="timeline_empty_text">Pişirdikten sonra nasıl olduğunu kaydet. Notla ve fotoğrafla.</string>
+    <string name="timeline_delete_title">Kayıt silinsin mi?</string>
+    <string name="timeline_delete_text">“%1$s” (%2$s) zaman çizelgesinden silinir.</string>
+    <string name="timeline_edit">Kaydı düzenle</string>
+    <string name="timeline_delete">Kaydı sil</string>
+    <string name="timeline_cooked">%1$s bunu yaptı</string>
+    <string name="timeline_cooked_someone">Biri bunu yaptı</string>
+</resources>

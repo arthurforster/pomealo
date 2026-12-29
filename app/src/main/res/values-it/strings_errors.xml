@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_address">Indirizzo del server non valido</string>
+    <string name="error_invitation_expired">Questo invito non è più valido. Chiedine uno nuovo.</string>
+    <string name="error_link_expired">Questo link non è più valido. Richiedine uno nuovo.</string>
+    <string name="error_401">Accesso non riuscito o scaduto</string>
+    <string name="error_403">Non hai i permessi per farlo</string>
+    <string name="error_404">Non trovato</string>
+    <string name="error_413">Il file è troppo grande per il tuo server</string>
+    <string name="error_422">Un valore manca o non va bene. Ricontrolla i campi.</string>
+    <string name="error_429">Troppi tentativi, aspetta un momento</string>
+    <string name="error_500">Il server ha un problema (%1$d)</string>
+    <string name="error_code">Errore %1$d</string>
+    <string name="error_unknown_host">Server non trovato. L’indirizzo è giusto? La connessione c’è?</string>
+    <string name="error_timeout">Il server non risponde</string>
+    <string name="error_ssl">Connessione sicura non riuscita</string>
+    <string name="error_no_connection">Impossibile raggiungere il server</string>
+    <string name="error_interrupted">Connessione interrotta</string>
+    <string name="error_unexpected">Errore imprevisto</string>
+    <string name="error_signed_out">Il tuo server non riconosce più questo accesso</string>
+    <string name="error_home_network">Il tuo Mealie è nella rete di casa. Consenti “Dispositivi nelle vicinanze” perché l’app possa raggiungerlo.</string>
+    <string name="error_server_too_old">Il tuo Mealie è ancora alla versione %1$s. Pomealo richiede almeno la %2$s.</string>
+</resources>

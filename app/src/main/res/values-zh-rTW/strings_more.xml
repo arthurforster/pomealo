@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="more_title">更多</string>
+    <string name="more_profile">個人資料</string>
+
+    <string name="more_stat_recipes">食譜</string>
+    <string name="more_stat_tags">標籤</string>
+    <string name="more_stat_users">大廚</string>
+
+    <string name="more_kitchen">廚房</string>
+    <string name="more_finder">有什麼煮什麼</string>
+    <string name="more_finder_sub">用廚房現有的食材找靈感</string>
+    <string name="more_timeline">時間軸</string>
+    <string name="more_timeline_sub">最近做過和改過什麼</string>
+    <string name="more_ai">AI 提供者</string>
+    <string name="more_browser">在瀏覽器開啟 Mealie</string>
+    <string name="more_organize">整理</string>
+    <string name="more_manage_recipes">管理食譜</string>
+    <string name="more_manage_recipes_sub">一次修改多道食譜</string>
+    <string name="more_cookbooks">食譜書</string>
+    <string name="more_sorting">分類與食材</string>
+    <string name="more_home">我的家</string>
+    <string name="more_household">家庭</string>
+    <string name="more_household_sub">人員、用餐計畫規則和行事曆</string>
+    <string name="more_automation">自動化</string>
+    <string name="more_automation_sub">通知和其他程式</string>
+    <string name="more_import">把食譜搬過來</string>
+    <string name="more_import_sub">從 Paprika、Tandoor 等應用程式</string>
+    <string name="more_admin">管理</string>
+    <string name="more_admin_sub">使用者、備份和伺服器</string>
+    <string name="more_appearance">外觀</string>
+    <string name="more_language">語言</string>
+    <string name="more_thanks">說聲謝謝</string>
+    <string name="more_support">支持 Pomealo</string>
+    <string name="more_support_sub">請 Arthur 喝杯咖啡</string>
+    <string name="more_sign_out">登出</string>
+    <string name="more_sign_out_title">確定要登出嗎？</string>
+    <string name="more_sign_out_text">你的食譜會保留在伺服器上。</string>
+    <string name="more_version">Pomealo %1$s</string>
+    <string name="more_version_server">Pomealo %1$s · 伺服器 %2$s</string>
+    <string name="more_developer">由 Arthur Forster 開發</string>
+
+    <string name="theme_system">系統</string>
+    <string name="theme_light">淺色</string>
+    <string name="theme_dark">深色</string>
+
+    <string name="hub_sorting">分類與食材</string>
+    <string name="hub_recipes">食譜</string>
+    <string name="hub_categories">分類</string>
+    <string name="hub_tags">標籤</string>
+    <string name="hub_tools">工具</string>
+    <string name="hub_ingredients">食材與單位</string>
+    <string name="hub_foods">食材</string>
+    <string name="hub_units">單位</string>
+    <string name="hub_labels">食材標籤</string>
+
+    <string name="hub_household">家庭</string>
+    <string name="hub_people">人員</string>
+    <string name="hub_members">成員</string>
+    <string name="hub_members_sub">誰可以做什麼</string>
+    <string name="hub_invite">邀請他人</string>
+    <string name="hub_planner">用餐計畫</string>
+    <string name="hub_rules">用餐計畫規則</string>
+    <string name="hub_calendar">訂閱行事曆</string>
+    <string name="hub_calendar_sub">在行事曆裡查看用餐計畫</string>
+    <string name="hub_settings">設定</string>
+    <string name="hub_household_settings">家庭</string>
+    <string name="hub_household_settings_sub">每週起始日、瀏覽權限、新食譜</string>
+    <string name="hub_group">群組</string>
+
+    <string name="hub_automation">自動化</string>
+    <string name="hub_automation_text">有新動態時，Mealie 會通知其他程式。</string>
+    <string name="hub_notifiers">通知</string>
+    <string name="hub_notifiers_sub">傳到手機、聊天室或電子郵件</string>
+    <string name="hub_webhooks">Webhook</string>
+    <string name="hub_webhooks_sub">每天把用餐計畫傳送出去</string>
+    <string name="hub_actions">食譜操作</string>
+    <string name="hub_actions_sub">在每道食譜的選單加入自訂項目</string>
+
+    <string name="hub_admin">管理</string>
+    <string name="hub_users">使用者</string>
+    <string name="hub_households">家庭</string>
+    <string name="hub_groups">群組</string>
+    <string name="hub_server">伺服器</string>
+    <string name="hub_backups">備份</string>
+    <string name="hub_maintenance">維護</string>
+    <string name="hub_status">狀態</string>
+    <string name="hub_status_sub">版本、檢查和電子郵件</string>
+</resources>

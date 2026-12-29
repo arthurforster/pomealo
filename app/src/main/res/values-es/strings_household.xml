@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="person_name">Nombre</string>
+    <string name="person_username">Nombre de usuario</string>
+    <string name="person_email">Correo electrónico</string>
+    <string name="password_at_least">Al menos 8 caracteres.</string>
+
+    <string name="profile_title">Perfil</string>
+    <string name="profile_photo">Tu foto</string>
+    <string name="profile_photo_gallery">De la galería</string>
+    <string name="profile_photo_camera">Tomar foto</string>
+    <string name="profile_change_photo">Cambiar foto</string>
+    <string name="profile_recipes">Tus recetas</string>
+    <string name="profile_favorites">Recetas favoritas</string>
+    <string name="profile_created">Creadas por ti</string>
+    <string name="profile_security">Seguridad</string>
+    <string name="profile_password">Cambiar contraseña</string>
+    <string name="profile_tokens">Dispositivos y tokens de API</string>
+    <string name="password_new">Nueva contraseña</string>
+    <string name="password_again">Otra vez</string>
+    <string name="password_mismatch">Las dos aún no coinciden.</string>
+    <string name="password_changed">Contraseña cambiada</string>
+    <string name="password_current">Contraseña actual</string>
+    <string name="password_change">Cambiar</string>
+    <string name="password_after">Tendrás que volver a iniciar sesión en el navegador. Aquí en la app tu sesión sigue abierta.</string>
+
+    <string name="tokens_title">Dispositivos y tokens</string>
+    <string name="tokens_new">Nuevo token</string>
+    <string name="tokens_empty">No hay tokens</string>
+    <string name="tokens_empty_text">Con un token, otros programas como Home Assistant pueden acceder a Mealie.</string>
+    <string name="tokens_hint">Quien tenga un token puede hacer cualquier cosa en tu nombre. Elimina los que ya no necesites.</string>
+    <string name="tokens_delete_title">¿Eliminar “%1$s”?</string>
+    <string name="tokens_delete_text">El dispositivo o programa con este token perderá el acceso de inmediato.</string>
+    <string name="tokens_since_here">Este teléfono. Creado: %1$s</string>
+    <string name="tokens_since">Creado: %1$s</string>
+    <string name="tokens_name_hint">¿Para qué? Por ejemplo, Home Assistant</string>
+    <string name="tokens_create">Crear</string>
+    <string name="tokens_copy_now">Cópialo ahora</string>
+    <string name="tokens_copy_text">Mealie solo muestra el token esta vez.</string>
+    <string name="tokens_copy">Copiar</string>
+    <string name="tokens_copied">Token copiado</string>
+
+    <string name="right_organize">Organizar</string>
+    <string name="right_organize_sub">Cambiar categorías, etiquetas, alimentos y unidades</string>
+    <string name="right_invite">Invitar</string>
+    <string name="right_invite_sub">Traer a más personas a la casa</string>
+    <string name="right_household">Administrar la casa</string>
+    <string name="right_household_sub">Ajustes, notificaciones y webhooks</string>
+    <string name="right_group">Administrar el grupo</string>
+    <string name="right_group_sub">Permisos de los miembros y proveedores de IA</string>
+
+    <string name="members_title">Miembros</string>
+    <string name="members_all_rights">Puede hacer todo</string>
+    <string name="members_no_rights">Cocina en equipo</string>
+    <string name="members_self">Solo otra persona puede cambiar tus permisos.</string>
+    <string name="members_admin">Los admins siempre pueden hacer todo.</string>
+    <string name="members_need_group">Quien administra el grupo puede cambiar los permisos.</string>
+
+    <string name="invite_title">Invitar</string>
+    <string name="invite_sent">Invitación enviada</string>
+    <string name="invite_no_mail">Mealie no puede enviar correos. Comparte tú el enlace.</string>
+    <string name="invite_household">Casa</string>
+    <string name="invite_valid_for">Válida para</string>
+    <string name="invite_less">Menos</string>
+    <string name="invite_more">Más</string>
+    <string name="invite_create_link">Crear enlace</string>
+    <string name="invite_ready">Tu invitación</string>
+    <string name="invite_text">Quien abra el enlace crea una cuenta y ya puede cocinar contigo. En Pomealo también se puede pegar en el campo de la dirección.</string>
+    <string name="invite_mail_hint">O por correo a…</string>
+
+    <string name="house_week">Semana</string>
+    <string name="house_week_start">Primer día</string>
+    <string name="house_week_start_title">Primer día de la semana</string>
+    <string name="house_visibility">Visibilidad</string>
+    <string name="house_private">Casa privada</string>
+    <string name="house_private_sub">Sin iniciar sesión no se ve nada. Los enlaces compartidos siguen funcionando.</string>
+    <string name="house_lock">Proteger recetas de otras casas</string>
+    <string name="house_lock_sub">Las otras casas pueden ver tus recetas, pero no cambiarlas</string>
+    <string name="house_new_recipes">Las recetas nuevas se crean</string>
+    <string name="house_new_public">Públicas</string>
+    <string name="house_new_nutrition">Con valores nutricionales</string>
+    <string name="house_new_assets">Con recursos</string>
+    <string name="house_new_landscape">En vista horizontal</string>
+    <string name="house_new_landscape_sub">Solo para el navegador</string>
+    <string name="house_new_comments">Sin comentarios</string>
+
+    <string name="group_page_title">Grupo</string>
+    <string name="group_page_text">Un grupo une varias casas. Comparten recetas, categorías y alimentos.</string>
+    <string name="group_page_private_sub">Sin iniciar sesión no se ve nada, ni siquiera las recetas públicas</string>
+    <string name="group_page_storage">Almacenamiento e IA</string>
+    <string name="group_page_used">Espacio usado</string>
+    <string name="group_page_ai">Proveedores de IA</string>
+    <string name="group_page_prompts">Instrucciones para la IA</string>
+    <string name="group_page_prompts_sub">Lo que Mealie le dice a la IA en cada tarea</string>
+    <string name="group_private">Grupo privado</string>
+    <string name="mealie_news">Novedades de Mealie</string>
+    <string name="mealie_news_sub">Avisos sobre versiones nuevas en el navegador</string>
+    <plurals name="people_count">
+        <item quantity="one">%1$d persona</item>
+        <item quantity="other">%1$d personas</item>
+    </plurals>
+    <plurals name="households_count">
+        <item quantity="one">%1$d casa</item>
+        <item quantity="other">%1$d casas</item>
+    </plurals>
+    <string name="person_is_you">%1$s (tú)</string>
+    <string name="two_facts">%1$s · %2$s</string>
+
+    <string name="households_title">Casas</string>
+    <string name="households_new">Nueva casa</string>
+    <string name="households_name">Nombre</string>
+    <string name="households_group">Grupo</string>
+    <string name="households_hint">Las casas del mismo grupo comparten recetas. Los planes de comidas y las listas de compras son de cada una.</string>
+    <string name="households_one">Casa</string>
+    <string name="households_delete">Eliminar casa</string>
+    <string name="households_delete_title">¿Eliminar “%1$s”?</string>
+    <string name="households_delete_text">También se perderán los planes de comidas, las listas de compras y los recetarios de esta casa.</string>
+    <plurals name="households_not_empty">
+        <item quantity="one">Aquí todavía vive %1$d persona. Solo puedes eliminar una casa vacía.</item>
+        <item quantity="other">Aquí todavía viven %1$d personas. Solo puedes eliminar una casa vacía.</item>
+    </plurals>
+    <string name="groups_title">Grupos</string>
+    <string name="groups_new">Nuevo grupo</string>
+    <string name="groups_hint">Un grupo es un mundo aparte: solo sus casas ven sus recetas, categorías y alimentos.</string>
+    <string name="groups_delete_text">Se perderán todas las recetas, casas, categorías y alimentos de este grupo.</string>
+    <string name="groups_private_sub">Sin iniciar sesión no se ve nada</string>
+    <string name="groups_delete">Eliminar grupo</string>
+    <string name="groups_not_empty">Solo puedes eliminar un grupo cuando ya no quede nadie en él.</string>
+
+    <string name="users_title">Usuarios</string>
+    <string name="users_invite">Invitar con un enlace</string>
+    <string name="users_invitations">Invitaciones pendientes</string>
+    <string name="users_unlock">Desbloquear cuentas</string>
+    <string name="users_unlock_sub">Escribir mal la contraseña demasiadas veces bloquea la cuenta por un tiempo</string>
+    <string name="users_unlocked_none">No había ninguna cuenta bloqueada</string>
+    <plurals name="users_unlocked">
+        <item quantity="one">%1$d cuenta desbloqueada</item>
+        <item quantity="other">%1$d cuentas desbloqueadas</item>
+    </plurals>
+    <string name="users_new">Nuevo usuario</string>
+    <string name="users_admin">Admin</string>
+    <string name="users_no_invitations">Ahora mismo no hay invitaciones pendientes.</string>
+    <string name="users_invitation">Invitación</string>
+    <plurals name="users_invitation_left">
+        <item quantity="one">Para %1$d persona más</item>
+        <item quantity="other">Para %1$d personas más</item>
+    </plurals>
+    <string name="users_one">Usuario</string>
+    <string name="users_created">Usuario creado</string>
+    <string name="users_password">Contraseña</string>
+    <string name="users_password_hint">Al menos 8 caracteres</string>
+    <string name="users_household">Casa</string>
+    <string name="users_choose">Elegir</string>
+    <string name="users_sign_in_by">Inicia sesión con</string>
+    <string name="users_rights">Permisos</string>
+    <string name="users_admin_self">No puedes quitarte esto a ti</string>
+    <string name="users_admin_sub">Puede hacer todo, también administrar usuarios y copias de seguridad</string>
+    <string name="users_account">Cuenta</string>
+    <string name="users_reset">Restablecer contraseña</string>
+    <string name="users_reset_sub">Crea un enlace para elegir una contraseña nueva</string>
+    <string name="users_reset_title">Enlace de restablecimiento</string>
+    <string name="users_reset_text">Envíaselo solo a %1$s. Quien lo tenga puede elegir una contraseña nueva, en el navegador o en Pomealo.</string>
+    <string name="users_delete">Eliminar cuenta</string>
+    <string name="users_delete_title">¿Eliminar la cuenta de %1$s?</string>
+    <string name="users_delete_text">Las recetas pasan a otra persona del grupo. También se eliminarán las listas de compras, las entradas del plan de comidas y los comentarios de esta persona.</string>
+</resources>

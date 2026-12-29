@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_recipes">Recepty</string>
+    <string name="tab_plan">Jídelníček</string>
+    <string name="tab_shopping">Nákup</string>
+    <string name="tab_more">Více</string>
+    <string name="dock_create">Přidat recept</string>
+    <string name="island_import_done">Recept je hotový</string>
+    <string name="island_import_failed">Import se nepovedl</string>
+    <string name="timer_finished">Hotovo</string>
+    <string name="timer_channel_running">Běžící časovače</string>
+    <string name="timer_channel_done">Časovač doběhl</string>
+    <string name="timer_done_named">Hotovo: %1$s</string>
+    <string name="share_label">Uložit do Pomealo</string>
+    <string name="favorite_remove">Odebrat z oblíbených</string>
+    <string name="favorite_add">Přidat do oblíbených</string>
+    <string name="rating_stars">%1$d z 5 hvězdiček</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_recipes">Przepisy</string>
+    <string name="tab_plan">Plan</string>
+    <string name="tab_shopping">Zakupy</string>
+    <string name="tab_more">Więcej</string>
+    <string name="dock_create">Dodaj przepis</string>
+    <string name="island_import_done">Przepis gotowy</string>
+    <string name="island_import_failed">Import się nie udał</string>
+    <string name="timer_finished">Gotowe</string>
+    <string name="timer_channel_running">Aktywne minutniki</string>
+    <string name="timer_channel_done">Koniec odliczania</string>
+    <string name="timer_done_named">Gotowe: %1$s</string>
+    <string name="share_label">Zapisz w Pomealo</string>
+    <string name="favorite_remove">Usuń z ulubionych</string>
+    <string name="favorite_add">Dodaj do ulubionych</string>
+    <string name="rating_stars">%1$d z 5 gwiazdek</string>
+</resources>

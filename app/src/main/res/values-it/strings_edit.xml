@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutrient_calories">Calorie</string>
+    <string name="nutrient_carbohydrates">Carboidrati</string>
+    <string name="nutrient_sugar">di cui zuccheri</string>
+    <string name="nutrient_protein">Proteine</string>
+    <string name="nutrient_fat">Grassi</string>
+    <string name="nutrient_saturated_fat">di cui saturi</string>
+    <string name="nutrient_unsaturated_fat">di cui insaturi</string>
+    <string name="nutrient_trans_fat">di cui grassi trans</string>
+    <string name="nutrient_fiber">Fibre</string>
+    <string name="nutrient_cholesterol">Colesterolo</string>
+    <string name="nutrient_sodium">Sodio</string>
+    <string name="nutrient_kcal">kcal</string>
+    <string name="nutrient_gram">g</string>
+    <string name="nutrient_milligram">mg</string>
+    <string name="nutrient_field">%1$s (%2$s)</string>
+
+    <string name="edit_no_photo_at_link">Salvata, ma da quel link non c’era nessuna foto da recuperare</string>
+    <string name="edit_photo_failed">Salvata, tranne la foto: %1$s</string>
+    <string name="edit_not_loaded">Impossibile caricare la ricetta</string>
+    <string name="edit_change_photo">Cambia foto</string>
+
+    <string name="edit_name">Nome</string>
+    <string name="edit_servings">Porzioni</string>
+    <string name="edit_total_time">Tempo totale</string>
+    <string name="edit_total_time_hint">45 min</string>
+    <string name="edit_prep_time">Tempo di preparazione</string>
+    <string name="edit_prep_time_hint">15 min</string>
+    <string name="edit_cook_time">Tempo di cottura</string>
+    <string name="edit_cook_time_hint">30 min</string>
+    <string name="edit_yield_amount">Quantità prodotta</string>
+    <string name="edit_yield_what">Unità prodotta</string>
+    <string name="edit_yield_what_hint">Pagnotte</string>
+    <string name="edit_organize">Categorie, tag, strumenti</string>
+    <string name="edit_ingredients">Ingredienti</string>
+    <string name="edit_ingredient_hint">250 g di farina</string>
+    <string name="edit_add_ingredient">Ingrediente</string>
+    <string name="edit_steps">Preparazione</string>
+    <string name="edit_step_title">Titolo breve</string>
+    <string name="edit_step">Passo %1$d</string>
+    <string name="edit_add_step">Passo</string>
+    <string name="edit_notes">Note</string>
+    <string name="edit_note_hint">Consiglio, variante, conservazione…</string>
+    <string name="edit_note_remove">Rimuovi nota</string>
+    <string name="edit_add_note">Nota</string>
+    <string name="edit_assets">Risorse</string>
+    <string name="edit_uploading">Caricamento in corso</string>
+    <string name="edit_add_file">File</string>
+    <string name="edit_more_details">Altri dettagli</string>
+    <string name="edit_link">Link originale</string>
+    <string name="edit_nutrition">Valori nutrizionali per porzione</string>
+    <plurals name="edit_nutrition_count">
+        <item quantity="one">%1$d valore</item>
+        <item quantity="other">%1$d valori</item>
+    </plurals>
+    <string name="edit_nutrition_hint">La ricetta li mostra solo se “Mostra valori nutrizionali” è attivo nelle impostazioni.</string>
+    <string name="edit_settings">Impostazioni</string>
+    <string name="edit_owner">Proprietario</string>
+    <string name="edit_owner_title">Di chi è questa ricetta?</string>
+    <string name="edit_extra_key">Campo</string>
+    <string name="edit_extra_value">Valore</string>
+    <string name="edit_extra_remove">Rimuovi campo</string>
+    <string name="edit_extra_add">Campo aggiuntivo per l’API</string>
+    <string name="edit_close">Chiudi</string>
+    <string name="edit_move">Sposta</string>
+    <string name="edit_line_more">Altro per questa riga</string>
+    <string name="edit_keep_editing">Continua a modificare</string>
+
+    <string name="section_name">Nome della sezione</string>
+    <string name="section_remove">Rimuovi sezione</string>
+    <string name="section_before">Inizia una sezione qui sopra</string>
+    <string name="step_image_remove">Rimuovi immagine</string>
+
+    <string name="setting_public">Pubblica</string>
+    <string name="setting_public_sub">Visibile senza accesso se gruppo e famiglia sono pubblici</string>
+    <string name="setting_nutrition">Mostra valori nutrizionali</string>
+    <string name="setting_assets">Mostra risorse</string>
+    <string name="setting_landscape">Vista orizzontale</string>
+    <string name="setting_landscape_sub">Layout largo nel browser</string>
+    <string name="setting_comments_off">Disattiva i commenti</string>
+    <string name="setting_locked">Bloccata</string>
+    <string name="setting_locked_sub">Solo tu e gli amministratori potete modificare la ricetta</string>
+
+    <string name="edit_photo_title">Foto</string>
+    <string name="edit_photo_gallery">Dalla galleria</string>
+    <string name="edit_photo_camera">Fotocamera</string>
+    <string name="edit_photo_from_link">Recupera da un link</string>
+    <string name="edit_photo_keep">Tieni la foto attuale</string>
+    <string name="edit_photo_remove">Rimuovi foto</string>
+    <string name="edit_photo_remove_sub">Verrà eliminata al salvataggio</string>
+    <string name="edit_photo_link_title">Foto da un link</string>
+    <string name="edit_photo_link_hint">Il link deve portare direttamente a un’immagine.</string>
+
+    <string name="ingredient_title">Ingrediente</string>
+    <string name="ingredient_amount">Quantità</string>
+    <string name="ingredient_unit">Unità</string>
+    <string name="ingredient_unit_none">Nessuna</string>
+    <string name="ingredient_unit_clear">Nessuna unità</string>
+    <string name="ingredient_food">Alimento</string>
+    <string name="ingredient_food_none">Nessuno</string>
+    <string name="ingredient_recipe">Un’altra ricetta</string>
+    <string name="ingredient_recipe_sub">Ad esempio un impasto base</string>
+    <string name="ingredient_recipe_none">Nessuna ricetta</string>
+    <string name="ingredient_or">O %1$s</string>
+    <string name="ingredient_or_other">qualcos’altro</string>
+    <string name="ingredient_or_note">Nota a riguardo</string>
+    <string name="ingredient_or_remove">Rimuovi alternativa</string>
+    <string name="ingredient_alternative">Alternativa</string>
+    <string name="ingredient_note_hint">tritato fine</string>
+    <string name="ingredient_original">In origine: %1$s</string>
+    <string name="ingredient_below">Ingrediente qui sotto</string>
+    <string name="ingredient_remove">Rimuovi ingrediente</string>
+    <string name="pick_recipe_hint">Cerca una ricetta</string>
+    <string name="pick_recipe_failed">Le ricette non sono arrivate. Controlla la connessione.</string>
+
+    <string name="step_title">Passo %1$d</string>
+    <string name="step_link_ingredients">Collega ingredienti</string>
+    <string name="step_link_notes">Collega note</string>
+    <string name="step_duration">Durata</string>
+    <string name="step_add_image">Allega un’immagine</string>
+    <string name="step_title_remove">Rimuovi titolo breve</string>
+    <string name="step_title_add">Titolo breve</string>
+    <string name="step_below">Passo qui sotto</string>
+    <string name="step_merge">Unisci al passo %1$d</string>
+    <string name="step_to_top">Sposta all’inizio</string>
+    <string name="step_to_bottom">Sposta alla fine</string>
+    <string name="step_remove">Rimuovi passo</string>
+    <string name="step_ingredients">Ingredienti</string>
+    <string name="step_from_text">Riconosci dal testo</string>
+    <string name="step_notes">Note</string>
+    <string name="step_duration_example">10 min</string>
+    <string name="step_duration_hint">La modalità cucina offre un timer per questo tempo. Vuoto significa: nessuna durata fissa.</string>
+
+    <string name="organize_title">Organizza</string>
+    <string name="organize_tools">Strumenti da cucina</string>
+</resources>

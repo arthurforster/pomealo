@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_address">Alamat server tidak valid</string>
+    <string name="error_invitation_expired">Undangan ini sudah tidak berlaku. Minta yang baru.</string>
+    <string name="error_link_expired">Link ini sudah tidak berlaku. Minta yang baru.</string>
+    <string name="error_401">Login gagal atau sudah kedaluwarsa</string>
+    <string name="error_403">Kamu tidak punya izin untuk ini</string>
+    <string name="error_404">Tidak ditemukan</string>
+    <string name="error_413">File terlalu besar untuk servermu</string>
+    <string name="error_422">Ada nilai yang kosong atau tidak cocok. Periksa lagi isiannya.</string>
+    <string name="error_429">Terlalu banyak percobaan, tunggu sebentar ya</string>
+    <string name="error_500">Server sedang bermasalah (%1$d)</string>
+    <string name="error_code">Error %1$d</string>
+    <string name="error_unknown_host">Server tidak ditemukan. Apakah alamatnya benar dan kamu online?</string>
+    <string name="error_timeout">Server tidak merespons</string>
+    <string name="error_ssl">Koneksi aman gagal</string>
+    <string name="error_no_connection">Server tidak bisa dijangkau</string>
+    <string name="error_interrupted">Koneksi terputus</string>
+    <string name="error_unexpected">Terjadi error tak terduga</string>
+    <string name="error_signed_out">Servermu tidak lagi mengenali login ini</string>
+    <string name="error_home_network">Mealie-mu ada di jaringan rumah. Izinkan “Perangkat di sekitar” supaya aplikasi bisa menjangkaunya.</string>
+    <string name="error_server_too_old">Mealie-mu masih versi %1$s. Pomealo perlu minimal versi %2$s.</string>
+</resources>

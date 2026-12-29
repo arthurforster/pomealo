@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="login_canceled">Giriş iptal edildi</string>
+    <string name="login_wrong_link">Bu, e-postadaki bağlantı değil. Tamamını kopyalayıp buraya yapıştır.</string>
+    <string name="login_error_address">%1$s (%2$s)</string>
+    <string name="login_address_title">Mealie sunucun\nnerede?</string>
+    <string name="login_address_text">Mealie’yi tarayıcıda açtığın adresi gir veya davetini yapıştır.</string>
+    <string name="login_address_hint">mealie.ornek.com</string>
+    <string name="login_welcome">Seni görmek\nne güzel</string>
+    <string name="login_user">E-posta veya kullanıcı adı</string>
+    <string name="login_api_token">API anahtarı</string>
+    <string name="login_password">Şifre</string>
+    <string name="login_show_password">Şifreyi göster</string>
+    <string name="login_open_settings">Ayarları aç</string>
+    <string name="login_connect">Bağlan</string>
+    <string name="login_connecting">Bağlanıyor</string>
+    <string name="login_sign_in">Giriş yap</string>
+    <string name="login_signing_in">Giriş yapılıyor</string>
+    <string name="login_oidc_later">“%1$s” uygulamada Mealie %2$s sürümünden itibaren çalışır. O zamana kadar şifreni veya bir API anahtarı kullan.</string>
+    <string name="login_oidc">%1$s ile devam et</string>
+    <string name="login_forgot">Şifreni mi unuttun?</string>
+    <string name="login_new_account">Yeni hesap oluştur</string>
+    <string name="login_use_password">Şifreyle giriş yap</string>
+    <string name="login_use_token">API anahtarıyla giriş yap</string>
+    <string name="register_title">Gel, birlikte pişirelim</string>
+    <string name="register_invited">Davetlisin. Bir hesap oluştur, hemen başla.</string>
+    <string name="register_text">Hesabını ve haneni oluştur.</string>
+    <string name="register_name">Adın</string>
+    <string name="register_user">Kullanıcı adı</string>
+    <string name="register_mail">E-posta</string>
+    <string name="register_home">Hanenin adı</string>
+    <string name="register_seed">Gıdalar ve birimlerle başla</string>
+    <string name="register_button">Hesap oluştur</string>
+    <string name="forgot_title">Şifreni mi\nunuttun?</string>
+    <string name="forgot_text">Mealie sana yeni bir şifre seçmen için bağlantı gönderir.</string>
+    <string name="forgot_mail">E-postan</string>
+    <string name="forgot_button">Bağlantı gönder</string>
+    <string name="reset_title">Yeni şifre</string>
+    <string name="reset_text">Gelen kutuna bak. E-postadaki bağlantıyı kopyalayıp buraya yapıştır.</string>
+    <string name="reset_text_link">Sonrasında hemen giriş yapmış olursun.</string>
+    <string name="reset_link">E-postadaki bağlantı</string>
+    <string name="reset_button">Şifreyi kaydet</string>
+    <string name="login_back">Girişe dön</string>
+</resources>
