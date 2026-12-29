@@ -34,4 +34,6 @@ Die APK liegt danach in `app/build/outputs/apk/release/`. Der Signaturschlüssel
 | `ui/theme` | Farben, Glas, weiche Ecken, Symbole |
 | `ui/components`, `ui/screens` | Bausteine und Bildschirme |
 
+Wie sich alles bewegt und warum, mit allen Werten: [ANIMATIONEN.md](ANIMATIONEN.md).
+
 Symbole: [Lucide](https://lucide.dev), ISC-Lizenz.
