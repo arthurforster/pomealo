@@ -7,7 +7,7 @@ Stand: `[ ]` offen, `[~]` gebaut, noch nicht geprüft, `[x]` gebaut und im Emula
 - Repo und App: Englisch ist die Hauptsprache, Deutsch die zweite
 - Zu jeder Version gehört ein Eintrag im [Changelog](CHANGELOG.md), geschrieben für Nutzer
 - Keine GitHub Actions ohne ausdrückliche Zustimmung, die APK wird lokal gebaut
-- Als Autoren stehen immer Arthur Forster und Claude
+- Autoren im Repo und in den Commits: immer Arthur Forster und Claude. In der App selbst steht nur Arthur Forster
 
 ## Version 1.0.3
 - [x] Suche: „x Treffer“ springt beim Tippen nicht mehr
