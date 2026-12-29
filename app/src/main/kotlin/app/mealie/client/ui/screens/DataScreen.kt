@@ -130,7 +130,7 @@ internal fun BoxScope.SelectBar(show: Boolean, text: String, content: @Composabl
     show, Modifier.align(Alignment.BottomCenter), enter = slideInVertically(Springs.offset) { it * 2 } + fadeIn(Springs.fade()), exit = slideOutVertically(Springs.offset) { it * 2 } + fadeOut(Springs.fade()),
 ) {
     Row(Modifier.fillMaxWidth().imePadding().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 12.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
-        Text(text, Modifier.weight(1f).background(MaterialTheme.colorScheme.surfaceContainerLowest, CircleShape).padding(horizontal = 18.dp, vertical = 14.dp), style = MaterialTheme.typography.titleSmall, maxLines = 1)
+        Text(text, Modifier.weight(1f).background(MaterialTheme.colorScheme.surfaceContainerLowest, CircleShape).padding(horizontal = 18.dp, vertical = 14.dp), style = MaterialTheme.typography.titleSmall, maxLines = 2)
         content()
     }
 }
@@ -289,7 +289,7 @@ internal fun DataTray(kind: DataKind, o: JsonObject?, load: Load<List<JsonObject
                 else Group {
                     TextRow(stringResource(R.string.word_name), d.name, { set("name" to it) }, hint = stringResource(kind.hint), divider = true)
                     TextRow(stringResource(R.string.data_plural), d.str("pluralName"), { set("pluralName" to it.ifBlank { null }) }, divider = true)
-                    if (kind == DataKind.Units) Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    if (kind == DataKind.Units) Row(Modifier, Arrangement.spacedBy(16.dp), Alignment.Bottom) {
                         TextRow(stringResource(R.string.data_abbreviation), d.str("abbreviation"), { set("abbreviation" to it) }, Modifier.weight(1f), stringResource(R.string.data_abbreviation_hint), divider = true)
                         TextRow(stringResource(R.string.data_abbreviation_plural), d.str("pluralAbbreviation"), { set("pluralAbbreviation" to it) }, Modifier.weight(1f), divider = true)
                     }

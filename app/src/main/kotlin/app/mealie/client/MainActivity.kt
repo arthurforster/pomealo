@@ -7,14 +7,17 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.core.content.IntentCompat
 import androidx.core.view.WindowCompat
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import app.mealie.client.data.Language
 import app.mealie.client.ui.Root
+import app.mealie.client.ui.motion.reading
 import app.mealie.client.ui.screens.Oidc
 import app.mealie.client.ui.screens.SharedInput
 import kotlinx.coroutines.launch
@@ -40,7 +43,10 @@ class MainActivity : ComponentActivity() {
         if (Build.VERSION.SDK_INT >= 29) window.isNavigationBarContrastEnforced = false
         useHighestRefreshRate()
         if (savedInstanceState == null) handle(intent)
-        setContent { Root(application as MealieApp, shared) { shared = null } }
+        setContent {
+            // Fehlt die Sprache des Handys, sind die Texte englisch und laufen dann auch von links nach rechts.
+            CompositionLocalProvider(LocalLayoutDirection provides reading) { Root(application as MealieApp, shared) { shared = null } }
+        }
     }
 
     override fun onStart() {

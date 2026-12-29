@@ -12,6 +12,7 @@ import app.mealie.client.data.TellingException
 import app.mealie.client.data.Txt
 import app.mealie.client.data.txt
 import app.mealie.client.ui.components.text
+import app.mealie.client.ui.motion.ahead
 import app.mealie.client.ui.rememberHomeAccess
 import android.util.Base64
 import androidx.activity.compose.BackHandler
@@ -246,7 +247,7 @@ fun LoginScreen() {
             AnimatedContent(
                 step, label = "step",
                 transitionSpec = {
-                    val d = if (targetState > initialState) 1 else -1
+                    val d = if (targetState > initialState) ahead else -ahead
                     (slideInHorizontally(Springs.offset) { it / 3 * d } + fadeIn(Springs.fade())) togetherWith
                         (slideOutHorizontally(Springs.offset) { -it / 3 * d } + fadeOut(Springs.fade())) using SizeTransform(false) { _, _ -> Springs.size }
                 },
@@ -278,7 +279,7 @@ fun LoginScreen() {
                     } else if (now == Step.Address) {
                         Text(stringResource(R.string.login_address_title), style = MaterialTheme.typography.displayMedium)
                         Text(stringResource(R.string.login_address_text), style = MaterialTheme.typography.bodyLarge, color = c.onSurfaceVariant)
-                        Field(url, { url = it; error = null }, "mealie.beispiel.de", icon = Ic.Server, container = c.surfaceContainerLowest,
+                        Field(url, { url = it; error = null }, stringResource(R.string.login_address_hint), icon = Ic.Server, container = c.surfaceContainerLowest,
                             keyboard = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Go, autoCorrectEnabled = false), actions = KeyboardActions(onGo = { submit() }))
                     } else {
                         Text(stringResource(R.string.login_welcome), style = MaterialTheme.typography.displayMedium)

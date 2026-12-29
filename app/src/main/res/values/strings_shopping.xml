@@ -18,6 +18,10 @@
     <string name="shopping_hint">For example: 1 lb flour, 2 lemons</string>
     <!-- Verb. Spoken label of the arrow in that field. -->
     <string name="shopping_add">Add</string>
+    <!-- Verb. Spoken action when tapping the name of a label above its items. -->
+    <string name="shopping_edit_label">Edit label</string>
+    <!-- Noun. Spoken label of one of the color circles for a label. -->
+    <string name="label_color">Color</string>
     <!-- Title. -->
     <string name="shopping_no_list">No list yet</string>
     <string name="shopping_no_list_text">Create a list, then you can add ingredients straight from recipes.</string>

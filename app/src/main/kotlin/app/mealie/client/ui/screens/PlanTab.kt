@@ -1,11 +1,16 @@
 package app.mealie.client.ui.screens
 
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.absoluteOffset
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.res.stringResource
 import app.mealie.client.R
 import app.mealie.client.data.label
 import app.mealie.client.data.range
 import app.mealie.client.data.shown
+import app.mealie.client.ui.components.shrink
 import app.mealie.client.ui.components.text
+import app.mealie.client.ui.motion.ahead
 import kotlinx.serialization.json.JsonObject
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.foundation.text.KeyboardOptions
@@ -294,8 +299,8 @@ fun PlanTab() {
             val now = vm.weekOf(today)
             AnimatedVisibility(
                 vm.monday != now,
-                enter = fadeIn(Springs.fade()) + scaleIn(Springs.bouncy(), 0.6f, TransformOrigin(1f, 0.5f)),
-                exit = fadeOut(Springs.fade()) + scaleOut(Springs.snappy(), 0.6f, TransformOrigin(1f, 0.5f)),
+                enter = fadeIn(Springs.fade()) + scaleIn(Springs.bouncy(), 0.6f, TransformOrigin(if (ahead > 0) 1f else 0f, 0.5f)),
+                exit = fadeOut(Springs.fade()) + scaleOut(Springs.snappy(), 0.6f, TransformOrigin(if (ahead > 0) 1f else 0f, 0.5f)),
             ) {
                 Box(
                     Modifier.pressable(scale = 0.9f, label = stringResource(R.string.plan_to_current)) {
@@ -313,7 +318,7 @@ fun PlanTab() {
         Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(start = 16.dp, end = 16.dp, top = top, bottom = 160.dp), Arrangement.spacedBy(14.dp)) {
             MorphText(range(vm.monday, vm.monday.plusDays(6)), Modifier.padding(start = 4.dp), style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
                 AnimatedContent(vm.monday, label = "week", transitionSpec = {
-                    val d = if (targetState > initialState) 1 else -1
+                    val d = if (targetState > initialState) ahead else -ahead
                     (slideInHorizontally(Springs.offset) { d * it } + fadeIn(Springs.fade())) togetherWith (slideOutHorizontally(Springs.offset) { -d * it } + fadeOut(Springs.fade()))
                 }) { m -> WeekStrip(m, today, spot?.first, vm) { i -> spot = m.plusDays(i.toLong()) to System.nanoTime(); scope.launch { scroll.animateScrollTo(tops[i].toInt().coerceAtLeast(0), Springs.smooth()) } } }
             val whole = vm.whole(vm.monday)
@@ -358,11 +363,11 @@ fun PlanTab() {
 }
 
 @Composable
-private fun Carried(g: Drag, at: Offset, root: Rect, lift: Float) {
+private fun BoxScope.Carried(g: Drag, at: Offset, root: Rect, lift: Float) {
     val d = LocalDensity.current
     val shape = RoundedCornerShape(16.dp)
     Box(
-        Modifier.offset { IntOffset((at.x - root.left).roundToInt(), (at.y - root.top).roundToInt()) }.width(with(d) { g.from.width.toDp() })
+        Modifier.align(AbsoluteAlignment.TopLeft).absoluteOffset { IntOffset((at.x - root.left).roundToInt(), (at.y - root.top).roundToInt()) }.width(with(d) { g.from.width.toDp() })
             .graphicsLayer { val s = 1f + 0.05f * lift; scaleX = s; scaleY = s; rotationZ = -2.2f * lift }
             .floating(shape, 1.6f).background(MaterialTheme.colorScheme.surfaceContainerLowest, shape),
     ) { PlanCard(g.entry, null) }
@@ -388,7 +393,7 @@ private fun WeekStrip(m: LocalDate, today: LocalDate, spot: LocalDate?, vm: Plan
                     .drawBehind { val col = if (on) c.onPrimary else c.secondary; drawCircle(col, 2.8f.dp.toPx() * dot.coerceAtLeast(0f), Offset(size.width / 2, size.height + 1.dp.toPx())) },
                 Arrangement.spacedBy(2.dp), Alignment.CenterHorizontally,
             ) {
-                Text(d.dayOfWeek.label(TextStyle.SHORT_STANDALONE), style = MaterialTheme.typography.labelSmall, color = if (on) c.onPrimary else c.onSurfaceVariant)
+                Text(d.dayOfWeek.label(TextStyle.SHORT_STANDALONE), Modifier.shrink(), maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelSmall, color = if (on) c.onPrimary else c.onSurfaceVariant)
                 Text(Quantities.number(d.dayOfMonth.toDouble(), 0), Modifier.padding(bottom = 6.dp), style = NumberStyle.copy(fontSize = MaterialTheme.typography.titleMedium.fontSize), color = if (on) c.onPrimary else c.onSurface)
             }
         }

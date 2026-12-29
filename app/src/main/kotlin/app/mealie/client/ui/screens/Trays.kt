@@ -2,6 +2,7 @@ package app.mealie.client.ui.screens
 
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import app.mealie.client.R
 import app.mealie.client.data.Quantities
 import app.mealie.client.data.Txt
@@ -9,6 +10,7 @@ import app.mealie.client.data.label
 import app.mealie.client.data.plain
 import app.mealie.client.data.plural
 import app.mealie.client.data.txt
+import app.mealie.client.ui.components.shrink
 import app.mealie.client.ui.components.text
 import kotlinx.serialization.json.JsonObject
 import androidx.compose.foundation.lazy.LazyColumn
@@ -157,7 +159,7 @@ fun DayPicker(selected: LocalDate, days: List<LocalDate> = remember { List(14) {
                 Modifier.pressable(scale = 0.9f, haptic = HapticFeedbackType.SegmentTick) { onSelect(d) }.width(58.dp).clip(RoundedCornerShape(16.dp)).background(bg).padding(vertical = 12.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Text(d.dayOfWeek.label(TextStyle.SHORT_STANDALONE), style = MaterialTheme.typography.labelMedium, color = fg.copy(alpha = 0.75f))
+                Text(d.dayOfWeek.label(TextStyle.SHORT_STANDALONE), Modifier.padding(horizontal = 4.dp).shrink(), maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelMedium, color = fg.copy(alpha = 0.75f))
                 Text(Quantities.number(d.dayOfMonth.toDouble(), 0), style = NumberStyle.copy(fontSize = MaterialTheme.typography.titleLarge.fontSize), color = fg)
             }
         }

@@ -166,7 +166,9 @@ fun BookScreen(book: Route.Book) {
 @Composable
 fun TrayTitle(text: String, modifier: Modifier = Modifier, trailing: @Composable () -> Unit = {}) {
     Row(modifier.fillMaxWidth().padding(bottom = 14.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-        MorphText(text, style = MaterialTheme.typography.headlineMedium)
+        // Kurze Titel verwandeln sich, lange (etwa ein Rezeptname) brechen lieber um.
+        if (text.length <= 26) MorphText(text, Modifier.weight(1f, false), style = MaterialTheme.typography.headlineMedium)
+        else Text(text, Modifier.weight(1f), style = MaterialTheme.typography.headlineMedium)
         trailing()
     }
 }

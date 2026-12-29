@@ -10,6 +10,8 @@
     <!-- Large title of the first screen. -->
     <string name="login_address_title">Where is your\nMealie?</string>
     <string name="login_address_text">Enter the address you use to open Mealie in the browser, or paste your invitation.</string>
+    <!-- Example address shown in the empty field. Only change it if another example is clearer in your language. -->
+    <string name="login_address_hint">mealie.example.com</string>
     <!-- Large title of the screen with the password. Two short lines. -->
     <string name="login_welcome">Good to\nsee you</string>
     <!-- Text field. -->

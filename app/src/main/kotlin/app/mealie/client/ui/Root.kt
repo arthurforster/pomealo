@@ -79,6 +79,7 @@ import app.mealie.client.ui.components.TrayHost
 import app.mealie.client.ui.components.TrayState
 import app.mealie.client.ui.motion.OvershootFactory
 import app.mealie.client.ui.motion.Springs
+import app.mealie.client.ui.motion.ahead
 import app.mealie.client.ui.screens.AiScreen
 import app.mealie.client.ui.screens.BookScreen
 import app.mealie.client.ui.screens.CookScreen
@@ -173,8 +174,8 @@ private val dish = NavDisplay.transitionSpec { EnterTransition.None togetherWith
     NavDisplay.popTransitionSpec { EnterTransition.None togetherWith ExitTransition.KeepUntilTransitionsFinished } +
     NavDisplay.predictivePopTransitionSpec { EnterTransition.None togetherWith ExitTransition.KeepUntilTransitionsFinished }
 private fun dishOut(): ContentTransform = (fadeIn(Springs.calm(), 0.4f) + scaleIn(Springs.smooth(), 0.95f)) togetherWith fadeOut(Springs.calm())
-private fun pushIn(): ContentTransform = (slideInHorizontally(Springs.offset) { it / 3 } + fadeIn(Springs.fade())) togetherWith (slideOutHorizontally(Springs.offset) { -it / 6 } + fadeOut(Springs.fade()))
-private fun pushOut(): ContentTransform = (slideInHorizontally(Springs.offset) { -it / 6 } + fadeIn(Springs.fade())) togetherWith (slideOutHorizontally(Springs.offset) { it / 3 } + fadeOut(Springs.fade()))
+private fun pushIn(): ContentTransform = (slideInHorizontally(Springs.offset) { ahead * it / 3 } + fadeIn(Springs.fade())) togetherWith (slideOutHorizontally(Springs.offset) { -ahead * it / 6 } + fadeOut(Springs.fade()))
+private fun pushOut(): ContentTransform = (slideInHorizontally(Springs.offset) { -ahead * it / 6 } + fadeIn(Springs.fade())) togetherWith (slideOutHorizontally(Springs.offset) { ahead * it / 3 } + fadeOut(Springs.fade()))
 private fun riseIn(): ContentTransform = (slideInVertically(Springs.offset) { it } + fadeIn(Springs.fade())) togetherWith (scaleOut(Springs.smooth(), 0.92f) + fadeOut(Springs.calm(), 0.3f))
 private fun riseOut(): ContentTransform = (scaleIn(Springs.smooth(), 0.92f) + fadeIn(Springs.calm(), 0.3f)) togetherWith (slideOutVertically(Springs.offset) { it } + fadeOut(Springs.calm()))
 

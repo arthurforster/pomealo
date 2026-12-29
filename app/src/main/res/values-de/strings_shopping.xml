@@ -10,6 +10,8 @@
     <string name="shopping_new_list">Neue Liste</string>
     <string name="shopping_hint">Zum Beispiel: 500 g Mehl, 2 Zitronen</string>
     <string name="shopping_add">Hinzufügen</string>
+    <string name="shopping_edit_label">Kategorie bearbeiten</string>
+    <string name="label_color">Farbe</string>
     <string name="shopping_no_list">Noch keine Liste</string>
     <string name="shopping_no_list_text">Leg eine Liste an, dann kannst du Zutaten direkt aus Rezepten übernehmen.</string>
     <string name="shopping_empty">Nichts zu kaufen</string>

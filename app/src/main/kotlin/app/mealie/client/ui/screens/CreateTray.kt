@@ -1,12 +1,15 @@
 package app.mealie.client.ui.screens
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import app.mealie.client.R
 import app.mealie.client.data.plural
 import app.mealie.client.data.txt
 import app.mealie.client.ui.components.text
+import app.mealie.client.ui.motion.ahead
 import app.mealie.client.ui.theme.Tile
 import app.mealie.client.ui.theme.IconTile
 import app.mealie.client.ui.theme.CardShape
@@ -145,7 +148,7 @@ fun CreateTray(input: SharedInput?) {
     AnimatedContent(
         page, Modifier.fillMaxWidth(), contentKey = { p -> if (p is Page.Run) p.s::class else p }, label = "create",
         transitionSpec = {
-            val d = if (depth(targetState) >= depth(initialState)) 1 else -1
+            val d = if (depth(targetState) >= depth(initialState)) ahead else -ahead
             (slideInHorizontally(Springs.offset) { d * it / 4 } + fadeIn(Springs.fade()) + scaleIn(Springs.smooth(), 0.96f)) togetherWith
                 (slideOutHorizontally(Springs.offset) { -d * it / 4 } + fadeOut(Springs.fade()) + scaleOut(Springs.smooth(), 0.96f)) using SizeTransform(false) { _, _ -> Springs.size }
         },
@@ -182,13 +185,13 @@ private fun Menu(more: () -> Unit, pick: (Mode, List<Attachment>) -> Unit) {
             Text(stringResource(R.string.create_ai_later, Feature.AiImport.since), Modifier.padding(top = 10.dp), c.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
             return@Column
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            BigTile(Ic.Camera, stringResource(R.string.create_tile_photo), stringResource(R.string.create_tile_photo_sub), Tile.Orange, Modifier.weight(1f)) { pick(Mode.Photo, emptyList()) }
-            BigTile(Ic.Link, stringResource(R.string.create_tile_video), stringResource(R.string.create_tile_video_sub), Tile.Blue, Modifier.weight(1f)) { pick(Mode.Link, emptyList()) }
+        Row(Modifier.height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            BigTile(Ic.Camera, stringResource(R.string.create_tile_photo), stringResource(R.string.create_tile_photo_sub), Tile.Orange, Modifier.weight(1f).fillMaxHeight()) { pick(Mode.Photo, emptyList()) }
+            BigTile(Ic.Link, stringResource(R.string.create_tile_video), stringResource(R.string.create_tile_video_sub), Tile.Blue, Modifier.weight(1f).fillMaxHeight()) { pick(Mode.Link, emptyList()) }
         }
-        Row(Modifier.padding(top = 12.dp, bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            BigTile(Ic.WandSparkles, stringResource(R.string.create_tile_text), stringResource(R.string.create_tile_text_sub), Tile.Violet, Modifier.weight(1f)) { pick(Mode.Text, emptyList()) }
-            BigTile(Ic.FileText, stringResource(R.string.create_tile_document), stringResource(R.string.create_tile_document_sub), Tile.Green, Modifier.weight(1f)) { pick(Mode.Doc, emptyList()) }
+        Row(Modifier.padding(top = 12.dp, bottom = 8.dp).height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            BigTile(Ic.WandSparkles, stringResource(R.string.create_tile_text), stringResource(R.string.create_tile_text_sub), Tile.Violet, Modifier.weight(1f).fillMaxHeight()) { pick(Mode.Text, emptyList()) }
+            BigTile(Ic.FileText, stringResource(R.string.create_tile_document), stringResource(R.string.create_tile_document_sub), Tile.Green, Modifier.weight(1f).fillMaxHeight()) { pick(Mode.Doc, emptyList()) }
         }
         MenuRow(Ic.Pencil, stringResource(R.string.create_write), chevron = true) { pick(Mode.Blank, emptyList()) }
         MenuRow(Ic.FolderOpen, stringResource(R.string.create_more), sub = stringResource(R.string.create_more_sub), chevron = true, onClick = more)

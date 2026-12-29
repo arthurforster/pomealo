@@ -48,6 +48,7 @@ import app.mealie.client.ui.components.TrayPages
 import app.mealie.client.ui.components.anchor
 import app.mealie.client.ui.components.text
 import app.mealie.client.ui.motion.Springs
+import app.mealie.client.ui.motion.ahead
 import app.mealie.client.ui.theme.Ic
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
@@ -68,7 +69,7 @@ internal fun Comments(r: Recipe, vm: DishVm) {
                 val pop = remember { Animatable(0.9f) }
                 val a = remember { Anchor() }
                 LaunchedEffect(Unit) { pop.animateTo(1f, Springs.bouncy()) }
-                Column(Modifier.graphicsLayer { scaleX = pop.value; scaleY = pop.value; transformOrigin = TransformOrigin(0f, 1f) }.anchor(a).clip(RoundedCornerShape(6.dp, 20.dp, 20.dp, 20.dp)).background(c.surfaceContainerLowest).padding(horizontal = 16.dp, vertical = 12.dp)) {
+                Column(Modifier.graphicsLayer { scaleX = pop.value; scaleY = pop.value; transformOrigin = TransformOrigin(if (ahead > 0) 0f else 1f, 1f) }.anchor(a).clip(RoundedCornerShape(6.dp, 20.dp, 20.dp, 20.dp)).background(c.surfaceContainerLowest).padding(horizontal = 16.dp, vertical = 12.dp)) {
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text(m.user?.fullName ?: m.user?.username ?: "", style = MaterialTheme.typography.labelMedium, color = c.primary)
                         if (user != null && (user!!.admin || m.userId == user!!.id)) Icon(Ic.Ellipsis, stringResource(R.string.comments_change), pressIcon { tray.open(a.rect) { CommentTray(m, vm) } }.size(18.dp), c.onSurfaceVariant)

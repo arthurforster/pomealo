@@ -2,6 +2,7 @@ package app.mealie.client.ui.components
 
 import androidx.compose.ui.res.stringResource
 import app.mealie.client.R
+import app.mealie.client.ui.motion.ahead
 import app.mealie.client.ui.theme.glass
 import androidx.compose.ui.graphics.drawOutline
 import app.mealie.client.ui.theme.luminous
@@ -110,7 +111,7 @@ fun PillButton(
     val a by animateFloatAsState(if (enabled || loading) 1f else 0.4f, Springs.fade(), label = "a")
     Row(
         modifier.graphicsLayer { alpha = a }.pressable(enabled && !loading, light = if (lit) Color.White.copy(alpha = 0.42f) else Color.Unspecified, corner = height / 2, onClick = onClick)
-            .then(if (lit) Modifier.luminous(container, CircleShape, glow = enabled) else Modifier.background(container, CircleShape)).heightIn(min = height).padding(horizontal = 24.dp),
+            .then(if (lit) Modifier.luminous(container, CircleShape, glow = enabled) else Modifier.background(container, CircleShape)).heightIn(min = height).sides(24.dp, 12.dp),
         Arrangement.Center, Alignment.CenterVertically,
     ) {
         AnimatedContent(
@@ -168,7 +169,7 @@ fun Chip(
         Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), Alignment.CenterVertically,
     ) {
         if (icon != null) Icon(icon, null, Modifier.size(17.dp).graphicsLayer { rotationZ = 0f; val s = 1f + 0.12f * t; scaleX = s; scaleY = s }, fg)
-        Text(text, style = MaterialTheme.typography.titleSmall, color = fg, maxLines = 1)
+        Text(text, Modifier.shrink(), style = MaterialTheme.typography.titleSmall, color = fg, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -211,7 +212,7 @@ fun Stars(value: Double, onRate: ((Int) -> Unit)?, modifier: Modifier = Modifier
     val shown = preview?.toDouble() ?: value
     val haptics = LocalHapticFeedback.current
     val cb by rememberUpdatedState(onRate)
-    fun at(x: Float, w: Int) = (x / w * 5).toInt().plus(1).coerceIn(1, 5)
+    fun at(x: Float, w: Int) = ((if (ahead > 0) x else w - x) / w * 5).toInt().plus(1).coerceIn(1, 5)
     val gesture = if (onRate == null) Modifier else Modifier
         .pointerInput(Unit) { detectTapGestures { o -> haptics.performHapticFeedback(HapticFeedbackType.Confirm); cb?.invoke(at(o.x, this.size.width)) } }
         .pointerInput(Unit) {
@@ -303,7 +304,7 @@ fun Field(
 @Composable
 fun SectionTitle(text: String, modifier: Modifier = Modifier, action: String? = null, onAction: () -> Unit = {}) {
     Row(modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-        Text(text, style = MaterialTheme.typography.headlineSmall)
+        Text(text, Modifier.weight(1f), style = MaterialTheme.typography.headlineSmall)
         if (action != null) Text(action, Modifier.pressable(onClick = onAction).padding(vertical = 8.dp), MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
     }
 }

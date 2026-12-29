@@ -4,6 +4,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import app.mealie.client.R
 import app.mealie.client.ui.components.text
+import app.mealie.client.ui.motion.ahead
 import kotlinx.coroutines.delay
 import app.mealie.client.ui.components.RoundButton
 import app.mealie.client.ui.components.Pinned
@@ -117,7 +118,7 @@ fun HomeScreen(tab: Tab) {
         tab, Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background), label = "tab",
         transitionSpec = {
             // Richtung folgt der Position in der Leiste
-            val d = if (targetState.ordinal > initialState.ordinal) 1 else -1
+            val d = if (targetState.ordinal > initialState.ordinal) ahead else -ahead
             (slideInHorizontally(Springs.offset) { d * it / 5 } + fadeIn(Springs.fade())) togetherWith
                 (slideOutHorizontally(Springs.offset) { -d * it / 5 } + fadeOut(Springs.fade()))
         },
@@ -289,7 +290,7 @@ private fun Today(entries: List<PlanEntry>) {
             }.floating(RoundedCornerShape(24.dp))) {
             DishBanner(
                 e.recipe!!, "today${e.id}", stringResource(e.entryType.label), Modifier.fillMaxSize(),
-                imageModifier = Modifier.graphicsLayer { scaleX = BANNER_ZOOM; scaleY = BANNER_ZOOM; translationX = state.offset(i) * size.width * 0.09f },
+                imageModifier = Modifier.graphicsLayer { scaleX = BANNER_ZOOM; scaleY = BANNER_ZOOM; translationX = ahead * state.offset(i) * size.width * 0.09f },
             )
             }
         }

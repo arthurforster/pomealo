@@ -7,6 +7,7 @@ import app.mealie.client.data.plural
 import app.mealie.client.data.shoppingLines
 import app.mealie.client.data.txt
 import app.mealie.client.ui.components.text
+import app.mealie.client.ui.motion.ahead
 import kotlinx.serialization.json.JsonObject
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.text.input.KeyboardType
@@ -335,7 +336,7 @@ fun ShoppingTab() {
                     val a = remember { Anchor() }
                     Row(
                         Modifier.animateItem(Springs.fade(), Springs.offset, Springs.fade()).padding(start = 4.dp, top = 14.dp).anchor(a)
-                            .pressable(corner = 14.dp, label = "Kategorie bearbeiten") { tray.open(a.rect) { if (label != null) LabelTray(label, vm) else LabelsTray(vm) } }
+                            .pressable(corner = 14.dp, label = stringResource(R.string.shopping_edit_label)) { tray.open(a.rect) { if (label != null) LabelTray(label, vm) else LabelsTray(vm) } }
                             .padding(horizontal = 12.dp, vertical = 8.dp),
                         Arrangement.spacedBy(8.dp), Alignment.CenterVertically,
                     ) {
@@ -348,7 +349,7 @@ fun ShoppingTab() {
             if (done.isNotEmpty()) {
                 item("done", "g") {
                     Row(Modifier.animateItem(Springs.fade(), Springs.offset, Springs.fade()).fillMaxWidth().padding(start = 16.dp, top = 22.dp, bottom = 8.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-                        MorphText(stringResource(R.string.shopping_in_cart, done.size), style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
+                        MorphText(stringResource(R.string.shopping_in_cart, done.size), Modifier.weight(1f, false), style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
                         Text(stringResource(R.string.shopping_tidy), pressIcon { vm.remove(done) }.padding(6.dp), c.primary, style = MaterialTheme.typography.labelLarge)
                     }
                 }
@@ -396,12 +397,12 @@ private fun ItemRow(i: ShoppingItem, vm: ShoppingVm, first: Boolean, last: Boole
             Icon(Ic.Trash, null, Modifier.size(22.dp).graphicsLayer { scaleX = pop; scaleY = pop }, c.onError)
         }
         Row(
-            Modifier.fillMaxWidth().anchor(a).onSizeChanged { width = it.width }.graphicsLayer { translationX = x.value }
+            Modifier.fillMaxWidth().anchor(a).onSizeChanged { width = it.width }.graphicsLayer { translationX = x.value * ahead }
                 .draggable(rememberDraggableState { d ->
                     x.to((x.value + d).coerceAtMost(0f))
                     val now = x.value < -width * 0.24f
                     if (now != armed) { armed = now; haptics.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate) }
-                }, Orientation.Horizontal, enabled = !gone, onDragStopped = { v ->
+                }, Orientation.Horizontal, enabled = !gone, reverseDirection = ahead < 0, onDragStopped = { v ->
                     if (gone) return@draggable
                     if (armed || v < -2200f) { left = x.value; gone = true; x.settle(scope, -width * 1.1f, tween(200, easing = LinearOutSlowInEasing)) { vm.remove(listOf(i)) } }
                     else x.settle(scope, 0f, Springs.bouncy(), v)
@@ -417,11 +418,12 @@ private fun ItemRow(i: ShoppingItem, vm: ShoppingVm, first: Boolean, last: Boole
                 Modifier.weight(1f).graphicsLayer { alpha = 1f - 0.55f * strike }.drawWithContent {
                     drawContent()
                     val l = layout ?: return@drawWithContent
-                    val total = (0 until l.lineCount).sumOf { l.getLineRight(it).toDouble() }.toFloat()
+                    val total = (0 until l.lineCount).sumOf { (l.getLineRight(it) - l.getLineLeft(it)).toDouble() }.toFloat()
                     var left = total * strike
                     for (n in 0 until l.lineCount) {
-                        val w = l.getLineRight(n); val y = (l.getLineTop(n) + l.getLineBottom(n)) / 2 + 1.dp.toPx()
-                        if (left > 2f) drawLine(c.onSurface, Offset(0f, y), Offset(minOf(w, left), y), 1.8f.dp.toPx(), StrokeCap.Round)
+                        val w = l.getLineRight(n) - l.getLineLeft(n); val y = (l.getLineTop(n) + l.getLineBottom(n)) / 2 + 1.dp.toPx()
+                        val from = if (ahead > 0) l.getLineLeft(n) else l.getLineRight(n)
+                        if (left > 2f) drawLine(c.onSurface, Offset(from, y), Offset(from + ahead * minOf(w, left), y), 1.8f.dp.toPx(), StrokeCap.Round)
                         left -= w
                     }
                 },
@@ -578,7 +580,7 @@ internal fun ColorDots(own: String, color: String, onPick: (String) -> Unit) = F
         val on by animateFloatAsState(if (x.equals(color, true)) 1f else 0f, Springs.bouncy(), label = "color")
         val col = MLabel(color = x).tint()
         Box(
-            Modifier.size(38.dp).pressable(corner = 19.dp, haptic = HapticFeedbackType.SegmentTick, label = "Farbe") { onPick(x) }
+            Modifier.size(38.dp).pressable(corner = 19.dp, haptic = HapticFeedbackType.SegmentTick, label = stringResource(R.string.label_color)) { onPick(x) }
                 .border(2.dp, col.copy(alpha = on.coerceIn(0f, 1f)), CircleShape).graphicsLayer { val s = 1f - 0.26f * on; scaleX = s; scaleY = s }.clip(CircleShape).background(col),
         )
     }

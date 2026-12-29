@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
@@ -159,7 +160,7 @@ fun TimelineScreen(route: Route.Panel) {
             item("filter") {
                 Column(Modifier.padding(bottom = 6.dp), Arrangement.spacedBy(10.dp)) {
                     if (route.title.isNotEmpty()) Text(route.title, Modifier.padding(horizontal = 4.dp), MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge)
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { listOf(null to stringResource(R.string.timeline_all), "comment" to stringResource(R.string.timeline_made), "system" to stringResource(R.string.timeline_changes)).forEach { (t, l) -> Chip(l, vm.type == t) { vm.show(t) } } }
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { listOf(null to stringResource(R.string.timeline_all), "comment" to stringResource(R.string.timeline_made), "system" to stringResource(R.string.timeline_changes)).forEach { (t, l) -> Chip(l, vm.type == t) { vm.show(t) } } }
                 }
             }
             if (!vm.loaded) item("wait") { if (vm.error != null) Empty(Ic.CloudOff, stringResource(R.string.state_not_loaded), vm.error!!.readable().text(), action = stringResource(R.string.action_retry)) { vm.reload() } else Waiting(Modifier.padding(top = 60.dp)) }

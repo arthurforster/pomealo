@@ -3,6 +3,7 @@ package app.mealie.client.ui.screens
 import androidx.compose.ui.res.stringResource
 import app.mealie.client.R
 import app.mealie.client.data.comma
+import app.mealie.client.ui.components.shrink
 import app.mealie.client.ui.components.text
 import app.mealie.client.ui.theme.DuoIcon
 import app.mealie.client.ui.components.EdgeBlur
@@ -424,12 +425,12 @@ private fun Servings(r: Recipe, vm: DishVm) {
     val c = MaterialTheme.colorScheme
     fun change(d: Int) { val n = (vm.servings + d); if (n >= 1 && n <= 200) vm.servings = n.roundToInt().toDouble() }
     Row(Modifier.fillMaxWidth().padding(start = 4.dp, top = 22.dp, bottom = 12.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-        Text(stringResource(R.string.dish_ingredients), style = MaterialTheme.typography.headlineSmall)
+        Text(stringResource(R.string.dish_ingredients), Modifier.weight(1f, false).padding(end = 10.dp).shrink(), style = MaterialTheme.typography.headlineSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
         Row(Modifier.background(c.surfaceContainerHigh, CircleShape).padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
             RoundButton(Ic.Minus, stringResource(R.string.dish_fewer), size = 36.dp, container = c.surfaceContainerLowest) { change(-1) }
             Column(Modifier.width(86.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 MorphText(Quantities.format(vm.servings), style = NumberStyle.copy(fontSize = MaterialTheme.typography.titleLarge.fontSize), mode = MorphMode.Digits)
-                Text(r.yieldLabel.text(), style = MaterialTheme.typography.labelSmall, color = c.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(r.yieldLabel.text(), Modifier.shrink(), style = MaterialTheme.typography.labelSmall, color = c.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             RoundButton(Ic.Plus, stringResource(R.string.dish_more_servings), size = 36.dp, container = c.surfaceContainerLowest) { change(1) }
         }
@@ -571,7 +572,7 @@ private fun NutritionBlock(r: Recipe) {
             rest.forEachIndexed { i, (k, v) ->
                 val f = NutrientFields.first { it.key == k }
                 Row(Modifier.fillMaxWidth().divider(i < rest.lastIndex, 0.dp, 0.dp).padding(vertical = 9.dp), Arrangement.SpaceBetween) {
-                    Text(stringResource(f.label), style = MaterialTheme.typography.bodyMedium)
+                    Text(stringResource(f.label), Modifier.weight(1f).padding(end = 12.dp), style = MaterialTheme.typography.bodyMedium)
                     Text(if (v.any { it.isLetter() }) v else "$v ${stringResource(f.unit)}", style = NumberStyle.copy(fontSize = MaterialTheme.typography.bodyMedium.fontSize))
                 }
             }

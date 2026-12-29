@@ -69,6 +69,7 @@ import app.mealie.client.ui.LocalNav
 import app.mealie.client.ui.LocalTray
 import app.mealie.client.ui.motion.Spinner
 import app.mealie.client.ui.motion.Springs
+import app.mealie.client.ui.motion.ahead
 import app.mealie.client.ui.motion.pressable
 import app.mealie.client.ui.screens.MenuRow
 import app.mealie.client.ui.screens.Toggle
@@ -287,7 +288,7 @@ fun Fold(open: Boolean, content: @Composable () -> Unit) =
 fun <T> TrayPages(page: T, depth: (T) -> Int, content: @Composable (T) -> Unit) = AnimatedContent(
     page, Modifier.fillMaxWidth(), label = "pages",
     transitionSpec = {
-        val d = if (depth(targetState) >= depth(initialState)) 1 else -1
+        val d = if (depth(targetState) >= depth(initialState)) ahead else -ahead
         (androidx.compose.animation.slideInHorizontally(Springs.offset) { d * it / 4 } + fadeIn(Springs.fade())) togetherWith
             (androidx.compose.animation.slideOutHorizontally(Springs.offset) { -d * it / 4 } + fadeOut(Springs.fade())) using androidx.compose.animation.SizeTransform(false) { _, _ -> Springs.size }
     },
@@ -297,5 +298,5 @@ fun <T> TrayPages(page: T, depth: (T) -> Int, content: @Composable (T) -> Unit) 
 @Composable
 fun BackTitle(text: String, onBack: () -> Unit) = Row(Modifier.fillMaxWidth().padding(bottom = 14.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
     RoundButton(Ic.ArrowLeft, stringResource(R.string.action_back), size = 42.dp, onClick = onBack)
-    Text(text, style = MaterialTheme.typography.headlineMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    Text(text, Modifier.shrink(), style = MaterialTheme.typography.headlineMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
 }

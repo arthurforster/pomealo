@@ -103,7 +103,7 @@ fun FinderScreen() {
                         .take(if (vm.search.isBlank()) 12 else 16).forEach { f -> androidx.compose.runtime.key(f.id) { Chip(f.name, false) { vm.toggle(f) } } }
                 }
                 AnimatedVisibility(vm.have.isNotEmpty()) {
-                    Row(Modifier.fillMaxWidth().padding(top = 6.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+                    FlowRow(Modifier.fillMaxWidth().padding(top = 6.dp), Arrangement.SpaceBetween, Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
                         MorphText(vm.results?.let { pluralStringResource(R.plurals.finder_results, it.size, it.size) } ?: stringResource(R.string.finder_searching), style = MaterialTheme.typography.headlineSmall)
                         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                             RoundButton(Ic.Minus, stringResource(R.string.finder_less), size = 36.dp) { if (vm.missing > 0) vm.missing-- }

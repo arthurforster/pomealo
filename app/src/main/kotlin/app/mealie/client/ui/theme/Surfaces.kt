@@ -7,6 +7,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.geometry.Size
+import app.mealie.client.ui.motion.fromStart
 import dev.chrisbanes.haze.blur.hazeBlur
 import dev.chrisbanes.haze.blur.HazeColorEffect
 import dev.chrisbanes.haze.blur.HazeBlurStyle
@@ -143,7 +144,8 @@ fun Modifier.divider(show: Boolean, start: Dp = 16.dp, end: Dp = 16.dp): Modifie
     val c = MaterialTheme.colorScheme.outlineVariant
     return if (!show) this else drawWithContent {
         drawContent()
-        drawLine(c, Offset(start.toPx(), size.height), Offset(size.width - end.toPx(), size.height), 0.8.dp.toPx())
+        val w = size.width - start.toPx() - end.toPx(); val x = fromStart(start.toPx(), w)
+        drawLine(c, Offset(x, size.height), Offset(x + w, size.height), 0.8.dp.toPx())
     }
 }
 

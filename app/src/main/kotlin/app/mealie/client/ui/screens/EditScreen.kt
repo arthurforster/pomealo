@@ -458,15 +458,15 @@ fun EditScreen(route: Route.Edit) {
             item("nums") {
                 val number = KeyboardOptions(keyboardType = KeyboardType.Decimal)
                 Group {
-                    Row(Modifier.divider(true, 0.dp, 0.dp), Arrangement.spacedBy(16.dp)) {
+                    Row(Modifier.divider(true, 0.dp, 0.dp), Arrangement.spacedBy(16.dp), Alignment.Bottom) {
                         TextRow(stringResource(R.string.edit_servings), vm.servings, { vm.servings = it }, Modifier.weight(1f), "4", keyboard = number)
                         TextRow(stringResource(R.string.edit_total_time), vm.total, { vm.total = it }, Modifier.weight(1f), stringResource(R.string.edit_total_time_hint))
                     }
-                    Row(Modifier.divider(true, 0.dp, 0.dp), Arrangement.spacedBy(16.dp)) {
+                    Row(Modifier.divider(true, 0.dp, 0.dp), Arrangement.spacedBy(16.dp), Alignment.Bottom) {
                         TextRow(stringResource(R.string.edit_prep_time), vm.prep, { vm.prep = it }, Modifier.weight(1f), stringResource(R.string.edit_prep_time_hint))
                         TextRow(stringResource(R.string.edit_cook_time), vm.perform, { vm.perform = it }, Modifier.weight(1f), stringResource(R.string.edit_cook_time_hint))
                     }
-                    Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    Row(Modifier, Arrangement.spacedBy(16.dp), Alignment.Bottom) {
                         TextRow(stringResource(R.string.edit_yield_amount), vm.yieldAmount, { vm.yieldAmount = it }, Modifier.weight(1f), "2", keyboard = number)
                         TextRow(stringResource(R.string.edit_yield_what), vm.yieldText, { vm.yieldText = it }, Modifier.weight(1f), stringResource(R.string.edit_yield_what_hint))
                     }

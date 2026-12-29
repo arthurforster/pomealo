@@ -2,6 +2,7 @@ package app.mealie.client.ui.screens
 
 import androidx.compose.ui.res.stringResource
 import app.mealie.client.R
+import app.mealie.client.ui.motion.ahead
 import app.mealie.client.ui.theme.aura
 import android.view.WindowManager
 import androidx.activity.compose.LocalActivity
@@ -157,7 +158,7 @@ private fun Cooking(r: Recipe, scale: Double) {
                 Modifier.fillMaxSize().graphicsLayer {
                     // Karten liegen wie auf einem Drehteller: außen kleiner, leicht gekippt.
                     val o = pager.offset(page); val a = o.absoluteValue.coerceIn(0f, 1f)
-                    val s = lerp(1f, 0.90f, a); scaleX = s; scaleY = s; rotationZ = -o.coerceIn(-1f, 1f) * 3.5f; alpha = lerp(1f, 0.55f, a)
+                    val s = lerp(1f, 0.90f, a); scaleX = s; scaleY = s; rotationZ = -o.coerceIn(-1f, 1f) * 3.5f * ahead; alpha = lerp(1f, 0.55f, a)
                     transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0.5f, 1f)
                 }.clip(RoundedCornerShape(28.dp)).background(if (page == steps.size) c.primaryContainer else c.surfaceContainerLowest),
             ) {

@@ -9,6 +9,8 @@ import app.mealie.client.data.plain
 import app.mealie.client.data.txt
 import app.mealie.client.ui.components.Pinned
 import app.mealie.client.ui.components.text
+import app.mealie.client.ui.motion.ahead
+import app.mealie.client.ui.motion.fromStart
 import app.mealie.client.ui.theme.CardShape
 import app.mealie.client.ui.theme.Tile
 import androidx.compose.animation.AnimatedContent
@@ -136,7 +138,7 @@ fun Toggle(on: Boolean) {
         val r = size.height / 2; val i = 3.dp.toPx(); val d = size.height - 2 * i; val run = size.width - size.height
         drawRoundRect(lerp(c.surfaceContainerHighest, c.primary, lead.coerceIn(0f, 1f)), cornerRadius = CornerRadius(r))
         val l = i + run * minOf(lead, lag); val e = i + d + run * maxOf(lead, lag)
-        drawRoundRect(androidx.compose.ui.graphics.Color.White, Offset(l, i), androidx.compose.ui.geometry.Size(e - l, d), CornerRadius(d / 2))
+        drawRoundRect(androidx.compose.ui.graphics.Color.White, Offset(fromStart(l, e - l), i), androidx.compose.ui.geometry.Size(e - l, d), CornerRadius(d / 2))
     })
 }
 
@@ -148,7 +150,7 @@ private fun ProviderTray() {
     val scope = rememberCoroutineScope()
     var preset by remember { mutableStateOf<Preset?>(null) }
     AnimatedContent(preset, label = "preset", transitionSpec = {
-        val d = if (targetState != null) 1 else -1
+        val d = if (targetState != null) ahead else -ahead
         (slideInHorizontally(Springs.offset) { d * it / 4 } + fadeIn(Springs.fade())) togetherWith (slideOutHorizontally(Springs.offset) { -d * it / 4 } + fadeOut(Springs.fade())) using SizeTransform(false) { _, _ -> Springs.size }
     }) { p ->
         if (p == null) Column(Modifier.padding(24.dp)) {

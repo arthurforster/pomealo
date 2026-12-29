@@ -6,7 +6,10 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.res.stringResource
 import app.mealie.client.R
 import app.mealie.client.data.Txt
+import app.mealie.client.ui.components.shrink
 import app.mealie.client.ui.components.text
+import app.mealie.client.ui.motion.ahead
+import app.mealie.client.ui.motion.fromStart
 import app.mealie.client.ui.theme.luminous
 import app.mealie.client.ui.theme.glass
 import androidx.compose.animation.AnimatedContent
@@ -128,15 +131,15 @@ fun Dock(tab: Tab, onTab: (Tab) -> Unit, onAgain: (Tab) -> Unit, onCreate: (Anch
             Modifier.fillMaxWidth().height(62.dp).onSizeChanged { bar = it.width }.glass(CircleShape, density = if (dark) 0.80f else 0.86f, backdrop = haze).drawBehind {
                 val pad = 5.dp.toPx(); val w = (size.width - 2 * pad) / 4f
                 val more = 2.5.dp.toPx() * grab
-                val l = pad + left.value * w - more; val r = pad + right.value * w + more
+                val b = (right.value - left.value) * w + 2 * more; val l = fromStart(pad + left.value * w - more, b)
                 val top = 5.dp.toPx() - more; val h = size.height - 2 * top
                 // Solange der Finger gleitet, bleibt der offene Bereich matt markiert.
                 val g = grab.coerceIn(0f, 1f)
-                if (g > 0f) { val y = 5.dp.toPx(); drawRoundRect(mark, Offset(pad + current.ordinal * w, y), Size(w, size.height - 2 * y), CornerRadius(size.height / 2 - y), alpha = 0.55f * g) }
-                drawRoundRect(mark, Offset(l, top), Size(r - l, h), CornerRadius(h / 2))
+                if (g > 0f) { val y = 5.dp.toPx(); drawRoundRect(mark, Offset(fromStart(pad + current.ordinal * w, w), y), Size(w, size.height - 2 * y), CornerRadius(size.height / 2 - y), alpha = 0.55f * g) }
+                drawRoundRect(mark, Offset(l, top), Size(b, h), CornerRadius(h / 2))
             }.pointerInput(Unit) {
                 val pad = 5.dp.toPx()
-                fun slot(x: Float) = ((x - pad) / ((size.width - 2 * pad) / 4f) - 0.5f).coerceIn(0f, 3f)
+                fun slot(x: Float) = (((if (ahead > 0) x else size.width - x) - pad) / ((size.width - 2 * pad) / 4f) - 0.5f).coerceIn(0f, 3f)
                 detectHorizontalDragGestures(
                     onDragStart = { finger = slot(it.x) },
                     onDragEnd = { finger?.let { open(Tab.entries[it.roundToInt()]) }; finger = null },
@@ -155,7 +158,8 @@ fun Dock(tab: Tab, onTab: (Tab) -> Unit, onAgain: (Tab) -> Unit, onCreate: (Anch
                     val b = m.measure(Constraints())
                     layout(0, 0) {
                         val pad = 5.dp.toPx()
-                        b.placeWithLayer(((pad + (left.value + right.value) / 2f * ((bar - 2 * pad) / 4f)) - b.width / 2f).roundToInt().coerceIn(0, (bar - b.width).coerceAtLeast(0)), -b.height - 10.dp.roundToPx()) {
+                        val mid = pad + (left.value + right.value) / 2f * ((bar - 2 * pad) / 4f)
+                        b.placeWithLayer(((if (ahead > 0) mid else bar - mid) - b.width / 2f).roundToInt().coerceIn(0, (bar - b.width).coerceAtLeast(0)), -b.height - 10.dp.roundToPx()) {
                             val g = grab
                             alpha = (g * 1.3f).coerceIn(0f, 1f); val z = 0.7f + 0.3f * g; scaleX = z; scaleY = z
                             transformOrigin = TransformOrigin(0.5f, 1.4f)
@@ -190,7 +194,7 @@ private fun DockItem(t: Tab, current: Tab, onTab: (Tab) -> Unit, modifier: Modif
         Arrangement.Center, Alignment.CenterHorizontally,
     ) {
         TabIcon(t, { lit.value }, { kick.value }, { tint.value }, paper, Modifier.size(24.dp))
-        Text(stringResource(t.label), Modifier.padding(top = 2.dp), style = MaterialTheme.typography.labelSmall, color = tint.value, maxLines = 1)
+        Text(stringResource(t.label), Modifier.padding(top = 2.dp).shrink(), style = MaterialTheme.typography.labelSmall, color = tint.value, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -266,7 +270,7 @@ private fun ImportLine(s: ImportState) {
     }
     MorphText(
         when (s) {
-            is ImportState.Working -> s.message.text().trimEnd('.', '…').take(34)
+            is ImportState.Working -> s.message.text().trimEnd('.', '…').let { if (it.length > 34) it.take(33).trimEnd() + "…" else it }
             is ImportState.Done -> stringResource(R.string.island_import_done)
             else -> if (failed) stringResource(R.string.island_import_failed) else ""
         },

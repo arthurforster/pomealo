@@ -4,8 +4,11 @@ import android.content.Intent
 import android.os.Build
 import android.provider.Settings
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import app.mealie.client.R
 import app.mealie.client.data.Quantities
+import app.mealie.client.ui.components.shrink
+import app.mealie.client.ui.motion.fromStart
 import app.mealie.client.ui.theme.Tile
 import app.mealie.client.ui.components.Pinned
 import app.mealie.client.ui.components.Caption
@@ -169,7 +172,7 @@ private fun Stat(value: Int?, label: String, modifier: Modifier) {
     var shown by rememberSaveable { mutableIntStateOf(0) }
     LaunchedEffect(value) { if (value != null) shown = value }
     Column(modifier.background(c.surfaceContainerLowest, CardShape).padding(horizontal = 16.dp, vertical = 14.dp), Arrangement.spacedBy(14.dp)) {
-        Text(label, style = MaterialTheme.typography.titleSmall)
+        Text(label, Modifier.shrink(), style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
         MorphText(Quantities.number(shown.toDouble(), 0), style = NumberStyle.copy(fontSize = MaterialTheme.typography.headlineLarge.fontSize), color = c.onSurface, mode = MorphMode.Digits)
     }
 }
@@ -189,14 +192,15 @@ private fun ThemePicker() {
     }
     Row(Modifier.fillMaxWidth().height(50.dp).background(c.surfaceContainerHigh, CircleShape).drawBehind {
         val w = size.width / 3; val i = 4.dp.toPx()
-        drawRoundRect(knob, Offset(left.value * w + i, i), Size((right.value - left.value) * w - 2 * i, size.height - 2 * i), CornerRadius(size.height / 2))
+        val b = (right.value - left.value) * w - 2 * i
+        drawRoundRect(knob, Offset(fromStart(left.value * w + i, b), i), Size(b, size.height - 2 * i), CornerRadius(size.height / 2))
     }) {
         ThemeMode.entries.forEach { m ->
             val a = remember { Anchor() }
             val fg by animateColorAsState(if (m == mode) c.onSurface else c.onSurfaceVariant, Springs.fade(), label = "fg")
-            Row(Modifier.weight(1f).fillMaxSize().anchor(a).pressable(scale = 0.92f, haptic = HapticFeedbackType.SegmentTick) { switch.request?.invoke(m, a.rect.center) }, Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), Alignment.CenterVertically) {
+            Row(Modifier.weight(1f).fillMaxSize().anchor(a).pressable(scale = 0.92f, haptic = HapticFeedbackType.SegmentTick) { switch.request?.invoke(m, a.rect.center) }.padding(horizontal = 10.dp), Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), Alignment.CenterVertically) {
                 Icon(when (m) { ThemeMode.System -> Ic.SunMoon; ThemeMode.Light -> Ic.Sun; ThemeMode.Dark -> Ic.Moon }, null, Modifier.size(18.dp), fg)
-                Text(stringResource(m.label), style = MaterialTheme.typography.labelLarge, color = fg, maxLines = 1)
+                Text(stringResource(m.label), Modifier.weight(1f, false).shrink(), style = MaterialTheme.typography.labelLarge, color = fg, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
     }
