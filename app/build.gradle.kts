@@ -50,6 +50,16 @@ android {
         targetCompatibility = JavaVersion.VERSION_21
     }
     packaging.resources.excludes += setOf("/META-INF/{AL2.0,LGPL2.1}", "DebugProbesKt.bin")
+    testOptions.unitTests {
+        isIncludeAndroidResources = true
+        all { t ->
+            t.maxHeapSize = "2g"
+            t.systemProperty("robolectric.pixelCopyRenderMode", "hardware")
+            // Für die Bildschirm-Tour: ./gradlew :app:testDebugUnitTest --tests '*ScreenTour*' -Ptour.script=… (siehe ScreenTour.kt)
+            providers.gradlePropertiesPrefixedBy("tour.").get().forEach { (k, v) -> t.systemProperty(k, v) }
+            providers.gradlePropertiesPrefixedBy("robolectric.").get().forEach { (k, v) -> t.systemProperty(k, v) }
+        }
+    }
     androidResources.localeFilters += listOf("de", "en")
 }
 
@@ -98,4 +108,7 @@ dependencies {
     implementation(libs.haze.blur)
     implementation(libs.reorderable)
     testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
+    testImplementation(platform(libs.compose.bom))
+    testImplementation(libs.compose.test)
 }

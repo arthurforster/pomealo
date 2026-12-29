@@ -51,7 +51,7 @@ class MainActivity : ComponentActivity() {
 
     /** Manche Geräte halten Apps ohne diesen Wunsch bei 60 Hz. */
     private fun useHighestRefreshRate() {
-        val d = if (Build.VERSION.SDK_INT >= 30) display else @Suppress("DEPRECATION") windowManager.defaultDisplay
+        val d = runCatching { if (Build.VERSION.SDK_INT >= 30) display else @Suppress("DEPRECATION") windowManager.defaultDisplay }.getOrNull()
         val now = d?.mode ?: return
         val best = d.supportedModes.filter { it.physicalWidth == now.physicalWidth && it.physicalHeight == now.physicalHeight }.maxByOrNull { it.refreshRate } ?: return
         if (best.refreshRate > now.refreshRate + 1) window.attributes = window.attributes.apply { preferredDisplayModeId = best.modeId }

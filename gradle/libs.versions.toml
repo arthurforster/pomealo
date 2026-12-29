@@ -19,6 +19,8 @@ palette = "1.1.0"
 reorderable = "3.1.0"
 
 [libraries]
+robolectric = { module = "org.robolectric:robolectric", version = "4.18.1" }
+compose-test = { module = "androidx.compose.ui:ui-test-junit4" }
 junit = { module = "junit:junit", version = "4.13.2" }
 compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }
 compose-ui = { module = "androidx.compose.ui:ui" }
