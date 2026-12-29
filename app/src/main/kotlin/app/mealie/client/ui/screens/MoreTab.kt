@@ -2,6 +2,7 @@ package app.mealie.client.ui.screens
 
 import android.content.Context
 import android.content.Intent
+import android.icu.util.ULocale
 import android.os.Build
 import android.provider.Settings
 import androidx.annotation.RequiresApi
@@ -327,6 +328,8 @@ private fun HomeSection(user: User?) {
 
 /** The language in its own words, and for Chinese also which script it is. */
 private fun Locale.ownName(): String {
+    // "zh-TW" does not name its script, but implies it.
+    val script = ULocale.addLikelySubtags(ULocale.forLocale(this)).script
     val written = Locale.Builder().setLanguage(language).setScript(script).build()
     return (if (language == "zh") written.getDisplayName(this) else getDisplayLanguage(this))
         .replaceFirstChar { it.titlecase(this) }

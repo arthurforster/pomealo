@@ -28,9 +28,13 @@ import app.mealie.client.ui.components.DishImage
 import app.mealie.client.ui.shared
 import app.mealie.client.ui.theme.Ic
 
-/** Photo, meal and name. Without [menu] the card is the one in the air. */
+/**
+ * Photo, meal and name. Without [menu] the card is the one in the air: it looks the same, so that
+ * it fits its row exactly when it lands. The recipe page grows out of the photo if it is the
+ * [source]; only one card per entry may be that at any time.
+ */
 @Composable
-internal fun PlanCard(entry: PlanEntry, menu: Modifier?) {
+internal fun PlanCard(entry: PlanEntry, menu: Modifier?, source: Boolean = menu != null) {
     val c = MaterialTheme.colorScheme
     Row(
         Modifier.fillMaxWidth().padding(vertical = 2.dp),
@@ -40,8 +44,7 @@ internal fun PlanCard(entry: PlanEntry, menu: Modifier?) {
         val recipe = entry.recipe
         if (recipe != null)
             Box(
-                (if (menu != null) Modifier.shared("img-plan${entry.id}-${recipe.id}")
-                    else Modifier)
+                (if (source) Modifier.shared("img-plan${entry.id}-${recipe.id}") else Modifier)
                     .size(60.dp)
                     .clip(RoundedCornerShape(14.dp))
             ) {
@@ -63,15 +66,14 @@ internal fun PlanCard(entry: PlanEntry, menu: Modifier?) {
                 Icon(Ic.Utensils, null, Modifier.size(24.dp), c.onSurfaceVariant)
             }
         PlanCardText(entry, Modifier.weight(1f))
-        if (menu != null)
-            Box(menu.size(40.dp), Alignment.Center) {
-                Icon(
-                    Ic.Ellipsis,
-                    stringResource(R.string.plan_options),
-                    Modifier.size(20.dp),
-                    c.onSurfaceVariant,
-                )
-            }
+        Box((menu ?: Modifier).size(40.dp), Alignment.Center) {
+            Icon(
+                Ic.Ellipsis,
+                stringResource(R.string.plan_options),
+                Modifier.size(20.dp),
+                c.onSurfaceVariant,
+            )
+        }
     }
 }
 

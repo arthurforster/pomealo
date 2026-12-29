@@ -18,6 +18,7 @@ Pomealo now speaks 22 languages.
 
 ### Fixed
 - Icons in the bottom bar no longer stay deformed after sliding across it repeatedly
+- Planner: the app no longer freezes when you drag a meal to another day, and the meal lands exactly in its place
 - Calories with a decimal point were shown ten times too high
 - Closing a panel or page while it is loading no longer shows an error
 - Recipes that scroll away quickly no longer stay without their colour

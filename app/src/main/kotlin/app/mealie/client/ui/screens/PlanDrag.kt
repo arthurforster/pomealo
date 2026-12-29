@@ -1,7 +1,7 @@
 package app.mealie.client.ui.screens
 
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.VectorConverter
+import androidx.compose.animation.core.animate
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
@@ -22,16 +22,19 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.lerp
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -45,9 +48,9 @@ import app.mealie.client.ui.motion.pressable
 import app.mealie.client.ui.route
 import app.mealie.client.ui.theme.floating
 import java.time.LocalDate
-import java.time.temporal.ChronoUnit
 import kotlin.math.roundToInt
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.drop
@@ -81,31 +84,32 @@ internal class PlanDrag(
     val days = arrayOfNulls<Rect>(7)
 
     /** Where the carried card is drawn. */
-    val position = Animatable(Offset.Zero, Offset.VectorConverter)
+    var position by mutableStateOf(Offset.Zero)
+        private set
 
     /** 0 on the ground, 1 fully lifted. */
     val lift = Animatable(0f)
 
-    /** Holds immediately, while [position] follows only in the next frame. */
-    private var finger = Offset.Zero
+    /** Where the entry sits in the list. Moves along while the days open and close. */
+    private var seat = Offset.Zero
+
+    private var landing: Job? = null
 
     /** The middle of the card decides what it is over, not the finger. */
-    private fun middle(card: Lifted) = finger.y + card.from.height / 2
+    private fun middle(card: Lifted) = position.y + card.from.height / 2
 
     fun pickUp(entry: PlanEntry, from: Rect, day: LocalDate?) {
-        finger = from.topLeft
+        landing?.cancel()
+        position = from.topLeft
+        seat = from.topLeft
         lifted = Lifted(entry, from)
         over = day
         haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-        scope.launch {
-            position.snapTo(from.topLeft)
-            lift.animateTo(1f, Springs.bouncy())
-        }
+        scope.launch { lift.animateTo(1f, Springs.bouncy()) }
     }
 
     fun dragBy(delta: Offset) {
-        finger += delta
-        scope.launch { position.snapTo(finger) }
+        position += delta
         aim()
     }
 
@@ -147,30 +151,32 @@ internal class PlanDrag(
         }
     }
 
-    /** Lands on the day below, or glides back. [inset] is the padding inside a day card. */
-    fun drop(inset: Float) {
-        val card = lifted ?: return
-        val target = over
-        scope.launch {
-            val move =
-                target != null &&
-                    (target.toString() != card.entry.date || card.entry.endDate != null)
-            val landing =
-                if (move) landingOn(target, inset) ?: card.from.topLeft else card.from.topLeft
-            launch { lift.animateTo(0f, Springs.smooth()) }
-            if (move) {
-                vm.move(card.entry, target)
-                haptics.performHapticFeedback(HapticFeedbackType.Confirm)
-            }
-            over = null
-            position.animateTo(landing, Springs.snappy())
-            lifted = null
-        }
+    /** The row of [entry] in the list reports its place. */
+    fun placed(entry: PlanEntry, at: Offset) {
+        if (lifted?.entry?.id == entry.id) seat = at
     }
 
-    private fun landingOn(day: LocalDate, inset: Float): Offset? {
-        val index = ChronoUnit.DAYS.between(vm.monday, day).toInt().coerceIn(0, 6)
-        return days[index]?.let { Offset(it.left + inset, it.bottom) }
+    /** Lands in its place on the day below, or glides back. */
+    fun drop() {
+        val card = lifted ?: return
+        val target = over
+        over = null
+        if (
+            target != null && (target.toString() != card.entry.date || card.entry.endDate != null)
+        ) {
+            vm.move(card.entry, target)
+            haptics.performHapticFeedback(HapticFeedbackType.Confirm)
+        }
+        landing = scope.launch {
+            launch { lift.animateTo(0f, Springs.smooth()) }
+            // The new row reports its place only once it has been laid out.
+            withFrameNanos {}
+            val start = position
+            animate(0f, 1f, animationSpec = Springs.snappy()) { progress, _ ->
+                position = lerp(start, seat, progress)
+            }
+            lifted = null
+        }
     }
 }
 
@@ -183,7 +189,6 @@ internal fun DraggableEntry(
     vm: PlanVm,
     drag: PlanDrag,
 ) {
-    val inset = with(LocalDensity.current) { 16.dp.toPx() }
     val visible =
         when {
             // Only a shadow stays behind while the card is in the air.
@@ -194,22 +199,26 @@ internal fun DraggableEntry(
         }
     PlanRow(
         entry,
+        here,
         visible,
         vm,
         onLift = { drag.pickUp(entry, it, day) },
         onDrag = drag::dragBy,
-        onDrop = { drag.drop(inset) },
+        onDrop = drag::drop,
+        onPlaced = { if (here) drag.placed(entry, it) },
     )
 }
 
 @Composable
 private fun PlanRow(
     entry: PlanEntry,
+    here: Boolean,
     visible: Float,
     vm: PlanVm,
     onLift: (Rect) -> Unit,
     onDrag: (Offset) -> Unit,
     onDrop: () -> Unit,
+    onPlaced: (Offset) -> Unit,
 ) {
     val nav = LocalNav.current
     val tray = LocalTray.current
@@ -222,7 +231,10 @@ private fun PlanRow(
     LaunchedEffect(Unit) { pop.animateTo(1f, Springs.bouncy()) }
     Box(
         Modifier.padding(top = 10.dp)
-            .onGloballyPositioned { rect = it.boundsInRoot() }
+            .onGloballyPositioned {
+                rect = it.boundsInRoot()
+                onPlaced(it.positionInRoot())
+            }
             .graphicsLayer {
                 alpha = visible * pop.value.coerceIn(0f, 1f)
                 scaleX = pop.value
@@ -244,6 +256,8 @@ private fun PlanRow(
             entry,
             Modifier.anchor(anchor)
                 .then(pressIcon { tray.open(anchor.rect) { EntryTray(entry, vm) } }),
+            // While an entry moves, the old day still shows its shrinking gap.
+            source = here,
         )
     }
 }
@@ -253,7 +267,7 @@ private fun PlanRow(
 internal fun BoxScope.Carried(drag: PlanDrag) {
     val card = drag.lifted ?: return
     val root = drag.root
-    val at = drag.position.value
+    val at = drag.position
     val shape = RoundedCornerShape(16.dp)
     Box(
         Modifier.align(AbsoluteAlignment.TopLeft)
