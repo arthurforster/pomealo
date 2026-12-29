@@ -239,7 +239,7 @@ internal fun IngredientTray(vm: EditVm, l: EditLine) {
                 Column(Modifier.padding(top = 8.dp)) {
                     if (!l.titled) MenuRow(Ic.Type, stringResource(R.string.section_before)) { l.titled = true; tray.close() }
                     MenuRow(Ic.ListPlus, stringResource(R.string.ingredient_below)) { tray.close(); vm.addLine(vm.ingredients, l) }
-                    MenuRow(Ic.Trash, stringResource(R.string.ingredient_remove), c.error) { vm.ingredients.remove(l); tray.close() }
+                    MenuRow(Ic.Trash, stringResource(R.string.ingredient_remove), c.error) { vm.ingredients.remove(l); tray.drop() }
                 }
             }
             IngredientPage.Unit -> Choose(stringResource(R.string.ingredient_unit), vm.units, { it.id == unit?.id }, { it.name }, { it.str("abbreviation").takeIf { a -> a.isNotBlank() } }, stringResource(R.string.ingredient_unit_clear), matches = ::partMatches, onBack = { page = IngredientPage.Main },
@@ -318,7 +318,7 @@ internal fun StepTray(vm: EditVm, l: EditLine, onImage: (camera: Boolean) -> Uni
                         MenuRow(Ic.ArrowUp, stringResource(R.string.step_to_top)) { vm.steps.remove(l); vm.steps.add(0, l); tray.close() }
                     }
                     if (i < vm.steps.lastIndex) MenuRow(Ic.ArrowDown, stringResource(R.string.step_to_bottom)) { vm.steps.remove(l); vm.steps.add(l); tray.close() }
-                    MenuRow(Ic.Trash, stringResource(R.string.step_remove), c.error) { vm.steps.remove(l); tray.close() }
+                    MenuRow(Ic.Trash, stringResource(R.string.step_remove), c.error) { vm.steps.remove(l); tray.drop() }
                 }
                 StepPage.Links -> {
                     BackTitle(stringResource(R.string.step_ingredients)) { page = StepPage.Main }

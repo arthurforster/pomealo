@@ -19,6 +19,7 @@ import androidx.compose.ui.node.LayoutModifierNode
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.Velocity
+import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -44,7 +45,14 @@ private class Overshoot : OverscrollEffect {
     private var size = IntSize.Zero
     private var settle: Job? = null
 
-    override val isInProgress get() = x != 0f || y != 0f
+    private var slack = 0f
+    private val stretched get() = x != 0f || y != 0f
+
+    /**
+     * Compose fragt das, wenn ein Finger aufsetzt: Bei true fängt er die Bewegung, statt zu tippen.
+     * Die letzten Millimeter der Rückkehr zählen deshalb nicht. Dort wirkt die Liste schon ruhig, und ein Tipp muss sofort ankommen.
+     */
+    override val isInProgress get() = abs(x) > slack || abs(y) > slack
 
     override fun applyToScroll(delta: Offset, source: NestedScrollSource, performScroll: (Offset) -> Offset): Offset {
         if (source == NestedScrollSource.UserInput) settle?.cancel()
@@ -65,9 +73,9 @@ private class Overshoot : OverscrollEffect {
 
     override suspend fun applyToFling(velocity: Velocity, performFling: suspend (Velocity) -> Velocity) {
         // Ist das Band schon gespannt, geht der ganze Schwung in die Rückbewegung statt in die Liste.
-        val pulled = isInProgress
+        val pulled = stretched
         val left = if (pulled) velocity else velocity - performFling(velocity)
-        if (!isInProgress && abs(left.x) < 60f && abs(left.y) < 60f) return
+        if (!stretched && abs(left.x) < 60f && abs(left.y) < 60f) return
         try {
             coroutineScope {
                 settle = coroutineContext[Job]
@@ -107,6 +115,7 @@ private class Overshoot : OverscrollEffect {
         override fun MeasureScope.measure(measurable: Measurable, constraints: Constraints): MeasureResult {
             val p = measurable.measure(constraints)
             size = IntSize(p.width, p.height)
+            slack = 12.dp.toPx()
             // Verschoben wird nur die Ebene: kein neues Layout, kein neues Zeichnen des Inhalts.
             return layout(p.width, p.height) { p.placeWithLayer(0, 0) { translationX = x; translationY = y } }
         }

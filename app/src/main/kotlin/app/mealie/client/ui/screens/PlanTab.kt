@@ -472,7 +472,7 @@ private fun EntryTray(start: PlanEntry, vm: PlanVm) {
         if (vm.beside(e, 1) != null) MenuRow(Ic.ArrowDown, stringResource(R.string.plan_move_down)) { vm.shift(e, 1); tray.close() }
         MenuRow(Ic.Dices, if (e.recipeId != null) stringResource(R.string.plan_reroll) else stringResource(R.string.plan_roll_recipe), modifier = Modifier.padding(top = 4.dp)) { vm.reroll(e); tray.close() }
         if (e.recipeId != null) MenuRow(Ic.ShoppingBasket, stringResource(R.string.plan_entry_to_shopping)) { tray.open { ToShoppingTray(listOf(e.recipeId!! to e.recipeScale)) } }
-        MenuRow(Ic.Trash, stringResource(R.string.plan_remove), c.error) { vm.remove(e); tray.close() }
+        MenuRow(Ic.Trash, stringResource(R.string.plan_remove), c.error) { vm.remove(e); tray.drop() }
     }
 }
 

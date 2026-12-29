@@ -2,7 +2,7 @@
 
 What changed in each version of Pomealo, newest first. Version numbers follow the pattern major.minor.patch: large rebuilds, new features, improvements.
 
-## 1.1.0 – unreleased
+## 1.1.0 – 2026-12-29
 
 Everything you do in Mealie's web interface as a signed-in user moves into the app.
 
@@ -22,8 +22,14 @@ Everything you do in Mealie's web interface as a signed-in user moves into the a
 
 ### Changed
 - Flat app icon in plain colors
+- When you remove something, its panel slides away downwards instead of returning to a button that is gone
 
-## 1.0.3 – unreleased
+### Fixed
+- Taps right after scrolling past the end of a list register immediately
+- Shopping: the row of lists starts at the left edge
+- Dark mode: the selected list, filter or category stands out clearly
+
+## 1.0.3 – 2026-12-29
 
 The app is now called **Pomealo** and has a new app ID. It therefore installs next to the old one: sign in once, then remove the old "Mealie" app.
 

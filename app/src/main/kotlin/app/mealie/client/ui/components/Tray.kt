@@ -81,9 +81,13 @@ class TrayState {
     var generation by mutableIntStateOf(0); private set
 
     fun open(origin: Rect? = null, tint: Color? = null, content: @Composable BoxScope.() -> Unit) {
-        spec = Spec(origin, tint, content); isOpen = true; generation++
+        spec = Spec(origin, tint, content); isOpen = true; falls = false; generation++
     }
     fun close() { isOpen = false }
+    internal var falls = false; private set
+
+    /** Schließt nach unten hinaus. Für alles, was den Auslöser selbst entfernt: Dann gibt es nichts mehr, wohin sie zurückkehren könnte. */
+    fun drop() { falls = true; isOpen = false }
     internal fun cleared() { if (!isOpen) spec = null }
 }
 
@@ -119,9 +123,9 @@ fun TrayHost(state: TrayState, haze: HazeState) {
         fun away() = (screen - bounds.top).coerceAtLeast(1f)
         LaunchedEffect(state.isOpen) {
             if (state.isOpen) { thrown = null; drag.settle(scope, 0f, Springs.smooth()); p.animateTo(1f, Springs.smooth()) }
-            else if (thrown != null) {
+            else if (thrown != null || state.falls) {
                 // Nach unten gewischt: Sie gleitet mit dem Schwung des Fingers weiter hinaus, statt zum Knopf zurückzukehren.
-                drag.settle(scope, away() * 1.1f, spring(1f, 300f, 1f), thrown!!.coerceAtLeast(0f)).join()
+                drag.settle(scope, away() * 1.1f, spring(1f, 300f, 1f), (thrown ?: 0f).coerceAtLeast(0f)).join()
                 p.snapTo(0f); drag.to(0f); state.cleared()
             } else {
                 drag.settle(scope, 0f, Springs.snappy())

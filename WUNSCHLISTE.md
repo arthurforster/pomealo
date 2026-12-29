@@ -1,7 +1,7 @@
 # Wunschliste
 
 Hier steht jeder Wunsch zur App, damit nichts verloren geht. Neues kommt unten unter „Offen“ dazu.
-Stand: `[ ]` offen, `[~]` gebaut, noch nicht geprüft, `[x]` gebaut und im Emulator geprüft.
+Stand: `[ ]` offen, `[~]` gebaut, noch nicht geprüft, `[x]` gebaut und mit der echten App geprüft.
 
 ## Gilt immer
 - Repo und App: Englisch ist die Hauptsprache, Deutsch die zweite
@@ -17,21 +17,21 @@ Stand: `[ ]` offen, `[~]` gebaut, noch nicht geprüft, `[x]` gebaut und im Emula
 - [x] Einkauf: Kategorien umbenennen, färben, löschen
 - [x] Einkaufskorb: Umriss und gefüllte Form sind gleich
 - [x] Leiste unten: mit dem Finger darüber gleiten, Symbole bewegen sich sanft
-- [~] Fenster nach unten gewischt: fliegt nicht mehr zu den drei Punkten zurück
-- [~] Fenster nach oben ziehen: gibt überall weich nach und springt beim Loslassen nicht mehr hoch
-- [~] Planer: Würfel fragt nach der Mahlzeit
-- [~] Planer: Entferntes fällt in sich zusammen
-- [~] Planer: Tag in der Leiste antippen lässt ihn aufleuchten, Datum klein neben jedem Tag
-- [~] Planer: Knopf „Heute“ springt zurück in die aktuelle Woche
-- [~] „Rezepte“ nochmal antippen öffnet die Suche mit Tastatur
+- [x] Fenster nach unten gewischt: fliegt nicht mehr zu den drei Punkten zurück
+- [x] Fenster nach oben ziehen: gibt überall weich nach und springt beim Loslassen nicht mehr hoch
+- [x] Planer: Würfel fragt nach der Mahlzeit
+- [x] Planer: Entferntes fällt in sich zusammen
+- [x] Planer: Tag in der Leiste antippen lässt ihn aufleuchten, Datum klein neben jedem Tag
+- [x] Planer: Knopf „Heute“ springt zurück in die aktuelle Woche
+- [x] „Rezepte“ nochmal antippen öffnet die Suche mit Tastatur
 - [~] Buttons leuchten sanfter
 - [~] Leiste unten: keine Standard-Welle mehr beim Antippen
-- [~] Herunterziehen aktualisiert, sobald der Kreis voll ist, nicht erst beim Loslassen
+- [x] Herunterziehen aktualisiert, sobald der Kreis voll ist, nicht erst beim Loslassen
 
 ## Offen
-- [~] App-Symbol flach, ohne Verläufe
-- [~] Danke-Knopf unter „Mehr“ zu ko-fi.com/arthurforster, schaltet nichts frei; dazu der Sponsor-Knopf auf GitHub
-- [ ] Repo öffentlich stellen (umbenannt ist es). Es fehlt noch: App auf main, Aufräumrunde
+- [x] App-Symbol flach, ohne Verläufe
+- [x] Danke-Knopf unter „Mehr“ zu ko-fi.com/arthurforster, schaltet nichts frei; dazu der Sponsor-Knopf auf GitHub
+- [ ] Repo öffentlich stellen (umbenannt ist es). Auf main liegt 1.0.3. Es fehlt noch: Sprachen und Aufräumrunde
 - [ ] Aufräumrunde vor dem Veröffentlichen, sobald die Arbeit des Agenten übernommen ist:
   - [~] App auf Englisch (Hauptsprache) und Deutsch, mit Prüfprogramm und Begriffsliste für weitere Sprachen, auch für Schrift von rechts nach links
   - [ ] Danach viele weitere Sprachen: Französisch, Spanisch, Italienisch, Portugiesisch (Brasilien), Niederländisch, Polnisch, Tschechisch, Schwedisch, Dänisch, Norwegisch, Russisch, Ukrainisch, Türkisch, Arabisch, Hindi, Indonesisch, Chinesisch (vereinfacht und traditionell), Japanisch, Koreanisch
@@ -41,9 +41,9 @@ Stand: `[ ]` offen, `[~]` gebaut, noch nicht geprüft, `[x]` gebaut und im Emula
   - [ ] Kommentare, Animationsregeln und Werkzeuge auf Englisch
   - [x] README, Changelog und Anleitung zum Mitmachen auf Englisch, README zusätzlich auf Deutsch
 - [~] Aktuell bleiben: Abgleich mit neuen Mealie-Versionen als Skript, Funktionen nur zeigen, wenn der Server sie kann
-- [~] Anmeldebildschirm: Kern der Avocado sitzt mittig, Pomelo und Zitrone ohne Blatt
-- [~] Anmeldebildschirm: Obst bewegt sich von allein, lässt sich schieben und werfen und reagiert aufs Antippen
-- [~] Anmeldebildschirm: aufgeschnittene Pomelo groß statt der Tomate, Tomate statt der Aubergine
+- [x] Anmeldebildschirm: Kern der Avocado sitzt mittig, Pomelo und Zitrone ohne Blatt
+- [x] Anmeldebildschirm: Obst bewegt sich von allein, lässt sich schieben und werfen und reagiert aufs Antippen
+- [x] Anmeldebildschirm: aufgeschnittene Pomelo groß statt der Tomate, Tomate statt der Aubergine
 - [x] Name: Pomealo, im Store „Pomealo for Mealie“, Kennung app.pomealo
 - [x] Symbol: dampfende Schale aus einer halben Pomelo, auf gemeinsamem Raster, geprüft in allen Formen, einfarbig und klein
 - [ ] Nie wieder die Weboberfläche: alles, was Mealie im Web kann, auch in der App
