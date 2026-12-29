@@ -5,7 +5,7 @@
     <string name="plan_to_current">До поточного тижня</string>
     <string name="plan_previous">Попередній тиждень</string>
     <string name="plan_next">Наступний тиждень</string>
-    <string name="plan_whole_week_card">Колись цього тижня</string>
+    <string name="plan_whole_week_card">Будь-коли цього тижня</string>
     <string name="plan_roll">Випадкова страва</string>
     <string name="plan_add">Додати страву</string>
     <string name="plan_to_shopping">Увесь тиждень до списку покупок</string>
@@ -25,12 +25,12 @@
     <string name="plan_reroll">Кинути кубик ще раз</string>
     <string name="plan_roll_recipe">Вибрати випадковий рецепт</string>
     <string name="plan_entry_to_shopping">Додати до списку покупок</string>
-    <string name="plan_remove">Прибрати з меню</string>
+    <string name="plan_remove">Прибрати з плану</string>
 
     <string name="plan_roll_title">Що вибере кубик?</string>
     <string name="plan_roll_today">Випадковий рецепт на сьогодні</string>
     <string name="plan_roll_tomorrow">Випадковий рецепт на завтра</string>
-    <string name="plan_roll_on">Випадковий рецепт, день: %1$s</string>
+    <string name="plan_roll_on">Випадковий рецепт (%1$s)</string>
     <string name="plan_roll_rules">Правила для кубика</string>
 
     <string name="plan_pick_title">%1$s, %2$s</string>
@@ -42,7 +42,7 @@
     <string name="rules_title">Правила меню</string>
     <string name="rules_new">Нове правило</string>
     <string name="rules_empty">Правил ще немає</string>
-    <string name="rules_empty_text">Наприклад, у понеділок увечері лише рецепти до 30 хвилин. Кубик у меню це враховуватиме.</string>
+    <string name="rules_empty_text">Наприклад, у понеділок увечері лише рецепти до 30 хвилин. Кубик у плані меню це враховуватиме.</string>
     <string name="rules_create">Створити правило</string>
     <string name="rules_hint">Якщо підходить кілька правил, діють усі разом.</string>
     <string name="rules_all_recipes">Усі рецепти</string>
@@ -64,12 +64,12 @@
     <string name="discard_action">Відхилити</string>
 
     <string name="ical_title">Підписка на календар</string>
-    <string name="ical_off">Меню в календарі</string>
-    <string name="ical_off_text">Mealie створить секретне посилання. Підпишіться на нього в застосунку календаря, і актуальне меню завжди буде поруч із вашими справами.</string>
+    <string name="ical_off">План меню в календарі</string>
+    <string name="ical_off_text">Mealie створить секретне посилання. Підпишіться на нього в застосунку календаря, і актуальний план завжди буде поруч із вашими справами.</string>
     <string name="ical_off_ask">Попросіть того, хто керує вашою сім’єю, увімкнути підписку.</string>
     <string name="ical_turn_on">Увімкнути</string>
     <string name="ical_what">Що потрапить до календаря</string>
-    <string name="ical_notes">Нотатки з меню</string>
+    <string name="ical_notes">Нотатки з плану</string>
     <string name="ical_times">Час</string>
     <string name="ical_all_day">Увесь день</string>
     <string name="ical_duration">Тривалість у хвилинах</string>

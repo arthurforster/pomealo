@@ -78,8 +78,8 @@
     <string name="setting_public_sub">Видно без входа, если группа и домохозяйство тоже открыты</string>
     <string name="setting_nutrition">Показывать пищевую ценность</string>
     <string name="setting_assets">Показывать файлы</string>
-    <string name="setting_landscape">Ландшафтный вид</string>
-    <string name="setting_landscape_sub">Широкая раскладка в браузере</string>
+    <string name="setting_landscape">Горизонтальная ориентация</string>
+    <string name="setting_landscape_sub">Широкий макет в браузере</string>
     <string name="setting_comments_off">Отключить комментарии</string>
     <string name="setting_locked">Заблокировано</string>
     <string name="setting_locked_sub">Менять рецепт можете только вы и администраторы</string>
@@ -98,7 +98,7 @@
     <string name="ingredient_amount">Количество</string>
     <string name="ingredient_unit">Единица измерения</string>
     <string name="ingredient_unit_none">Нет</string>
-    <string name="ingredient_unit_clear">Без единицы измерения</string>
+    <string name="ingredient_unit_clear">Без единицы</string>
     <string name="ingredient_food">Продукт</string>
     <string name="ingredient_food_none">Нет</string>
     <string name="ingredient_recipe">Другой рецепт</string>

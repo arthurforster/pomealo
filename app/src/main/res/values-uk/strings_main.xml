@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="tab_recipes">Рецепти</string>
-    <string name="tab_plan">Меню</string>
+    <string name="tab_plan">План</string>
     <string name="tab_shopping">Покупки</string>
     <string name="tab_more">Ще</string>
     <string name="dock_create">Додати рецепт</string>

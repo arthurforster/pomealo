@@ -43,7 +43,7 @@
     <string name="data_food_stays">Он пропадёт из рецептов и списков покупок.</string>
     <string name="data_units">Единицы измерения</string>
     <string name="data_unit">Единица измерения</string>
-    <string name="data_unit_new">Новая единица измерения</string>
+    <string name="data_unit_new">Новая единица</string>
     <string name="data_unit_hint">Грамм, столовая ложка…</string>
     <string name="data_unit_stays">Она пропадёт из рецептов и списков покупок.</string>
     <string name="data_labels">Метки покупок</string>
@@ -57,7 +57,7 @@
     <string name="seed_foods_done">Продукты загружены</string>
     <string name="seed_units_sub">Самые обычные единицы на русском</string>
     <string name="seed_units_text">Mealie добавит много обычных единиц измерения на русском. Всё, что уже есть, останется.</string>
-    <string name="seed_units_done">Единицы измерения загружены</string>
+    <string name="seed_units_done">Единицы загружены</string>
     <string name="seed_title">Загрузить стартовый набор?</string>
     <plurals name="seed_doubles">
         <item quantity="one">У вас уже есть %1$d запись, поэтому возможны повторы.</item>
@@ -167,5 +167,5 @@
     <string name="unit_ounce">унц.</string>
     <string name="unit_pound">фунт.</string>
     <string name="unit_fluid_ounce">жидк. унц.</string>
-    <string name="unit_cup">чашек</string>
+    <string name="unit_cup">чаш.</string>
 </resources>

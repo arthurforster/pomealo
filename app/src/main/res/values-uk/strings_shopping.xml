@@ -50,7 +50,7 @@
     <string name="item_amount">Кількість</string>
     <string name="item_unit">Одиниця виміру</string>
     <string name="item_unit_none">Немає</string>
-    <string name="item_unit_clear">Без одиниці виміру</string>
+    <string name="item_unit_clear">Без одиниці</string>
     <string name="item_food">Продукт</string>
     <string name="item_food_none">Немає</string>
     <string name="item_text">Текст</string>

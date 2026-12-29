@@ -43,7 +43,7 @@
     <string name="data_food_stays">Він зникне з рецептів і списків покупок.</string>
     <string name="data_units">Одиниці виміру</string>
     <string name="data_unit">Одиниця виміру</string>
-    <string name="data_unit_new">Нова одиниця виміру</string>
+    <string name="data_unit_new">Нова одиниця</string>
     <string name="data_unit_hint">Грам, столова ложка…</string>
     <string name="data_unit_stays">Вона зникне з рецептів і списків покупок.</string>
     <string name="data_labels">Відділи магазину</string>
@@ -57,7 +57,7 @@
     <string name="seed_foods_done">Продукти завантажено</string>
     <string name="seed_units_sub">Найуживаніші одиниці українською</string>
     <string name="seed_units_text">Mealie додасть багато звичайних одиниць виміру українською. Усе, що вже є, залишиться.</string>
-    <string name="seed_units_done">Одиниці виміру завантажено</string>
+    <string name="seed_units_done">Одиниці завантажено</string>
     <string name="seed_title">Завантажити стартовий набір?</string>
     <plurals name="seed_doubles">
         <item quantity="one">У вас уже є %1$d запис, тож можливі повтори.</item>
@@ -167,5 +167,5 @@
     <string name="unit_ounce">унц.</string>
     <string name="unit_pound">фунт.</string>
     <string name="unit_fluid_ounce">рід. унц.</string>
-    <string name="unit_cup">чашок</string>
+    <string name="unit_cup">чаш.</string>
 </resources>

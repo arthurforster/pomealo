@@ -88,8 +88,8 @@
     <string name="share_create">Создать ссылку</string>
     <string name="share_active">Активные ссылки</string>
     <string name="share_expired">Срок истёк</string>
-    <string name="share_until">Истекает: %1$s</string>
-    <string name="share_created">Создана: %1$s</string>
+    <string name="share_until">Действует до %1$s</string>
+    <string name="share_created">Создана %1$s</string>
     <string name="share_delete">Удалить ссылку</string>
 
     <string name="export_title">Экспортировать</string>
@@ -102,7 +102,7 @@
 
     <string name="made_today">Приготовлено сегодня</string>
     <string name="made_yesterday">Приготовлено вчера</string>
-    <string name="made_on">Приготовлено: %1$s</string>
+    <string name="made_on">Приготовлено %1$s</string>
     <string name="made_note">Как получилось? (необязательно)</string>
     <string name="made_also">Отметить и «%1$s»</string>
     <string name="made_save">Отметить</string>

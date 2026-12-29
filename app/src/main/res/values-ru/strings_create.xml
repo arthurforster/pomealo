@@ -53,7 +53,7 @@
         <item quantity="many">Mealie загружает %1$d рецептов</item>
         <item quantity="other">Mealie загружает %1$d рецепта</item>
     </plurals>
-    <string name="create_take_photo">Снять фото</string>
+    <string name="create_take_photo">Сделать фото</string>
     <string name="create_gallery">Галерея</string>
     <string name="create_choose_file">Выбрать файл</string>
     <string name="create_paste">Вставить</string>
@@ -138,7 +138,7 @@
     <string name="report_line">%1$s · %2$s</string>
     <string name="report_delete">Удалить отчёт</string>
     <string name="report_delete_title">Удалить отчёт?</string>
-    <string name="report_delete_text">Исчезнет только этот отчёт (%1$s). Всё импортированное останется.</string>
+    <string name="report_delete_text">Исчезнет только отчёт от %1$s. Всё импортированное останется.</string>
     <plurals name="report_done">
         <item quantity="one">Готово: %1$d</item>
         <item quantity="few">Готово: %1$d</item>

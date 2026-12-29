@@ -59,10 +59,10 @@
     <string name="hub_members">Учасники</string>
     <string name="hub_members_sub">Кому що можна</string>
     <string name="hub_invite">Запросити людину</string>
-    <string name="hub_planner">Меню</string>
+    <string name="hub_planner">План меню</string>
     <string name="hub_rules">Правила меню</string>
     <string name="hub_calendar">Підписка на календар</string>
-    <string name="hub_calendar_sub">Меню у вашому календарі</string>
+    <string name="hub_calendar_sub">План меню у вашому календарі</string>
     <string name="hub_settings">Налаштування</string>
     <string name="hub_household_settings">Сім’я</string>
     <string name="hub_household_settings_sub">Початок тижня, видимість, нові рецепти</string>
@@ -73,7 +73,7 @@
     <string name="hub_notifiers">Сповіщення</string>
     <string name="hub_notifiers_sub">На телефон, у чат або на пошту</string>
     <string name="hub_webhooks">Вебхуки</string>
-    <string name="hub_webhooks_sub">Щодня передають меню далі</string>
+    <string name="hub_webhooks_sub">Щодня передають план меню далі</string>
     <string name="hub_actions">Дії з рецептом</string>
     <string name="hub_actions_sub">Власні дії в кожному рецепті</string>
 

@@ -111,7 +111,7 @@
     <string name="exports_empty_text">Выберите в разделе «Управление рецептами», что взять с собой.</string>
     <string name="exports_text">Mealie хранит файлы недолго. Нажмите на файл, чтобы сохранить его.</string>
     <string name="exports_row">Рецепты · %1$s</string>
-    <string name="exports_until">Доступно до: %1$s</string>
+    <string name="exports_until">Доступно до %1$s</string>
     <string name="exports_file">recepty-%1$s.zip</string>
 
     <string name="finder_title">Что у вас есть?</string>

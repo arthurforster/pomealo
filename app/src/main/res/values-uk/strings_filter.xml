@@ -14,18 +14,18 @@
     <string name="filter_field_created">Дата створення</string>
     <string name="filter_field_updated">Дата зміни</string>
 
-    <string name="filter_op_any_of">будь-що з них</string>
-    <string name="filter_op_none_of">нічого з них</string>
+    <string name="filter_op_any_of">будь-яке з них</string>
+    <string name="filter_op_none_of">жодне з них</string>
     <string name="filter_op_all_of">усе разом</string>
-    <string name="filter_op_longer_ago">днів тому більше ніж</string>
-    <string name="filter_op_in_last">днів тому не більше ніж</string>
+    <string name="filter_op_longer_ago">давніше ніж</string>
+    <string name="filter_op_in_last">за останні</string>
     <string name="filter_op_never">жодного разу</string>
     <string name="filter_op_ever">хоча б раз</string>
     <string name="filter_op_from">не раніше ніж</string>
     <string name="filter_op_until">не пізніше ніж</string>
     <string name="filter_op_on">цього дня</string>
     <string name="filter_op_not_on">не цього дня</string>
-    <string name="filter_op_after">пізніше ніж</string>
+    <string name="filter_op_after">після</string>
     <string name="filter_op_before">раніше ніж</string>
     <string name="filter_op_at_least">щонайменше</string>
     <string name="filter_op_at_most">щонайбільше</string>
@@ -36,8 +36,8 @@
     <string name="filter_op_unset">не вказано</string>
     <string name="filter_op_set">вказано</string>
 
-    <string name="filter_line_any_of">будь-що з: %1$s</string>
-    <string name="filter_line_none_of">нічого з: %1$s</string>
+    <string name="filter_line_any_of">будь-яке з: %1$s</string>
+    <string name="filter_line_none_of">жодне з: %1$s</string>
     <string name="filter_line_all_of">усе разом: %1$s</string>
     <plurals name="filter_line_longer_ago">
         <item quantity="one">більше ніж %1$d день тому</item>
@@ -53,9 +53,9 @@
     </plurals>
     <string name="filter_line_from">не раніше ніж %1$s</string>
     <string name="filter_line_until">не пізніше ніж %1$s</string>
-    <string name="filter_line_on">саме %1$s</string>
+    <string name="filter_line_on">%1$s</string>
     <string name="filter_line_not_on">не %1$s</string>
-    <string name="filter_line_after">пізніше ніж %1$s</string>
+    <string name="filter_line_after">після %1$s</string>
     <string name="filter_line_before">раніше ніж %1$s</string>
     <string name="filter_line_at_least">щонайменше %1$s</string>
     <string name="filter_line_at_most">щонайбільше %1$s</string>

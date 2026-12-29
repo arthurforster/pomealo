@@ -30,7 +30,7 @@
     <string name="plan_roll_title">Что выберет кубик?</string>
     <string name="plan_roll_today">Случайный рецепт на сегодня</string>
     <string name="plan_roll_tomorrow">Случайный рецепт на завтра</string>
-    <string name="plan_roll_on">Случайный рецепт, день: %1$s</string>
+    <string name="plan_roll_on">Случайный рецепт (%1$s)</string>
     <string name="plan_roll_rules">Правила для кубика</string>
 
     <string name="plan_pick_title">%1$s, %2$s</string>

@@ -192,7 +192,7 @@
     <string name="backup_download">Сохранить на телефон</string>
     <string name="backup_restore_row">Восстановить из этой копии</string>
     <string name="backup_restore">Восстановить</string>
-    <string name="backup_restore_title">Весь сервер вернётся к состоянию на этот момент: %1$s.</string>
+    <string name="backup_restore_title">Весь сервер вернётся к состоянию на %1$s.</string>
     <string name="backup_restore_text">Всё, что появилось после этого, пропадёт у всех: рецепты, изображения, планы питания, списки покупок и пользователи. Отменить это нельзя. Возможно, потом придётся войти заново.</string>
     <string name="backup_restore_ok">Да, текущее состояние можно перезаписать</string>
     <string name="backup_restore_tip">Совет: сначала создайте свежую копию.</string>

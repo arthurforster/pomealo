@@ -4,10 +4,10 @@
     <string name="event_recipe_created">Новий рецепт</string>
     <string name="event_recipe_updated">Рецепт змінено</string>
     <string name="event_recipe_deleted">Рецепт видалено</string>
-    <string name="event_plan">Меню</string>
-    <string name="event_plan_created">У меню щось нове</string>
-    <string name="event_plan_updated">Меню змінено</string>
-    <string name="event_plan_deleted">Прибрано з меню</string>
+    <string name="event_plan">План меню</string>
+    <string name="event_plan_created">У плані щось нове</string>
+    <string name="event_plan_updated">План змінено</string>
+    <string name="event_plan_deleted">Прибрано з плану</string>
     <string name="event_shopping">Покупки</string>
     <string name="event_list_created">Новий список</string>
     <string name="event_list_updated">Список змінено</string>
@@ -60,7 +60,7 @@
     <string name="webhook_rerun_done">Усі сьогоднішні вебхуки запущено ще раз</string>
     <string name="webhook_new">Новий вебхук</string>
     <string name="webhook_empty">Вебхуків ще немає</string>
-    <string name="webhook_empty_text">Щодня у вибраний час Mealie звертається за адресою і передає, що сьогодні в меню.</string>
+    <string name="webhook_empty_text">Щодня у вибраний час Mealie звертається за адресою і передає, що сьогодні в плані.</string>
     <string name="webhook_unnamed">Вебхук</string>
     <string name="webhook_daily">Щодня, %1$s</string>
     <string name="webhook_name_hint">Екран на кухні</string>
@@ -104,7 +104,7 @@
     <string name="clean_done">Очищено</string>
     <string name="clean_temp_action">Видалити тимчасові файли</string>
     <string name="clean_temp_title">Видалити тимчасові файли?</string>
-    <string name="clean_temp_text">Mealie видалить файли, що лишилися після імпорту й експорту. Рецептів це не торкнеться.</string>
+    <string name="clean_temp_text">Mealie видалить файли, що лишилися після імпорту й експорту. Рецептів це не стосується.</string>
     <string name="clean_images_action">Видалити старі зображення</string>
     <string name="clean_images_title">Видалити старі зображення?</string>
     <string name="clean_images_text">Mealie видалить зображення у старих форматах. Фото, які ви бачите в рецептах, залишаться.</string>
@@ -182,7 +182,7 @@
     <string name="backup_uploaded">Резервну копію завантажено на сервер</string>
     <string name="backup_title">Резервні копії</string>
     <string name="backup_upload">Завантажити копію на сервер</string>
-    <string name="backup_text">Резервна копія містить усе, що є на сервері: рецепти, зображення, меню й користувачів. Збережіть її на телефон, щоб копія була ще десь.</string>
+    <string name="backup_text">Резервна копія містить усе, що є на сервері: рецепти, зображення, плани меню й користувачів. Збережіть її на телефон, щоб копія була ще десь.</string>
     <string name="backup_busy">Створюємо копію</string>
     <string name="backup_now">Створити копію зараз</string>
     <string name="backup_created">Резервну копію створено</string>
@@ -192,8 +192,8 @@
     <string name="backup_download">Зберегти на телефон</string>
     <string name="backup_restore_row">Відновити з цієї копії</string>
     <string name="backup_restore">Відновити</string>
-    <string name="backup_restore_title">Увесь сервер повернеться до стану на цей момент: %1$s.</string>
-    <string name="backup_restore_text">Усе, що з’явилося після цього, зникне в усіх: рецепти, зображення, меню, списки покупок і користувачі. Скасувати це неможливо. Можливо, потім доведеться увійти знову.</string>
+    <string name="backup_restore_title">Увесь сервер повернеться до стану на %1$s.</string>
+    <string name="backup_restore_text">Усе, що з’явилося після цього, зникне в усіх: рецепти, зображення, плани меню, списки покупок і користувачі. Скасувати це неможливо. Можливо, потім доведеться увійти знову.</string>
     <string name="backup_restore_ok">Так, поточний стан можна перезаписати</string>
     <string name="backup_restore_tip">Порада: спершу створіть свіжу копію.</string>
     <string name="backup_restore_busy">Зачекайте, не закривайте застосунок</string>

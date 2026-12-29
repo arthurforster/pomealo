@@ -31,8 +31,8 @@
     <string name="tokens_hint">Той, хто має ключ, може робити все від вашого імені. Видаляйте непотрібні.</string>
     <string name="tokens_delete_title">Видалити «%1$s»?</string>
     <string name="tokens_delete_text">Пристрій або програма з цим ключем одразу втратить доступ.</string>
-    <string name="tokens_since_here">Цей телефон, вхід: %1$s</string>
-    <string name="tokens_since">Створено: %1$s</string>
+    <string name="tokens_since_here">Цей телефон, вхід %1$s</string>
+    <string name="tokens_since">Створено %1$s</string>
     <string name="tokens_name_hint">Для чого? Наприклад, Home Assistant</string>
     <string name="tokens_create">Створити</string>
     <string name="tokens_copy_now">Скопіюйте зараз</string>
@@ -80,7 +80,7 @@
     <string name="house_new_public">Публічний доступ</string>
     <string name="house_new_nutrition">З харчовою цінністю</string>
     <string name="house_new_assets">З файлами</string>
-    <string name="house_new_landscape">Ландшафтний вигляд</string>
+    <string name="house_new_landscape">У горизонтальній орієнтації</string>
     <string name="house_new_landscape_sub">Лише для браузера</string>
     <string name="house_new_comments">Без коментарів</string>
 
@@ -114,11 +114,11 @@
     <string name="households_new">Нова сім’я</string>
     <string name="households_name">Назва</string>
     <string name="households_group">Група</string>
-    <string name="households_hint">Сім’ї однієї групи мають спільні рецепти. Меню та списки покупок у кожної свої.</string>
+    <string name="households_hint">Сім’ї однієї групи мають спільні рецепти. Плани меню та списки покупок у кожної свої.</string>
     <string name="households_one">Сім’я</string>
     <string name="households_delete">Видалити сім’ю</string>
     <string name="households_delete_title">Видалити «%1$s»?</string>
-    <string name="households_delete_text">Разом із нею зникнуть меню, списки покупок і кулінарні книги.</string>
+    <string name="households_delete_text">Разом із нею зникнуть плани меню, списки покупок і кулінарні книги.</string>
     <plurals name="households_not_empty">
         <item quantity="one">Тут ще живе %1$d людина. Видалити можна лише сім’ю без учасників.</item>
         <item quantity="few">Тут ще живуть %1$d людини. Видалити можна лише сім’ю без учасників.</item>
@@ -172,5 +172,5 @@
     <string name="users_reset_text">Надішліть його лише цій людині: %1$s. З ним будь-хто може задати новий пароль, у браузері або в Pomealo.</string>
     <string name="users_delete">Видалити обліковий запис</string>
     <string name="users_delete_title">Видалити обліковий запис «%1$s»?</string>
-    <string name="users_delete_text">Рецепти перейдуть до когось іншого з групи. Списки покупок, записи в меню та коментарі цієї людини теж буде видалено.</string>
+    <string name="users_delete_text">Рецепти перейдуть до когось іншого з групи. Списки покупок, записи в плані меню та коментарі цієї людини теж буде видалено.</string>
 </resources>

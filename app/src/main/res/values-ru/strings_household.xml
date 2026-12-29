@@ -8,7 +8,7 @@
     <string name="profile_title">Профиль</string>
     <string name="profile_photo">Ваше фото</string>
     <string name="profile_photo_gallery">Из галереи</string>
-    <string name="profile_photo_camera">Снять фото</string>
+    <string name="profile_photo_camera">Сделать фото</string>
     <string name="profile_change_photo">Изменить фото</string>
     <string name="profile_recipes">Ваши рецепты</string>
     <string name="profile_favorites">Избранные рецепты</string>
@@ -31,8 +31,8 @@
     <string name="tokens_hint">Тот, у кого есть токен, может делать всё от вашего имени. Удаляйте ненужные.</string>
     <string name="tokens_delete_title">Удалить «%1$s»?</string>
     <string name="tokens_delete_text">Устройство или программа с этим токеном сразу потеряет доступ.</string>
-    <string name="tokens_since_here">Этот телефон, вход: %1$s</string>
-    <string name="tokens_since">Создан: %1$s</string>
+    <string name="tokens_since_here">Этот телефон, вход %1$s</string>
+    <string name="tokens_since">Создан %1$s</string>
     <string name="tokens_name_hint">Для чего? Например, Home Assistant</string>
     <string name="tokens_create">Создать</string>
     <string name="tokens_copy_now">Скопируйте сейчас</string>
@@ -80,7 +80,7 @@
     <string name="house_new_public">Открытый доступ</string>
     <string name="house_new_nutrition">С пищевой ценностью</string>
     <string name="house_new_assets">С файлами</string>
-    <string name="house_new_landscape">Ландшафтный вид</string>
+    <string name="house_new_landscape">В горизонтальной ориентации</string>
     <string name="house_new_landscape_sub">Только для браузера</string>
     <string name="house_new_comments">Без комментариев</string>
 

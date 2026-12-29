@@ -66,7 +66,7 @@
     <string name="edit_extra_add">Додаткове поле для API</string>
     <string name="edit_close">Закрити</string>
     <string name="edit_move">Перемістити</string>
-    <string name="edit_line_more">Більше для цього рядка</string>
+    <string name="edit_line_more">Ще для цього рядка</string>
     <string name="edit_keep_editing">Редагувати далі</string>
 
     <string name="section_name">Назва розділу</string>
@@ -78,8 +78,8 @@
     <string name="setting_public_sub">Видно без входу, якщо група й сім’я теж публічні</string>
     <string name="setting_nutrition">Показувати харчову цінність</string>
     <string name="setting_assets">Показувати файли</string>
-    <string name="setting_landscape">Ландшафтний вигляд</string>
-    <string name="setting_landscape_sub">Широке компонування у браузері</string>
+    <string name="setting_landscape">Горизонтальна орієнтація</string>
+    <string name="setting_landscape_sub">Широкий макет у браузері</string>
     <string name="setting_comments_off">Вимкнути коментарі</string>
     <string name="setting_locked">Заблоковано</string>
     <string name="setting_locked_sub">Змінювати рецепт можете лише ви та адміністратори</string>
@@ -98,7 +98,7 @@
     <string name="ingredient_amount">Кількість</string>
     <string name="ingredient_unit">Одиниця виміру</string>
     <string name="ingredient_unit_none">Немає</string>
-    <string name="ingredient_unit_clear">Без одиниці виміру</string>
+    <string name="ingredient_unit_clear">Без одиниці</string>
     <string name="ingredient_food">Продукт</string>
     <string name="ingredient_food_none">Немає</string>
     <string name="ingredient_recipe">Інший рецепт</string>

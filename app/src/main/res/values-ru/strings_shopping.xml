@@ -50,7 +50,7 @@
     <string name="item_amount">Количество</string>
     <string name="item_unit">Единица измерения</string>
     <string name="item_unit_none">Нет</string>
-    <string name="item_unit_clear">Без единицы измерения</string>
+    <string name="item_unit_clear">Без единицы</string>
     <string name="item_food">Продукт</string>
     <string name="item_food_none">Нет</string>
     <string name="item_text">Текст</string>

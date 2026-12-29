@@ -25,7 +25,7 @@
 
     <string name="register_title">Готуйте з нами</string>
     <string name="register_invited">Вас запросили. Створіть обліковий запис — і вперед.</string>
-    <string name="register_text">Створіть обліковий запис і свою сім’ю.</string>
+    <string name="register_text">Створіть обліковий запис для себе та своєї сім’ї.</string>
     <string name="register_name">Ваше ім’я</string>
     <string name="register_user">Ім’я користувача</string>
     <string name="register_mail">Електронна пошта</string>
