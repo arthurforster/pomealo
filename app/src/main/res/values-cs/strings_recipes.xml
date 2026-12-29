@@ -97,7 +97,7 @@
     <string name="exports_empty_text">Ve „Správě receptů“ vyberte, co si chcete vzít s sebou.</string>
     <string name="exports_text">Mealie uchovává soubory jen krátce. Klepnutím si soubor uložíte.</string>
     <string name="exports_row">Recepty · %1$s</string>
-    <string name="exports_until">K dispozici do: %1$s</string>
+    <string name="exports_until">K dispozici do %1$s</string>
     <string name="exports_file">recepty-%1$s.zip</string>
     <string name="finder_title">Co máte doma?</string>
     <string name="finder_add">Přidat ingredienci</string>
@@ -138,6 +138,6 @@
     <string name="timeline_delete_text">„%1$s“ (%2$s) zmizí z časové osy.</string>
     <string name="timeline_edit">Upravit záznam</string>
     <string name="timeline_delete">Smazat záznam</string>
-    <string name="timeline_cooked">Uvařeno, u plotny %1$s</string>
+    <string name="timeline_cooked">%1$s má uvařeno</string>
     <string name="timeline_cooked_someone">Někdo to uvařil</string>
 </resources>

@@ -29,8 +29,8 @@
     <string name="tokens_hint">Kdo má token, může vaším jménem dělat cokoli. Tokeny, které už nepotřebujete, smažte.</string>
     <string name="tokens_delete_title">Smazat „%1$s“?</string>
     <string name="tokens_delete_text">Zařízení nebo program s tímto tokenem okamžitě ztratí přístup.</string>
-    <string name="tokens_since_here">Tento telefon, přidáno: %1$s</string>
-    <string name="tokens_since">Přidáno: %1$s</string>
+    <string name="tokens_since_here">Tento telefon, přidáno %1$s</string>
+    <string name="tokens_since">Přidáno %1$s</string>
     <string name="tokens_name_hint">K čemu? Například Home Assistant</string>
     <string name="tokens_create">Vytvořit</string>
     <string name="tokens_copy_now">Teď si ho zkopírujte</string>
@@ -47,9 +47,9 @@
     <string name="right_group_sub">Oprávnění členů a poskytovatelé AI</string>
     <string name="members_title">Členové</string>
     <string name="members_all_rights">Smí všechno</string>
-    <string name="members_no_rights">Vaří s vámi</string>
+    <string name="members_no_rights">Vaří s námi</string>
     <string name="members_self">Vaše vlastní oprávnění může změnit jen někdo jiný.</string>
-    <string name="members_admin">Správci smí vždy všechno.</string>
+    <string name="members_admin">Správci smějí vždy všechno.</string>
     <string name="members_need_group">Oprávnění může měnit ten, kdo spravuje skupinu.</string>
     <string name="invite_title">Pozvat</string>
     <string name="invite_sent">Pozvánka odeslána</string>

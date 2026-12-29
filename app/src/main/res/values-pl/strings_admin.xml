@@ -184,7 +184,7 @@
     <string name="backup_download">Zapisz na telefonie</string>
     <string name="backup_restore_row">Przywróć tę kopię</string>
     <string name="backup_restore">Przywróć</string>
-    <string name="backup_restore_title">Cały serwer wróci do stanu z tej chwili: %1$s.</string>
+    <string name="backup_restore_title">Cały serwer wróci do stanu z %1$s.</string>
     <string name="backup_restore_text">Wszystko, co dodano później, zniknie u wszystkich: przepisy, zdjęcia, plany posiłków, listy zakupów i użytkownicy. Nie da się tego cofnąć. Potem być może trzeba będzie zalogować się ponownie.</string>
     <string name="backup_restore_ok">Tak, obecny stan można nadpisać</string>
     <string name="backup_restore_tip">Wskazówka: najpierw utwórz świeżą kopię zapasową.</string>

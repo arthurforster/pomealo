@@ -46,7 +46,7 @@
     <string name="rules_any_meal_inline">kterékoli jídlo</string>
     <string name="rules_and">%1$s a %2$s</string>
     <string name="rules_or">%1$s nebo %2$s</string>
-    <string name="rules_condition">%1$s %2$s</string>
+    <string name="rules_condition">%1$s: %2$s</string>
     <string name="rule_title">Pravidlo</string>
     <string name="rule_day">Den</string>
     <string name="rule_every_day">Každý den</string>

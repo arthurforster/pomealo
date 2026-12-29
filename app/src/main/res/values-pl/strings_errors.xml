@@ -3,7 +3,7 @@
     <string name="error_address">To nie jest prawidłowy adres serwera</string>
     <string name="error_invitation_expired">To zaproszenie straciło ważność. Poproś o nowe.</string>
     <string name="error_link_expired">Ten link stracił ważność. Poproś o nowy.</string>
-    <string name="error_401">Logowanie nie powiodło się lub wygasło</string>
+    <string name="error_401">Logowanie się nie powiodło lub sesja wygasła</string>
     <string name="error_403">Nie masz do tego uprawnień</string>
     <string name="error_404">Nie znaleziono</string>
     <string name="error_413">Plik jest za duży dla Twojego serwera</string>

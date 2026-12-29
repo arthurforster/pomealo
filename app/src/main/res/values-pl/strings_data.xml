@@ -155,12 +155,12 @@
     <string name="data_merge_text">Wszędzie zamiast „%1$s” pojawi się „%2$s”. Pozycja „%1$s” przestanie istnieć.</string>
     <string name="data_delete_title">Usunąć „%1$s”?</string>
     <string name="data_assign_title">Etykieta</string>
-    <string name="unit_gram">gramów</string>
-    <string name="unit_kilogram">kilogramów</string>
-    <string name="unit_milliliter">mililitrów</string>
-    <string name="unit_liter">litrów</string>
-    <string name="unit_ounce">uncji</string>
-    <string name="unit_pound">funtów</string>
-    <string name="unit_fluid_ounce">uncji płynnych</string>
-    <string name="unit_cup">szklanek (US)</string>
+    <string name="unit_gram">g</string>
+    <string name="unit_kilogram">kg</string>
+    <string name="unit_milliliter">ml</string>
+    <string name="unit_liter">l</string>
+    <string name="unit_ounce">oz (uncja)</string>
+    <string name="unit_pound">lb (funt)</string>
+    <string name="unit_fluid_ounce">fl oz (uncja płynu)</string>
+    <string name="unit_cup">szkl. (US)</string>
 </resources>

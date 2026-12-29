@@ -132,7 +132,7 @@
     <string name="report_line">%1$s · %2$s</string>
     <string name="report_delete">Usuń raport</string>
     <string name="report_delete_title">Usunąć raport?</string>
-    <string name="report_delete_text">Zniknie tylko ten raport (%1$s). Wszystko, co zaimportowano, zostanie.</string>
+    <string name="report_delete_text">Zniknie tylko raport z %1$s. Wszystko, co zaimportowano, zostanie.</string>
     <plurals name="report_done">
         <item quantity="one">Gotowe: %1$d</item>
         <item quantity="few">Gotowe: %1$d</item>

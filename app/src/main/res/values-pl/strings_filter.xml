@@ -29,14 +29,14 @@
     <string name="filter_op_at_least">co najmniej</string>
     <string name="filter_op_at_most">najwyżej</string>
     <string name="filter_op_exactly">dokładnie</string>
-    <string name="filter_op_not">nie</string>
+    <string name="filter_op_not">inna niż</string>
     <string name="filter_op_more">więcej niż</string>
     <string name="filter_op_less">mniej niż</string>
     <string name="filter_op_unset">nie podano</string>
     <string name="filter_op_set">podano</string>
-    <string name="filter_line_any_of">dowolne z: %1$s</string>
-    <string name="filter_line_none_of">żadne z: %1$s</string>
-    <string name="filter_line_all_of">wszystkie z: %1$s</string>
+    <string name="filter_line_any_of">dowolne z (%1$s)</string>
+    <string name="filter_line_none_of">żadne z (%1$s)</string>
+    <string name="filter_line_all_of">wszystkie z (%1$s)</string>
     <plurals name="filter_line_longer_ago">
         <item quantity="one">dawniej niż %1$d dzień temu</item>
         <item quantity="few">dawniej niż %1$d dni temu</item>
@@ -58,7 +58,7 @@
     <string name="filter_line_at_least">co najmniej %1$s</string>
     <string name="filter_line_at_most">najwyżej %1$s</string>
     <string name="filter_line_exactly">dokładnie %1$s</string>
-    <string name="filter_line_not">nie %1$s</string>
+    <string name="filter_line_not">inna niż %1$s</string>
     <string name="filter_line_more">więcej niż %1$s</string>
     <string name="filter_line_less">mniej niż %1$s</string>
     <plurals name="filter_stars">
@@ -76,7 +76,7 @@
     <plurals name="filter_matches_all">
         <item quantity="one">Bez warunków pasuje jedyny przepis.</item>
         <item quantity="few">Bez warunków pasują wszystkie %1$d przepisy.</item>
-        <item quantity="many">Bez warunków pasuje wszystkie %1$d przepisów.</item>
+        <item quantity="many">Bez warunków pasują wszystkie przepisy (%1$d).</item>
         <item quantity="other">Bez warunków pasują wszystkie przepisy (%1$d).</item>
     </plurals>
     <plurals name="filter_matches">

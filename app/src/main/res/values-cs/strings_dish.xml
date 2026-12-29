@@ -77,8 +77,8 @@
     <string name="share_create">Vytvořit odkaz</string>
     <string name="share_active">Aktivní odkazy</string>
     <string name="share_expired">Vypršel</string>
-    <string name="share_until">Platí do: %1$s</string>
-    <string name="share_created">Vytvořeno: %1$s</string>
+    <string name="share_until">Platí do %1$s</string>
+    <string name="share_created">Vytvořeno %1$s</string>
     <string name="share_delete">Smazat odkaz</string>
     <string name="export_title">Exportovat</string>
     <string name="export_archive">Archiv Mealie</string>
@@ -89,7 +89,7 @@
     <string name="export_save">Uložit</string>
     <string name="made_today">Uvařeno dnes</string>
     <string name="made_yesterday">Uvařeno včera</string>
-    <string name="made_on">Uvařeno: %1$s</string>
+    <string name="made_on">Uvařeno %1$s</string>
     <string name="made_note">Jaké to bylo? (nepovinné)</string>
     <string name="made_also">Zapsat i „%1$s“</string>
     <string name="made_save">Zapsat</string>

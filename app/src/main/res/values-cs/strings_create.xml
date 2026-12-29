@@ -128,7 +128,7 @@
     <string name="report_line">%1$s · %2$s</string>
     <string name="report_delete">Smazat protokol</string>
     <string name="report_delete_title">Smazat protokol?</string>
-    <string name="report_delete_text">Zmizí jen tento protokol (%1$s). Všechno importované zůstane.</string>
+    <string name="report_delete_text">Zmizí jen protokol z %1$s. Všechno importované zůstane.</string>
     <plurals name="report_done">
         <item quantity="one">Hotovo: %1$d</item>
         <item quantity="few">Hotovo: %1$d</item>

@@ -77,8 +77,8 @@
     <string name="share_create">Utwórz link</string>
     <string name="share_active">Aktywne linki</string>
     <string name="share_expired">Wygasł</string>
-    <string name="share_until">Ważny do: %1$s</string>
-    <string name="share_created">Utworzono: %1$s</string>
+    <string name="share_until">Ważny do %1$s</string>
+    <string name="share_created">Utworzono %1$s</string>
     <string name="share_delete">Usuń link</string>
     <string name="export_title">Eksportuj</string>
     <string name="export_archive">Archiwum Mealie</string>
@@ -89,7 +89,7 @@
     <string name="export_save">Zapisz</string>
     <string name="made_today">Ugotowane dzisiaj</string>
     <string name="made_yesterday">Ugotowane wczoraj</string>
-    <string name="made_on">Ugotowane: %1$s</string>
+    <string name="made_on">Ugotowane %1$s</string>
     <string name="made_note">Jak wyszło? (opcjonalnie)</string>
     <string name="made_also">Zapisz też „%1$s”</string>
     <string name="made_save">Zapisz</string>

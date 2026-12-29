@@ -50,8 +50,8 @@
     <string name="data_label_new">Nový popisek</string>
     <string name="data_label_hint">Na pečení, nápoje…</string>
     <string name="data_label_stays">Potraviny zůstanou a najdete je pod „Ostatní“.</string>
-    <string name="seed_foods_sub">Běžné potraviny v češtině</string>
-    <string name="seed_foods_text">Mealie přidá spoustu běžných potravin v češtině. Co už tu je, zůstane.</string>
+    <string name="seed_foods_sub">Běžné potraviny, zčásti v češtině</string>
+    <string name="seed_foods_text">Mealie přidá spoustu běžných potravin, zčásti v češtině. Co už tu je, zůstane.</string>
     <string name="seed_foods_done">Potraviny načteny</string>
     <string name="seed_units_sub">Běžné jednotky v češtině</string>
     <string name="seed_units_text">Mealie přidá spoustu běžných jednotek v češtině. Co už tu je, zůstane.</string>
@@ -146,12 +146,12 @@
     <string name="data_merge_text">Všude místo „%1$s“ bude „%2$s“. Položka „%1$s“ pak přestane existovat.</string>
     <string name="data_delete_title">Smazat „%1$s“?</string>
     <string name="data_assign_title">Popisek</string>
-    <string name="unit_gram">gramů</string>
-    <string name="unit_kilogram">kilogramů</string>
-    <string name="unit_milliliter">mililitrů</string>
-    <string name="unit_liter">litrů</string>
-    <string name="unit_ounce">uncí</string>
-    <string name="unit_pound">liber</string>
-    <string name="unit_fluid_ounce">tekutých uncí</string>
-    <string name="unit_cup">šálků (US)</string>
+    <string name="unit_gram">g</string>
+    <string name="unit_kilogram">kg</string>
+    <string name="unit_milliliter">ml</string>
+    <string name="unit_liter">l</string>
+    <string name="unit_ounce">oz (unce)</string>
+    <string name="unit_pound">lb (libra)</string>
+    <string name="unit_fluid_ounce">fl oz (tekutá unce)</string>
+    <string name="unit_cup">cup (šálek US)</string>
 </resources>

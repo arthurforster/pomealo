@@ -180,7 +180,7 @@
     <string name="backup_download">Uložit do telefonu</string>
     <string name="backup_restore_row">Obnovit tuto zálohu</string>
     <string name="backup_restore">Obnovit</string>
-    <string name="backup_restore_title">Celý server se vrátí do stavu z této chvíle: %1$s.</string>
+    <string name="backup_restore_title">Celý server se vrátí do stavu z %1$s.</string>
     <string name="backup_restore_text">Všechno, co přibylo později, zmizí všem: recepty, obrázky, jídelníčky, nákupní seznamy i uživatelé. Nejde to vrátit zpět. Potom se možná budete muset znovu přihlásit.</string>
     <string name="backup_restore_ok">Ano, současný stav se může přepsat</string>
     <string name="backup_restore_tip">Tip: Nejdřív si vytvořte čerstvou zálohu.</string>

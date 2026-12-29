@@ -105,7 +105,7 @@
     <string name="exports_empty_text">W „Zarządzaj przepisami” wybierz, co chcesz zabrać ze sobą.</string>
     <string name="exports_text">Mealie przechowuje te pliki tylko przez krótki czas. Dotknij pliku, aby go zapisać.</string>
     <string name="exports_row">Przepisy · %1$s</string>
-    <string name="exports_until">Dostępne do: %1$s</string>
+    <string name="exports_until">Dostępne do %1$s</string>
     <string name="exports_file">przepisy-%1$s.zip</string>
     <string name="finder_title">Co masz w kuchni?</string>
     <string name="finder_add">Dodaj składnik</string>

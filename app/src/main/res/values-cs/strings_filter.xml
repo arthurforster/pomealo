@@ -29,14 +29,14 @@
     <string name="filter_op_at_least">alespoň</string>
     <string name="filter_op_at_most">nejvýše</string>
     <string name="filter_op_exactly">přesně</string>
-    <string name="filter_op_not">ne</string>
+    <string name="filter_op_not">jiné než</string>
     <string name="filter_op_more">více než</string>
     <string name="filter_op_less">méně než</string>
     <string name="filter_op_unset">neuvedeno</string>
     <string name="filter_op_set">uvedeno</string>
-    <string name="filter_line_any_of">alespoň jedno z: %1$s</string>
-    <string name="filter_line_none_of">žádné z: %1$s</string>
-    <string name="filter_line_all_of">všechny z: %1$s</string>
+    <string name="filter_line_any_of">alespoň jedno z (%1$s)</string>
+    <string name="filter_line_none_of">žádné z (%1$s)</string>
+    <string name="filter_line_all_of">všechny z (%1$s)</string>
     <plurals name="filter_line_longer_ago">
         <item quantity="one">před více než %1$d dnem</item>
         <item quantity="few">před více než %1$d dny</item>
@@ -56,7 +56,7 @@
     <string name="filter_line_at_least">alespoň %1$s</string>
     <string name="filter_line_at_most">nejvýše %1$s</string>
     <string name="filter_line_exactly">přesně %1$s</string>
-    <string name="filter_line_not">ne %1$s</string>
+    <string name="filter_line_not">jiné než %1$s</string>
     <string name="filter_line_more">více než %1$s</string>
     <string name="filter_line_less">méně než %1$s</string>
     <plurals name="filter_stars">

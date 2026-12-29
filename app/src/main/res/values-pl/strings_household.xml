@@ -29,8 +29,8 @@
     <string name="tokens_hint">Kto ma token, może robić wszystko w Twoim imieniu. Usuń tokeny, których już nie potrzebujesz.</string>
     <string name="tokens_delete_title">Usunąć „%1$s”?</string>
     <string name="tokens_delete_text">Urządzenie lub program z tym tokenem od razu straci dostęp.</string>
-    <string name="tokens_since_here">Ten telefon, dodano: %1$s</string>
-    <string name="tokens_since">Dodano: %1$s</string>
+    <string name="tokens_since_here">Ten telefon, dodano %1$s</string>
+    <string name="tokens_since">Dodano %1$s</string>
     <string name="tokens_name_hint">Do czego? Na przykład Home Assistant</string>
     <string name="tokens_create">Utwórz</string>
     <string name="tokens_copy_now">Skopiuj go teraz</string>
