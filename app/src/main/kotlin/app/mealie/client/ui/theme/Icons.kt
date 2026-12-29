@@ -64,6 +64,7 @@ object Ic {
     val ArrowLeft: ImageVector by icon("ArrowLeft", "m12 19-7-7 7-7", "M19 12H5")
     val ArrowRight: ImageVector by icon("ArrowRight", "M5 12h14", "m12 5 7 7-7 7")
     val ChevronRight: ImageVector by icon("ChevronRight", "m9 18 6-6-6-6")
+    val ChevronsUpDown: ImageVector by icon("ChevronsUpDown", "m7 15 5 5 5-5", "m7 9 5-5 5 5")
     val ChevronDown: ImageVector by icon("ChevronDown", "m6 9 6 6 6-6")
     val Play: ImageVector by icon("Play", "M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z")
     val PlayFilled: ImageVector by icon("PlayFilled", "M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z", filled = true)

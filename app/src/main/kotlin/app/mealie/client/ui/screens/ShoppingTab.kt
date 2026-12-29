@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
@@ -69,6 +70,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import app.mealie.client.data.MealieJson
 import app.mealie.client.data.ParsedIngredient
 import app.mealie.client.data.SessionStore
+import app.mealie.client.data.ShoppingChange
 import app.mealie.client.data.ShoppingItem
 import app.mealie.client.data.ShoppingList
 import app.mealie.client.data.ShoppingListSummary
@@ -98,6 +100,9 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlin.math.absoluteValue
 
+/** Kennung von Zeilen, die der Server noch nicht bestätigt hat. */
+private const val DRAFT = "neu-"
+
 class ShoppingVm(val store: Store, private val session: SessionStore) : ViewModel() {
     var lists by mutableStateOf<List<ShoppingListSummary>>(emptyList()); private set
     var current by mutableStateOf<String?>(session.lastShoppingList); private set
@@ -105,13 +110,21 @@ class ShoppingVm(val store: Store, private val session: SessionStore) : ViewMode
     var loading by mutableStateOf(true); private set
     var error by mutableStateOf<Throwable?>(null); private set
     var party by mutableIntStateOf(0); private set
-    var adding by mutableStateOf(false); private set
     private val write = Mutex()
     private var pending = 0
+    /** Zählt eigene Änderungen, damit eine ältere Serverantwort sie nicht wieder verschwinden lässt. */
+    private var edits = 0
+    /** Vorläufige Kennung → Eintrag vom Server, und umgekehrt die Kennung, unter der die Zeile weiterlebt. */
+    private val saved = HashMap<String, ShoppingItem>()
+    private val keys = HashMap<String, String>()
+    private val merged = HashSet<String>()
+
+    fun key(i: ShoppingItem) = keys[i.id] ?: i.id
 
     init { viewModelScope.launch { store.shoppingChanged.drop(1).collect { current = session.lastShoppingList ?: current; load() } } }
 
     suspend fun load() {
+        val before = edits
         try {
             if (items.isEmpty()) current?.let { id -> store.read("list-$id", ShoppingList.serializer())?.let { items = it.listItems } }
             lists = store.api.shoppingLists()
@@ -120,7 +133,7 @@ class ShoppingVm(val store: Store, private val session: SessionStore) : ViewMode
             if (id == null) items = emptyList() else {
                 val l = store.api.shoppingList(id)
                 // Eigene, noch laufende Änderungen haben Vorrang vor dem Serverstand.
-                if (pending == 0 && current == id) { items = l.listItems; store.write("list-$id", ShoppingList.serializer(), l) }
+                if (pending == 0 && before == edits && current == id) { items = l.listItems; store.write("list-$id", ShoppingList.serializer(), l) }
             }
             error = null
         } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) { error = e }
@@ -130,7 +143,7 @@ class ShoppingVm(val store: Store, private val session: SessionStore) : ViewMode
     fun select(id: String) { current = id; session.lastShoppingList = id; items = emptyList(); viewModelScope.launch { load() } }
 
     private fun change(f: suspend () -> Unit) {
-        pending++
+        pending++; edits++
         viewModelScope.launch {
             val r = runCatching { write.withLock { f() } }
             pending--
@@ -142,21 +155,39 @@ class ShoppingVm(val store: Store, private val session: SessionStore) : ViewMode
     fun toggle(i: ShoppingItem) {
         items = items.map { if (it.id == i.id) it.copy(checked = !i.checked) else it }
         if (!i.checked && items.size > 2 && items.all { it.checked }) party++
-        change { store.api.setShoppingChecked(listOf(i), !i.checked) }
+        change { store.api.setShoppingChecked(listOf(saved[i.id] ?: i), !i.checked) }
     }
     fun remove(l: List<ShoppingItem>) {
         val ids = l.mapTo(HashSet()) { it.id }; items = items.filterNot { it.id in ids }
-        change { store.api.deleteShoppingItems(ids.toList()) }
+        // Ging eine neue Zeile in einem vorhandenen Eintrag auf, bleibt dieser stehen.
+        change { store.api.deleteShoppingItems(ids.filterNot { it in merged }.map { saved[it]?.id ?: it }) }
     }
+    /** Steht sofort oben in der Liste. Sobald Mealie den Artikel erkannt hat, übernimmt die Zeile seine Daten und wandert in ihre Kategorie. */
     fun add(text: String) {
         val id = current ?: return
-        adding = true
+        val lines = text.split('\n', ',').map { it.trim() }.filter { it.isNotEmpty() }
+        val drafts = lines.map { ShoppingItem("$DRAFT${java.util.UUID.randomUUID()}", id, if (it.any(Char::isDigit)) 0.0 else 1.0, note = it) }
+        items = items + drafts
         change {
             try {
-                val lines = text.split('\n', ',').map { it.trim() }.filter { it.isNotEmpty() }
                 val parsed = runCatching { store.api.parseIngredients(lines).map { MealieJson.decodeFromJsonElement(ParsedIngredient.serializer(), it).ingredient } }.getOrNull()
-                lines.forEachIndexed { i, s -> store.api.addShoppingItem(id, parsed?.getOrNull(i), s) }
-            } finally { adding = false }
+                lines.forEachIndexed { n, line -> settle(drafts[n], store.api.addShoppingItem(id, parsed?.getOrNull(n), line)) }
+            } catch (e: Throwable) {
+                items = items.filterNot { i -> drafts.any { it.id == i.id } }; throw e
+            }
+        }
+    }
+
+    private fun settle(draft: ShoppingItem, answer: ShoppingChange) {
+        val new = answer.createdItems.firstOrNull()
+        if (new != null) {
+            saved[draft.id] = new; keys[new.id] = draft.id
+            items = items.map { if (it.id == draft.id) new.copy(checked = it.checked) else it }
+        } else {
+            val changed = answer.updatedItems.associateBy { it.id }
+            merged += draft.id
+            answer.updatedItems.firstOrNull()?.let { saved[draft.id] = it }
+            items = items.filterNot { it.id == draft.id }.map { changed[it.id]?.copy(checked = it.checked) ?: it }
         }
     }
     fun createList(name: String) { viewModelScope.launch { runCatching { store.api.createShoppingList(name) }.onSuccess { select(it.id) }.onFailure(store::fail) } }
@@ -178,14 +209,16 @@ fun ShoppingTab() {
     }
     val open = vm.items.filterNot { it.checked }
     val done = vm.items.filter { it.checked }
-    val groups = remember(vm.items) { open.groupBy { it.label?.takeIf { l -> l.name.isNotBlank() } }.toList().sortedBy { (l, _) -> l?.name ?: "\uFFFF" } }
+    val fresh = open.filter { it.id.startsWith(DRAFT) }
+    val groups = remember(vm.items) { open.filterNot { it.id.startsWith(DRAFT) }.groupBy { it.label?.takeIf { l -> l.name.isNotBlank() } }.toList().sortedBy { (l, _) -> l?.name ?: "\uFFFF" } }
+    val list = rememberLazyListState()
     fun add() { if (text.isNotBlank()) { vm.add(text); text = "" } }
 
     Pinned(
-        if (open.isEmpty() && done.isNotEmpty()) "Alles im Korb" else if (open.size == 1) "Noch 1 Ding" else if (open.isEmpty()) "Einkauf" else "Noch ${open.size} Dinge",
+        if (open.isEmpty() && done.isNotEmpty()) "Alles im Korb" else if (open.size == 1) "Noch 1 Ding" else if (open.isEmpty()) "Einkauf" else "Noch ${open.size} Dinge", list,
         overlay = { Confetti(vm.party, listOf(c.primary, c.secondary, c.tertiary, c.tertiaryContainer, c.primaryContainer)) },
     ) { top ->
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = top, bottom = 170.dp)) {
+        LazyColumn(Modifier.fillMaxSize(), list, contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = top, bottom = 170.dp)) {
             item("head") {
                 Column(Modifier.padding(top = 4.dp), Arrangement.spacedBy(16.dp)) {
                     ProgressBar(if (vm.items.isEmpty()) 0f else done.size / vm.items.size.toFloat())
@@ -209,6 +242,10 @@ fun ShoppingTab() {
                 else if (vm.current == null) Empty(Ic.ShoppingBasket, "Noch keine Liste", "Leg eine Liste an, dann kannst du Zutaten direkt aus Rezepten übernehmen.")
                 else Empty(Ic.ShoppingBasket, "Nichts zu kaufen", "Tippe oben etwas ein oder übernimm Zutaten aus einem Rezept.")
             }
+            if (fresh.isNotEmpty()) item("fresh", "g") {
+                Text("Gerade hinzugefügt", Modifier.animateItem(Springs.fade(), Springs.offset, Springs.fade()).padding(start = 16.dp, top = 22.dp, bottom = 8.dp), c.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
+            }
+            itemsIndexed(fresh, { _, i -> vm.key(i) }, { _, _ -> "i" }) { n, i -> ItemRow(i, vm, n == 0, n == fresh.lastIndex, Modifier.animateItem(Springs.fade(), Springs.offset, Springs.fade())) }
             groups.forEach { (label, l) ->
                 item("g-${label?.id}", "g") {
                     Row(Modifier.animateItem(Springs.fade(), Springs.offset, Springs.fade()).padding(start = 16.dp, top = 22.dp, bottom = 8.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
@@ -217,7 +254,7 @@ fun ShoppingTab() {
                         Text(label?.name ?: "Sonstiges", style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
                     }
                 }
-                itemsIndexed(l, { _, i -> i.id }, { _, _ -> "i" }) { n, i -> ItemRow(i, vm, n == 0, n == l.lastIndex, Modifier.animateItem(Springs.fade(), Springs.offset, Springs.fade())) }
+                itemsIndexed(l, { _, i -> vm.key(i) }, { _, _ -> "i" }) { n, i -> ItemRow(i, vm, n == 0, n == l.lastIndex, Modifier.animateItem(Springs.fade(), Springs.offset, Springs.fade())) }
             }
             if (done.isNotEmpty()) {
                 item("done", "g") {
@@ -226,7 +263,7 @@ fun ShoppingTab() {
                         Text("Aufräumen", pressIcon { vm.remove(done) }.padding(6.dp), c.primary, style = MaterialTheme.typography.labelLarge)
                     }
                 }
-                itemsIndexed(done, { _, i -> i.id }, { _, _ -> "i" }) { n, i -> ItemRow(i, vm, n == 0, n == done.lastIndex, Modifier.animateItem(Springs.fade(), Springs.offset, Springs.fade())) }
+                itemsIndexed(done, { _, i -> vm.key(i) }, { _, _ -> "i" }) { n, i -> ItemRow(i, vm, n == 0, n == done.lastIndex, Modifier.animateItem(Springs.fade(), Springs.offset, Springs.fade())) }
             }
         }
     }
@@ -235,7 +272,7 @@ fun ShoppingTab() {
 @Composable
 private fun ProgressBar(value: Float) {
     val c = MaterialTheme.colorScheme
-    val p by animateFloatAsState(value, Springs.bouncy(), label = "p")
+    val p by animateFloatAsState(value, Springs.calm(), label = "p")
     Box(Modifier.fillMaxWidth().height(7.dp).drawBehind {
         val r = CornerRadius(size.height / 2)
         drawRoundRect(c.surfaceContainerHigh, cornerRadius = r)

@@ -305,6 +305,10 @@ data class ShoppingItem(
         }
 }
 
+/** Antwort auf neue Einträge. Gibt es den Artikel schon, erhöht Mealie dessen Menge und meldet ihn als geändert. */
+@Serializable
+data class ShoppingChange(val createdItems: List<ShoppingItem> = emptyList(), val updatedItems: List<ShoppingItem> = emptyList())
+
 @Serializable
 data class ParsedIngredient(val input: String? = null, val ingredient: Ingredient)
 

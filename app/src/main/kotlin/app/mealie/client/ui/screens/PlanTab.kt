@@ -195,7 +195,7 @@ fun PlanTab() {
     }
 
     Pinned(
-        "Woche ${vm.monday.get(IsoFields.WEEK_OF_WEEK_BASED_YEAR)}", Modifier.onGloballyPositioned { root = it.boundsInRoot() },
+        "Woche ${vm.monday.get(IsoFields.WEEK_OF_WEEK_BASED_YEAR)}", scroll, Modifier.onGloballyPositioned { root = it.boundsInRoot() },
         actions = {
             RoundButton(Ic.ArrowLeft, "Vorige Woche", size = 46.dp) { vm.week(vm.monday.minusWeeks(1)) }
             RoundButton(Ic.ArrowRight, "Nächste Woche", size = 46.dp) { vm.week(vm.monday.plusWeeks(1)) }
@@ -321,7 +321,7 @@ private fun PlanCard(e: PlanEntry, menu: Modifier?) {
     val c = MaterialTheme.colorScheme
     Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
         val r = e.recipe
-        if (r != null) Box((if (menu != null) Modifier.shared("img-plan${e.id}-${r.id}", 14.dp, 0.dp) else Modifier).size(60.dp).clip(RoundedCornerShape(14.dp))) { DishImage(r.id, r.image, Modifier.fillMaxSize(), MealieApi.ImageSize.Card, r.name) }
+        if (r != null) Box((if (menu != null) Modifier.shared("img-plan${e.id}-${r.id}") else Modifier).size(60.dp).clip(RoundedCornerShape(14.dp))) { DishImage(r.id, r.image, Modifier.fillMaxSize(), MealieApi.ImageSize.Card, r.name) }
         else Box(Modifier.size(60.dp).clip(RoundedCornerShape(14.dp)).background(c.surfaceContainerHigh), Alignment.Center) { Icon(Ic.Utensils, null, Modifier.size(24.dp), c.onSurfaceVariant) }
         Column(Modifier.weight(1f)) {
             Text(e.entryType.label, style = MaterialTheme.typography.labelMedium, color = c.onSurfaceVariant)

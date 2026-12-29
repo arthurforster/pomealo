@@ -1,5 +1,10 @@
 package app.mealie.client.ui.screens
 
+import app.mealie.client.ui.theme.LocalDark
+import app.mealie.client.ui.theme.StatusBar
+import app.mealie.client.ui.components.travelled
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.ui.platform.LocalDensity
 import dev.chrisbanes.haze.hazeSource
 import androidx.compose.runtime.CompositionLocalProvider
 import app.mealie.client.ui.theme.LocalGlass
@@ -332,7 +337,11 @@ fun EditScreen(route: Route.Edit) {
             item("as") { AddRow("Schritt") { vm.addLine(vm.steps) } }
         }
         }
-        EdgeBlur(state, statusBarHeight + 78.dp)
+        val slack = with(LocalDensity.current) { 14.dp.toPx() }
+        val over by remember(list, slack) { derivedStateOf { list.travelled() > slack } }
+        val night = animateFloatAsState(if (over) 1f else 0f, Springs.calm(), label = "night")
+        StatusBar(LocalDark.current || over)
+        EdgeBlur(state, Modifier.graphicsLayer { alpha = night.value })
         CompositionLocalProvider(LocalGlass provides state) {
         Row(Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
             RoundButton(Ic.X, "Schließen") { leave() }

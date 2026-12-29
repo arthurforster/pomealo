@@ -80,7 +80,7 @@ val LocalGlass = staticCompositionLocalOf<HazeState?> { null }
  * darunter liegt ein weiter Schatten. Bewusst ohne Lichtbrechung – nichts dahinter wird verzerrt.
  */
 @Composable
-fun Modifier.glass(shape: Shape, tint: Color = MaterialTheme.colorScheme.surfaceContainerLowest, density: Float = if (LocalDark.current) 0.55f else 0.58f, shadow: Boolean = true, backdrop: HazeState? = LocalGlass.current): Modifier {
+fun Modifier.glass(shape: Shape, tint: Color = MaterialTheme.colorScheme.surfaceContainerLowest, density: Float = if (LocalDark.current) 0.60f else 0.68f, shadow: Boolean = true, backdrop: HazeState? = LocalGlass.current): Modifier {
     val dark = LocalDark.current
     val ground = MaterialTheme.colorScheme.background
     val style = remember(tint, ground, density) {

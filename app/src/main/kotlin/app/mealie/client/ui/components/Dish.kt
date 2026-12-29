@@ -123,7 +123,7 @@ fun DishCard(recipe: RecipeSummary, source: String, modifier: Modifier = Modifie
     val nav = LocalNav.current
     val r = remember(recipe, source) { recipe.route(source) }
     Column(modifier.pressable(label = "Rezept öffnen", corner = 20.dp, light = Color.White.copy(alpha = 0.24f)) { nav.go(r) }.semantics(mergeDescendants = true) {}) {
-        DishImage(recipe.id, recipe.image, Modifier.shared("img-$source-${recipe.id}", 20.dp, 0.dp).fillMaxWidth().aspectRatio(ratio).clip(CardShape))
+        DishImage(recipe.id, recipe.image, Modifier.shared("img-$source-${recipe.id}").fillMaxWidth().aspectRatio(ratio).clip(CardShape))
         Text(recipe.name, Modifier.padding(start = 4.dp, end = 4.dp, top = 10.dp), style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
         Row(Modifier.padding(start = 4.dp, top = 3.dp, bottom = 6.dp), Arrangement.spacedBy(12.dp)) {
             recipe.timeLabel?.let { Meta(Ic.Clock, it) }
@@ -138,7 +138,7 @@ fun DishBanner(recipe: RecipeSummary, source: String, kicker: String?, modifier:
     val nav = LocalNav.current
     val r = remember(recipe, source) { recipe.route(source) }
     Box(modifier.pressable(scale = 0.97f, label = "Rezept öffnen", corner = corner, light = Color.White.copy(alpha = 0.24f)) { nav.go(r) }.clip(RoundedCornerShape(corner)).semantics(mergeDescendants = true) {}) {
-        Box(Modifier.shared("img-$source-${recipe.id}", corner, 0.dp).fillMaxSize().clip(RoundedCornerShape(corner))) {
+        Box(Modifier.shared("img-$source-${recipe.id}", stay = true).fillMaxSize().clip(RoundedCornerShape(corner))) {
             DishImage(recipe.id, recipe.image, Modifier.fillMaxSize().then(imageModifier))
         }
         Box(Modifier.fillMaxSize().background(remember { Brush.verticalGradient(0.45f to Color.Transparent, 1f to Color(0xC0000000)) }))
@@ -157,7 +157,7 @@ fun DishRow(recipe: RecipeSummary, modifier: Modifier = Modifier, source: String
             .fillMaxWidth().then(if (LocalOnCard.current) Modifier.padding(vertical = 6.dp) else Modifier.background(MaterialTheme.colorScheme.surfaceContainerLowest, shape).divider(divider, start = 88.dp).padding(horizontal = 14.dp, vertical = 10.dp)),
         Arrangement.spacedBy(14.dp), Alignment.CenterVertically,
     ) {
-        val img = if (source != null) Modifier.shared("img-$source-${recipe.id}", 14.dp, 0.dp) else Modifier
+        val img = if (source != null) Modifier.shared("img-$source-${recipe.id}") else Modifier
         DishImage(recipe.id, recipe.image, img.size(60.dp).clip(RoundedCornerShape(14.dp)), MealieApi.ImageSize.Card)
         Column(Modifier.weight(1f), Arrangement.spacedBy(3.dp)) {
             Text(recipe.name, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)

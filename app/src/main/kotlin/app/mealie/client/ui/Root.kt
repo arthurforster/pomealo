@@ -1,6 +1,6 @@
 package app.mealie.client.ui
 
-import app.mealie.client.ui.components.EdgeBlur
+import app.mealie.client.ui.components.EdgeVeil
 import android.graphics.Bitmap
 import android.os.Handler
 import android.os.Looper
@@ -9,6 +9,8 @@ import android.view.Window
 import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.fadeIn
@@ -26,6 +28,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.LocalOverscrollFactory
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -90,6 +93,7 @@ import app.mealie.client.ui.screens.TimersTray
 import app.mealie.client.ui.theme.MealieTheme
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -111,11 +115,22 @@ fun Root(app: MealieApp, shared: SharedInput?, onSharedUsed: () -> Unit) {
     var origin by remember { mutableStateOf(Offset.Zero) }
     val hole = remember { Animatable(0f) }
     val switch = remember { ThemeSwitch() }
+    val system = isSystemInDarkTheme()
+    fun dark(m: ThemeMode) = when (m) { ThemeMode.System -> system; ThemeMode.Light -> false; ThemeMode.Dark -> true }
+    val run = remember { object { var job: Job? = null; var wanted = mode } }
     switch.request = { m, at ->
-        if (old == null) scope.launch {
-            old = activity?.window?.snapshot(); origin = at; hole.snapTo(0f)
-            app.session.setTheme(m)
-            hole.animateTo(1f, tween(620, easing = FastOutSlowInEasing)); old = null
+        // Jeder Tipp zählt, auch mitten in der Blende: Dann beginnt die nächste beim gerade sichtbaren Bild.
+        if (m != run.wanted) {
+            run.wanted = m
+            if (dark(m) == dark(app.session.theme.value)) app.session.setTheme(m)
+            else {
+                run.job?.cancel()
+                run.job = scope.launch {
+                    old = activity?.window?.snapshot(); origin = at; hole.snapTo(0f)
+                    app.session.setTheme(run.wanted)
+                    hole.animateTo(1f, tween(460, easing = FastOutSlowInEasing)); old = null
+                }
+            }
         }
     }
 
@@ -151,6 +166,10 @@ private suspend fun Window.snapshot(): ImageBitmap? = suspendCancellableCoroutin
 }
 
 private fun dishIn(): ContentTransform = fadeIn(Springs.calm()) togetherWith (fadeOut(Springs.calm(), 0.4f) + scaleOut(Springs.smooth(), 0.95f))
+/** Das Rezept blendet sich selbst ein und aus, sonst wäre auch das fliegende Foto durchsichtig. */
+private val dish = NavDisplay.transitionSpec { EnterTransition.None togetherWith (fadeOut(Springs.calm(), 0.4f) + scaleOut(Springs.smooth(), 0.95f)) } +
+    NavDisplay.popTransitionSpec { dishClose() } + NavDisplay.predictivePopTransitionSpec { dishClose() }
+private fun dishClose(): ContentTransform = (fadeIn(Springs.calm(), 0.4f) + scaleIn(Springs.smooth(), 0.95f)) togetherWith ExitTransition.None
 private fun dishOut(): ContentTransform = (fadeIn(Springs.calm(), 0.4f) + scaleIn(Springs.smooth(), 0.95f)) togetherWith fadeOut(Springs.calm())
 private fun pushIn(): ContentTransform = (slideInHorizontally(Springs.offset) { it / 3 } + fadeIn(Springs.fade())) togetherWith (slideOutHorizontally(Springs.offset) { -it / 6 } + fadeOut(Springs.fade()))
 private fun pushOut(): ContentTransform = (slideInHorizontally(Springs.offset) { -it / 6 } + fadeIn(Springs.fade())) togetherWith (slideOutHorizontally(Springs.offset) { it / 3 } + fadeOut(Springs.fade()))
@@ -203,7 +222,7 @@ private fun Main(app: MealieApp, sharedInput: SharedInput?, onSharedUsed: () -> 
                         predictivePopTransitionSpec = { dishOut() },
                         entryProvider = entryProvider<NavKey> {
                             entry<Route.Home> { HomeScreen(tab) }
-                            entry<Route.Dish> { DishScreen(it) }
+                            entry<Route.Dish>(metadata = dish) { DishScreen(it) }
                             entry<Route.Search> { SearchScreen() }
                             entry<Route.Cook>(metadata = rise) { CookScreen(it) }
                             entry<Route.Edit>(metadata = rise) { EditScreen(it) }
@@ -218,7 +237,7 @@ private fun Main(app: MealieApp, sharedInput: SharedInput?, onSharedUsed: () -> 
             val ime = WindowInsets.ime
             val density = LocalDensity.current
             val typing by remember(ime, density) { derivedStateOf { ime.getBottom(density) > 0 } }
-            AnimatedVisibility(top == Route.Home && !typing, Modifier.align(Alignment.BottomCenter), enter = fadeIn(Springs.fade()), exit = fadeOut(Springs.fade())) { EdgeBlur(haze, 104.dp, bottom = true, veil = 0.6f) }
+            AnimatedVisibility(top == Route.Home && !typing, Modifier.align(Alignment.BottomCenter), enter = fadeIn(Springs.fade()), exit = fadeOut(Springs.fade())) { EdgeVeil() }
             Column(
                 Modifier.align(Alignment.BottomCenter).navigationBarsPadding().imePadding().padding(horizontal = 16.dp, vertical = 10.dp),
                 Arrangement.spacedBy(10.dp), Alignment.CenterHorizontally,

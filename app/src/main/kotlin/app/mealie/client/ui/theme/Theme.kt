@@ -119,14 +119,23 @@ fun DishTheme(seed: Int?, content: @Composable () -> Unit) {
     MaterialTheme(colorScheme = scheme, content = content)
 }
 
-/** Helle oder dunkle Symbole in den Systemleisten – richtet sich nach dem Thema der App, nicht nach dem des Systems. */
+private class BarWish(var dark: Boolean)
+private val barWishes = mutableListOf<BarWish>()
+
+/**
+ * Helle oder dunkle Symbole in den Systemleisten – richtet sich nach dem Thema der App, nicht nach dem des Systems.
+ * Es gilt der Wunsch der zuletzt geöffneten Seite. Schließt sie sich, gilt wieder der davor.
+ */
 @Composable
 fun StatusBar(dark: Boolean) {
     val window = androidx.activity.compose.LocalActivity.current?.window ?: return
     val base = LocalDark.current
     val bars = remember(window) { androidx.core.view.WindowCompat.getInsetsController(window, window.decorView) }
+    val wish = remember { BarWish(dark) }
+    fun apply() { barWishes.lastOrNull()?.let { bars.isAppearanceLightStatusBars = !it.dark } }
+    DisposableEffect(wish) { barWishes += wish; onDispose { barWishes -= wish; apply() } }
     DisposableEffect(dark, base) {
-        bars.isAppearanceLightStatusBars = !dark; bars.isAppearanceLightNavigationBars = !base
-        onDispose { bars.isAppearanceLightStatusBars = !base }
+        wish.dark = dark; apply(); bars.isAppearanceLightNavigationBars = !base
+        onDispose { }
     }
 }

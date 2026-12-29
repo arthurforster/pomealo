@@ -104,7 +104,6 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 import java.time.LocalDate
-import java.time.LocalTime
 import kotlin.math.absoluteValue
 
 @Composable
@@ -168,10 +167,6 @@ class RecipesVm(private val store: Store) : ViewModel() {
     fun refresh() { pager.refresh(); side() }
 }
 
-private fun greeting(): String = when (LocalTime.now().hour) {
-    in 5..10 -> "Guten Morgen"; in 11..13 -> "Mahlzeit"; in 14..17 -> "Hallo"; in 18..22 -> "Guten Abend"; else -> "Noch wach"
-}
-
 @Composable
 private fun RecipesTab() {
     val app = LocalApp.current
@@ -198,7 +193,7 @@ private fun RecipesTab() {
             .collect { (l, n) -> if (n > 8 && l > n - 8) pager.more() }
     }
 
-    Pinned(greeting(), actions = {
+    Pinned("Mealie", grid, actions = {
         RoundButton(Ic.Search, "Suchen", Modifier.sharedContainer("search", 24.dp), size = 46.dp) { nav.go(Route.Search) }
         Box(
             Modifier.anchor(filterAnchor).pressable(scale = 0.86f, label = "Filter") { tray.open(filterAnchor.rect) { FilterTray(vm.query, app.store) { vm.set(it) } } }

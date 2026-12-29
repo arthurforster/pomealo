@@ -381,16 +381,16 @@ class MealieApi(private val session: SessionStore) {
     suspend fun createShoppingList(name: String): ShoppingListSummary = parse(send("POST", "households/shopping/lists", buildJsonObject { put("name", name) }))
     suspend fun deleteShoppingList(id: String) { send("DELETE", "households/shopping/lists/$id") }
 
-    suspend fun addShoppingItem(listId: String, parsed: Ingredient?, text: String) {
+    suspend fun addShoppingItem(listId: String, parsed: Ingredient?, text: String): ShoppingChange {
         val food = parsed?.food?.takeIf { it.id != null }
-        send("POST", "households/shopping/items", buildJsonObject {
+        return parse(send("POST", "households/shopping/items", buildJsonObject {
             put("shoppingListId", listId)
             if (food != null) {
                 put("quantity", parsed.quantity?.takeIf { it > 0 } ?: 1.0)
                 put("foodId", food.id); put("unitId", parsed.unit?.id); put("labelId", food.labelId ?: food.label?.id)
                 put("note", parsed.note.orEmpty())
             } else { put("quantity", if (text.any(Char::isDigit)) 0.0 else 1.0); put("note", text) }
-        })
+        }))
     }
 
     /** Aktualisiert Einträge auf Basis des Server-Objekts, damit keine Felder verloren gehen. */

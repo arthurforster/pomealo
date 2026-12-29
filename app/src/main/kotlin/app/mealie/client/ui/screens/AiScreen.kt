@@ -93,7 +93,8 @@ fun AiScreen() {
         val old = ai; app.store.setAi(s)
         scope.launch { runCatching { app.api.saveAiSettings(s) }.onSuccess { app.store.setAi(it) }.onFailure { app.store.fail(it); old?.let(app.store::setAi) } }
     }
-    Pinned("KI-Küche", onBack = { nav.back() }) { top -> Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(start = 16.dp, end = 16.dp, top = top, bottom = 24.dp), Arrangement.spacedBy(16.dp)) {
+    val scroll = rememberScrollState()
+    Pinned("KI-Küche", scroll, onBack = { nav.back() }) { top -> Column(Modifier.fillMaxSize().verticalScroll(scroll).navigationBarsPadding().padding(start = 16.dp, end = 16.dp, top = top, bottom = 24.dp), Arrangement.spacedBy(16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f).padding(start = 4.dp)) {
                 Text("Dein Mealie-Server spricht direkt mit dem Anbieter. Der Schlüssel liegt nur dort, nicht in der App.", style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)

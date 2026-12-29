@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -85,7 +86,8 @@ fun FinderScreen() {
     val nav = LocalNav.current
     val c = MaterialTheme.colorScheme
     val vm = viewModel { FinderVm(app.store) }
-    Pinned("Was hast du da?", onBack = { nav.back() }) { top -> LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = top, bottom = 80.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    val list = rememberLazyListState()
+    Pinned("Was hast du da?", list, onBack = { nav.back() }) { top -> LazyColumn(Modifier.fillMaxSize(), list, contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = top, bottom = 80.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         item("head") {
             Column(Modifier.padding(top = 2.dp), Arrangement.spacedBy(14.dp)) {
                 Field(vm.search, { vm.search = it }, "Zutat hinzufügen", icon = Ic.Salad, container = c.surfaceContainerLowest)

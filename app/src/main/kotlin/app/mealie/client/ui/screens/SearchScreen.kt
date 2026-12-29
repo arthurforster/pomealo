@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.lazy.staggeredgrid.rememberLazyStaggeredGridState
 import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridItemSpan
@@ -98,7 +99,7 @@ fun SearchScreen() {
     LaunchedEffect(list) {
         snapshotFlow { (list.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0) to list.layoutInfo.totalItemsCount }.collect { (l, n) -> if (n > 5 && l > n - 6) vm.pager.more() }
     }
-    Pinned("Suche", onBack = { nav.back() }, bar = {
+    Pinned("Suche", list, onBack = { nav.back() }, bar = {
         Field(
             vm.text, { vm.text = it }, "Gericht, Zutat, Tag", Modifier.weight(1f).sharedContainer("search", 24.dp).glass(CircleShape).focusRequester(focus), icon = Ic.Search,
             container = androidx.compose.ui.graphics.Color.Transparent, shape = CircleShape, keyboard = KeyboardOptions(imeAction = ImeAction.Search),
@@ -137,8 +138,9 @@ fun BookScreen(book: Route.Book) {
     val nav = LocalNav.current
     val c = MaterialTheme.colorScheme
     val vm = viewModel(key = book.slug) { BookVm(app.store, book.slug) }
-    Pinned(book.name, onBack = { nav.back() }) { top -> LazyVerticalStaggeredGrid(
-        StaggeredGridCells.Adaptive(160.dp), Modifier.fillMaxSize(),
+    val grid = rememberLazyStaggeredGridState()
+    Pinned(book.name, grid, onBack = { nav.back() }) { top -> LazyVerticalStaggeredGrid(
+        StaggeredGridCells.Adaptive(160.dp), Modifier.fillMaxSize(), grid,
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = top, bottom = 60.dp), verticalItemSpacing = 16.dp, horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         if (book.description.isNotBlank()) item("h", span = StaggeredGridItemSpan.FullLine) { Text(book.description, Modifier.padding(start = 4.dp), c.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium) }

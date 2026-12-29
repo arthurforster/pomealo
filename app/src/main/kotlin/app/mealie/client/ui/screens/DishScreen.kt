@@ -3,6 +3,7 @@ package app.mealie.client.ui.screens
 import app.mealie.client.ui.theme.DuoIcon
 import app.mealie.client.ui.components.statusBarHeight
 import app.mealie.client.ui.components.EdgeBlur
+import app.mealie.client.ui.components.EdgeVeil
 import dev.chrisbanes.haze.rememberHazeState
 import dev.chrisbanes.haze.hazeSource
 import androidx.compose.runtime.CompositionLocalProvider
@@ -116,9 +117,23 @@ import app.mealie.client.ui.components.anchor
 import app.mealie.client.ui.motion.MorphMode
 import app.mealie.client.ui.motion.MorphText
 import app.mealie.client.ui.motion.Springs
+import app.mealie.client.ui.motion.Stretch
+import androidx.compose.animation.EnterExitState
+import androidx.compose.animation.core.animateFloat
+import androidx.navigation3.ui.LocalNavAnimatedContentScope
+import androidx.navigationevent.DirectNavigationEventInput
+import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.GraphicsLayerScope
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.platform.LocalHapticFeedback
 import app.mealie.client.ui.motion.pressable
 import app.mealie.client.ui.motion.shimmer
-import app.mealie.client.ui.shared
+import app.mealie.client.ui.sharedHero
 import app.mealie.client.ui.theme.DishTheme
 import app.mealie.client.ui.theme.Ic
 import app.mealie.client.ui.theme.LocalDark
@@ -155,6 +170,9 @@ class DishVm(private val store: Store, private val slug: String) : ViewModel() {
     }
 }
 
+/** Anteil, mit dem die Seite dem ziehenden Finger folgt; der Rest der Bewegung kommt vom Schrumpfen. */
+private const val FOLLOW = 0.6f
+
 @Composable
 fun DishScreen(route: Route.Dish) = DishTheme(Seeds[route.id]) {
     val app = LocalApp.current
@@ -170,57 +188,69 @@ fun DishScreen(route: Route.Dish) = DishTheme(Seeds[route.id]) {
     val heroPx = with(LocalDensity.current) { hero.toPx() }
     val hasImage = !(r?.image ?: route.image).isNullOrBlank()
 
-    // Ziehen über den Anfang hinaus zoomt in das Foto hinein.
-    val stretch = remember { Animatable(0f) }
-    val scope = rememberCoroutineScope()
-    val nested = remember {
-        object : NestedScrollConnection {
-            override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
-                if (stretch.value > 0f && available.y < 0f) {
-                    val use = maxOf(available.y, -stretch.value); scope.launch { stretch.snapTo(stretch.value + use) }; return Offset(0f, use)
-                }
-                return Offset.Zero
-            }
-            override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset {
-                if (available.y > 0f && source == NestedScrollSource.UserInput) {
-                    scope.launch { stretch.snapTo(stretch.value + available.y * 0.45f / (1f + stretch.value / 420f)) }; return Offset(0f, available.y)
-                }
-                return Offset.Zero
-            }
-            override suspend fun onPreFling(available: Velocity): Velocity {
-                if (stretch.value > 0f) { stretch.animateTo(0f, Springs.smooth(), available.y.coerceIn(-3000f, 0f)); return available }
-                return Velocity.Zero
-            }
-        }
-    }
+    // Ziehen ganz oben schließt das Rezept, Schwung über den Anfang hinaus zoomt in das Foto hinein.
+    val haptics = LocalHapticFeedback.current
+    val dispatcher = LocalNavigationEventDispatcherOwner.current?.navigationEventDispatcher
+    val back = remember { DirectNavigationEventInput() }
+    DisposableEffect(dispatcher) { dispatcher?.addInput(back); onDispose { dispatcher?.removeInput(back) } }
+    val stretch = remember(heroPx) { Stretch(heroPx, { !list.canScrollBackward }, back) { haptics.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate) } }
     fun scrolled() = if (list.firstVisibleItemIndex == 0) list.firstVisibleItemScrollOffset.toFloat() else heroPx * 2
-    // Der Text wartet, bis das Foto unterwegs ist, und steigt dann auf.
-    val rise = remember { Animatable(0f) }
-    LaunchedEffect(Unit) { delay(90); rise.animateTo(1f, Springs.smooth()) }
+    // Der Text wartet, bis das Foto unterwegs ist, und steigt dann auf. Nach dem Kochmodus steht alles schon da.
+    var opened by rememberSaveable { mutableStateOf(false) }
+    val again = remember { opened }
+    val rise = remember { Animatable(if (again) 1f else 0f) }
+    LaunchedEffect(Unit) { opened = true; delay(90); rise.animateTo(1f, Springs.smooth()) }
 
-    // Über dem Foto helle Symbole in der Statusleiste, über der Kopfleiste wieder passend zum Thema.
-    val overPhoto by remember(hasImage) { derivedStateOf { hasImage && scrolled() < heroPx * 0.88f } }
-    StatusBar(dark = LocalDark.current || overPhoto)
+    // Das Foto fliegt voll sichtbar, nur Fläche, Text und Tasten blenden ein und aus.
+    val covered = nav.covers(route)
+    val appear = LocalNavAnimatedContentScope.current.transition.animateFloat({ if (targetState == EnterExitState.PostExit) tween(300, easing = FastOutSlowInEasing) else Springs.calm() }, label = "appear") {
+        when (it) { EnterExitState.PreEnter -> if (again) 1f else 0f; EnterExitState.Visible -> 1f; EnterExitState.PostExit -> if (covered) 1f else 0f }
+    }
+    // Text und Fläche hängen am Foto: Schrumpft es in seine Karte zurück, geht die ganze Seite mit.
+    var photo by remember { mutableStateOf(Rect.Zero) }
+    val overlap = with(LocalDensity.current) { 36.dp.toPx() }
+    // Sobald man die Seite herunterzieht, wird sie zur Karte: Ecken rund, Tasten weichen dem, was darunter liegt.
+    fun loose() = (stretch.pull / (heroPx * 0.22f)).coerceIn(0f, 1f)
+    fun corner() = 28.dp * (loose() * 4f).coerceAtMost(1f)
+    fun chrome() = appear.value.coerceIn(0f, 1f) * (1f - loose())
+    fun GraphicsLayerScope.page() {
+        val b = photo
+        val k = if (b.width > 0f && size.width > 0f) b.width / size.width else 1f
+        scaleX = k; scaleY = k; transformOrigin = TransformOrigin(0f, 0f)
+        translationX = b.left
+        translationY = (if (b.width > 0f) b.bottom - (heroPx + overlap) * k else 0f) + stretch.pull * FOLLOW
+        alpha = appear.value.coerceIn(0f, 1f)
+        val round = maxOf(28.dp * ((1f - k) * 6f).coerceIn(0f, 1f), corner())
+        if (round > 0.dp) { clip = true; shape = RoundedCornerShape(round / k) }
+    }
+
+    // Über dem Foto und auf der abgedunkelten Kopfleiste helle Symbole in der Statusleiste.
+    val shaded by remember(hasImage) { derivedStateOf { hasImage || scrolled() > heroPx * 0.8f } }
+    StatusBar(dark = LocalDark.current || shaded)
 
     val glass = rememberHazeState()
     CompositionLocalProvider(LocalGlass provides glass) {
-    Box(Modifier.fillMaxSize().background(c.background)) {
-        Box(Modifier.fillMaxSize().hazeSource(glass).background(c.background)) { CompositionLocalProvider(LocalGlass provides null) {
+    Box(Modifier.fillMaxSize()) {
+        Box(Modifier.fillMaxSize().hazeSource(glass)) { CompositionLocalProvider(LocalGlass provides null) {
+        Box(Modifier.fillMaxSize().graphicsLayer { page() }.background(c.background))
         Box(
-            Modifier.fillMaxWidth().height(hero + 36.dp).graphicsLayer {
-                val s = scrolled(); val st = stretch.value
-                translationY = -s * 0.42f
-                val z = 1f + st / size.height * 1.15f
-                scaleX = z; scaleY = z; transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0.5f, 0f)
-            },
+            Modifier.sharedHero("img-${route.source}-${route.id}", if (route.source == "search" || route.source.startsWith("plan")) 14.dp else 20.dp, { photo = it }, ::corner) { matched ->
+                translationY = stretch.pull * FOLLOW
+                // Die große Karte trägt ihren Titel im Bild: Über sie blendet das Foto, statt ihn abrupt zu verdecken.
+                alpha = if (!matched) appear.value.coerceIn(0f, 1f) else if (route.source.startsWith("today")) (appear.value * 2.5f).coerceIn(0f, 1f) else 1f
+            }.fillMaxWidth().height(hero + 36.dp),
         ) {
-            Box(Modifier.shared("img-${route.source}-${route.id}", 0.dp, if (route.source == "search") 14.dp else 20.dp).fillMaxSize()) {
+            Box(Modifier.fillMaxSize().graphicsLayer {
+                translationY = -scrolled() * 0.42f * appear.value
+                val z = 1f + stretch.value / size.height * 1.15f
+                scaleX = z; scaleY = z; transformOrigin = TransformOrigin(0.5f, 0f)
+            }) {
                 DishImage(route.id, r?.image ?: route.image, Modifier.fillMaxSize(), MealieApi.ImageSize.Full, route.name)
+                Box(Modifier.fillMaxWidth().height(130.dp).graphicsLayer { alpha = (rise.value * appear.value).coerceIn(0f, 1f) }.background(remember { Brush.verticalGradient(listOf(Color(0x73000000), Color.Transparent)) }))
             }
-            Box(Modifier.fillMaxWidth().height(130.dp).graphicsLayer { alpha = rise.value.coerceIn(0f, 1f) }.background(remember { Brush.verticalGradient(listOf(Color(0x73000000), Color.Transparent)) }))
         }
 
-        LazyColumn(Modifier.fillMaxSize().nestedScroll(nested), list, PaddingValues(bottom = 150.dp)) {
+        LazyColumn(Modifier.fillMaxSize().graphicsLayer { page() }.nestedScroll(stretch), list, PaddingValues(bottom = 150.dp)) {
             item("gap") { Spacer(Modifier.fillMaxWidth().height(hero)) }
             item("head") {
                 Column(
@@ -272,10 +302,10 @@ fun DishScreen(route: Route.Dish) = DishTheme(Seeds[route.id]) {
         } }
 
         // Kopfleiste: Name übernimmt, sobald die große Überschrift verschwunden ist.
-        EdgeBlur(glass, statusBarHeight + 84.dp, Modifier.graphicsLayer { alpha = ((scrolled() - heroPx * 0.70f) / (heroPx * 0.2f)).coerceIn(0f, 1f) })
-        EdgeBlur(glass, 128.dp, Modifier.align(Alignment.BottomCenter), bottom = true)
+        EdgeBlur(glass, Modifier.graphicsLayer { alpha = ((scrolled() - heroPx * 0.70f) / (heroPx * 0.2f)).coerceIn(0f, 1f) })
+        EdgeVeil(Modifier.align(Alignment.BottomCenter).graphicsLayer { alpha = chrome() })
         Row(
-            Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp),
+            Modifier.fillMaxWidth().graphicsLayer { alpha = chrome() }.statusBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp),
             Arrangement.spacedBy(10.dp), Alignment.CenterVertically,
         ) {
             RoundButton(Ic.ArrowLeft, "Zurück") { nav.back() }
@@ -284,7 +314,7 @@ fun DishScreen(route: Route.Dish) = DishTheme(Seeds[route.id]) {
                 Modifier.weight(1f).graphicsLayer {
                     val a = ((scrolled() - heroPx * 1.02f) / (heroPx * 0.12f)).coerceIn(0f, 1f); alpha = a; translationY = (1f - a) * 16.dp.toPx()
                 },
-                style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                color = Color.White, style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
             HeartButton(route.id in favorites, { app.store.toggleFavorite(route.id, route.slug) }, tint = c.onSurface)
             val a = remember { Anchor() }
@@ -292,7 +322,7 @@ fun DishScreen(route: Route.Dish) = DishTheme(Seeds[route.id]) {
         }
 
         AnimatedVisibility(
-            r != null && r.recipeInstructions.isNotEmpty(), Modifier.align(Alignment.BottomCenter),
+            r != null && r.recipeInstructions.isNotEmpty(), Modifier.align(Alignment.BottomCenter).graphicsLayer { alpha = chrome() },
             enter = androidx.compose.animation.slideInVertically(Springs.offset) { it * 2 } + fadeIn(), exit = fadeOut(),
         ) {
             Row(
@@ -307,11 +337,11 @@ fun DishScreen(route: Route.Dish) = DishTheme(Seeds[route.id]) {
     }
 }
 
-private fun LazyListScope.sheetItem(key: String, rise: Animatable<Float, *>, stretch: Animatable<Float, *>, content: @Composable () -> Unit) =
+private fun LazyListScope.sheetItem(key: String, rise: Animatable<Float, *>, stretch: Stretch, content: @Composable () -> Unit) =
     item(key, key) { Sheet(rise, stretch, content) }
 
 @Composable
-private fun Sheet(rise: Animatable<Float, *>, stretch: Animatable<Float, *>, content: @Composable () -> Unit) {
+private fun Sheet(rise: Animatable<Float, *>, stretch: Stretch, content: @Composable () -> Unit) {
     Box(
         Modifier.fillMaxWidth().graphicsLayer { translationY = (1f - rise.value) * 130.dp.toPx() + stretch.value * 0.9f; alpha = rise.value.coerceIn(0f, 1f) }
             .background(MaterialTheme.colorScheme.background).padding(horizontal = 16.dp),
@@ -361,9 +391,10 @@ private fun IngredientRow(i: Ingredient, scale: Double, ticked: Boolean, first: 
     val dim by animateFloatAsState(if (ticked) 0.42f else 1f, Springs.fade(), label = "dim")
     Column(Modifier.background(c.surfaceContainerLowest, groupShape(first, last)).divider(!last, 53.dp)) {
         if (!i.title.isNullOrBlank()) Text(i.title, Modifier.padding(start = 16.dp, top = 16.dp), c.primary, style = MaterialTheme.typography.titleMedium)
-        Row(Modifier.fillMaxWidth().pressable(scale = 0.985f, haptic = HapticFeedbackType.SegmentTick, onClick = onTick).padding(horizontal = 16.dp, vertical = 13.dp).graphicsLayer { alpha = dim }, Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().pressable(scale = 0.985f, haptic = HapticFeedbackType.SegmentTick, onClick = onTick).padding(horizontal = 16.dp, vertical = 13.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
             CheckMark(ticked, color = c.primary, tick = c.onPrimary, size = 23.dp)
-            Column(Modifier.weight(1f)) {
+            // Nur der Text wird blasser. Eine Ebene um die ganze Zeile würde den nachfedernden Haken eckig abschneiden.
+            Column(Modifier.weight(1f).graphicsLayer { alpha = dim }) {
                 val name = i.label
                 Text(name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.W500)
                 val extra = listOfNotNull(
@@ -373,7 +404,7 @@ private fun IngredientRow(i: Ingredient, scale: Double, ticked: Boolean, first: 
                 if (extra.isNotBlank()) Text(extra, style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant)
             }
             val a = i.amount(scale)
-            if (a.isNotEmpty()) MorphText(a, style = NumberStyle.copy(fontSize = MaterialTheme.typography.bodyLarge.fontSize), color = c.onSurface, mode = MorphMode.Digits)
+            if (a.isNotEmpty()) MorphText(a, Modifier.graphicsLayer { alpha = dim }, style = NumberStyle.copy(fontSize = MaterialTheme.typography.bodyLarge.fontSize), color = c.onSurface, mode = MorphMode.Digits)
         }
     }
 }

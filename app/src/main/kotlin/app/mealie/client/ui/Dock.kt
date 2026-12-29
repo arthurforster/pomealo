@@ -88,13 +88,14 @@ enum class Tab(val label: String, val icon: ImageVector, val solid: ImageVector)
 }
 
 /**
- * Schwebende Glasleiste, das Plus daneben als eigener Leuchtknopf. Statt einer Markierung wandert ein Lichtfleck
- * unter das aktive Symbol: Vorne eilt er voraus, hinten zieht er nach.
+ * Schwebende Glasleiste, das Plus daneben als eigener Leuchtknopf. Eine ruhige graue Fläche markiert den aktiven
+ * Bereich. Beim Wechsel eilt sie vorne voraus und zieht hinten nach.
  */
 @Composable
 fun Dock(tab: Tab, onTab: (Tab) -> Unit, onCreate: (Anchor) -> Unit, haze: HazeState, modifier: Modifier = Modifier) {
     val c = MaterialTheme.colorScheme
     val dark = LocalDark.current
+    val mark = if (dark) Color.White.copy(alpha = 0.13f) else Color(0xFF14171C).copy(alpha = 0.075f)
     val left = remember { Animatable(tab.ordinal.toFloat()) }
     val right = remember { Animatable(tab.ordinal + 1f) }
     LaunchedEffect(tab) {
@@ -105,14 +106,12 @@ fun Dock(tab: Tab, onTab: (Tab) -> Unit, onCreate: (Anchor) -> Unit, haze: HazeS
     }
     Row(modifier.widthIn(max = 460.dp).fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
         Row(
-            Modifier.weight(1f).height(62.dp).glass(CircleShape, backdrop = haze).drawBehind {
-                val pad = 8.dp.toPx(); val w = (size.width - 2 * pad) / 4f
+            Modifier.weight(1f).height(62.dp).glass(CircleShape, density = if (dark) 0.80f else 0.86f, backdrop = haze).drawBehind {
+                val pad = 5.dp.toPx(); val w = (size.width - 2 * pad) / 4f
                 val l = pad + left.value * w; val r = pad + right.value * w
-                val mid = Offset((l + r) / 2, size.height * 0.40f); val rad = size.height * 0.62f
-                scale(((r - l) / (2 * rad) * 1.15f).coerceAtLeast(0.5f), 1f, mid) {
-                    drawCircle(Brush.radialGradient(listOf(c.primary.copy(alpha = if (dark) 0.34f else 0.20f), c.primary.copy(alpha = 0f)), mid, rad), rad, mid)
-                }
-            }.padding(horizontal = 8.dp),
+                val top = 5.dp.toPx(); val h = size.height - 2 * top
+                drawRoundRect(mark, Offset(l, top), Size(r - l, h), CornerRadius(h / 2))
+            }.padding(horizontal = 5.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) { Tab.entries.forEach { DockItem(it, tab, onTab, Modifier.weight(1f)) } }
         val a = remember { Anchor() }

@@ -80,7 +80,8 @@ fun MoreTab() {
     var version by rememberSaveable { mutableStateOf("") }
     LaunchedEffect(Unit) { launch { runCatching { app.api.statistics() }.onSuccess { stats = it } }; launch { runCatching { app.api.probe(app.session.baseUrl!!) }.onSuccess { version = it.version } } }
 
-    Pinned("Mehr") { top -> Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, top = top + 6.dp, bottom = 160.dp)) {
+    val scroll = rememberScrollState()
+    Pinned("Mehr", scroll) { top -> Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(start = 16.dp, end = 16.dp, top = top + 6.dp, bottom = 160.dp)) {
         Row(Modifier.padding(horizontal = 4.dp), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
             Box(Modifier.pressable(scale = 0.9f, light = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.5f)) {}.size(64.dp).luminous(c.primary, CircleShape), Alignment.Center) {
                 Text(user?.displayName?.take(1)?.uppercase().orEmpty(), style = MaterialTheme.typography.headlineLarge, color = c.onPrimary)
@@ -151,7 +152,7 @@ private fun ThemePicker() {
         ThemeMode.entries.forEach { m ->
             val a = remember { Anchor() }
             val fg by animateColorAsState(if (m == mode) c.onSurface else c.onSurfaceVariant, Springs.fade(), label = "fg")
-            Row(Modifier.weight(1f).fillMaxSize().anchor(a).pressable(scale = 0.92f, haptic = HapticFeedbackType.SegmentTick) { if (m != mode) switch.request?.invoke(m, a.rect.center) }, Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), Alignment.CenterVertically) {
+            Row(Modifier.weight(1f).fillMaxSize().anchor(a).pressable(scale = 0.92f, haptic = HapticFeedbackType.SegmentTick) { switch.request?.invoke(m, a.rect.center) }, Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), Alignment.CenterVertically) {
                 Icon(when (m) { ThemeMode.System -> Ic.SunMoon; ThemeMode.Light -> Ic.Sun; ThemeMode.Dark -> Ic.Moon }, null, Modifier.size(18.dp), fg)
                 Text(m.label, style = MaterialTheme.typography.labelLarge, color = fg, maxLines = 1)
             }
