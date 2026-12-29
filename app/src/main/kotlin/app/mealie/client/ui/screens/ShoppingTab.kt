@@ -303,7 +303,8 @@ fun ShoppingTab() {
                             val a = remember { Anchor() }
                             Chip(l.name ?: "Liste", l.id == vm.current, Modifier.anchor(a)) { if (l.id != vm.current) vm.select(l.id) else tray.open(a.rect) { ListTray(l, vm, done) } }
                         }
-                        item("new") { val a = remember { Anchor() }; Chip("Neue Liste", false, Modifier.anchor(a), Ic.Plus) { tray.open(a.rect) { NewListTray(vm) } } }
+                        // Ohne eigenen Schlüssel: Sonst hält sich die Leiste an diesem Knopf fest, wenn die Listen davor eintreffen, und steht verschoben.
+                        item { val a = remember { Anchor() }; Chip("Neue Liste", false, Modifier.anchor(a), Ic.Plus) { tray.open(a.rect) { NewListTray(vm) } } }
                     }
                     if (vm.current != null) Field(
                         text, { text = it }, "Zum Beispiel: 500 g Mehl, 2 Zitronen", icon = Ic.CirclePlus, container = c.surfaceContainerLowest,

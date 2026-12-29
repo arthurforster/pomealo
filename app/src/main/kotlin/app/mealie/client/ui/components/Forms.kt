@@ -148,7 +148,7 @@ fun Confirm(title: String, text: String?, action: String, danger: Boolean = true
         PillButton(action, Modifier.fillMaxWidth(), loading = busy, container = if (danger) c.error else c.primary, content = if (danger) c.onError else c.onPrimary) {
             busy = true; error = null
             app.scope.launch {
-                runCatching { run() }.onSuccess { if (back != null && tray.isOpen) back() else tray.close() }.onFailure { if (it !is CancellationException) error = it.readable() }
+                runCatching { run() }.onSuccess { if (back != null && tray.isOpen) back() else if (danger) tray.drop() else tray.close() }.onFailure { if (it !is CancellationException) error = it.readable() }
                 busy = false
             }
         }

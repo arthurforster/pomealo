@@ -470,7 +470,7 @@ private fun EntryTray(start: PlanEntry, vm: PlanVm) {
         if (vm.beside(e, 1) != null) MenuRow(Ic.ArrowDown, "Nach unten") { vm.shift(e, 1); tray.close() }
         MenuRow(Ic.Dices, if (e.recipeId != null) "Neu würfeln" else "Rezept würfeln", modifier = Modifier.padding(top = 4.dp)) { vm.reroll(e); tray.close() }
         if (e.recipeId != null) MenuRow(Ic.ShoppingBasket, "Auf die Einkaufsliste") { tray.open { ToShoppingTray(listOf(e.recipeId!! to e.recipeScale)) } }
-        MenuRow(Ic.Trash, "Aus dem Plan nehmen", c.error) { vm.remove(e); tray.close() }
+        MenuRow(Ic.Trash, "Aus dem Plan nehmen", c.error) { vm.remove(e); tray.drop() }
     }
 }
 

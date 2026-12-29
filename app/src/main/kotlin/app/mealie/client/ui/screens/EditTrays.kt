@@ -235,7 +235,7 @@ internal fun IngredientTray(vm: EditVm, l: EditLine) {
                 Column(Modifier.padding(top = 8.dp)) {
                     if (!l.titled) MenuRow(Ic.Type, "Abschnitt davor beginnen") { l.titled = true; tray.close() }
                     MenuRow(Ic.ListPlus, "Zutat darunter") { tray.close(); vm.addLine(vm.ingredients, l) }
-                    MenuRow(Ic.Trash, "Zutat entfernen", c.error) { vm.ingredients.remove(l); tray.close() }
+                    MenuRow(Ic.Trash, "Zutat entfernen", c.error) { vm.ingredients.remove(l); tray.drop() }
                 }
             }
             IngredientPage.Unit -> Choose("Einheit", vm.units, { it.id == unit?.id }, { it.name }, { it.str("abbreviation").takeIf { a -> a.isNotBlank() } }, "Keine Einheit", matches = ::partMatches, onBack = { page = IngredientPage.Main },
@@ -314,7 +314,7 @@ internal fun StepTray(vm: EditVm, l: EditLine, onImage: (camera: Boolean) -> Uni
                         MenuRow(Ic.ArrowUp, "Ganz nach oben") { vm.steps.remove(l); vm.steps.add(0, l); tray.close() }
                     }
                     if (i < vm.steps.lastIndex) MenuRow(Ic.ArrowDown, "Ganz nach unten") { vm.steps.remove(l); vm.steps.add(l); tray.close() }
-                    MenuRow(Ic.Trash, "Schritt entfernen", c.error) { vm.steps.remove(l); tray.close() }
+                    MenuRow(Ic.Trash, "Schritt entfernen", c.error) { vm.steps.remove(l); tray.drop() }
                 }
                 StepPage.Links -> {
                     BackTitle("Zutaten") { page = StepPage.Main }
