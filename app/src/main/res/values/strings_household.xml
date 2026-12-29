@@ -82,8 +82,10 @@
     <!-- Verb: may invite people. -->
     <string name="right_invite">Invite</string>
     <string name="right_invite_sub">Bring new people into the household</string>
+    <!-- Permission. -->
     <string name="right_household">Manage household</string>
     <string name="right_household_sub">Settings, notifications and webhooks</string>
+    <!-- Permission. -->
     <string name="right_group">Manage group</string>
     <string name="right_group_sub">Permissions of members and AI providers</string>
 
@@ -122,8 +124,6 @@
     <string name="invite_mail_hint">Or by email to …</string>
 
     <!-- Settings of a household. -->
-    <!-- Page title. -->
-    <string name="house_title">Household</string>
     <!-- Heading. -->
     <string name="house_week">Week</string>
     <!-- Row, a weekday follows at the end: “Starts on   Monday”. -->
@@ -203,6 +203,7 @@
     <!-- The placeholder is the name of the household or group. -->
     <string name="households_delete_title">Delete “%1$s”?</string>
     <string name="households_delete_text">Meal plans, shopping lists and cookbooks of this household will be lost too.</string>
+    <!-- Error when deleting a household. -->
     <plurals name="households_not_empty">
         <item quantity="one">%1$d person still lives here. You can only delete an empty household.</item>
         <item quantity="other">%1$d people still live here. You can only delete an empty household.</item>

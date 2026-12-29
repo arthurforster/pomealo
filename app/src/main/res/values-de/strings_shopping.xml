@@ -57,7 +57,6 @@
     <string name="item_remove">Von der Liste nehmen</string>
 
     <string name="label_new">Neue Kategorie</string>
-    <string name="label_title">Kategorie</string>
     <string name="label_hint">Backen, Getränke …</string>
     <string name="label_taken">Diese Kategorie gibt es schon.</string>
     <string name="label_save">Speichern</string>

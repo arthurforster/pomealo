@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Conditions for cookbooks and meal plan rules. This is the name of the property that is compared: title of the condition and rows in the list to choose from. -->
+    <!-- Noun. -->
     <string name="filter_field_category">Category</string>
     <!-- A recipe tag, not a day. -->
     <string name="filter_field_tag">Tag</string>
+    <!-- Noun: a food used in the recipe. -->
     <string name="filter_field_food">Ingredient</string>
     <!-- Label of an ingredient, such as Produce. -->
     <string name="filter_field_food_label">Food label</string>
+    <!-- Noun: kitchen tool. -->
     <string name="filter_field_tool">Tool</string>
     <string name="filter_field_household">Household</string>
     <!-- Followed by a person: the recipe belongs to them. -->
@@ -16,6 +19,7 @@
     <!-- Noun: stars. -->
     <string name="filter_field_rating">Rating</string>
     <string name="filter_field_time">Total time</string>
+    <!-- When the dish was cooked last. -->
     <string name="filter_field_last_made">Last made</string>
     <!-- When the recipe was added. -->
     <string name="filter_field_created">Created</string>
@@ -39,15 +43,22 @@
     <string name="filter_op_until">until</string>
     <!-- Exactly on this date. -->
     <string name="filter_op_on">on</string>
+    <!-- A date follows. -->
     <string name="filter_op_not_on">not on</string>
+    <!-- A date follows. -->
     <string name="filter_op_after">after</string>
+    <!-- A date follows. -->
     <string name="filter_op_before">before</string>
     <string name="filter_op_at_least">at least</string>
     <string name="filter_op_at_most">at most</string>
     <string name="filter_op_exactly">exactly</string>
+    <!-- A name or number follows. -->
     <string name="filter_op_not">not</string>
+    <!-- A number follows. -->
     <string name="filter_op_more">more than</string>
+    <!-- A number follows. -->
     <string name="filter_op_less">less than</string>
+    <!-- The property is empty. -->
     <string name="filter_op_unset">not set</string>
     <!-- Adjective: a value has been entered. -->
     <string name="filter_op_set">set</string>
@@ -85,6 +96,7 @@
     <!-- Editor for these conditions. -->
     <!-- Small chip between two conditions; tapping switches between “or” and “and”. -->
     <string name="filter_or">or</string>
+    <!-- Small chip between two conditions: both must be true. Tapping it switches to “or”. -->
     <string name="filter_and">and</string>
     <!-- Name of a condition the app does not know. -->
     <string name="filter_custom">Custom condition</string>
@@ -93,10 +105,12 @@
     <!-- Row with a plus: add a condition. Also the title of the sheet. -->
     <string name="filter_add">Condition</string>
     <string name="filter_bad">Mealie doesn’t understand this filter.</string>
+    <!-- Line below the editor when there is no condition yet. -->
     <plurals name="filter_matches_all">
         <item quantity="one">Without a condition, the one recipe matches.</item>
         <item quantity="other">Without a condition, all %1$d recipes match.</item>
     </plurals>
+    <!-- Line below the editor: number of matching recipes. -->
     <plurals name="filter_matches">
         <item quantity="one">%1$d recipe matches.</item>
         <item quantity="other">%1$d recipes match.</item>
@@ -109,6 +123,7 @@
     <string name="filter_hint_stars">Stars from 0 to 5</string>
     <!-- Use the abbreviations of your language, they must be readable by the app. -->
     <string name="filter_hint_time">For example 30 min or 1 hr 15 min</string>
+    <!-- Placeholder in a number field. -->
     <string name="filter_hint_days">Number of days</string>
     <!-- Name the parts in the order your language writes them. The placeholder is an example such as 12/24/2026. -->
     <string name="filter_hint_date">Month, day and year, for example %1$s</string>

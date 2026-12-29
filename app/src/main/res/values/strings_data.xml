@@ -48,17 +48,20 @@
     <string name="data_tag_new">New tag</string>
     <string name="data_tag_hint">quick, vegetarian …</string>
     <string name="data_tag_stays">The recipes stay, they just lose this tag.</string>
+    <!-- Kitchen tools, not software. -->
     <string name="data_tools">Tools</string>
     <string name="data_tool">Tool</string>
     <string name="data_tool_new">New tool</string>
     <string name="data_tool_hint">Oven, blender …</string>
     <string name="data_tool_stays">The recipes stay, they just lose this tool.</string>
+    <!-- Mealie’s term for everything that can be an ingredient. -->
     <string name="data_foods">Foods</string>
     <!-- Singular: one food such as flour. -->
     <string name="data_food">Food</string>
     <string name="data_food_new">New food</string>
     <string name="data_food_hint">Flour, tomato …</string>
     <string name="data_food_stays">It will be missing from recipes and shopping lists.</string>
+    <!-- Units of measure. -->
     <string name="data_units">Units</string>
     <string name="data_unit">Unit</string>
     <string name="data_unit_new">New unit</string>
@@ -66,6 +69,7 @@
     <string name="data_unit_stays">It will be missing from recipes and shopping lists.</string>
     <!-- Labels group foods on the shopping list. -->
     <string name="data_labels">Labels</string>
+    <!-- Mealie’s term for the group a food belongs to on the shopping list. Not a sticker. -->
     <string name="data_label">Label</string>
     <string name="data_label_new">New label</string>
     <string name="data_label_hint">Baking, drinks …</string>
@@ -82,6 +86,7 @@
     <string name="seed_units_text">Mealie adds many common units in English. What is already there stays.</string>
     <!-- Short message. -->
     <string name="seed_units_done">Units loaded</string>
+    <!-- Title of the confirmation. -->
     <string name="seed_title">Load starter set?</string>
     <!-- Follows one of the sentences above. -->
     <plurals name="seed_doubles">
@@ -103,6 +108,7 @@
     </plurals>
     <!-- Spoken label: put the chosen foods under a shopping label. -->
     <string name="data_assign_label">Assign label</string>
+    <!-- Title of the confirmation. Counts picked foods, units, tags and so on. -->
     <plurals name="data_delete_many">
         <item quantity="one">Delete %1$d entry?</item>
         <item quantity="other">Delete %1$d entries?</item>
@@ -117,6 +123,7 @@
     <string name="data_unused_delete">Delete unused</string>
     <!-- Short message. -->
     <string name="data_unused_none">Everything is in use</string>
+    <!-- Title of the confirmation. Counts entries that no recipe uses. -->
     <plurals name="data_unused_title">
         <item quantity="one">Delete %1$d unused entry?</item>
         <item quantity="other">Delete %1$d unused entries?</item>
@@ -179,6 +186,7 @@
     <string name="data_standard_hint">Amount, for example 15</string>
     <!-- Button: finished entering, go back. Verb or adjective. -->
     <string name="data_done">Done</string>
+    <!-- Error below the name field. -->
     <string name="data_taken">This already exists.</string>
     <!-- Switch of a kitchen tool: it is in our household. -->
     <string name="data_have_tool">We have this</string>
@@ -205,6 +213,7 @@
     <string name="data_merge_with">Merge with …</string>
     <!-- Verb, button and title. -->
     <string name="data_merge">Merge</string>
+    <!-- Title of the confirmation. -->
     <string name="data_merge_title">Merge?</string>
     <!-- Both placeholders are names, for example “Tomatos” and “Tomato”. -->
     <string name="data_merge_text">“%1$s” becomes “%2$s” everywhere. After that, “%1$s” no longer exists.</string>
@@ -214,12 +223,20 @@
     <string name="data_assign_title">Label</string>
 
     <!-- Units Mealie can convert. -->
+    <!-- Unit of weight. -->
     <string name="unit_gram">grams</string>
+    <!-- Unit of weight. -->
     <string name="unit_kilogram">kilograms</string>
+    <!-- Unit of volume. -->
     <string name="unit_milliliter">milliliters</string>
+    <!-- Unit of volume. -->
     <string name="unit_liter">liters</string>
+    <!-- Unit of weight, about 28 grams. -->
     <string name="unit_ounce">ounces</string>
+    <!-- Unit of weight, about 454 grams. -->
     <string name="unit_pound">pounds</string>
+    <!-- Unit of volume, about 30 milliliters. -->
     <string name="unit_fluid_ounce">fluid ounces</string>
+    <!-- The US measuring cup, about 240 milliliters. -->
     <string name="unit_cup">cups</string>
 </resources>

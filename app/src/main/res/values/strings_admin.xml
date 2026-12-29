@@ -1,28 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Events that can trigger a notification: heading of each group, then its switches. -->
+    <!-- Heading. Noun, plural. -->
     <string name="event_recipes">Recipes</string>
     <string name="event_recipe_created">New recipe</string>
     <string name="event_recipe_updated">Recipe changed</string>
     <string name="event_recipe_deleted">Recipe deleted</string>
+    <!-- Heading. Noun. -->
     <string name="event_plan">Meal plan</string>
     <string name="event_plan_created">Something planned</string>
     <string name="event_plan_updated">Plan changed</string>
     <string name="event_plan_deleted">Removed from plan</string>
+    <!-- Heading: shopping lists. -->
     <string name="event_shopping">Shopping</string>
     <string name="event_list_created">New list</string>
     <string name="event_list_updated">List changed</string>
     <string name="event_list_deleted">List deleted</string>
+    <!-- Heading: members of the household. -->
     <string name="event_people">People</string>
     <string name="event_user_signup">Someone joined</string>
+    <!-- Heading. Noun, plural. -->
     <string name="event_cookbooks">Cookbooks</string>
     <string name="event_cookbook_created">New cookbook</string>
     <string name="event_cookbook_updated">Cookbook changed</string>
     <string name="event_cookbook_deleted">Cookbook deleted</string>
+    <!-- Heading. Noun, plural. -->
     <string name="event_tags">Tags</string>
     <string name="event_tag_created">New tag</string>
     <string name="event_tag_updated">Tag changed</string>
     <string name="event_tag_deleted">Tag deleted</string>
+    <!-- Heading. Noun, plural. -->
     <string name="event_categories">Categories</string>
     <string name="event_category_created">New category</string>
     <string name="event_category_updated">Category changed</string>
@@ -99,11 +106,13 @@
     <string name="webhook_delete_text">Mealie will no longer call the address.</string>
 
     <!-- Parts of a recipe that can be inserted into the address of a recipe action. Shown as chips. -->
+    <!-- Noun: the web address of the recipe. -->
     <string name="field_url">Link to recipe</string>
     <!-- Internal number of the recipe. -->
     <string name="field_id">ID</string>
     <!-- Short name of the recipe in web addresses. -->
     <string name="field_slug">Slug</string>
+    <!-- Noun: how many people it serves. -->
     <string name="field_servings">Servings</string>
     <!-- The number: how much the recipe makes. -->
     <string name="field_yield">Yield</string>
@@ -148,6 +157,7 @@
     <string name="clean_groups">Groups</string>
     <string name="clean_avatars">Profile pictures</string>
     <string name="clean_temp">Temporary files</string>
+    <!-- Noun: the sum of the rows above. -->
     <string name="clean_total">Total</string>
     <!-- Heading and button. Verb. -->
     <string name="clean_heading">Clean up</string>
@@ -155,10 +165,12 @@
     <string name="clean_done">Cleaned up</string>
     <!-- Row. -->
     <string name="clean_temp_action">Clear temporary files</string>
+    <!-- Title of the confirmation. -->
     <string name="clean_temp_title">Clear temporary files?</string>
     <string name="clean_temp_text">Mealie deletes files left over from imports and exports. Recipes are not affected.</string>
     <!-- Row. -->
     <string name="clean_images_action">Delete old images</string>
+    <!-- Title of the confirmation. -->
     <string name="clean_images_title">Delete old images?</string>
     <string name="clean_images_text">Mealie deletes images in old formats. The photos you see on recipes stay.</string>
     <!-- Below that row. -->
@@ -168,6 +180,7 @@
     </plurals>
     <!-- Row. -->
     <string name="clean_folders_action">Delete orphaned folders</string>
+    <!-- Title of the confirmation. -->
     <string name="clean_folders_title">Delete orphaned folders?</string>
     <string name="clean_folders_text">Mealie deletes folders that no longer belong to a recipe.</string>
     <!-- Below that row. -->
@@ -221,19 +234,27 @@
     <string name="server_mail_failed">That didn’t work. Check the SMTP settings on the server.</string>
     <!-- Heading. The rows below each end with a number. -->
     <string name="server_numbers">In numbers</string>
+    <!-- Row in the statistics, a number stands beside it. -->
     <string name="server_recipes">Recipes</string>
+    <!-- Row in the statistics: number of recipes that have no category. -->
     <string name="server_uncategorized">Without category</string>
+    <!-- Row in the statistics: number of recipes that have no tags. -->
     <string name="server_untagged">Without tags</string>
+    <!-- Row in the statistics, a number stands beside it. -->
     <string name="server_users">Users</string>
+    <!-- Row in the statistics, a number stands beside it. -->
     <string name="server_households">Households</string>
     <!-- Heading. -->
     <string name="server_heading">Server</string>
+    <!-- Row: version of the Mealie server, such as v3.33.0. -->
     <string name="server_version">Version</string>
     <!-- The exact build of Mealie, a technical term. -->
     <string name="server_build">Build</string>
+    <!-- Row: kind of database, such as SQLite. -->
     <string name="server_database">Database</string>
     <!-- The part of Mealie that reads recipes from websites. -->
     <string name="server_scraper">Recipe scraper</string>
+    <!-- Row: whether anyone may create an account. The value is on or off. -->
     <string name="server_signup">Registration</string>
     <!-- Value of that row. -->
     <string name="server_signup_open">Open to everyone</string>
@@ -241,11 +262,14 @@
     <string name="server_signup_invite">By invitation only</string>
     <!-- The next text follows at the end of the row. -->
     <string name="server_token_time">Sign-in lasts</string>
+    <!-- Value of a row: how long a sign-in stays valid. -->
     <plurals name="server_token_hours">
         <item quantity="one">%1$d hour</item>
         <item quantity="other">%1$d hours</item>
     </plurals>
+    <!-- Row: new accounts join this group. -->
     <string name="server_default_group">Default group</string>
+    <!-- Row: new accounts join this household. -->
     <string name="server_default_household">Default household</string>
 
     <!-- Admin page “Backups”. A backup holds the whole server. -->
@@ -290,6 +314,7 @@
     <string name="backup_restore_go">Overwrite everything</string>
     <!-- Short message. -->
     <string name="backup_restored">Backup restored</string>
+    <!-- Title of the confirmation. -->
     <string name="backup_delete_title">Delete backup?</string>
     <!-- 1 is a point in time, for example “Yesterday, 2:15 AM”, 2 the file name. -->
     <string name="backup_delete_text">%1$s (%2$s) will be deleted from the server.</string>

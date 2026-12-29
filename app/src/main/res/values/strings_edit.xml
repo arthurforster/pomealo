@@ -5,12 +5,14 @@
     <string name="nutrient_carbohydrates">Carbohydrates</string>
     <string name="nutrient_sugar">of which sugar</string>
     <string name="nutrient_protein">Protein</string>
+    <!-- Noun. -->
     <string name="nutrient_fat">Fat</string>
     <!-- Saturated fat, listed below Fat. -->
     <string name="nutrient_saturated_fat">of which saturated</string>
     <!-- Unsaturated fat, listed below Fat. -->
     <string name="nutrient_unsaturated_fat">of which unsaturated</string>
     <string name="nutrient_trans_fat">of which trans fat</string>
+    <!-- Noun: dietary fiber. -->
     <string name="nutrient_fiber">Fiber</string>
     <string name="nutrient_cholesterol">Cholesterol</string>
     <string name="nutrient_sodium">Sodium</string>
@@ -133,17 +135,22 @@
     <string name="step_image_remove">Remove picture</string>
 
     <!-- Switches of a recipe. -->
+    <!-- Adjective: people without an account can see the recipe. -->
     <string name="setting_public">Public</string>
     <string name="setting_public_sub">Visible without signing in if group and household are public</string>
     <string name="setting_nutrition">Show nutrition</string>
+    <!-- Mealie’s term for files attached to a recipe. -->
     <string name="setting_assets">Show assets</string>
+    <!-- The step photos lie beside the text on wide screens. -->
     <string name="setting_landscape">Landscape view</string>
     <string name="setting_landscape_sub">Wide layout in the browser</string>
     <string name="setting_comments_off">Disable comments</string>
+    <!-- Adjective: only the owner can change the recipe. -->
     <string name="setting_locked">Locked</string>
     <string name="setting_locked_sub">Only you and admins can change the recipe</string>
 
     <!-- Sheet for the photo of the recipe. -->
+    <!-- Title of the sheet. -->
     <string name="edit_photo_title">Photo</string>
     <!-- Row, also in the sheet for a picture of a step. -->
     <string name="edit_photo_gallery">From gallery</string>
@@ -161,6 +168,7 @@
     <string name="edit_photo_link_hint">The link has to lead straight to an image.</string>
 
     <!-- Sheet for one ingredient. -->
+    <!-- Title of the sheet. Singular. -->
     <string name="ingredient_title">Ingredient</string>
     <!-- Text field with a number. -->
     <string name="ingredient_amount">Amount</string>

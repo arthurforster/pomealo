@@ -11,6 +11,7 @@
     <string name="dish_timeline">Timeline</string>
     <!-- The placeholder is a date, for example “Yesterday” or “March 4”. -->
     <string name="dish_last_made">Last made: %1$s</string>
+    <!-- Small line below the title. -->
     <string name="dish_never_made">Not made yet</string>
     <!-- Spoken label of the round calendar button. -->
     <string name="dish_plan">Add to meal plan</string>
@@ -18,8 +19,11 @@
     <string name="dish_cook">Cook now</string>
 
     <!-- Times below the title. The placeholder is a time span such as “30 min”. -->
+    <!-- Example: “20 min prep”. -->
     <string name="dish_time_prep">%1$s prep</string>
+    <!-- Example: “45 min cooking”. -->
     <string name="dish_time_cook">%1$s cooking</string>
+    <!-- Example: “1 hr 5 min total”. -->
     <string name="dish_time_total">%1$s total</string>
 
     <!-- Card with the ingredients. -->
@@ -77,16 +81,21 @@
     <!-- Round timer. The line below the time says what a tap does. Space is tight. -->
     <!-- Spoken label. -->
     <string name="cook_timer_label">Timer</string>
+    <!-- Verb. Line below the time. -->
     <string name="cook_timer_start">Start timer</string>
     <!-- The timer is ringing. -->
     <string name="cook_timer_stop">Tap to stop</string>
+    <!-- State of the timer, not a command. -->
     <string name="cook_timer_paused">Paused</string>
+    <!-- Line below the running time. -->
     <string name="cook_timer_pause">Tap to pause</string>
     <!-- Button that adds a minute. Very little space. -->
     <string name="timer_add_minute">+1 min</string>
 
     <!-- Final page: hold a button to finish the dish. -->
+    <!-- Large title after finishing, what you say before a meal. -->
     <string name="cook_enjoy">Enjoy your meal!</string>
+    <!-- Large title before finishing. -->
     <string name="cook_all_done">All done?</string>
     <!-- Above five stars. -->
     <string name="cook_how_was_it">How did it taste?</string>
@@ -105,6 +114,7 @@
     <string name="comments_hint">Share a tip or how it went</string>
     <!-- Spoken label of the arrow: post the comment. -->
     <string name="comments_send">Send</string>
+    <!-- Title of the confirmation. -->
     <string name="comments_delete_title">Delete comment?</string>
     <!-- The comment in quotation marks. -->
     <string name="comments_quote">“%1$s”</string>
@@ -117,9 +127,11 @@
     <!-- Row: note that this dish was cooked. -->
     <string name="menu_made">I made this</string>
     <string name="menu_made_sub">Log it with a note and a photo</string>
+    <!-- Noun: history of the recipe. -->
     <string name="menu_timeline">Timeline</string>
     <!-- Row and title. Verb. -->
     <string name="menu_share_link">Share link</string>
+    <!-- Menu row. -->
     <string name="menu_export">Print and export</string>
     <!-- Verb. Row and title. -->
     <string name="menu_duplicate">Duplicate</string>
@@ -134,19 +146,26 @@
     <string name="copy_done">Copy created</string>
 
     <!-- Delete a recipe. -->
+    <!-- Title of the confirmation. -->
     <string name="dish_delete_title">Delete recipe?</string>
+    <!-- Text of the confirmation. 1 is the name of the recipe. -->
     <string name="dish_delete_text">“%1$s” disappears for everyone, along with its photo, comments and timeline. This can’t be undone.</string>
     <!-- Short message. -->
     <string name="dish_deleted">Recipe deleted</string>
 
     <!-- Links that show a recipe without signing in. -->
+    <!-- Title of the confirmation. -->
     <string name="share_delete_title">Delete link?</string>
+    <!-- Text of the confirmation. 1 is the name of the recipe. -->
     <string name="share_delete_text">People with the link will no longer be able to see “%1$s”.</string>
     <string name="share_text">Anyone with the link can see the recipe without signing in until it expires.</string>
     <!-- Chip: how long the link works. -->
     <string name="share_day">1 day</string>
+    <!-- Chip: how long a link works. -->
     <string name="share_week">1 week</string>
+    <!-- Chip: how long a link works. -->
     <string name="share_month">1 month</string>
+    <!-- Chip: how long a link works. -->
     <string name="share_year">1 year</string>
     <!-- Button. -->
     <string name="share_create">Create link</string>
@@ -178,6 +197,7 @@
     <!-- Note that a dish was cooked. -->
     <!-- Title. -->
     <string name="made_today">Made today</string>
+    <!-- Chip: the dish was cooked the day before. -->
     <string name="made_yesterday">Made yesterday</string>
     <!-- Title for an earlier day. The placeholder is a date, for example “March 4”. -->
     <string name="made_on">Made on %1$s</string>
@@ -203,6 +223,7 @@
     <!-- Sheet: add the ingredients of a recipe to a shopping list. -->
     <!-- Short message. -->
     <string name="to_list_done">Ingredients are on the list</string>
+    <!-- Title of the confirmation. -->
     <string name="to_list_title">Which list?</string>
     <!-- Name of a shopping list without a name. -->
     <string name="to_list_unnamed">List</string>
@@ -232,6 +253,7 @@
     <!-- Sheet: put a recipe on the meal plan. -->
     <!-- Title. -->
     <string name="to_plan_today">Cook today</string>
+    <!-- Button: puts the dish on the plan for tomorrow. -->
     <string name="to_plan_tomorrow">Cook tomorrow</string>
     <!-- Title. The placeholder is a weekday, for example “Monday”. -->
     <string name="to_plan_on">Cook on %1$s</string>

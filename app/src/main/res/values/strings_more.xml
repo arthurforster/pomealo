@@ -7,7 +7,9 @@
     <string name="more_profile">Profile</string>
 
     <!-- Three tiles with a big number below the word. Space is tight. -->
+    <!-- Noun, plural. -->
     <string name="more_stat_recipes">Recipes</string>
+    <!-- Noun, plural. -->
     <string name="more_stat_tags">Tags</string>
     <!-- Number of people using this Mealie, called cooks in a friendly way. Noun. -->
     <string name="more_stat_users">Cooks</string>
@@ -61,6 +63,7 @@
     <string name="more_support_sub">Buy Arthur a coffee</string>
     <!-- Button. -->
     <string name="more_sign_out">Sign out</string>
+    <!-- Title of the confirmation. -->
     <string name="more_sign_out_title">Really sign out?</string>
     <string name="more_sign_out_text">Your recipes stay on the server.</string>
     <!-- Small line at the bottom. The placeholder is the app version, for example 1.1.0. -->
@@ -74,6 +77,7 @@
     <string name="theme_system">System</string>
     <!-- Bright look, the opposite of dark. Not about weight. -->
     <string name="theme_light">Light</string>
+    <!-- Adjective: dark colors. -->
     <string name="theme_dark">Dark</string>
 
     <!-- Page “Categories and ingredients”: rows that lead to the lists Mealie keeps. -->

@@ -65,6 +65,7 @@
     <string name="list_delete">Delete list</string>
     <!-- The placeholder is the name of the list. -->
     <string name="list_delete_title">Delete “%1$s”?</string>
+    <!-- Text of the confirmation: how much would be lost. -->
     <plurals name="list_delete_left">
         <item quantity="one">There is still %1$d item on it.</item>
         <item quantity="other">There are still %1$d items on it.</item>
@@ -103,8 +104,6 @@
     <!-- Labels of the shopping list. -->
     <!-- Row and title. -->
     <string name="label_new">New label</string>
-    <!-- Title. -->
-    <string name="label_title">Label</string>
     <!-- Examples in the empty name field. -->
     <string name="label_hint">Baking, drinks …</string>
     <string name="label_taken">This label already exists.</string>

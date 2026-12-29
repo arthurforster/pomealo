@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Bar at the bottom of the main screen. Very little space: one short word each, at most about 9 letters. -->
+    <!-- Noun, plural. -->
     <string name="tab_recipes">Recipes</string>
     <!-- The meal planner. If your word for meal plan is long, use one short word such as “Plan”. -->
     <string name="tab_plan">Meal Plan</string>
@@ -12,7 +13,9 @@
     <string name="dock_create">Add recipe</string>
 
     <!-- Small black capsule above the bar. It shows running imports and timers, so keep it to a few words. -->
+    <!-- Shown for a moment when an import is finished. -->
     <string name="island_import_done">Recipe is ready</string>
+    <!-- Shown for a moment, a tap opens the reason. -->
     <string name="island_import_failed">Import didn’t work</string>
     <!-- Adjective, replaces the countdown once a timer has run out. Short. -->
     <string name="timer_finished">Done</string>
@@ -26,6 +29,7 @@
     <string name="timer_done_named">%1$s is done</string>
 
     <!-- Name of the app’s entry in Android’s share sheet, for example when sharing a web page from the browser. -->
+    <!-- Verb phrase. Android shows it below the app icon, space is tight. -->
     <string name="share_label">Save to Pomealo</string>
 
     <!-- Recipe cards. -->

@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Tasks Mealie gives to the AI. Each has a name and one line that explains it. -->
+    <!-- Name of the task: turn a text or photo into a recipe. -->
     <string name="prompt_build">Create recipe</string>
     <string name="prompt_build_sub">Turns a website, photo or text into a recipe</string>
+    <!-- Name of the task: add durations and short headings to the steps. -->
     <string name="prompt_enrich">Enrich steps</string>
     <string name="prompt_enrich_sub">Links steps to ingredients, duration and title</string>
+    <!-- Name of the task: split a line such as “2 cups flour” into amount, unit and food. -->
     <string name="prompt_parse">Parse ingredients</string>
     <string name="prompt_parse_sub">Separates amount, unit, food and note</string>
     <string name="prompt_video">Recipe from video</string>
@@ -16,6 +19,7 @@
     <!-- The source of an import, not program code. -->
     <string name="prompt_source">Read source</string>
     <string name="prompt_source_sub">Turns web pages, photos and texts into plain text</string>
+    <!-- Name of the task: write down what is said. -->
     <string name="prompt_audio">Transcribe audio</string>
     <string name="prompt_audio_sub">For providers without their own speech recognition</string>
 

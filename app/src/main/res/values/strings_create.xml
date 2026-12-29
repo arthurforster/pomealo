@@ -106,10 +106,12 @@
     <string name="create_background">Keep in background</string>
     <!-- Below the finished recipe. 1 is “12 ingredients”, 2 is “5 steps”. -->
     <string name="create_done_counts">%1$s, %2$s</string>
+    <!-- One of two small facts below the finished recipe. -->
     <plurals name="create_done_ingredients">
         <item quantity="one">%1$d ingredient</item>
         <item quantity="other">%1$d ingredients</item>
     </plurals>
+    <!-- One of two small facts below the finished recipe. -->
     <plurals name="create_done_steps">
         <item quantity="one">%1$d step</item>
         <item quantity="other">%1$d steps</item>
@@ -199,6 +201,7 @@
     <string name="report_line">%1$s · %2$s</string>
     <!-- Spoken label of the trash can. -->
     <string name="report_delete">Delete report</string>
+    <!-- Title of the confirmation. -->
     <string name="report_delete_title">Delete report?</string>
     <!-- The placeholder is a point in time, for example “Today, 6:30 PM” or “March 3, 6:30 PM”. -->
     <string name="report_delete_text">Only the report from %1$s disappears. Everything imported stays.</string>

@@ -7,13 +7,17 @@
     <string name="language_tag">en</string>
 
     <!-- Buttons and symbols used on many screens. All of them are verbs or commands unless noted, and space is tight. -->
+    <!-- Verb. Button that closes a sheet without changing anything. -->
     <string name="action_cancel">Cancel</string>
+    <!-- Verb. Red button and menu row: removes the thing for good. -->
     <string name="action_delete">Delete</string>
+    <!-- Verb. Button: keeps the changes. -->
     <string name="action_save">Save</string>
     <!-- Verb. Placeholder in search fields and spoken label of the magnifying glass. -->
     <string name="action_search">Search</string>
     <!-- Spoken label of the arrow in the page header: go to the previous page. -->
     <string name="action_back">Back</string>
+    <!-- Verb. Button below “Couldn’t load”. -->
     <string name="action_retry">Try again</string>
     <!-- Button that confirms a choice or a typed value and closes the sheet. -->
     <string name="action_apply">Apply</string>
@@ -27,8 +31,6 @@
     <string name="action_edit">Edit</string>
     <!-- Verb: take something out of a list without destroying it. -->
     <string name="action_remove">Remove</string>
-    <!-- Verb: go on to the next step. -->
-    <string name="action_continue">Continue</string>
     <!-- Verb, button that creates what was just entered. -->
     <string name="action_create">Create</string>
     <!-- Verb. -->
@@ -39,9 +41,6 @@
     <string name="action_share_link">Share link</string>
     <!-- Spoken when a recipe card gets focus: what a tap does. -->
     <string name="action_open_recipe">Open recipe</string>
-    <!-- Verb: try out whether a connection or address works. -->
-    <string name="action_test">Test</string>
-    <string name="action_open_browser">Open in browser</string>
     <!-- Short message after changes were saved. -->
     <string name="message_saved">Saved</string>
     <!-- Short message. -->
@@ -54,6 +53,7 @@
     <string name="choose_create">Create “%1$s”</string>
     <!-- Spoken label of the check mark next to the current choice. -->
     <string name="choose_selected">Selected</string>
+    <!-- Hint in place of an empty list. -->
     <string name="choose_nothing_found">Nothing found.</string>
     <string name="choose_nothing_yet">There is nothing to choose from yet.</string>
 
@@ -70,8 +70,6 @@
     <string name="word_on">On</string>
     <!-- Value at the end of a settings row: the feature is switched off. -->
     <string name="word_off">Off</string>
-    <!-- Value at the end of a row: nothing has been chosen. -->
-    <string name="word_none">None</string>
     <!-- Label of a text field. -->
     <string name="word_name">Name</string>
     <!-- Label of a text field for a short free text. -->
@@ -84,10 +82,6 @@
     <string name="word_categories">Categories</string>
     <!-- Heading. Recipe tags as in Mealie. -->
     <string name="word_tags">Tags</string>
-    <!-- Heading. -->
-    <string name="word_recipes">Recipes</string>
-    <!-- Chip: no restriction. -->
-    <string name="word_everyone">All</string>
     <!-- Small label below a number, noun in the plural: how many portions the recipe makes. Space is tight. -->
     <string name="servings">Servings</string>
     <!-- Last item of a list of recipe names that got too long: “Soup, Bread and 3 more”. -->
@@ -107,8 +101,11 @@
     <string name="duration_seconds">%1$d sec</string>
 
     <!-- Days close to today. They stand alone or before a time (“Today, 6:30 PM”), so start them with a capital letter if your language does that. -->
+    <!-- Adverb: this day. -->
     <string name="date_today">Today</string>
+    <!-- Adverb. -->
     <string name="date_yesterday">Yesterday</string>
+    <!-- Adverb. -->
     <string name="date_tomorrow">Tomorrow</string>
 
     <!-- Saving, picking and taking files and photos. -->

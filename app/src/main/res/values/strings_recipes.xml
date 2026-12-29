@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Main screen “Recipes”. Subtitle below the app name. -->
+    <!-- Small friendly line below the app name. -->
     <string name="home_greeting">What’s cooking today?</string>
     <!-- The placeholder is the first name, for example Anna. -->
     <string name="home_greeting_named">What’s cooking today, %1$s?</string>
@@ -34,9 +35,11 @@
     </plurals>
 
     <!-- Order of the recipe list. Chips in the filter sheet, the current one is also the heading of the list. -->
+    <!-- Chip and heading: by date added. -->
     <string name="sort_newest">Newest first</string>
     <!-- Sorted by name. -->
     <string name="sort_name">A to Z</string>
+    <!-- Chip and heading: by stars. -->
     <string name="sort_rating">Top rated</string>
     <!-- Sorted by when the dish was cooked last. -->
     <string name="sort_last_made">Last made</string>
@@ -90,6 +93,7 @@
     <string name="filter_show_plain">Show recipes</string>
 
     <!-- Page “Manage recipes”: pick several recipes and change them together. -->
+    <!-- Page title. -->
     <string name="manage_title">Manage recipes</string>
     <!-- Spoken label of the button that starts picking recipes. Verb. -->
     <string name="manage_select">Select</string>
@@ -113,6 +117,7 @@
     <!-- Verb. -->
     <string name="bulk_export">Export</string>
     <string name="bulk_export_sub">Everything together in one zip file</string>
+    <!-- Title of the confirmation. -->
     <plurals name="bulk_delete_title">
         <item quantity="one">Delete %1$d recipe?</item>
         <item quantity="other">Delete %1$d recipes?</item>
@@ -141,6 +146,7 @@
     <string name="exports_title">Exports</string>
     <!-- Spoken label. -->
     <string name="exports_delete_all">Delete all</string>
+    <!-- Title of the confirmation. -->
     <string name="exports_delete_title">Delete all exports?</string>
     <string name="exports_delete_text">Only the zip files disappear, your recipes stay.</string>
     <!-- Title. -->
@@ -211,6 +217,7 @@
     <!-- Title. -->
     <string name="timeline_empty">Nothing has happened yet</string>
     <string name="timeline_empty_text">After cooking, note how it went. With a note and a photo.</string>
+    <!-- Title of the confirmation. -->
     <string name="timeline_delete_title">Delete entry?</string>
     <!-- 1: what the entry says, for example “Anna made this”. 2: day and time, for example “Yesterday, 6:30 PM”. -->
     <string name="timeline_delete_text">“%1$s” (%2$s) disappears from the timeline.</string>

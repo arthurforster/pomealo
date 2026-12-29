@@ -15,14 +15,11 @@
     <string name="action_more">Mehr</string>
     <string name="action_edit">Bearbeiten</string>
     <string name="action_remove">Entfernen</string>
-    <string name="action_continue">Weiter</string>
     <string name="action_create">Anlegen</string>
     <string name="action_send">Senden</string>
     <string name="action_copy_link">Link kopieren</string>
     <string name="action_share_link">Link teilen</string>
     <string name="action_open_recipe">Rezept öffnen</string>
-    <string name="action_test">Testen</string>
-    <string name="action_open_browser">Im Browser öffnen</string>
     <string name="message_saved">Gesichert</string>
     <string name="message_link_copied">Link kopiert</string>
 
@@ -38,15 +35,12 @@
 
     <string name="word_on">An</string>
     <string name="word_off">Aus</string>
-    <string name="word_none">Keine</string>
     <string name="word_name">Name</string>
     <string name="word_note">Notiz</string>
     <string name="word_title">Titel</string>
     <string name="word_description">Beschreibung</string>
     <string name="word_categories">Kategorien</string>
     <string name="word_tags">Tags</string>
-    <string name="word_recipes">Rezepte</string>
-    <string name="word_everyone">Alle</string>
     <string name="servings">Portionen</string>
     <plurals name="recipe_list_and_more">
         <item quantity="one">%1$d weiteres</item>
