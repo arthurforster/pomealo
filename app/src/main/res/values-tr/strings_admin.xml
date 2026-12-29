@@ -161,7 +161,6 @@
     </plurals>
     <string name="server_default_group">Varsayılan grup</string>
     <string name="server_default_household">Varsayılan hane</string>
-    <string name="backup_saved">Yedek kaydedildi</string>
     <string name="backup_no_zip">Bu bir yedek değil. Mealie yedekleri zip dosyası olarak paketler.</string>
     <string name="backup_uploaded">Yedek yüklendi</string>
     <string name="backup_title">Yedekler</string>

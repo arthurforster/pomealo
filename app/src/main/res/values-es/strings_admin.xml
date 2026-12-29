@@ -169,7 +169,6 @@
     <string name="server_default_group">Grupo predeterminado</string>
     <string name="server_default_household">Casa predeterminada</string>
 
-    <string name="backup_saved">Copia de seguridad guardada</string>
     <string name="backup_no_zip">Esto no es una copia de seguridad. Mealie las crea como archivos zip.</string>
     <string name="backup_uploaded">Copia de seguridad subida</string>
     <string name="backup_title">Copias de seguridad</string>

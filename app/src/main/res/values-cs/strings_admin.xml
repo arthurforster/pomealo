@@ -165,7 +165,6 @@
     </plurals>
     <string name="server_default_group">Výchozí skupina</string>
     <string name="server_default_household">Výchozí domácnost</string>
-    <string name="backup_saved">Záloha uložena</string>
     <string name="backup_no_zip">Tohle není záloha. Mealie je balí do souborů zip.</string>
     <string name="backup_uploaded">Záloha nahrána</string>
     <string name="backup_title">Zálohy</string>

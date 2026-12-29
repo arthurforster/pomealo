@@ -177,7 +177,6 @@
     </plurals>
     <string name="server_default_group">المجموعة الافتراضية</string>
     <string name="server_default_household">المنزل الافتراضي</string>
-    <string name="backup_saved">تم حفظ النسخة الاحتياطية</string>
     <string name="backup_no_zip">هذه ليست نسخة احتياطية. يحفظها Mealie كملفات zip.</string>
     <string name="backup_uploaded">تم رفع النسخة الاحتياطية</string>
     <string name="backup_title">النسخ الاحتياطية</string>

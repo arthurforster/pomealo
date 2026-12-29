@@ -169,7 +169,6 @@
     <string name="server_default_group">Standardgruppe</string>
     <string name="server_default_household">Standardhaushalt</string>
 
-    <string name="backup_saved">Sicherung gespeichert</string>
     <string name="backup_no_zip">Das ist keine Sicherung. Mealie packt sie als Zip-Datei.</string>
     <string name="backup_uploaded">Sicherung hochgeladen</string>
     <string name="backup_title">Sicherungen</string>

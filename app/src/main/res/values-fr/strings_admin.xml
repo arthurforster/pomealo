@@ -169,7 +169,6 @@
     <string name="server_default_group">Groupe par défaut</string>
     <string name="server_default_household">Foyer par défaut</string>
 
-    <string name="backup_saved">Sauvegarde enregistrée</string>
     <string name="backup_no_zip">Ce n’est pas une sauvegarde. Mealie les range dans des fichiers zip.</string>
     <string name="backup_uploaded">Sauvegarde importée</string>
     <string name="backup_title">Sauvegardes</string>

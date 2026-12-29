@@ -157,7 +157,6 @@
     </plurals>
     <string name="server_default_group">Grup default</string>
     <string name="server_default_household">Rumah tangga default</string>
-    <string name="backup_saved">Cadangan tersimpan</string>
     <string name="backup_no_zip">Ini bukan cadangan. Mealie mengemasnya sebagai file zip.</string>
     <string name="backup_uploaded">Cadangan diunggah</string>
     <string name="backup_title">Cadangan</string>

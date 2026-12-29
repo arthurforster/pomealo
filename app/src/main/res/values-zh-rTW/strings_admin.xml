@@ -165,7 +165,6 @@
     <string name="server_default_group">預設群組</string>
     <string name="server_default_household">預設家庭</string>
 
-    <string name="backup_saved">備份已儲存</string>
     <string name="backup_no_zip">這不是備份檔。Mealie 的備份是 zip 檔案。</string>
     <string name="backup_uploaded">備份已上傳</string>
     <string name="backup_title">備份</string>

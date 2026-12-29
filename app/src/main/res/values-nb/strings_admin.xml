@@ -161,7 +161,6 @@
     </plurals>
     <string name="server_default_group">Standardgruppe</string>
     <string name="server_default_household">Standardhusholdning</string>
-    <string name="backup_saved">Sikkerhetskopien er lagret</string>
     <string name="backup_no_zip">Dette er ikke en sikkerhetskopi. Mealie pakker dem som zip-filer.</string>
     <string name="backup_uploaded">Sikkerhetskopien er lastet opp</string>
     <string name="backup_title">Sikkerhetskopier</string>

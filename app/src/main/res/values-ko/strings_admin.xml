@@ -165,7 +165,6 @@
     <string name="server_default_group">기본 그룹</string>
     <string name="server_default_household">기본 가구</string>
 
-    <string name="backup_saved">백업을 저장했어요</string>
     <string name="backup_no_zip">백업 파일이 아니에요. Mealie 백업은 zip 파일이에요.</string>
     <string name="backup_uploaded">백업을 업로드했어요</string>
     <string name="backup_title">백업</string>

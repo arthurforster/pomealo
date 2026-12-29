@@ -273,8 +273,6 @@
     <string name="server_default_household">Default household</string>
 
     <!-- Admin page “Backups”. A backup holds the whole server. -->
-    <!-- Short message: the file is on the phone. -->
-    <string name="backup_saved">Backup saved</string>
     <!-- Short message. -->
     <string name="backup_no_zip">This isn’t a backup. Mealie packs them as zip files.</string>
     <!-- Short message. -->

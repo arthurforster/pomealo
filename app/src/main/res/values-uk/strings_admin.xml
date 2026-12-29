@@ -177,7 +177,6 @@
     <string name="server_default_group">Група за умовчанням</string>
     <string name="server_default_household">Сім’я за умовчанням</string>
 
-    <string name="backup_saved">Резервну копію збережено</string>
     <string name="backup_no_zip">Це не резервна копія. Mealie зберігає їх як zip-файли.</string>
     <string name="backup_uploaded">Резервну копію завантажено на сервер</string>
     <string name="backup_title">Резервні копії</string>

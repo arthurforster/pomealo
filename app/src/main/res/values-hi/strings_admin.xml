@@ -161,7 +161,6 @@
     </plurals>
     <string name="server_default_group">डिफ़ॉल्ट ग्रुप</string>
     <string name="server_default_household">डिफ़ॉल्ट घर</string>
-    <string name="backup_saved">बैकअप सेव हो गया</string>
     <string name="backup_no_zip">यह बैकअप नहीं है। Mealie बैकअप को zip फ़ाइल में रखता है।</string>
     <string name="backup_uploaded">बैकअप अपलोड हो गया</string>
     <string name="backup_title">बैकअप</string>

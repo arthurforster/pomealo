@@ -169,7 +169,6 @@
     </plurals>
     <string name="server_default_group">Domyślna grupa</string>
     <string name="server_default_household">Domyślne gospodarstwo domowe</string>
-    <string name="backup_saved">Zapisano kopię zapasową</string>
     <string name="backup_no_zip">To nie jest kopia zapasowa. Mealie pakuje je do plików zip.</string>
     <string name="backup_uploaded">Przesłano kopię zapasową</string>
     <string name="backup_title">Kopie zapasowe</string>

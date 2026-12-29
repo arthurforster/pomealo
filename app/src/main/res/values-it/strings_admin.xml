@@ -169,7 +169,6 @@
     <string name="server_default_group">Gruppo predefinito</string>
     <string name="server_default_household">Famiglia predefinita</string>
 
-    <string name="backup_saved">Backup salvato</string>
     <string name="backup_no_zip">Questo non è un backup. Mealie li crea come file zip.</string>
     <string name="backup_uploaded">Backup caricato</string>
     <string name="backup_title">Backup</string>
