@@ -71,6 +71,13 @@ import app.mealie.client.ui.theme.Ic
 import app.mealie.client.ui.theme.NumberStyle
 import kotlinx.coroutines.launch
 
+/** Freiwillig und ohne Gegenleistung: Wer hier etwas gibt, schaltet nichts frei. Das verlangt auch Google Play für Trinkgeld. */
+private const val SUPPORT_PAGE = "https://ko-fi.com/arthurforster"
+
+private fun android.content.Context.openPage(url: String) {
+    runCatching { androidx.browser.customtabs.CustomTabsIntent.Builder().build().launchUrl(this, url.toUri()) }
+}
+
 @Composable
 fun MoreTab() {
     val app = LocalApp.current
@@ -108,7 +115,7 @@ fun MoreTab() {
             MenuRow(Ic.History, "Verlauf", duo = Tile.Blue, sub = "Was zuletzt gekocht und geändert wurde", divider = true, chevron = true) { nav.go(Route.Panel(Route.Sub.Timeline)) }
             if (ServerVersion.parse(version) supports Feature.AiProviders) MenuRow(Ic.Sparkles, "KI-Anbieter", duo = Tile.Sand, value = when (ai?.aiEnabled) { true -> ai?.providers?.firstOrNull { it.id == ai?.defaultProviderId }?.name ?: "An"; false -> "Aus"; null -> null }, divider = true, chevron = true) { nav.go(Route.Ai) }
             MenuRow(Ic.Globe, "Mealie im Browser", duo = Tile.Sky, chevron = true) {
-                runCatching { androidx.browser.customtabs.CustomTabsIntent.Builder().build().launchUrl(ctx, app.session.baseUrl!!.toUri()) }
+                ctx.openPage(app.session.baseUrl!!)
             }
         }
         Caption("Ordnung", Modifier.padding(top = 8.dp))
@@ -126,6 +133,8 @@ fun MoreTab() {
         }
         Caption("Darstellung", Modifier.padding(top = 8.dp))
         ThemePicker()
+        Caption("Danke sagen", Modifier.padding(top = 8.dp))
+        Group { MenuRow(Ic.Coffee, "Pomealo unterstützen", duo = Tile.Clay, sub = "Gib Arthur einen Kaffee aus", chevron = true) { ctx.openPage(SUPPORT_PAGE) } }
         androidx.compose.foundation.layout.Spacer(Modifier.height(24.dp))
         val a = remember { Anchor() }
         PillButton("Abmelden", Modifier.anchor(a).fillMaxWidth(), container = c.surfaceContainerLowest, content = c.error) {

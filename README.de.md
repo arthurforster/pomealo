@@ -52,6 +52,10 @@ Es zeigt, was die App kaputt machen könnte, was sich sonst geändert hat und wa
 
 Die App läuft mit Mealie ab Version 3.0. Funktionen, die es erst später gab, stehen in [`ServerVersion.kt`](app/src/main/kotlin/app/mealie/client/data/ServerVersion.kt) und erscheinen nur, wenn der Server sie kann.
 
+## Unterstützen
+
+Pomealo ist kostenlos, und nichts ist gesperrt. Wenn dir die App gefällt, kannst du [Arthur einen Kaffee ausgeben](https://ko-fi.com/arthurforster).
+
 ## Autoren und Lizenz
 
 Entwickelt von **Arthur Forster** ([@arthurforster](https://github.com/arthurforster)) und **Claude**.

@@ -53,6 +53,10 @@ It lists what could break the app, what else changed and what is new. If all is 
 
 Features that arrived after Mealie 3.0 are listed in [`ServerVersion.kt`](app/src/main/kotlin/app/mealie/client/data/ServerVersion.kt) and only show up if your server supports them.
 
+## Support
+
+Pomealo is free and nothing is locked. If you enjoy it, you can [buy Arthur a coffee](https://ko-fi.com/arthurforster).
+
 ## Authors and licence
 
 Developed by **Arthur Forster** ([@arthurforster](https://github.com/arthurforster)) and **Claude**.

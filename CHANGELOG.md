@@ -18,6 +18,7 @@ Everything you do in Mealie's web interface as a signed-in user moves into the a
 - Notifications, webhooks, recipe actions and moving in from other apps
 - For admins: users, households, groups, backups, maintenance and AI prompts
 - Edit and delete comments; check and edit AI providers
+- Say thanks with a coffee on Ko-fi, if you like; nothing is locked behind it
 
 ## 1.0.3 – unreleased
 
