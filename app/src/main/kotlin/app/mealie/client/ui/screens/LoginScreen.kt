@@ -3,7 +3,13 @@ package app.mealie.client.ui.screens
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import android.content.Intent
 import android.net.Uri
+import android.provider.Settings
+import app.mealie.client.data.HomeNetwork
+import app.mealie.client.ui.art.Fruit
+import app.mealie.client.data.HomeNetworkDenied
+import app.mealie.client.ui.rememberHomeAccess
 import android.util.Base64
 import androidx.activity.compose.BackHandler
 import androidx.browser.customtabs.CustomTabsIntent
@@ -147,6 +153,8 @@ fun LoginScreen() {
     var show by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
+    var denied by remember { mutableStateOf(false) }
+    val homeAccess = rememberHomeAccess()
     val shake = remember { Animatable(0f) }
 
     LaunchedEffect(Unit) { app.store.messages.collect { error = it } }
@@ -158,13 +166,21 @@ fun LoginScreen() {
     }
     fun submit() {
         if (busy) return
-        focus.clearFocus(); busy = true; error = null
+        focus.clearFocus(); busy = true; error = null; denied = false
         scope.launch {
             try {
                 val b = base
-                if (b == null) { val (u, i) = app.connect(url); info = i; base = u; haptics.performHapticFeedback(HapticFeedbackType.Confirm) }
-                else app.finishLogin(b, if (useToken) pass.trim() else app.api.login(b, user.trim(), pass))
-            } catch (e: Exception) { fail(e) }
+                if (HomeNetwork.blocks(ctx, b ?: url) && !homeAccess()) throw HomeNetworkDenied()
+                if (b == null) {
+                    val (u, i) = try { app.connect(url) } catch (e: java.net.SocketTimeoutException) {
+                        // Keine Antwort, und die Erlaubnis fürs Heimnetz fehlt noch: das ist der wahrscheinlichste Grund.
+                        if (HomeNetwork.missing(ctx) && homeAccess()) app.connect(url) else throw e
+                    }
+                    info = i; base = u; haptics.performHapticFeedback(HapticFeedbackType.Confirm)
+                } else app.finishLogin(b, if (useToken) pass.trim() else app.api.login(b, user.trim(), pass))
+            } catch (e: Exception) { denied = e is HomeNetworkDenied; fail(e)
+                if (e is java.net.SocketTimeoutException || e is java.net.ConnectException) HomeNetwork.resolve(base ?: url)?.let { error = "${e.readable()} ($it)" }
+            }
             busy = false
         }
     }
@@ -213,7 +229,12 @@ fun LoginScreen() {
                 }
             }
             AnimatedVisibility(error != null, enter = expandVertically(Springs.size) + fadeIn(), exit = shrinkVertically(Springs.size) + fadeOut()) {
-                MorphText(error.orEmpty().take(90), Modifier.fillMaxWidth(), style = MaterialTheme.typography.titleSmall, color = c.error)
+                Column(Modifier.fillMaxWidth()) {
+                    MorphText(error.orEmpty().take(120), Modifier.fillMaxWidth(), style = MaterialTheme.typography.titleSmall, color = c.error)
+                    if (denied) Text("Einstellungen öffnen", Modifier.pressable {
+                        ctx.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", ctx.packageName, null)))
+                    }.padding(vertical = 12.dp), c.primary, style = MaterialTheme.typography.labelLarge)
+                }
             }
             PillButton(
                 if (busy) (if (base == null) "Verbinde" else "Melde an") else if (base == null) "Verbinden" else "Anmelden",
@@ -239,7 +260,7 @@ fun LoginScreen() {
     }
 }
 
-/** Obst aus Licht: schwebende Glaskugeln. Beim Schrittwechsel ordnen sie sich federnd neu. */
+/** Schwebendes Obst und Gemüse. Beim Schrittwechsel ordnet es sich federnd neu. */
 @Composable
 private fun Produce(step: Float, modifier: Modifier) {
     val t by rememberInfiniteTransition(label = "float").animateFloat(0f, 1f, infiniteRepeatable(tween(26_000, easing = LinearEasing)), label = "t")
@@ -247,15 +268,18 @@ private fun Produce(step: Float, modifier: Modifier) {
     val open = remember { Animatable(0f) }
     LaunchedEffect(step) { s.animateTo(step, Springs.bouncy()) }
     LaunchedEffect(Unit) { open.animateTo(1f, Springs.bouncy()) }
-    // x, y (Anteil), Durchmesser, dann dieselben Werte für Schritt 2. Hinten zuerst.
+    // x, y (Anteil), Größe, dann dieselben Werte für Schritt 2, zuletzt die Neigung. Hinten zuerst.
     val spots = remember {
         listOf(
-            floatArrayOf(.66f, .06f, .20f, .46f, .07f, .24f), floatArrayOf(.10f, .37f, .20f, .93f, .33f, .24f),
-            floatArrayOf(.88f, .20f, .44f, .14f, .21f, .52f), floatArrayOf(.26f, .15f, .58f, .82f, .12f, .46f),
-            floatArrayOf(.60f, .33f, .25f, .52f, .31f, .20f), floatArrayOf(.40f, .32f, .11f, .30f, .37f, .12f),
+            floatArrayOf(0.7f, 0.07f, 0.27f, 0.44f, 0.075f, 0.3f, 8f),
+            floatArrayOf(0.11f, 0.37f, 0.19f, 0.93f, 0.33f, 0.22f, -10f),
+            floatArrayOf(0.86f, 0.215f, 0.5f, 0.14f, 0.22f, 0.56f, 16f),
+            floatArrayOf(0.27f, 0.155f, 0.6f, 0.82f, 0.13f, 0.5f, -8f),
+            floatArrayOf(0.585f, 0.368f, 0.28f, 0.54f, 0.32f, 0.25f, -24f),
+            floatArrayOf(0.345f, 0.318f, 0.17f, 0.27f, 0.385f, 0.18f, 14f),
         )
     }
-    val colors = remember { listOf(Color(0xFF8E7BFF), Color(0xFF57B8FF), Color(0xFF63C93F), Color(0xFFFF6A32), Color(0xFFFFBE2E), Color(0xFFF0466A)) }
+    val fruits = remember { listOf(Fruit.Aubergine, Fruit.Blueberry, Fruit.Avocado, Fruit.Tomato, Fruit.Lemon, Fruit.Strawberry) }
     Canvas(modifier) {
         val w = size.width
         spots.forEachIndexed { i, p ->
@@ -264,17 +288,10 @@ private fun Produce(step: Float, modifier: Modifier) {
             val a = (t + i * 0.17f) * 2f * PI.toFloat()
             val x = (p[0] + (p[3] - p[0]) * k) * w + sin(a) * 9.dp.toPx()
             val y = (p[1] + (p[4] - p[1]) * k) * size.height + sin(a * 2 + i) * 7.dp.toPx()
-            val r = (p[2] + (p[5] - p[2]) * k) * w * o / 2
-            if (r > 1f) sphere(Offset(x, y), r, colors[i])
+            val r = (p[2] + (p[5] - p[2]) * k) * w * o
+            // Beim Umsortieren kullern sie einmal leicht mit.
+            val tilt = p[6] + sin(a + i) * 3.5f + sin(k * PI.toFloat()) * (if (i % 2 == 0) 16f else -16f)
+            if (r > 1f) with(fruits[i]) { draw(Offset(x, y), r, tilt) }
         }
     }
-}
-
-private fun androidx.compose.ui.graphics.drawscope.DrawScope.sphere(m: Offset, r: Float, c: Color) {
-    val low = m + Offset(0f, r * 0.32f)
-    drawCircle(Brush.radialGradient(listOf(c.copy(alpha = 0.42f), c.copy(alpha = 0f)), low, r * 1.32f), r * 1.32f, low)
-    drawCircle(Brush.radialGradient(0f to lerp(c, Color.White, 0.42f), 0.55f to c, 1f to lerp(c, Color.Black, 0.06f), center = m + Offset(-r * 0.3f, -r * 0.4f), radius = r * 1.55f), r, m)
-    drawCircle(Brush.radialGradient(listOf(Color.White.copy(alpha = 0.50f), Color.White.copy(alpha = 0f)), m + Offset(r * 0.28f, r * 0.86f), r * 0.85f), r, m)
-    drawCircle(Brush.radialGradient(listOf(Color.White.copy(alpha = 0.75f), Color.White.copy(alpha = 0f)), m + Offset(-r * 0.36f, -r * 0.5f), r * 0.42f), r, m)
-    drawCircle(Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.75f), Color.White.copy(alpha = 0.05f), Color.White.copy(alpha = 0.45f)), m.y - r, m.y + r), r - 0.6.dp.toPx(), m, style = androidx.compose.ui.graphics.drawscope.Stroke(1.2.dp.toPx()))
 }

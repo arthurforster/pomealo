@@ -56,7 +56,7 @@ class Store(context: Context, val api: MealieApi, val session: SessionStore, pri
                 override fun onAvailable(network: Network) {
                     if (!lost) return
                     lost = false
-                    scope.launch { delay(600); if (session.loggedIn.value) { refreshProfile(); touchRecipes(); touchPlan(); touchShopping() } }
+                    scope.launch { delay(600); if (session.loggedIn.value) reloadAll() }
                 }
             })
         }
@@ -67,6 +67,8 @@ class Store(context: Context, val api: MealieApi, val session: SessionStore, pri
     fun touchRecipes() = _recipesChanged.update { it + 1 }
     fun touchPlan() = _planChanged.update { it + 1 }
     fun touchShopping() = _shoppingChanged.update { it + 1 }
+
+    fun reloadAll() { refreshProfile(); touchRecipes(); touchPlan(); touchShopping() }
 
     fun refreshProfile() {
         scope.launch {
@@ -144,6 +146,7 @@ class Store(context: Context, val api: MealieApi, val session: SessionStore, pri
 fun Throwable.readable(): String = when (this) {
     is ApiException -> message ?: "Fehler $code"
     is java.net.UnknownHostException -> "Server nicht gefunden. Stimmt die Adresse, bist du online?"
+    is HomeNetworkDenied -> message!!
     is java.net.SocketTimeoutException -> "Der Server antwortet nicht"
     is javax.net.ssl.SSLException -> "Sichere Verbindung fehlgeschlagen"
     is java.net.ConnectException -> "Keine Verbindung zum Server"

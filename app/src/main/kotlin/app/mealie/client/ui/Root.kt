@@ -66,7 +66,10 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import app.mealie.client.MealieApp
+import app.mealie.client.data.HomeNetwork
+import app.mealie.client.data.HomeNetworkDenied
 import app.mealie.client.data.ThemeMode
 import app.mealie.client.ui.components.TrayHost
 import app.mealie.client.ui.components.TrayState
@@ -161,6 +164,7 @@ private val rise = NavDisplay.transitionSpec { riseIn() } + NavDisplay.popTransi
 private fun Main(app: MealieApp, sharedInput: SharedInput?, onSharedUsed: () -> Unit) {
     val stack = rememberNavBackStack(Route.Home)
     val nav = remember(stack) { Navigator(stack) }
+    val scope = rememberCoroutineScope()
     val tray = remember { TrayState() }
     val haze = rememberHazeState()
     var tab by rememberSaveable { mutableStateOf(Tab.Recipes) }
@@ -170,6 +174,18 @@ private fun Main(app: MealieApp, sharedInput: SharedInput?, onSharedUsed: () -> 
     var message by remember { mutableStateOf<String?>(null) }
 
     LaunchedEffect(Unit) { app.store.refreshProfile() }
+    // Unterwegs angemeldet, jetzt im Heimnetz: spätestens hier braucht die App die Erlaubnis.
+    val homeAccess = rememberHomeAccess()
+    var asked by rememberSaveable { mutableStateOf(false) }
+    LifecycleResumeEffect(Unit) {
+        val j = scope.launch {
+            val base = app.session.baseUrl ?: return@launch
+            if (asked || !HomeNetwork.blocks(app, base)) return@launch
+            asked = true
+            if (homeAccess()) app.store.reloadAll() else app.store.say(HomeNetworkDenied().message!!)
+        }
+        onPauseOrDispose { if (!asked) j.cancel() }
+    }
     LaunchedEffect(Unit) { app.store.messages.collect { message = it } }
     LaunchedEffect(message) { if (message != null) { delay(3200); message = null } }
     LaunchedEffect(sharedInput) { if (sharedInput != null) { tray.open { CreateTray(sharedInput) }; onSharedUsed() } }
