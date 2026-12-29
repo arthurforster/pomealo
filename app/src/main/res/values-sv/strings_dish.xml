@@ -68,7 +68,7 @@
     <string name="dish_delete_text">”%1$s” försvinner för alla, tillsammans med foto, kommentarer och tidslinje. Det går inte att ångra.</string>
     <string name="dish_deleted">Receptet har raderats</string>
     <string name="share_delete_title">Radera länken?</string>
-    <string name="share_delete_text">De som har länken kan inte längre se ”%1$s”.</string>
+    <string name="share_delete_text">De som har länken kan då inte längre se ”%1$s”.</string>
     <string name="share_text">Alla som har länken kan se receptet utan att logga in tills den går ut.</string>
     <string name="share_day">1 dag</string>
     <string name="share_week">1 vecka</string>
@@ -77,8 +77,8 @@
     <string name="share_create">Skapa länk</string>
     <string name="share_active">Aktiva länkar</string>
     <string name="share_expired">Har gått ut</string>
-    <string name="share_until">Gäller till: %1$s</string>
-    <string name="share_created">Skapad: %1$s</string>
+    <string name="share_until">Gäller till %1$s</string>
+    <string name="share_created">Skapad %1$s</string>
     <string name="share_delete">Radera länk</string>
     <string name="export_title">Exportera</string>
     <string name="export_archive">Mealie-arkiv</string>
@@ -117,7 +117,7 @@
     </plurals>
     <string name="to_plan_today">Laga idag</string>
     <string name="to_plan_tomorrow">Laga imorgon</string>
-    <string name="to_plan_on">Laga: %1$s</string>
+    <string name="to_plan_on">Laga på %1$s</string>
     <string name="to_plan_add">Lägg till i måltidsplanen</string>
     <string name="to_plan_done">Planerat: %1$s, %2$s</string>
     <plurals name="timers_title">

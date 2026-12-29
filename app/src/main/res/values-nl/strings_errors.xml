@@ -3,7 +3,7 @@
     <string name="error_address">Dit is geen geldig serveradres</string>
     <string name="error_invitation_expired">Deze uitnodiging is niet meer geldig. Vraag om een nieuwe.</string>
     <string name="error_link_expired">Deze link is niet meer geldig. Vraag een nieuwe aan.</string>
-    <string name="error_401">Inloggen is mislukt of verlopen</string>
+    <string name="error_401">Inloggen mislukt of sessie verlopen</string>
     <string name="error_403">Je hebt hier geen rechten voor</string>
     <string name="error_404">Niet gevonden</string>
     <string name="error_413">Het bestand is te groot voor je server</string>

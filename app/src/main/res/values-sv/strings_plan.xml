@@ -28,7 +28,7 @@
     <string name="plan_roll_title">Vad ska tärningen välja?</string>
     <string name="plan_roll_today">Ett slumpat recept för idag</string>
     <string name="plan_roll_tomorrow">Ett slumpat recept för imorgon</string>
-    <string name="plan_roll_on">%1$s: ett slumpat recept</string>
+    <string name="plan_roll_on">Ett slumpat recept för %1$s</string>
     <string name="plan_roll_rules">Regler för tärningen</string>
     <string name="plan_pick_title">%1$s, %2$s</string>
     <string name="plan_pick_title_week">%1$s, den här veckan</string>
@@ -60,7 +60,7 @@
     <string name="discard_action">Förkasta</string>
     <string name="ical_title">Kalenderprenumeration</string>
     <string name="ical_off">Din måltidsplan i kalendern</string>
-    <string name="ical_off_text">Mealie skapar en hemlig länk. Prenumerera på den i din kalenderapp så finns planen alltid uppdaterad bredvid dina möten.</string>
+    <string name="ical_off_text">Mealie skapar en hemlig länk. Prenumerera på den i din kalenderapp så finns planen alltid uppdaterad bredvid dina andra händelser.</string>
     <string name="ical_off_ask">Be någon som hanterar hushållet att aktivera prenumerationen.</string>
     <string name="ical_turn_on">Aktivera</string>
     <string name="ical_what">Det här visas i kalendern</string>
@@ -87,6 +87,6 @@
     <string name="order_title">Ordning</string>
     <string name="order_empty">Inga etiketter än</string>
     <string name="order_empty_text">Skapa etiketter först, sedan kan du ordna dem här som gångarna i din butik.</string>
-    <string name="order_text">Dra etiketterna till den ordning du går genom butiken. Den gäller bara den här listan.</string>
+    <string name="order_text">Dra etiketterna så att de följer din väg genom butiken. Ordningen gäller bara den här listan.</string>
     <string name="order_move">Flytta</string>
 </resources>

@@ -6,7 +6,7 @@
     <string name="tab_more">Mer</string>
     <string name="dock_create">Lägg till recept</string>
     <string name="island_import_done">Receptet är klart</string>
-    <string name="island_import_failed">Importen gick inte</string>
+    <string name="island_import_failed">Importen misslyckades</string>
     <string name="timer_finished">Klar</string>
     <string name="timer_channel_running">Pågående timers</string>
     <string name="timer_channel_done">Timern har gått ut</string>

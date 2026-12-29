@@ -52,7 +52,7 @@
         <item quantity="one">%1$d värde</item>
         <item quantity="other">%1$d värden</item>
     </plurals>
-    <string name="edit_nutrition_hint">Receptet visar bara detta när ”Visa näringsinnehåll” är på under Inställningar.</string>
+    <string name="edit_nutrition_hint">Visas i receptet först när ”Visa näringsinnehåll” är på under Inställningar.</string>
     <string name="edit_settings">Inställningar</string>
     <string name="edit_owner">Ägare</string>
     <string name="edit_owner_title">Vem äger receptet?</string>
@@ -66,7 +66,7 @@
     <string name="edit_keep_editing">Fortsätt redigera</string>
     <string name="section_name">Avsnittets namn</string>
     <string name="section_remove">Ta bort avsnitt</string>
-    <string name="section_before">Börja avsnitt ovanför</string>
+    <string name="section_before">Börja ett avsnitt ovanför</string>
     <string name="step_image_remove">Ta bort bild</string>
     <string name="setting_public">Offentligt</string>
     <string name="setting_public_sub">Synligt utan inloggning om grupp och hushåll är offentliga</string>
@@ -106,7 +106,7 @@
     <string name="ingredient_below">Ingrediens nedanför</string>
     <string name="ingredient_remove">Ta bort ingrediens</string>
     <string name="pick_recipe_hint">Sök recept</string>
-    <string name="pick_recipe_failed">Recepten kom inte fram. Kolla din anslutning.</string>
+    <string name="pick_recipe_failed">Recepten kunde inte hämtas. Kolla din anslutning.</string>
     <string name="step_title">Steg %1$d</string>
     <string name="step_link_ingredients">Koppla ingredienser</string>
     <string name="step_link_notes">Koppla anteckningar</string>

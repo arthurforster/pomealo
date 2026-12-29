@@ -3,7 +3,7 @@
     <string name="create_link">Länk eller video</string>
     <string name="create_photo">Foto</string>
     <string name="create_document">Dokument</string>
-    <string name="create_ai_hint">Anteckning till AI:n (valfritt)</string>
+    <string name="create_ai_hint">Instruktion till AI:n (valfritt)</string>
     <string name="create_text">Recepttext</string>
     <string name="create_text_hint">Klistra in receptet här, hur rörigt det än är. Mealie plockar ut ingredienser och steg.</string>
     <string name="create_blank">Ditt eget recept</string>
@@ -124,7 +124,7 @@
     <string name="report_line">%1$s · %2$s</string>
     <string name="report_delete">Radera rapport</string>
     <string name="report_delete_title">Radera rapporten?</string>
-    <string name="report_delete_text">Bara den här rapporten försvinner (%1$s). Allt som importerats finns kvar.</string>
+    <string name="report_delete_text">Bara rapporten från %1$s försvinner. Allt som importerats finns kvar.</string>
     <plurals name="report_done">
         <item quantity="one">%1$d klar</item>
         <item quantity="other">%1$d klara</item>

@@ -8,7 +8,7 @@
     <string name="plan_whole_week_card">Ergens deze week</string>
     <string name="plan_roll">Willekeurig gerecht</string>
     <string name="plan_add">Gerecht toevoegen</string>
-    <string name="plan_to_shopping">Week op boodschappenlijst zetten</string>
+    <string name="plan_to_shopping">Week op boodschappenlijst</string>
     <string name="plan_scaled">%1$s keer de hoeveelheid</string>
     <string name="plan_options">Opties</string>
     <string name="plan_entry_note">Notitie</string>
@@ -23,12 +23,12 @@
     <string name="plan_move_down">Omlaag</string>
     <string name="plan_reroll">Opnieuw dobbelen</string>
     <string name="plan_roll_recipe">Willekeurig recept kiezen</string>
-    <string name="plan_entry_to_shopping">Op de boodschappenlijst zetten</string>
+    <string name="plan_entry_to_shopping">Op de boodschappenlijst</string>
     <string name="plan_remove">Uit maaltijdplan halen</string>
     <string name="plan_roll_title">Wat mag de dobbelsteen kiezen?</string>
     <string name="plan_roll_today">Een willekeurig recept voor vandaag</string>
     <string name="plan_roll_tomorrow">Een willekeurig recept voor morgen</string>
-    <string name="plan_roll_on">%1$s: een willekeurig recept</string>
+    <string name="plan_roll_on">Een willekeurig recept voor %1$s</string>
     <string name="plan_roll_rules">Regels voor de dobbelsteen</string>
     <string name="plan_pick_title">%1$s, %2$s</string>
     <string name="plan_pick_title_week">%1$s, deze week</string>

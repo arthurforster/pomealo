@@ -7,13 +7,13 @@
     <string name="event_plan">Maaltijdplan</string>
     <string name="event_plan_created">Iets gepland</string>
     <string name="event_plan_updated">Plan gewijzigd</string>
-    <string name="event_plan_deleted">Van het plan gehaald</string>
+    <string name="event_plan_deleted">Uit het plan gehaald</string>
     <string name="event_shopping">Boodschappen</string>
     <string name="event_list_created">Nieuwe lijst</string>
     <string name="event_list_updated">Lijst gewijzigd</string>
     <string name="event_list_deleted">Lijst verwijderd</string>
     <string name="event_people">Mensen</string>
-    <string name="event_user_signup">Iemand doet mee</string>
+    <string name="event_user_signup">Iemand is erbij gekomen</string>
     <string name="event_cookbooks">Kookboeken</string>
     <string name="event_cookbook_created">Nieuw kookboek</string>
     <string name="event_cookbook_updated">Kookboek gewijzigd</string>
@@ -55,7 +55,7 @@
     <string name="webhook_rerun_done">Alle webhooks van vandaag worden opnieuw uitgevoerd</string>
     <string name="webhook_new">Nieuwe webhook</string>
     <string name="webhook_empty">Nog geen webhooks</string>
-    <string name="webhook_empty_text">Mealie roept elke dag op het gekozen tijdstip een adres aan en stuurt mee wat er vandaag op het plan staat.</string>
+    <string name="webhook_empty_text">Mealie roept elke dag op het gekozen tijdstip een adres aan en stuurt mee wat er vandaag in het maaltijdplan staat.</string>
     <string name="webhook_unnamed">Webhook</string>
     <string name="webhook_daily">Dagelijks om %1$s</string>
     <string name="webhook_name_hint">Keukenscherm</string>
@@ -176,7 +176,7 @@
     <string name="backup_download">Opslaan op telefoon</string>
     <string name="backup_restore_row">Deze back-up terugzetten</string>
     <string name="backup_restore">Terugzetten</string>
-    <string name="backup_restore_title">De hele server gaat terug naar deze stand: %1$s.</string>
+    <string name="backup_restore_title">De hele server gaat terug naar de stand van %1$s.</string>
     <string name="backup_restore_text">Alles wat er daarna bij is gekomen, is weg: recepten, afbeeldingen, maaltijdplannen, boodschappenlijsten en gebruikers, voor iedereen. Dit kun je niet ongedaan maken. Misschien moet je daarna opnieuw inloggen.</string>
     <string name="backup_restore_ok">Ja, de huidige stand mag worden overschreven</string>
     <string name="backup_restore_tip">Tip: maak eerst nog een nieuwe back-up.</string>

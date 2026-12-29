@@ -89,7 +89,7 @@
     <string name="exports_empty_text">Kies onder “Recepten beheren” wat je wilt meenemen.</string>
     <string name="exports_text">Mealie bewaart de bestanden maar kort. Tik op een bestand om het op te slaan.</string>
     <string name="exports_row">Recepten · %1$s</string>
-    <string name="exports_until">Beschikbaar tot: %1$s</string>
+    <string name="exports_until">Beschikbaar tot %1$s</string>
     <string name="exports_file">recepten-%1$s.zip</string>
     <string name="finder_title">Wat heb je in huis?</string>
     <string name="finder_add">Ingrediënt toevoegen</string>
@@ -124,7 +124,7 @@
     <string name="timeline_empty">Er is nog niets gebeurd</string>
     <string name="timeline_empty_text">Leg na het koken vast hoe het ging. Met een notitie en een foto.</string>
     <string name="timeline_delete_title">Item verwijderen?</string>
-    <string name="timeline_delete_text">“%1$s” (%2$s) verdwijnt uit de tijdlijn.</string>
+    <string name="timeline_delete_text">“%1$s” van %2$s verdwijnt uit de tijdlijn.</string>
     <string name="timeline_edit">Item bewerken</string>
     <string name="timeline_delete">Item verwijderen</string>
     <string name="timeline_cooked">%1$s heeft dit gemaakt</string>

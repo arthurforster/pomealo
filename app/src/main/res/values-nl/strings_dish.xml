@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="dish_not_loaded">Recept kon niet worden geladen</string>
-    <string name="dish_to_shopping">Op de boodschappenlijst zetten</string>
+    <string name="dish_to_shopping">Op de boodschappenlijst</string>
     <string name="dish_steps">Bereiding</string>
     <string name="dish_timeline">Tijdlijn</string>
     <string name="dish_last_made">Laatst gemaakt: %1$s</string>
@@ -77,8 +77,8 @@
     <string name="share_create">Link maken</string>
     <string name="share_active">Actieve links</string>
     <string name="share_expired">Verlopen</string>
-    <string name="share_until">Geldig tot: %1$s</string>
-    <string name="share_created">Gemaakt: %1$s</string>
+    <string name="share_until">Geldig tot %1$s</string>
+    <string name="share_created">Gemaakt op %1$s</string>
     <string name="share_delete">Link verwijderen</string>
     <string name="export_title">Exporteren</string>
     <string name="export_archive">Mealie-archief</string>
@@ -117,7 +117,7 @@
     </plurals>
     <string name="to_plan_today">Vandaag koken</string>
     <string name="to_plan_tomorrow">Morgen koken</string>
-    <string name="to_plan_on">%1$s koken</string>
+    <string name="to_plan_on">Koken op %1$s</string>
     <string name="to_plan_add">Aan maaltijdplan toevoegen</string>
     <string name="to_plan_done">Gepland: %1$s, %2$s</string>
     <plurals name="timers_title">

@@ -25,12 +25,12 @@
     <string name="tokens_title">Enheter och nycklar</string>
     <string name="tokens_new">Ny nyckel</string>
     <string name="tokens_empty">Inga nycklar</string>
-    <string name="tokens_empty_text">Med en nyckel kan andra program få tillgång till Mealie, till exempel Home Assistant.</string>
+    <string name="tokens_empty_text">Med en nyckel kan andra program, till exempel Home Assistant, få tillgång till Mealie.</string>
     <string name="tokens_hint">Den som har en nyckel kan göra allt i ditt namn. Radera det du inte längre behöver.</string>
     <string name="tokens_delete_title">Radera ”%1$s”?</string>
     <string name="tokens_delete_text">Enheten eller programmet med den här nyckeln förlorar åtkomsten direkt.</string>
-    <string name="tokens_since_here">Den här telefonen, tillagd: %1$s</string>
-    <string name="tokens_since">Tillagd: %1$s</string>
+    <string name="tokens_since_here">Den här telefonen, sedan %1$s</string>
+    <string name="tokens_since">Sedan %1$s</string>
     <string name="tokens_name_hint">Till vad? Till exempel Home Assistant</string>
     <string name="tokens_create">Skapa</string>
     <string name="tokens_copy_now">Kopiera nu</string>
@@ -114,7 +114,7 @@
     <string name="groups_title">Grupper</string>
     <string name="groups_new">Ny grupp</string>
     <string name="groups_hint">En grupp är en egen värld: bara dess hushåll ser recepten, kategorierna och livsmedlen.</string>
-    <string name="groups_delete_text">Gruppens alla recept, hushåll, kategorier och livsmedel försvinner.</string>
+    <string name="groups_delete_text">Alla recept, hushåll, kategorier och livsmedel i gruppen försvinner.</string>
     <string name="groups_private_sub">Inget är synligt utan inloggning</string>
     <string name="groups_delete">Radera grupp</string>
     <string name="groups_not_empty">Du kan bara radera en grupp när ingen är kvar i den.</string>

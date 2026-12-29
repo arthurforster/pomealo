@@ -134,7 +134,7 @@
     <string name="data_merge_with">Slå ihop med …</string>
     <string name="data_merge">Slå ihop</string>
     <string name="data_merge_title">Slå ihop?</string>
-    <string name="data_merge_text">”%1$s” blir ”%2$s” överallt. Efter det finns inte ”%1$s” längre.</string>
+    <string name="data_merge_text">”%1$s” blir ”%2$s” överallt. Därefter finns ”%1$s” inte längre.</string>
     <string name="data_delete_title">Radera ”%1$s”?</string>
     <string name="data_assign_title">Etikett</string>
     <string name="unit_gram">gram</string>

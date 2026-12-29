@@ -58,8 +58,8 @@
     <string name="seed_units_done">Eenheden geladen</string>
     <string name="seed_title">Basislijst laden?</string>
     <plurals name="seed_doubles">
-        <item quantity="one">Je hebt al %1$d item, dus er kunnen dubbele bij zitten.</item>
-        <item quantity="other">Je hebt al %1$d items, dus er kunnen dubbele bij zitten.</item>
+        <item quantity="one">Je hebt al %1$d item, dus er kunnen dubbele ontstaan.</item>
+        <item quantity="other">Je hebt al %1$d items, dus er kunnen dubbele ontstaan.</item>
     </plurals>
     <string name="seed_action">Laden</string>
     <string name="seed_row">Basislijst laden</string>

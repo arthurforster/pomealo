@@ -6,7 +6,7 @@
     <string name="event_recipe_deleted">Recept raderat</string>
     <string name="event_plan">Måltidsplan</string>
     <string name="event_plan_created">Något planerat</string>
-    <string name="event_plan_updated">Planen ändrad</string>
+    <string name="event_plan_updated">Plan ändrad</string>
     <string name="event_plan_deleted">Borttaget från planen</string>
     <string name="event_shopping">Inköp</string>
     <string name="event_list_created">Ny lista</string>
@@ -176,7 +176,7 @@
     <string name="backup_download">Spara på telefonen</string>
     <string name="backup_restore_row">Återställ den här säkerhetskopian</string>
     <string name="backup_restore">Återställ</string>
-    <string name="backup_restore_title">Hela servern återställs till det här läget: %1$s.</string>
+    <string name="backup_restore_title">Hela servern återställs till säkerhetskopian från %1$s.</string>
     <string name="backup_restore_text">Allt som har tillkommit sedan dess försvinner: recept, bilder, måltidsplaner, inköpslistor och användare, för alla. Det går inte att ångra. Du kan behöva logga in igen efteråt.</string>
     <string name="backup_restore_ok">Ja, det nuvarande läget får skrivas över</string>
     <string name="backup_restore_tip">Tips: skapa en ny säkerhetskopia först.</string>

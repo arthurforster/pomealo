@@ -3,7 +3,7 @@
     <string name="filter_field_category">Kategori</string>
     <string name="filter_field_tag">Tagg</string>
     <string name="filter_field_food">Ingrediens</string>
-    <string name="filter_field_food_label">Livsmedelsetikett</string>
+    <string name="filter_field_food_label">Livsmedlets etikett</string>
     <string name="filter_field_tool">Redskap</string>
     <string name="filter_field_household">Hushåll</string>
     <string name="filter_field_owner">Ägare</string>

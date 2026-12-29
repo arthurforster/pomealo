@@ -25,12 +25,12 @@
     <string name="tokens_title">Apparaten en tokens</string>
     <string name="tokens_new">Nieuw token</string>
     <string name="tokens_empty">Geen tokens</string>
-    <string name="tokens_empty_text">Met een token krijgen andere programma’s toegang tot Mealie, zoals Home Assistant.</string>
+    <string name="tokens_empty_text">Met een token krijgen andere programma’s, zoals Home Assistant, toegang tot Mealie.</string>
     <string name="tokens_hint">Wie een token heeft, kan alles in jouw naam doen. Verwijder wat je niet meer nodig hebt.</string>
     <string name="tokens_delete_title">“%1$s” verwijderen?</string>
     <string name="tokens_delete_text">Het apparaat of programma met dit token heeft meteen geen toegang meer.</string>
-    <string name="tokens_since_here">Deze telefoon, toegevoegd: %1$s</string>
-    <string name="tokens_since">Toegevoegd: %1$s</string>
+    <string name="tokens_since_here">Deze telefoon, sinds %1$s</string>
+    <string name="tokens_since">Sinds %1$s</string>
     <string name="tokens_name_hint">Waarvoor? Bijvoorbeeld Home Assistant</string>
     <string name="tokens_create">Aanmaken</string>
     <string name="tokens_copy_now">Nu kopiëren</string>
@@ -153,5 +153,5 @@
     <string name="users_reset_text">Stuur hem alleen naar %1$s. Wie de link heeft, kan een nieuw wachtwoord kiezen, in de browser of in Pomealo.</string>
     <string name="users_delete">Account verwijderen</string>
     <string name="users_delete_title">Account van %1$s verwijderen?</string>
-    <string name="users_delete_text">De recepten gaan over naar iemand anders in de groep. Ook de boodschappenlijsten, maaltijdplannen en opmerkingen van deze persoon worden verwijderd.</string>
+    <string name="users_delete_text">De recepten gaan over naar iemand anders in de groep. Ook de boodschappenlijsten, opmerkingen en items in het maaltijdplan van deze persoon worden verwijderd.</string>
 </resources>

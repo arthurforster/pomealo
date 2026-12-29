@@ -89,7 +89,7 @@
     <string name="exports_empty_text">Välj vad du vill ta med dig under ”Hantera recept”.</string>
     <string name="exports_text">Mealie sparar filerna bara en kort tid. Tryck på en för att ladda ner den.</string>
     <string name="exports_row">Recept · %1$s</string>
-    <string name="exports_until">Tillgänglig till: %1$s</string>
+    <string name="exports_until">Tillgänglig till %1$s</string>
     <string name="exports_file">recept-%1$s.zip</string>
     <string name="finder_title">Vad har du hemma?</string>
     <string name="finder_add">Lägg till en ingrediens</string>
