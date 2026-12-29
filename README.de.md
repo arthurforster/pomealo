@@ -45,6 +45,8 @@ Pomealo ist eine kostenlose, inoffizielle App für Mealie, gebaut mit Kotlin und
 
 ## Loslegen
 
+**[Neueste APK herunterladen](https://github.com/arthurforster/pomealo/releases/latest)**, auf dem Handy öffnen und die Installation erlauben. Neue Versionen installierst du einfach darüber und bleibst angemeldet.
+
 Du brauchst ein Handy ab Android 8 und einen [Mealie-Server](https://docs.mealie.io) ab Version 3.0; entwickelt wird Pomealo gegen 3.33. Gib die Adresse deines Servers ein, mit oder ohne `https://`, und melde dich an.
 
 Funktionen, die erst neuere Mealie-Versionen mitbringen, erscheinen nur, wenn dein Server sie kann.
