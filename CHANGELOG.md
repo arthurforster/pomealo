@@ -20,6 +20,9 @@ Everything you do in Mealie's web interface as a signed-in user moves into the a
 - Edit and delete comments; check and edit AI providers
 - Say thanks with a coffee on Ko-fi, if you like; nothing is locked behind it
 
+### Changed
+- Flat app icon in plain colors
+
 ## 1.0.3 – unreleased
 
 The app is now called **Pomealo** and has a new app ID. It therefore installs next to the old one: sign in once, then remove the old "Mealie" app.
