@@ -50,7 +50,17 @@ class ScreenTour {
     private val density get() = RuntimeEnvironment.getApplication().resources.displayMetrics.density
     private lateinit var scenario: ActivityScenario<MainActivity>
 
-    @Before fun keystore() = FakeKeystore.install()
+    @Before fun prepare() {
+        FakeKeystore.install()
+        // Die Grafikbibliothek einmal hier laden. Sonst tun es zwei Bilder gleichzeitig im Hintergrund, und der Prozess bricht ab.
+        val b = Bitmap.createBitmap(4, 4, Bitmap.Config.ARGB_8888)
+        val png = java.io.ByteArrayOutputStream().also { b.compress(Bitmap.CompressFormat.PNG, 100, it) }.toByteArray()
+        b.copyPixelsToBuffer(java.nio.ByteBuffer.allocateDirect(64))
+        b.copyPixelsFromBuffer(java.nio.ByteBuffer.allocate(64))
+        File.createTempFile("tour", ".png").apply { writeBytes(png) }.inputStream().use { android.graphics.BitmapFactory.decodeFileDescriptor(it.fd) }
+        android.graphics.BitmapFactory.decodeByteArray(png, 0, png.size)
+        android.graphics.ImageDecoder.decodeBitmap(android.graphics.ImageDecoder.createSource(java.nio.ByteBuffer.wrap(png)))
+    }
 
     @Test fun tour() {
         assumeTrue("Ohne tour.script gibt es nichts zu tun", script != null)
