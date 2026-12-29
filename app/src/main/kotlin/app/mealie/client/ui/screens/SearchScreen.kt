@@ -41,6 +41,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
@@ -94,7 +95,8 @@ fun SearchScreen() {
     val focus = remember { FocusRequester() }
     val fm = LocalFocusManager.current
     val list = rememberLazyListState()
-    LaunchedEffect(Unit) { if (vm.text.isEmpty()) focus.requestFocus() }
+    val keyboard = LocalSoftwareKeyboardController.current
+    LaunchedEffect(Unit) { if (vm.text.isEmpty()) { focus.requestFocus(); keyboard?.show() } }
     LaunchedEffect(list) { snapshotFlow { list.isScrollInProgress }.collect { if (it) fm.clearFocus() } }
     LaunchedEffect(list) {
         snapshotFlow { (list.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0) to list.layoutInfo.totalItemsCount }.collect { (l, n) -> if (n > 5 && l > n - 6) vm.pager.more() }

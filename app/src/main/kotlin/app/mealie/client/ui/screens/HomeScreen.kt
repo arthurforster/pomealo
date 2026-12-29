@@ -53,6 +53,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
@@ -193,6 +195,16 @@ private fun RecipesTab() {
 
     // Antwortet der Server gerade nicht, versucht es die Liste leise weiter.
     LaunchedEffect(pager.error != null) { while (pager.error != null) { delay(12_000); pager.refresh(quiet = true); vm.side() } }
+
+    // Ist der Ring voll, wird sofort aktualisiert, nicht erst beim Loslassen. Danach muss der Finger erst wieder zurück.
+    val haptics = LocalHapticFeedback.current
+    LaunchedEffect(pull) {
+        var ready = true
+        snapshotFlow { pull.distanceFraction }.collect { f ->
+            if (f < 0.1f) ready = true
+            if (ready && f >= 0.98f && !pull.isAnimating && !pager.refreshing) { ready = false; haptics.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate); vm.refresh() }
+        }
+    }
 
     LaunchedEffect(grid) {
         snapshotFlow { (grid.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0) to grid.layoutInfo.totalItemsCount }

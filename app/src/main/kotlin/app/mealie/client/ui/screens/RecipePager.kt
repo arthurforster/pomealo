@@ -10,6 +10,7 @@ import app.mealie.client.data.RecipeSummary
 import app.mealie.client.data.Store
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /** Endlose Rezeptliste. Veraltete Antworten werden über den Job verworfen. */
@@ -43,7 +44,11 @@ class RecipePager(private val store: Store, private val scope: CoroutineScope, p
     fun refresh(quiet: Boolean = false) {
         if (refreshing) return
         refreshing = !quiet; job?.cancel()
-        job = scope.launch { fetch(1); refreshing = false }
+        job = scope.launch {
+            // Kurz sichtbar bleiben, damit der Kreis nicht nur aufblitzt.
+            val seen = if (quiet) null else launch { delay(650) }
+            fetch(1); seen?.join(); refreshing = false
+        }
         job?.invokeOnCompletion { refreshing = false }
     }
 

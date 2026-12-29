@@ -56,6 +56,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.graphicsLayer
@@ -186,6 +187,9 @@ fun PlanTab() {
     val days = remember { arrayOfNulls<Rect>(7) }
     var over by remember { mutableStateOf<LocalDate?>(null) }
     var root by remember { mutableStateOf(Rect.Zero) }
+    // In der Wochenleiste angetippter Tag: leuchtet kurz auf, damit man ihn sofort findet.
+    var spot by remember { mutableStateOf<Pair<LocalDate, Long>?>(null) }
+    LaunchedEffect(spot) { if (spot != null) { delay(1600); spot = null } }
     val edge = with(LocalDensity.current) { 130.dp.toPx() }
     val tops = remember { FloatArray(7) }
     val inset = with(LocalDensity.current) { 16.dp.toPx() }
@@ -221,19 +225,22 @@ fun PlanTab() {
                 AnimatedContent(vm.monday, label = "week", transitionSpec = {
                     val d = if (targetState > initialState) 1 else -1
                     (slideInHorizontally(Springs.offset) { d * it } + fadeIn(Springs.fade())) togetherWith (slideOutHorizontally(Springs.offset) { -d * it } + fadeOut(Springs.fade()))
-                }) { m -> WeekStrip(m, today, vm) { i -> scope.launch { scroll.animateScrollTo(tops[i].toInt().coerceAtLeast(0), Springs.smooth()) } } }
+                }) { m -> WeekStrip(m, today, spot?.first, vm) { i -> spot = m.plusDays(i.toLong()) to System.nanoTime(); scope.launch { scroll.animateScrollTo(tops[i].toInt().coerceAtLeast(0), Springs.smooth()) } } }
             repeat(7) { i ->
                 val day = vm.monday.plusDays(i.toLong())
                 val entries = vm.of(day)
-                val hot = over == day && drag != null
-                val glow by animateFloatAsState(if (hot) 1f else 0f, Springs.smooth(), label = "hot")
+                val hot = over == day && drag != null || spot?.first == day
+                val glow by animateFloatAsState(if (hot) 1f else 0f, if (hot) Springs.smooth() else Springs.calm(), label = "hot")
                 Column(
                     Modifier.fillMaxWidth().onGloballyPositioned { days[i] = it.boundsInRoot(); tops[i] = it.positionInParent().y }
                         .graphicsLayer { val s = 1f + 0.018f * glow; scaleX = s; scaleY = s }
                         .clip(CardShape).background(c.surfaceContainerLowest).drawBehind { drawRect(c.primaryContainer, alpha = glow) }.padding(16.dp),
                 ) { CompositionLocalProvider(LocalOnCard provides true) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text(day.dayName(), Modifier.weight(1f), if (day == today) c.primary else c.onSurface, style = MaterialTheme.typography.titleLarge)
+                        Row(Modifier.weight(1f), Arrangement.spacedBy(8.dp)) {
+                            Text(day.dayName(), Modifier.alignByBaseline(), if (day == today) c.primary else c.onSurface, style = MaterialTheme.typography.titleLarge)
+                            Text(day.format(ShortDate), Modifier.alignByBaseline(), c.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium, maxLines = 1)
+                        }
                         val d = remember { Anchor() }
                         RoundButton(Ic.Dices, "Zufälliges Gericht", Modifier.anchor(d), size = 36.dp) { tray.open(d.rect) { DiceTray(day, vm) } }
                         val a = remember { Anchor() }
@@ -287,6 +294,8 @@ private val Offset.Companion.VectorConverter get() = androidx.compose.animation.
     { androidx.compose.animation.core.AnimationVector2D(it.x, it.y) }, { Offset(it.v1, it.v2) },
 )
 
+private val ShortDate = DateTimeFormatter.ofPattern("d. MMM", Locale.GERMAN)
+
 private fun rangeLabel(m: LocalDate): String {
     val e = m.plusDays(6); val f = DateTimeFormatter.ofPattern("d. MMMM", Locale.GERMAN)
     return if (m.month == e.month) "${m.dayOfMonth}. bis ${e.format(f)}" else "${m.format(f)} bis ${e.format(f)}"
@@ -294,14 +303,16 @@ private fun rangeLabel(m: LocalDate): String {
 
 /** Wochenleiste: Punkte zeigen, an welchen Tagen etwas geplant ist. */
 @Composable
-private fun WeekStrip(m: LocalDate, today: LocalDate, vm: PlanVm, onDay: (Int) -> Unit) {
+private fun WeekStrip(m: LocalDate, today: LocalDate, spot: LocalDate?, vm: PlanVm, onDay: (Int) -> Unit) {
     val c = MaterialTheme.colorScheme
     Row(Modifier.fillMaxWidth().background(c.surfaceContainerLowest, CardShape).padding(5.dp)) {
         repeat(7) { i ->
             val d = m.plusDays(i.toLong()); val on = d == today; val n = vm.of(d).size
             val dot by animateFloatAsState(if (n > 0) 1f else 0f, Springs.bouncy(), label = "dot")
+            val lit by animateFloatAsState(if (d == spot) 1f else 0f, if (d == spot) Springs.smooth() else Springs.calm(), label = "spot")
             Column(
                 Modifier.weight(1f).pressable(scale = 0.88f, haptic = HapticFeedbackType.SegmentTick) { onDay(i) }
+                    .drawBehind { if (!on && lit > 0f) drawRoundRect(c.primaryContainer, cornerRadius = CornerRadius(16.dp.toPx()), alpha = lit.coerceAtMost(1f)) }
                     .then(if (on) Modifier.luminous(c.primary, RoundedCornerShape(16.dp), glow = false) else Modifier).padding(vertical = 10.dp)
                     .drawBehind { val col = if (on) c.onPrimary else c.secondary; drawCircle(col, 2.8f.dp.toPx() * dot.coerceAtLeast(0f), Offset(size.width / 2, size.height + 1.dp.toPx())) },
                 Arrangement.spacedBy(2.dp), Alignment.CenterHorizontally,

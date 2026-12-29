@@ -1,0 +1,25 @@
+# Wunschliste
+
+Hier steht jeder Wunsch zur App, damit nichts verloren geht. Neues kommt unten unter „Offen“ dazu.
+Stand: `[ ]` offen, `[~]` gebaut, noch nicht geprüft, `[x]` gebaut und im Emulator geprüft.
+
+## Version 1.0.3
+- [x] Suche: „x Treffer“ springt beim Tippen nicht mehr
+- [x] Rezept nach unten wischen: schließt ohne Sprung, ohne Weiß, ohne Überschneiden
+- [x] Einkauf: Wegwischen bleibt nicht mehr hängen
+- [x] Einkauf: Letztes Teil löschen, Titel springt nicht mehr hin und her
+- [x] Einkauf: Kategorien umbenennen, färben, löschen
+- [x] Einkaufskorb: Umriss und gefüllte Form sind gleich
+- [x] Leiste unten: mit dem Finger darüber gleiten, Symbole bewegen sich sanft
+- [~] Fenster nach unten gewischt: fliegt nicht mehr zu den drei Punkten zurück
+- [~] Planer: Würfel fragt nach der Mahlzeit
+- [~] Planer: Entferntes fällt in sich zusammen
+- [~] Planer: Tag in der Leiste antippen lässt ihn aufleuchten, Datum klein neben jedem Tag
+- [~] „Rezepte“ nochmal antippen öffnet die Suche mit Tastatur
+- [~] Buttons leuchten sanfter
+- [~] Leiste unten: keine Standard-Welle mehr beim Antippen
+- [~] Herunterziehen aktualisiert, sobald der Kreis voll ist, nicht erst beim Loslassen
+
+## Offen
+- [ ] Danke-Knopf für freiwillige Unterstützung (braucht deinen Link)
+- [ ] Nie wieder die Weboberfläche: alles, was Mealie im Web kann, auch in der App

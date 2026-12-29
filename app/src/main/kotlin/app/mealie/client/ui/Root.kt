@@ -255,7 +255,7 @@ private fun Main(app: MealieApp, sharedInput: SharedInput?, onSharedUsed: () -> 
                     exit = slideOutVertically(Springs.offset) { it * 2 } + fadeOut(Springs.calm()),
                 ) {
                     val tint = MaterialTheme.colorScheme.primary
-                    Dock(tab, { tab = it }, { a -> tray.open(a.rect, tint) { CreateTray(null) } }, haze)
+                    Dock(tab, { tab = it }, { if (it == Tab.Recipes) nav.go(Route.Search) }, { a -> tray.open(a.rect, tint) { CreateTray(null) } }, haze)
                 }
             }
             TrayHost(tray, haze)

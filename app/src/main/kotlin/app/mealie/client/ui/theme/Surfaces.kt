@@ -109,14 +109,14 @@ fun Modifier.floating(shape: Shape, strength: Float = 1f): Modifier =
     if (LocalDark.current) border(0.8.dp, Color.White.copy(alpha = 0.09f), shape)
     else dropShadow(shape, Shadow(radius = 22.dp, color = Color(0xFF20242C), alpha = 0.13f * strength, offset = DpOffset(0.dp, 5.dp)))
 
-/** Leuchtende Fläche: innen heller, zum Rand satter, mit farbigem Schein darunter. */
+/** Farbige Fläche mit einem Hauch Licht: innen kaum heller, darunter ein sehr zarter farbiger Schein. */
 @Composable
 fun Modifier.luminous(color: Color, shape: Shape, glow: Boolean = true): Modifier {
-    val base = if (glow) dropShadow(shape, Shadow(radius = 18.dp, color = color, alpha = 0.34f, offset = DpOffset(0.dp, 6.dp))) else this
+    val base = if (glow) dropShadow(shape, Shadow(radius = 16.dp, color = color, alpha = 0.15f, offset = DpOffset(0.dp, 5.dp))) else this
     return base.drawWithCache {
         val outline = shape.createOutline(size, layoutDirection, this)
-        val light = Brush.radialGradient(listOf(Color.White.copy(alpha = 0.26f), Color.Transparent), Offset(size.width * 0.5f, size.height * 0.36f), maxOf(size.minDimension * 0.75f, size.width * 0.42f))
-        val edge = Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.34f), Color.Transparent, Color.White.copy(alpha = 0.10f)))
+        val light = Brush.radialGradient(listOf(Color.White.copy(alpha = 0.09f), Color.Transparent), Offset(size.width * 0.5f, size.height * 0.36f), maxOf(size.minDimension * 0.75f, size.width * 0.42f))
+        val edge = Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.16f), Color.Transparent, Color.White.copy(alpha = 0.04f)))
         onDrawBehind {
             drawOutline(outline, color); drawOutline(outline, light)
             drawOutline(outline, edge, style = Stroke(1.dp.toPx()))

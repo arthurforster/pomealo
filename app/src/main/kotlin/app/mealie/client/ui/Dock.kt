@@ -89,10 +89,10 @@ enum class Tab(val label: String) { Recipes("Rezepte"), Plan("Planer"), Shopping
 /**
  * Schwebende Glasleiste, das Plus daneben als eigener Leuchtknopf. Eine ruhige graue Fläche markiert den aktiven
  * Bereich. Beim Wechsel eilt sie vorne voraus und zieht hinten nach. Man kann sie auch mit dem Finger über die Leiste
- * schieben; beim Loslassen öffnet sich der Bereich darunter.
+ * schieben; beim Loslassen öffnet sich der Bereich darunter. [onAgain] meldet einen Tipp auf den schon offenen Bereich.
  */
 @Composable
-fun Dock(tab: Tab, onTab: (Tab) -> Unit, onCreate: (Anchor) -> Unit, haze: HazeState, modifier: Modifier = Modifier) {
+fun Dock(tab: Tab, onTab: (Tab) -> Unit, onAgain: (Tab) -> Unit, onCreate: (Anchor) -> Unit, haze: HazeState, modifier: Modifier = Modifier) {
     val c = MaterialTheme.colorScheme
     val dark = LocalDark.current
     val mark = if (dark) Color.White.copy(alpha = 0.13f) else Color(0xFF14171C).copy(alpha = 0.075f)
@@ -143,7 +143,7 @@ fun Dock(tab: Tab, onTab: (Tab) -> Unit, onCreate: (Anchor) -> Unit, haze: HazeS
                 }
             }.padding(horizontal = 5.dp),
             verticalAlignment = Alignment.CenterVertically,
-        ) { Tab.entries.forEach { DockItem(it, hover, onTab, Modifier.weight(1f)) } }
+        ) { Tab.entries.forEach { DockItem(it, hover, { t -> if (t == tab) onAgain(t) else onTab(t) }, Modifier.weight(1f)) } }
             // Schild mit dem Namen, das über der Markierung mitschwebt.
             Box(
                 Modifier.clearAndSetSemantics {}.layout { m, _ ->
@@ -180,7 +180,7 @@ private fun DockItem(t: Tab, current: Tab, onTab: (Tab) -> Unit, modifier: Modif
     val tint = animateColorAsState(if (on) c.onSurface else c.onSurface.copy(alpha = 0.80f), Springs.fade(), label = "tint")
     val paper = c.surfaceContainerLowest
     Column(
-        modifier.fillMaxHeight().pressable(scale = 0.9f, haptic = HapticFeedbackType.SegmentTick) { onTab(t) }.semantics { selected = on },
+        modifier.fillMaxHeight().pressable(scale = 0.9f, haptic = HapticFeedbackType.SegmentTick, light = Color.Transparent) { onTab(t) }.semantics { selected = on },
         Arrangement.Center, Alignment.CenterHorizontally,
     ) {
         TabIcon(t, { lit.value }, { kick.value }, { tint.value }, paper, Modifier.size(24.dp))
