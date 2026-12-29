@@ -1,7 +1,6 @@
 package app.mealie.client.ui.screens
 
 import kotlinx.coroutines.delay
-import app.mealie.client.ui.components.Reflection
 import app.mealie.client.ui.components.RoundButton
 import app.mealie.client.ui.components.Pinned
 import androidx.compose.runtime.mutableStateMapOf
@@ -9,6 +8,7 @@ import app.mealie.client.data.RecipeSummary
 import app.mealie.client.ui.components.DishImage
 import app.mealie.client.ui.motion.Spinner
 import app.mealie.client.ui.theme.luminous
+import app.mealie.client.ui.theme.floating
 import app.mealie.client.ui.theme.glass
 import app.mealie.client.ui.theme.CardShape
 import androidx.compose.runtime.mutableIntStateOf
@@ -280,12 +280,11 @@ private fun Today(entries: List<PlanEntry>) {
         SectionTitle("Heute", Modifier.padding(top = 8.dp, bottom = 12.dp))
         HorizontalPager(state, Modifier.bleed(16), contentPadding = PaddingValues(horizontal = 16.dp), pageSpacing = 10.dp, key = { entries[it].id }) { i ->
             val e = entries[i]
-            Box(Modifier.padding(bottom = 40.dp).fillMaxWidth().aspectRatio(1.08f).graphicsLayer {
+            Box(Modifier.padding(bottom = 14.dp).fillMaxWidth().aspectRatio(1.08f).graphicsLayer {
                 val o = state.offset(i).absoluteValue.coerceIn(0f, 1f); val s = 1f - o * 0.07f; scaleX = s; scaleY = s
-            }) {
-            Reflection(e.recipe!!.id, e.recipe.image)
+            }.floating(RoundedCornerShape(24.dp))) {
             DishBanner(
-                e.recipe, "today${e.id}", e.entryType.label, Modifier.fillMaxSize(),
+                e.recipe!!, "today${e.id}", e.entryType.label, Modifier.fillMaxSize(),
                 imageModifier = Modifier.graphicsLayer { scaleX = 1.18f; scaleY = 1.18f; translationX = state.offset(i) * size.width * 0.09f },
             )
             }

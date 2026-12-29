@@ -535,14 +535,14 @@ private fun DishMenu(r: Recipe) {
             app.scope.launch { runCatching { app.api.duplicateRecipe(r.slug, "${r.name} (Kopie)") }.onSuccess { app.store.touchRecipes(); app.store.say("Kopie angelegt") }.onFailure(app.store::fail) }
             tray.close()
         }
-        val tint by animateColorAsState(if (sure) c.error else c.onSurface, Springs.fade(), label = "del")
+        val tint by animateColorAsState(if (sure) c.error else c.error.copy(alpha = 0.85f), Springs.fade(), label = "del")
         Row(Modifier.fillMaxWidth().pressable(scale = 0.975f) {
             if (!sure) sure = true else {
                 tray.close(); nav.home()
                 app.scope.launch { runCatching { app.api.deleteRecipe(r.slug) }.onSuccess { app.store.forget(r.slug); app.store.touchRecipes(); app.store.say("Rezept gelöscht") }.onFailure(app.store::fail) }
             }
-        }.padding(vertical = 11.dp), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
-            Box(Modifier.size(44.dp).clip(RoundedCornerShape(15.dp)).background(if (sure) c.error.copy(alpha = 0.16f) else c.surfaceContainerHigh), Alignment.Center) { Icon(Ic.Trash, null, Modifier.size(20.dp), tint) }
+        }.heightIn(min = 54.dp).padding(vertical = 10.dp), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
+            Icon(Ic.Trash, null, Modifier.size(22.dp), tint)
             MorphText(if (sure) "Wirklich löschen?" else "Löschen", style = MaterialTheme.typography.titleMedium, color = tint)
         }
     }

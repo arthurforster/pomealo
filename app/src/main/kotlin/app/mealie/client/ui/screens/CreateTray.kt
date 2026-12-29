@@ -47,6 +47,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -120,6 +121,8 @@ fun CreateTray(input: SharedInput?) {
     var files by remember { mutableStateOf(input?.uris.orEmpty().map { describe(ctx, it) }) }
     // Hinter dem Tray läuft der Import weiter – beim Öffnen landet man direkt beim Stand der Dinge.
     val page: Page = if (state !is ImportState.Idle) Page.Run(state) else mode?.let { Page.Compose(it) } ?: Page.Menu
+    // Wer ein Ergebnis oder einen Fehler gesehen und geschlossen hat, startet beim nächsten Mal frisch.
+    DisposableEffect(Unit) { onDispose { if (!app.imports.busy) app.imports.reset() } }
     fun depth(p: Page) = when (p) { Page.Menu -> 0; is Page.Compose -> 1; is Page.Run -> 2 }
 
     AnimatedContent(

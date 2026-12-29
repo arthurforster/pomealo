@@ -99,15 +99,15 @@ object DishSchemes {
         val hsv = FloatArray(3); android.graphics.Color.colorToHSV(seed, hsv)
         if (hsv[1] < 0.12f) hsv[0] = 16f // graue Fotos: Hausfarbe
         hsv[1] = hsv[1].coerceIn(0.72f, 0.92f); hsv[2] = if (dark) 0.98f else 0.92f
-        // Weiße Schrift muss darauf lesbar bleiben.
+        // Hell: weiße Schrift muss lesbar bleiben. Dunkel: helle Töne bekommen dunkle Schrift (ink).
         var c = Color(android.graphics.Color.HSVToColor(hsv))
-        while (c.luminance() > (if (dark) 0.34f else 0.27f) && hsv[2] > 0.3f) { hsv[2] -= 0.02f; c = Color(android.graphics.Color.HSVToColor(hsv)) }
+        while (c.luminance() > (if (dark) 0.42f else 0.22f) && hsv[2] > 0.3f) { hsv[2] -= 0.02f; c = Color(android.graphics.Color.HSVToColor(hsv)) }
         return c
     }
 
     fun of(seed: Int, dark: Boolean, base: ColorScheme): ColorScheme {
         val a = accent(seed, dark)
-        return base.copy(primary = a, primaryContainer = lerp(base.surfaceContainerLowest, a, if (dark) 0.24f else 0.13f), onPrimaryContainer = if (dark) lerp(a, Color.White, 0.35f) else lerp(a, Color.Black, 0.18f), inversePrimary = lerp(a, Color.White, 0.3f))
+        return base.copy(primary = a, onPrimary = if (a.luminance() > 0.26f) Color(0xFF1C1205) else Color.White, primaryContainer = lerp(base.surfaceContainerLowest, a, if (dark) 0.24f else 0.13f), onPrimaryContainer = if (dark) lerp(a, Color.White, 0.35f) else lerp(a, Color.Black, 0.18f), inversePrimary = lerp(a, Color.White, 0.3f))
     }
 }
 

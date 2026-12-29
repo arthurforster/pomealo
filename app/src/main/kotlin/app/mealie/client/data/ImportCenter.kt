@@ -1,5 +1,6 @@
 package app.mealie.client.data
 
+import android.util.Log
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
@@ -27,8 +28,15 @@ class ImportCenter(private val store: Store, private val scope: CoroutineScope) 
         _state.value = ImportState.Working(intro, 0)
         job = scope.launch {
             var finished = false
+            // Schon das Vorbereiten kann scheitern, etwa bei einer Datei ohne Leserecht: dann war nie etwas unterwegs.
+            val flow = try { events() } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) {
+                Log.w("Import", "Datei nicht lesbar", e)
+                _state.value = ImportState.Failed(UNREADABLE); return@launch
+            }
+            var started = false
             try {
-                events().collect { e ->
+                flow.collect { e ->
+                    started = true
                     when (e) {
                         is ImportEvent.Progress -> {
                             val stage = (_state.value as? ImportState.Working)?.stage ?: 0
@@ -46,7 +54,8 @@ class ImportCenter(private val store: Store, private val scope: CoroutineScope) 
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
             } catch (e: Exception) {
-                _state.value = ImportState.Failed(if (e is ApiException || finished) e.readable() else LOST)
+                Log.w("Import", "Import abgebrochen", e)
+                _state.value = ImportState.Failed(if (e is ApiException || finished || !started) e.readable() else LOST)
                 store.touchRecipes()
             }
         }
@@ -55,6 +64,7 @@ class ImportCenter(private val store: Store, private val scope: CoroutineScope) 
     fun reset() { job?.cancel(); job = null; _state.value = ImportState.Idle }
 
     private companion object {
+        const val UNREADABLE = "Die Datei ließ sich nicht öffnen. Speichere sie kurz auf dem Handy und wähle sie dann hier aus."
         const val LOST = "Die Verbindung ist abgerissen. Mealie arbeitet auf dem Server weiter, das Rezept taucht gleich in deiner Liste auf."
     }
 }

@@ -1,11 +1,7 @@
 package app.mealie.client.ui.components
 
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.TileMode
-import androidx.compose.ui.graphics.BlurEffect
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.BoxScope
-import android.os.Build
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.Shape
 import app.mealie.client.ui.theme.divider
@@ -169,17 +165,4 @@ fun DishRow(recipe: RecipeSummary, modifier: Modifier = Modifier, source: String
         }
         trailing()
     }
-}
-
-/** Das Foto spiegelt sich weich auf dem Grund unter der Karte, als stünde sie auf einer matten Fläche. */
-@Composable
-fun BoxScope.Reflection(id: String, image: String?) {
-    if (Build.VERSION.SDK_INT < 31) return
-    val strength = if (LocalDark.current) 0.75f else 0.55f
-    Box(
-        Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(76.dp).graphicsLayer {
-            translationY = 42.dp.toPx(); scaleY = -1f; alpha = strength
-            val b = 20.dp.toPx(); renderEffect = BlurEffect(b, b, TileMode.Decal); clip = false
-        }.padding(horizontal = 14.dp),
-    ) { DishImage(id, image, Modifier.fillMaxSize(), description = null) }
 }
