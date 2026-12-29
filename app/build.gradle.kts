@@ -57,6 +57,16 @@ android {
         localeFilters += "en"
         localeFilters += file("src/main/res").list().orEmpty().filter { it.startsWith("values-") }.map { it.removePrefix("values-") }.filter { it.matches(Regex("""[a-z]{2,3}(-r[A-Z]{2})?|b\+.+""")) }
     }
+    testOptions.unitTests {
+        isIncludeAndroidResources = true
+        all { t ->
+            t.maxHeapSize = "2g"
+            t.systemProperty("robolectric.pixelCopyRenderMode", "hardware")
+            // Für die Bildschirm-Tour: ./gradlew :app:testDebugUnitTest --tests '*ScreenTour*' -Ptour.script=… (siehe ScreenTour.kt)
+            providers.gradlePropertiesPrefixedBy("tour.").get().forEach { (k, v) -> t.systemProperty(k, v) }
+            providers.gradlePropertiesPrefixedBy("robolectric.").get().forEach { (k, v) -> t.systemProperty(k, v) }
+        }
+    }
 }
 
 composeCompiler {
@@ -104,4 +114,7 @@ dependencies {
     implementation(libs.haze.blur)
     implementation(libs.reorderable)
     testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
+    testImplementation(platform(libs.compose.bom))
+    testImplementation(libs.compose.test)
 }

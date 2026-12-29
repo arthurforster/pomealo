@@ -31,7 +31,7 @@ Stand: `[ ]` offen, `[~]` gebaut, noch nicht geprüft, `[x]` gebaut und im Emula
 ## Offen
 - [~] App-Symbol flach, ohne Verläufe
 - [~] Danke-Knopf unter „Mehr“ zu ko-fi.com/arthurforster, schaltet nichts frei; dazu der Sponsor-Knopf auf GitHub
-- [ ] Repo umbenennen und öffentlich stellen. Lizenz, neuer Schlüssel und Autor sind drin, es fehlt noch: App auf main
+- [ ] Repo öffentlich stellen (umbenannt ist es). Es fehlt noch: App auf main, Aufräumrunde
 - [ ] Aufräumrunde vor dem Veröffentlichen, sobald die Arbeit des Agenten übernommen ist:
   - [~] App auf Englisch (Hauptsprache) und Deutsch, mit Prüfprogramm und Begriffsliste für weitere Sprachen, auch für Schrift von rechts nach links
   - [ ] Danach viele weitere Sprachen: Französisch, Spanisch, Italienisch, Portugiesisch (Brasilien), Niederländisch, Polnisch, Tschechisch, Schwedisch, Dänisch, Norwegisch, Russisch, Ukrainisch, Türkisch, Arabisch, Hindi, Indonesisch, Chinesisch (vereinfacht und traditionell), Japanisch, Koreanisch
