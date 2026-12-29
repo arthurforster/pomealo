@@ -295,7 +295,7 @@ private fun Run(s: ImportState, again: () -> Unit) {
                 is ImportState.Working -> {
                     LightOrb(Modifier.padding(vertical = 6.dp).size(210.dp))
                     MorphText(s.message.trimEnd('.', '…'), style = MaterialTheme.typography.titleLarge)
-                    Text("Du kannst weiterstöbern. Ich melde mich, wenn es fertig ist.", style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant, textAlign = TextAlign.Center)
+                    Text("Du kannst weiterstöbern. Sobald es fertig ist, bekommst du Bescheid.", style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant, textAlign = TextAlign.Center)
                     PillButton("Im Hintergrund lassen", Modifier.fillMaxWidth(), container = c.surfaceContainerHigh, content = c.onSurface) { tray.close() }
                 }
                 is ImportState.Done -> {

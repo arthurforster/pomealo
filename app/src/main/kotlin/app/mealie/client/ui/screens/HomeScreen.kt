@@ -141,9 +141,14 @@ class RecipesVm(private val store: Store) : ViewModel() {
     var all by mutableIntStateOf(0); private set
     val entrance = Entrance()
     private var job: Job? = null
+    /** Alles über den Rezepten ist geladen. Vorher gleiten Karten nicht an neue Plätze, sonst lägen sie kurz übereinander. */
+    var arranged by mutableStateOf(false); private set
+    /** Rezepte warten kurz auf das, was über ihnen steht, damit die Seite in einem Zug erscheint. */
+    var ready by mutableStateOf(false); private set
 
     init {
         pager.load(query); side()
+        viewModelScope.launch { delay(1200); ready = true }
         viewModelScope.launch { snapshotFlow { if (pager.loading || query.activeFilters > 0) 0 else pager.total }.collect { if (it > 0) all = it } }
         viewModelScope.launch { store.recipesChanged.drop(1).collect { pager.refresh(); side() } }
         viewModelScope.launch { store.planChanged.drop(1).collect { side() } }
@@ -154,12 +159,13 @@ class RecipesVm(private val store: Store) : ViewModel() {
         job?.cancel()
         job = viewModelScope.launch {
             val d = LocalDate.now().toString()
-            launch { runCatching { store.api.plan(d, d) }.onSuccess { l -> today = l.filter { it.recipe != null }.sortedBy { it.entryType.ordinal } } }
-            launch { runCatching { store.api.cookbooks() }.onSuccess { l ->
+            val a = launch { runCatching { store.api.plan(d, d) }.onSuccess { l -> today = l.filter { it.recipe != null }.sortedBy { it.entryType.ordinal } } }
+            val b = launch { runCatching { store.api.cookbooks() }.onSuccess { l ->
                 books = l
-                l.forEach { b -> launch { runCatching { store.api.recipes(RecipeQuery(cookbook = b.slug ?: b.id), 1, 1) }.onSuccess { covers[b.id] = it.items.firstOrNull() to it.total } } }
+                l.forEach { b -> this@RecipesVm.viewModelScope.launch { runCatching { store.api.recipes(RecipeQuery(cookbook = b.slug ?: b.id), 1, 1) }.onSuccess { covers[b.id] = it.items.firstOrNull() to it.total } } }
             } }
-            launch { runCatching { store.api.categories() }.onSuccess { l -> categories = l.filter { it.recipeCount > 0 }.sortedByDescending { it.recipeCount } } }
+            val c = launch { runCatching { store.api.categories() }.onSuccess { l -> categories = l.filter { it.recipeCount > 0 }.sortedByDescending { it.recipeCount } } }
+            a.join(); b.join(); c.join(); ready = true; delay(300); arranged = true
         }
     }
 
@@ -238,7 +244,7 @@ private fun RecipesTab() {
                     )
                 }
             }
-            if (pager.items.isEmpty() && pager.loading) {
+            if (!vm.ready || pager.items.isEmpty() && pager.loading) {
                 items(6, { "sk$it" }, { "sk" }) { i ->
                     Box(Modifier.fillMaxWidth().aspectRatio(ratio(i)).clip(CardShape).shimmer(c.surfaceContainer, c.surfaceContainerLowest.copy(alpha = 0.8f)))
                 }
@@ -250,8 +256,8 @@ private fun RecipesTab() {
                     else Empty(Ic.CookingPot, "Noch keine Rezepte", "Tippe auf das Plus und hol dir dein erstes Gericht, zum Beispiel aus einem Foto oder Link.")
                 }
             }
-            itemsIndexed(pager.items, { _, r -> r.id }, { _, _ -> "dish" }) { i, r ->
-                DishCard(r, "grid", Modifier.animateItem(placementSpec = Springs.offset).enter(vm.entrance, r.id, i), ratio(i), ratings[r.id] ?: r.rating)
+            if (vm.ready) itemsIndexed(pager.items, { _, r -> r.id }, { _, _ -> "dish" }) { i, r ->
+                DishCard(r, "grid", Modifier.animateItem(placementSpec = if (vm.arranged) Springs.offset else null).enter(vm.entrance, r.id, i), ratio(i), ratings[r.id] ?: r.rating)
             }
         }
     }

@@ -262,7 +262,7 @@ fun Field(
     icon: ImageVector? = null, singleLine: Boolean = true, minLines: Int = 1, maxLines: Int = if (singleLine) 1 else 8,
     style: TextStyle = MaterialTheme.typography.bodyLarge, container: Color = if (LocalOnCard.current) MaterialTheme.colorScheme.surfaceContainer else MaterialTheme.colorScheme.surfaceContainerLowest,
     shape: Shape = RoundedCornerShape(16.dp), keyboard: KeyboardOptions = KeyboardOptions.Default, actions: KeyboardActions = KeyboardActions.Default,
-    visual: VisualTransformation = VisualTransformation.None, trailing: @Composable (RowScope.() -> Unit)? = null, leading: @Composable (RowScope.() -> Unit)? = null,
+    visual: VisualTransformation = VisualTransformation.None, trailing: @Composable (RowScope.() -> Unit)? = null,
 ) {
     var focus by remember { mutableStateOf(false) }
     val glow by animateFloatAsState(if (focus) 1f else 0f, Springs.smooth(), label = "focus")
@@ -284,7 +284,6 @@ fun Field(
             val tint by animateColorAsState(if (focus) c.primary else c.onSurfaceVariant, Springs.fade(), label = "t")
             Icon(icon, null, Modifier.size(20.dp), tint); Spacer(Modifier.width(12.dp))
         }
-        leading?.invoke(this)
         BasicTextField(
             value, onChange, Modifier.weight(1f).onFocusChanged { focus = it.isFocused },
             textStyle = style.copy(color = LocalContentColor.current), singleLine = singleLine, minLines = minLines, maxLines = maxLines,

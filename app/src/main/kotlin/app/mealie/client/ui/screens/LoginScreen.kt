@@ -1,8 +1,5 @@
 package app.mealie.client.ui.screens
 
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -132,32 +129,17 @@ suspend fun MealieApp.finishLogin(base: String, token: String) {
     session.signIn(base, device?.token ?: token, device?.id)
 }
 
-private suspend fun MealieApp.connect(address: String): Pair<String, AppInfo> = address to api.probe(address)
-
-private fun address(secure: Boolean, host: String) = (if (secure) "https://" else "http://") + host.trim().trimEnd('/').removeSuffix("/api")
-
-/** Trennt eine eingefügte Adresse in Protokoll und Rest; ohne Protokoll bleibt die Auswahl, wie sie ist. */
-private fun split(text: String): Pair<Boolean?, String> {
-    val t = text.trimStart()
-    return when {
-        t.startsWith("https://", true) -> true to t.drop(8)
-        t.startsWith("http://", true) -> false to t.drop(7)
-        else -> null to text
-    }
-}
-
-/** Auswahl des Protokolls vor der Adresse: Antippen wechselt. */
-@Composable
-private fun Protocol(secure: Boolean, onChange: (Boolean) -> Unit) {
-    val c = MaterialTheme.colorScheme
-    Row(
-        Modifier.padding(end = 10.dp).pressable(scale = 0.92f, label = if (secure) "Zu http wechseln" else "Zu https wechseln") { onChange(!secure) }
-            .background(c.onSurface.copy(alpha = 0.03f), RoundedCornerShape(10.dp)).padding(start = 10.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
-        Arrangement.spacedBy(3.dp), Alignment.CenterVertically,
-    ) {
-        MorphText(if (secure) "https://" else "http://", style = MaterialTheme.typography.bodyLarge)
-        Icon(Ic.ChevronsUpDown, null, Modifier.size(14.dp), c.onSurfaceVariant)
-    }
+/**
+ * Findet die Adresse selbst heraus, mit oder ohne Protokoll davor. https hat immer Vorrang; http kommt nur dran, wenn es
+ * dort kein https gibt. Wer ausdrücklich https:// eingibt, landet nie auf einer unverschlüsselten Verbindung.
+ */
+private suspend fun MealieApp.connect(input: String): Pair<String, AppInfo> {
+    val t = input.filterNot(Char::isWhitespace).trimEnd('/').removeSuffix("/api")
+    val host = t.replaceFirst(Regex("^https?://", RegexOption.IGNORE_CASE), "")
+    val options = if (t.startsWith("https://", true)) listOf("https://$host") else listOf("https://$host", "http://$host")
+    var err: Throwable? = null
+    for (o in options) try { return o to api.probe(o) } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) { if (err == null) err = e }
+    throw err!!
 }
 
 @Composable
@@ -167,8 +149,7 @@ fun LoginScreen() {
     val ctx = LocalContext.current
     val haptics = LocalHapticFeedback.current
     val focus = LocalFocusManager.current
-    var secure by rememberSaveable { mutableStateOf(split(app.session.baseUrl.orEmpty()).first ?: true) }
-    var host by rememberSaveable { mutableStateOf(split(app.session.baseUrl.orEmpty()).second) }
+    var url by rememberSaveable { mutableStateOf(app.session.baseUrl.orEmpty()) }
     var base by rememberSaveable { mutableStateOf<String?>(null) }
     var info by remember { mutableStateOf<AppInfo?>(null) }
     var user by rememberSaveable { mutableStateOf("") }
@@ -191,7 +172,6 @@ fun LoginScreen() {
     fun submit() {
         if (busy) return
         focus.clearFocus(); busy = true; error = null; denied = false
-        val url = address(secure, host)
         scope.launch {
             try {
                 val b = base
@@ -204,12 +184,6 @@ fun LoginScreen() {
                     info = i; base = u; haptics.performHapticFeedback(HapticFeedbackType.Confirm)
                 } else app.finishLogin(b, if (useToken) pass.trim() else app.api.login(b, user.trim(), pass))
             } catch (e: Exception) { denied = e is HomeNetworkDenied; fail(e)
-                // Falsches Protokoll gewählt? Antwortet Mealie unter dem anderen, stellt sich die Auswahl um. Verbinden bleibt eine bewusste Entscheidung.
-                if (base == null && !denied && e !is java.net.SocketTimeoutException && e !is java.net.UnknownHostException && runCatching { app.connect(address(!secure, host)) }.isSuccess) {
-                    secure = !secure; busy = false
-                    error = if (secure) "Dein Mealie antwortet nur über https://. Ich habe umgestellt, tippe noch einmal auf Verbinden." else "Dein Mealie antwortet nur über http://, also unverschlüsselt. Ich habe umgestellt, tippe noch einmal auf Verbinden."
-                    return@launch
-                }
                 if (e is java.net.SocketTimeoutException || e is java.net.ConnectException) HomeNetwork.resolve(base ?: url)?.let { error = "${e.readable()} ($it)" }
             }
             busy = false
@@ -239,8 +213,7 @@ fun LoginScreen() {
                     if (b == null) {
                         Text("Wo steht dein\nMealie?", style = MaterialTheme.typography.displayMedium)
                         Text("Gib die Adresse ein, unter der du Mealie im Browser öffnest.", style = MaterialTheme.typography.bodyLarge, color = c.onSurfaceVariant)
-                        Field(host, { t -> split(t).let { (s, h) -> if (s != null) secure = s; host = h }; error = null }, "mealie.beispiel.de", container = c.surfaceContainerLowest,
-                            leading = { Protocol(secure) { secure = it; error = null } },
+                        Field(url, { url = it; error = null }, "mealie.beispiel.de", icon = Ic.Server, container = c.surfaceContainerLowest,
                             keyboard = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Go, autoCorrectEnabled = false), actions = KeyboardActions(onGo = { submit() }))
                     } else {
                         Text("Schön, dass\ndu da bist", style = MaterialTheme.typography.displayMedium)
@@ -271,7 +244,7 @@ fun LoginScreen() {
             PillButton(
                 if (busy) (if (base == null) "Verbinde" else "Melde an") else if (base == null) "Verbinden" else "Anmelden",
                 Modifier.fillMaxWidth(), loading = busy, height = 54.dp,
-                enabled = if (base == null) host.isNotBlank() else pass.isNotBlank() && (useToken || user.isNotBlank()),
+                enabled = if (base == null) url.isNotBlank() else pass.isNotBlank() && (useToken || user.isNotBlank()),
             ) { submit() }
             AnimatedVisibility(base != null, enter = expandVertically(Springs.size) + fadeIn(), exit = shrinkVertically(Springs.size) + fadeOut()) {
                 Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(6.dp), Alignment.CenterHorizontally) {
