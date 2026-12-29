@@ -125,7 +125,8 @@ fun MoreTab() {
                 }
             }
         }
-        Text("App ${BuildConfig.VERSION_NAME}" + if (version.isNotBlank()) " · Server $version" else "", Modifier.align(Alignment.CenterHorizontally).padding(top = 16.dp), c.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+        Text("Pomealo ${BuildConfig.VERSION_NAME}" + if (version.isNotBlank()) " · Server $version" else "", Modifier.align(Alignment.CenterHorizontally).padding(top = 16.dp), c.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+        Text("Entwickelt von Arthur Forster", Modifier.align(Alignment.CenterHorizontally).padding(top = 2.dp), c.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
     } }
 }
 

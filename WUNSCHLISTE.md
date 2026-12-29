@@ -24,7 +24,10 @@ Stand: `[ ]` offen, `[~]` gebaut, noch nicht geprüft, `[x]` gebaut und im Emula
 
 ## Offen
 - [ ] Danke-Knopf unter „Mehr“ (Empfehlung Ko-fi, wartet auf den Link)
-- [~] Name: Pomealo, im Store „Pomealo for Mealie“, mit neuem Symbol
+- [ ] Repo umbenennen und öffentlich stellen. Lizenz, neuer Schlüssel und Autor sind drin, es fehlt noch: App auf main
+- [~] Anmeldebildschirm: aufgeschnittene Pomelo groß statt der Tomate, Tomate statt der Aubergine
+- [~] Name: Pomealo, im Store „Pomealo for Mealie“, Kennung app.pomealo
+- [x] Symbol: dampfende Schale aus einer halben Pomelo, auf gemeinsamem Raster, geprüft in allen Formen, einfarbig und klein
 - [ ] Nie wieder die Weboberfläche: alles, was Mealie im Web kann, auch in der App
   - [~] Rezept bearbeiten: Nährwerte, Notizen, Küchengeräte, Ertrag, Original-Link, Abschnitte, Zutat mit Menge, Einheit und Lebensmittel, Zutaten mit Schritten verknüpfen, Anhänge, Einstellungen, Foto löschen oder per Link holen
   - [~] Rezept-Aktionen: „Gekocht“ mit Notiz und Foto, Verlauf, Freigabe-Links verwalten, Export und Import als Zip, Drucken und PDF, Import aus HTML/JSON und vielen Links

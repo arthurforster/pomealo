@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -11,19 +13,21 @@ android {
     }
 
     defaultConfig {
-        applicationId = "app.mealie.client"
+        applicationId = "app.pomealo"
         minSdk = 26
         targetSdk = 37
         versionCode = 4
         versionName = "1.0.3"
     }
 
+    // Schlüssel und Passwort liegen nur lokal in signing/ und nie im Repo.
+    val signing = Properties().apply { rootProject.file("signing/signing.properties").takeIf { it.exists() }?.inputStream()?.use(::load) }
     signingConfigs {
         create("release") {
-            storeFile = rootProject.file(providers.gradleProperty("mealie.keystore").getOrElse("signing/mealie-release.jks"))
-            storePassword = providers.gradleProperty("mealie.keystorePassword").getOrElse("mealie-app")
-            keyAlias = "mealie"
-            keyPassword = providers.gradleProperty("mealie.keystorePassword").getOrElse("mealie-app")
+            storeFile = rootProject.file("signing/pomealo-release.jks")
+            storePassword = signing.getProperty("password")
+            keyAlias = signing.getProperty("alias")
+            keyPassword = signing.getProperty("password")
         }
     }
 
@@ -33,7 +37,7 @@ android {
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             // Ohne den Schlüssel (er liegt absichtlich nicht im Repo) wird mit dem Debug-Schlüssel signiert.
-            signingConfig = signingConfigs.getByName("release").takeIf { it.storeFile?.exists() == true } ?: signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("release").takeIf { it.storeFile?.exists() == true && it.storePassword != null } ?: signingConfigs.getByName("debug")
         }
     }
 

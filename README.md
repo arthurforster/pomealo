@@ -23,7 +23,7 @@ Android SDK 37 und JDK 21 genügen, es gibt keine GitHub Actions:
 ./gradlew :app:assembleRelease
 ```
 
-Die APK liegt danach in `app/build/outputs/apk/release/`. Der Signaturschlüssel gehört nach `signing/mealie-release.jks` und ist nicht im Repo; fehlt er, wird mit dem Debug-Schlüssel signiert. Updates lassen sich nur über eine Installation mit demselben Schlüssel einspielen.
+Die APK liegt danach in `app/build/outputs/apk/release/`. Der Signaturschlüssel gehört nach `signing/pomealo-release.jks`, Passwort und Alias nach `signing/signing.properties`. Beides ist nicht im Repo; fehlt etwas davon, wird mit dem Debug-Schlüssel signiert. Updates lassen sich nur über eine Installation mit demselben Schlüssel einspielen.
 
 ## Aufbau
 
@@ -34,4 +34,12 @@ Die APK liegt danach in `app/build/outputs/apk/release/`. Der Signaturschlüssel
 | `ui/theme` | Farben, Glas, weiche Ecken, Symbole |
 | `ui/components`, `ui/screens` | Bausteine und Bildschirme |
 
-Symbole: [Lucide](https://lucide.dev), ISC-Lizenz.
+Wie sich alles bewegt und warum, mit allen Werten: [ANIMATIONEN.md](ANIMATIONEN.md).
+
+## Autor und Lizenz
+
+Entwickelt von **Arthur Forster** ([@arthurforster](https://github.com/arthurforster)), mit Unterstützung von Claude Code.
+
+© 2026 Arthur Forster. Veröffentlicht unter der [GNU General Public License v3.0](LICENSE): Du darfst die App nutzen, weitergeben und verändern. Veröffentlichst du eine veränderte Fassung, muss ihr Quellcode ebenfalls offen sein.
+
+Pomealo ist ein unabhängiges Projekt und gehört nicht zum Mealie-Team. Symbole: [Lucide](https://lucide.dev), siehe [LIZENZEN.md](LIZENZEN.md).

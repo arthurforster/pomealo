@@ -284,7 +284,7 @@ private fun Produce(step: Float, modifier: Modifier) {
             floatArrayOf(0.345f, 0.318f, 0.17f, 0.27f, 0.385f, 0.18f, 14f),
         )
     }
-    val fruits = remember { listOf(Fruit.Aubergine, Fruit.Blueberry, Fruit.Avocado, Fruit.Tomato, Fruit.Lemon, Fruit.Strawberry) }
+    val fruits = remember { listOf(Fruit.Tomato, Fruit.Blueberry, Fruit.Avocado, Fruit.Pomelo, Fruit.Lemon, Fruit.Strawberry) }
     Canvas(modifier) {
         val w = size.width
         spots.forEachIndexed { i, p ->
