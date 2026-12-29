@@ -60,7 +60,7 @@
     <string name="discard_action">تجاهل</string>
     <string name="ical_title">الاشتراك في التقويم</string>
     <string name="ical_off">مخطط وجباتك في التقويم</string>
-    <string name="ical_off_text">ينشئ Mealie رابطًا سريًا. اشترك فيه من تطبيق التقويم، وستجد المخطط محدّثًا دائمًا إلى جانب مواعيدك.</string>
+    <string name="ical_off_text">ينشئ Mealie رابطًا سريًا. اشترك فيه من تطبيق التقويم، وسيظهر المخطط محدّثًا دائمًا إلى جانب مواعيدك.</string>
     <string name="ical_off_ask">اطلب تفعيل الاشتراك ممن يدير منزلك.</string>
     <string name="ical_turn_on">تفعيل</string>
     <string name="ical_what">ما يظهر في التقويم</string>
@@ -87,6 +87,6 @@
     <string name="order_title">الترتيب</string>
     <string name="order_empty">لا توجد تصنيفات بعد</string>
     <string name="order_empty_text">أنشئ التصنيفات أولًا، ثم رتّبها هنا مثل ممرات متجرك.</string>
-    <string name="order_text">اسحب التصنيفات إلى الترتيب الذي تمر به في المتجر. يسري ذلك على هذه القائمة فقط.</string>
+    <string name="order_text">اسحب التصنيفات لترتيبها حسب مسارك في المتجر. يسري ذلك على هذه القائمة فقط.</string>
     <string name="order_move">نقل</string>
 </resources>

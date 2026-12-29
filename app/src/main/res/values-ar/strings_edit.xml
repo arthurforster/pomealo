@@ -129,5 +129,5 @@
     <string name="step_duration_example">10 د</string>
     <string name="step_duration_hint">يعرض وضع الطبخ مؤقتًا لهذه المدة. اتركه فارغًا إن لم تكن هناك مدة محددة.</string>
     <string name="organize_title">تنظيم</string>
-    <string name="organize_tools">الأدوات</string>
+    <string name="organize_tools">أدوات المطبخ</string>
 </resources>

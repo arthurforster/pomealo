@@ -3,7 +3,7 @@
     <string name="tab_recipes">रेसिपी</string>
     <string name="tab_plan">प्लान</string>
     <string name="tab_shopping">शॉपिंग</string>
-    <string name="tab_more">मेन्यू</string>
+    <string name="tab_more">अन्य</string>
     <string name="dock_create">रेसिपी जोड़ें</string>
     <string name="island_import_done">रेसिपी तैयार है</string>
     <string name="island_import_failed">इंपोर्ट नहीं हो सका</string>

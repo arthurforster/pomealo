@@ -16,7 +16,7 @@
     <string name="login_connecting">कनेक्ट हो रहा है</string>
     <string name="login_sign_in">साइन इन करें</string>
     <string name="login_signing_in">साइन इन हो रहा है</string>
-    <string name="login_oidc_later">ऐप में “%1$s” से साइन इन Mealie %2$s से काम करता है। तब तक पासवर्ड या API टोकन इस्तेमाल करें।</string>
+    <string name="login_oidc_later">ऐप में “%1$s” से साइन इन के लिए Mealie %2$s या उससे नया वर्शन चाहिए। तब तक पासवर्ड या API टोकन इस्तेमाल करें।</string>
     <string name="login_oidc">%1$s से जारी रखें</string>
     <string name="login_forgot">पासवर्ड भूल गए?</string>
     <string name="login_new_account">नया खाता बनाएं</string>
@@ -24,7 +24,7 @@
     <string name="login_use_token">API टोकन से साइन इन करें</string>
     <string name="register_title">आइए, साथ पकाएं</string>
     <string name="register_invited">आपके लिए न्योता आया है। खाता बनाएं और शुरू हो जाएं।</string>
-    <string name="register_text">अपना खाता और अपना घर बनाएं।</string>
+    <string name="register_text">अपना खाता बनाएं और अपने घर को नाम दें।</string>
     <string name="register_name">आपका नाम</string>
     <string name="register_user">यूज़रनेम</string>
     <string name="register_mail">ईमेल</string>

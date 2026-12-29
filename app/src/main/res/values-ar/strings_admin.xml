@@ -103,7 +103,7 @@
     <string name="clean_temp_text">يحذف Mealie الملفات المتبقية من عمليات الاستيراد والتصدير. لن تتأثر الوصفات.</string>
     <string name="clean_images_action">حذف الصور القديمة</string>
     <string name="clean_images_title">حذف الصور القديمة؟</string>
-    <string name="clean_images_text">يحذف Mealie الصور ذات الصيغ القديمة. تبقى الصور التي تراها في الوصفات.</string>
+    <string name="clean_images_text">يحذف Mealie الصور ذات الصيغ القديمة. تبقى الصور التي تظهر في الوصفات.</string>
     <plurals name="clean_images_count">
         <item quantity="zero">لا توجد صور</item>
         <item quantity="one">صورة واحدة</item>
@@ -188,17 +188,17 @@
     <string name="backup_created">تم إنشاء النسخة الاحتياطية</string>
     <string name="backup_empty">لا توجد نسخة احتياطية بعد</string>
     <string name="backup_empty_text">أنشئ واحدة قبل إجراء تغيير كبير أو تحديث Mealie.</string>
-    <string name="backup_file">%1$s، %2$s</string>
+    <string name="backup_file">\u2068%1$s\u2069، \u2068%2$s\u2069</string>
     <string name="backup_download">حفظ على الهاتف</string>
     <string name="backup_restore_row">استعادة هذه النسخة</string>
     <string name="backup_restore">استعادة</string>
     <string name="backup_restore_title">سيعود الخادم بأكمله إلى حالته في هذا الوقت: %1$s.</string>
-    <string name="backup_restore_text">سيُحذف كل ما أُضيف بعد ذلك لدى الجميع: الوصفات والصور ومخططات الوجبات وقوائم التسوق والمستخدمون. لا يمكن التراجع عن ذلك. وقد تحتاج بعدها إلى تسجيل الدخول من جديد.</string>
+    <string name="backup_restore_text">سيُحذف كل ما أُضيف بعد ذلك لدى الجميع: الوصفات والصور ومخططات الوجبات وقوائم التسوق والمستخدمون. لا يمكن التراجع عن ذلك. وقد يلزم بعدها تسجيل الدخول من جديد.</string>
     <string name="backup_restore_ok">نعم، يمكن استبدال الحالة الحالية</string>
     <string name="backup_restore_tip">نصيحة: أنشئ نسخة احتياطية حديثة أولًا.</string>
     <string name="backup_restore_busy">يُرجى الانتظار وعدم إغلاق التطبيق</string>
     <string name="backup_restore_go">استبدال كل شيء</string>
     <string name="backup_restored">تمت استعادة النسخة الاحتياطية</string>
     <string name="backup_delete_title">حذف النسخة الاحتياطية؟</string>
-    <string name="backup_delete_text">ستُحذف النسخة من الخادم: %1$s (%2$s).</string>
+    <string name="backup_delete_text">ستُحذف النسخة من الخادم: %1$s (\u2068%2$s\u2069).</string>
 </resources>

@@ -104,12 +104,12 @@
     <string name="households_group">ग्रुप</string>
     <string name="households_hint">एक ही ग्रुप के घर रेसिपी साझा करते हैं। मील प्लान और शॉपिंग लिस्ट अलग-अलग रहते हैं।</string>
     <string name="households_one">घर</string>
-    <string name="households_delete">घर मिटाएं</string>
+    <string name="households_delete">इस घर को Mealie से मिटाएं</string>
     <string name="households_delete_title">“%1$s” मिटाएं?</string>
     <string name="households_delete_text">इस घर के मील प्लान, शॉपिंग लिस्ट और कुकबुक भी मिट जाएंगे।</string>
     <plurals name="households_not_empty">
-        <item quantity="one">यहां अब भी %1$d व्यक्ति है। सिर्फ़ खाली घर मिटाया जा सकता है।</item>
-        <item quantity="other">यहां अब भी %1$d लोग हैं। सिर्फ़ खाली घर मिटाया जा सकता है।</item>
+        <item quantity="one">यहां अब भी %1$d व्यक्ति है। घर तभी मिटाया जा सकता है, जब उसमें कोई सदस्य न हो।</item>
+        <item quantity="other">यहां अब भी %1$d लोग हैं। घर तभी मिटाया जा सकता है, जब उसमें कोई सदस्य न हो।</item>
     </plurals>
     <string name="groups_title">ग्रुप</string>
     <string name="groups_new">नया ग्रुप</string>
@@ -120,7 +120,7 @@
     <string name="groups_not_empty">ग्रुप तभी मिटाया जा सकता है, जब उसमें कोई न हो।</string>
     <string name="users_title">यूज़र</string>
     <string name="users_invite">लिंक से न्योता दें</string>
-    <string name="users_invitations">इस्तेमाल न हुए न्योते</string>
+    <string name="users_invitations">चालू न्योते</string>
     <string name="users_unlock">खाते अनलॉक करें</string>
     <string name="users_unlock_sub">बार-बार गलत पासवर्ड डालने पर खाता कुछ देर के लिए लॉक हो जाता है</string>
     <string name="users_unlocked_none">कोई खाता लॉक नहीं था</string>
@@ -130,7 +130,7 @@
     </plurals>
     <string name="users_new">नया यूज़र</string>
     <string name="users_admin">एडमिन</string>
-    <string name="users_no_invitations">अभी ऐसा कोई न्योता नहीं है, जो इस्तेमाल न हुआ हो।</string>
+    <string name="users_no_invitations">अभी कोई चालू न्योता नहीं है।</string>
     <string name="users_invitation">न्योता</string>
     <plurals name="users_invitation_left">
         <item quantity="one">%1$d और व्यक्ति के लिए</item>

@@ -100,7 +100,7 @@
     <string name="create_file">ملف</string>
     <string name="migrate_paprika">صدّر وصفاتك من Paprika وغيّر امتداد الملف إلى zip.</string>
     <string name="migrate_tandoor">صدّر وصفاتك من Tandoor بتنسيق «Default».</string>
-    <string name="migrate_copymethat">صدّر وصفاتك من هناك بصيغة HTML. ستحصل على ملف zip.</string>
+    <string name="migrate_copymethat">صدّر وصفاتك من هناك بصيغة HTML. ستكون النتيجة ملف zip.</string>
     <string name="migrate_plantoeat">صدّر وصفاتك من هناك.</string>
     <string name="migrate_recipekeeper">صدّر وصفاتك من هناك كملف zip.</string>
     <string name="migrate_myrecipebox">صدّر وصفاتك من هناك بصيغة CSV.</string>
@@ -122,7 +122,7 @@
     <string name="migrate_exports_sub">ملفات zip من «إدارة الوصفات»</string>
     <string name="migrate_from">من %1$s</string>
     <string name="migrate_tag">تمييز الوصفات الجديدة</string>
-    <string name="migrate_tag_sub">تحصل كلها على وسم خاص لتجدها بسهولة</string>
+    <string name="migrate_tag_sub">تحصل كلها على وسم خاص ليسهل العثور عليها</string>
     <string name="migrate_busy">جارٍ النقل، قد يستغرق ذلك بعض الوقت</string>
     <string name="migrate_start">نقل</string>
     <string name="report_links">روابط كثيرة</string>
@@ -136,7 +136,7 @@
     <string name="report_failed">فشل</string>
     <string name="reports_title">التقارير</string>
     <string name="reports_empty">لا توجد تقارير بعد</string>
-    <string name="reports_empty_text">بعد الاستيراد سترى هنا ما نجح وما لم ينجح.</string>
+    <string name="reports_empty_text">بعد الاستيراد سيظهر هنا ما نجح وما لم ينجح.</string>
     <string name="report_line">%1$s · %2$s</string>
     <string name="report_delete">حذف التقرير</string>
     <string name="report_delete_title">حذف التقرير؟</string>

@@ -11,7 +11,7 @@
     <string name="dish_time_prep">التحضير: %1$s</string>
     <string name="dish_time_cook">الطهي: %1$s</string>
     <string name="dish_time_total">الإجمالي: %1$s</string>
-    <string name="dish_you_need">ستحتاج إلى</string>
+    <string name="dish_you_need">يلزمك</string>
     <string name="dish_ingredients">المكونات</string>
     <string name="dish_fewer">أقل</string>
     <string name="dish_more_servings">أكثر</string>
@@ -105,7 +105,7 @@
     <string name="to_list_new">إنشاء قائمة جديدة</string>
     <string name="to_list_default_name">التسوق</string>
     <string name="to_list_choose">اختيار المكونات</string>
-    <string name="to_list_need">ماذا تحتاج؟</string>
+    <string name="to_list_need">ماذا ينقصك؟</string>
     <string name="to_list_ingredient">مكوّن</string>
     <plurals name="to_list_done_many">
         <item quantity="zero">لم تتم إضافة أي مكونات</item>

@@ -45,7 +45,7 @@
     <string name="notify_url_hint">ntfy://ntfy.sh/my-topic</string>
     <string name="notify_url_stored">सेव है। नया पता यहां डालें</string>
     <string name="notify_url_text">पता Apprise के फ़ॉर्मैट में होता है, जैसे Telegram के लिए tgram://, Discord के लिए discord:// या Home Assistant के लिए hassio://।</string>
-    <string name="hook_paused">रुका है</string>
+    <string name="hook_paused">फ़िलहाल बंद</string>
     <string name="hook_address">पता</string>
     <string name="hook_enabled">चालू</string>
     <string name="hook_try_sent">टेस्ट भेज दिया गया है</string>
@@ -181,7 +181,7 @@
     <string name="backup_restore_ok">हां, मौजूदा डेटा की जगह बैकअप आ जाए</string>
     <string name="backup_restore_tip">सलाह: पहले एक नया बैकअप बना लें।</string>
     <string name="backup_restore_busy">कृपया रुकें, ऐप खुला रखें</string>
-    <string name="backup_restore_go">सब कुछ बदल दें</string>
+    <string name="backup_restore_go">सब मिटाकर रीस्टोर करें</string>
     <string name="backup_restored">बैकअप रीस्टोर हो गया</string>
     <string name="backup_delete_title">बैकअप मिटाएं?</string>
     <string name="backup_delete_text">यह बैकअप सर्वर से मिट जाएगा: %1$s (%2$s)।</string>

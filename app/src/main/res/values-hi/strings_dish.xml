@@ -124,7 +124,7 @@
         <item quantity="one">%1$d टाइमर</item>
         <item quantity="other">%1$d टाइमर</item>
     </plurals>
-    <string name="timers_resume">फिर से शुरू करें</string>
+    <string name="timers_resume">जारी रखें</string>
     <string name="timers_pause">रोकें</string>
     <string name="timers_remove">टाइमर हटाएं</string>
     <string name="meal_breakfast">नाश्ता</string>

@@ -4,7 +4,7 @@
     <string name="filter_field_tag">الوسم</string>
     <string name="filter_field_food">المكوّن</string>
     <string name="filter_field_food_label">تصنيف الطعام</string>
-    <string name="filter_field_tool">الأداة</string>
+    <string name="filter_field_tool">أداة المطبخ</string>
     <string name="filter_field_household">المنزل</string>
     <string name="filter_field_owner">المالك</string>
     <string name="filter_field_favorite">مفضلة لدى</string>
@@ -68,7 +68,7 @@
     <plurals name="filter_stars">
         <item quantity="zero">%1$s نجوم</item>
         <item quantity="one">نجمة واحدة</item>
-        <item quantity="two">%1$s نجمة</item>
+        <item quantity="two">نجمتين</item>
         <item quantity="few">%1$s نجوم</item>
         <item quantity="many">%1$s نجمة</item>
         <item quantity="other">%1$s نجمة</item>

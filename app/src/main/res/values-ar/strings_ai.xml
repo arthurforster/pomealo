@@ -77,7 +77,7 @@
     <string name="ai_connect_more">ربط مزوّد آخر</string>
     <string name="ai_enrich">تحسين الاستيراد</string>
     <string name="ai_enrich_sub">يربط المكونات بالخطوات ويضيف الأوقات، حتى مع الروابط العادية.</string>
-    <string name="ai_who">مع من ستطبخ؟</string>
+    <string name="ai_who">من سيطبخ معك؟</string>
     <string name="ai_transcription">%1$s لتفريغ الصوت</string>
     <string name="ai_connected">تم الربط مع %1$s</string>
     <string name="ai_address">العنوان</string>

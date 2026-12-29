@@ -17,16 +17,16 @@
     <string name="profile_tokens">الأجهزة ورموز API</string>
     <string name="password_new">كلمة المرور الجديدة</string>
     <string name="password_again">مرة أخرى</string>
-    <string name="password_mismatch">الكلمتان غير متطابقتين بعد.</string>
+    <string name="password_mismatch">كلمتا المرور غير متطابقتين بعد.</string>
     <string name="password_changed">تم تغيير كلمة المرور</string>
     <string name="password_current">كلمة المرور الحالية</string>
     <string name="password_change">تغيير</string>
-    <string name="password_after">ستحتاج إلى تسجيل الدخول من جديد في المتصفح. أما هنا في التطبيق فلن يتم تسجيل خروجك.</string>
+    <string name="password_after">سيلزم تسجيل الدخول من جديد في المتصفح. أما هنا في التطبيق فلن يتم تسجيل خروجك.</string>
     <string name="tokens_title">الأجهزة والرموز</string>
     <string name="tokens_new">رمز جديد</string>
     <string name="tokens_empty">لا توجد رموز</string>
     <string name="tokens_empty_text">بالرمز يمكن لبرامج أخرى الوصول إلى Mealie، مثل Home Assistant.</string>
-    <string name="tokens_hint">من لديه رمز يمكنه فعل أي شيء باسمك. احذف ما لم تعد تحتاج إليه.</string>
+    <string name="tokens_hint">من لديه رمز يمكنه فعل أي شيء باسمك. احذف ما لم يعد لازمًا.</string>
     <string name="tokens_delete_title">حذف «%1$s»؟</string>
     <string name="tokens_delete_text">يفقد الجهاز أو البرنامج الذي يستخدم هذا الرمز إمكانية الوصول فورًا.</string>
     <string name="tokens_since_here">هذا الهاتف، منذ %1$s</string>
@@ -69,7 +69,7 @@
     <string name="house_private">منزل خاص</string>
     <string name="house_private_sub">لا يظهر شيء دون تسجيل الدخول. تبقى روابط المشاركة تعمل.</string>
     <string name="house_lock">حماية الوصفات من الآخرين</string>
-    <string name="house_lock_sub">يمكن للمنازل الأخرى رؤية وصفاتكم لكن لا يمكنها تعديلها</string>
+    <string name="house_lock_sub">يمكن للمنازل الأخرى رؤية وصفات منزلك لكن لا يمكنها تعديلها</string>
     <string name="house_new_recipes">الوصفات الجديدة تكون</string>
     <string name="house_new_public">عامة</string>
     <string name="house_new_nutrition">مع القيمة الغذائية</string>
@@ -105,7 +105,7 @@
         <item quantity="other">%1$d منزل</item>
     </plurals>
     <string name="person_is_you">%1$s (أنت)</string>
-    <string name="two_facts">%1$s · %2$s</string>
+    <string name="two_facts">\u2068%1$s\u2069 · \u2068%2$s\u2069</string>
     <string name="households_title">المنازل</string>
     <string name="households_new">منزل جديد</string>
     <string name="households_name">الاسم</string>
@@ -132,7 +132,7 @@
     <string name="groups_not_empty">لا يمكنك حذف مجموعة إلا إذا لم يبقَ فيها أحد.</string>
     <string name="users_title">المستخدمون</string>
     <string name="users_invite">دعوة عبر رابط</string>
-    <string name="users_invitations">الدعوات المفتوحة</string>
+    <string name="users_invitations">الدعوات السارية</string>
     <string name="users_unlock">فك قفل الحسابات</string>
     <string name="users_unlock_sub">إدخال كلمة مرور خاطئة مرات كثيرة يقفل الحساب لبعض الوقت</string>
     <string name="users_unlocked_none">لم يكن أي حساب مقفلًا</string>
@@ -146,7 +146,7 @@
     </plurals>
     <string name="users_new">مستخدم جديد</string>
     <string name="users_admin">مشرف</string>
-    <string name="users_no_invitations">لا توجد دعوات مفتوحة حاليًا.</string>
+    <string name="users_no_invitations">لا توجد دعوات سارية حاليًا.</string>
     <string name="users_invitation">دعوة</string>
     <plurals name="users_invitation_left">
         <item quantity="zero">لم يعد فيها مكان لأحد</item>

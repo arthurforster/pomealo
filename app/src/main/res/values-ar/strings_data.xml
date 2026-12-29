@@ -30,9 +30,9 @@
     <string name="data_tag_new">وسم جديد</string>
     <string name="data_tag_hint">سريع، نباتي …</string>
     <string name="data_tag_stays">تبقى الوصفات، ويُزال منها هذا الوسم فقط.</string>
-    <string name="data_tools">الأدوات</string>
-    <string name="data_tool">الأداة</string>
-    <string name="data_tool_new">أداة جديدة</string>
+    <string name="data_tools">أدوات المطبخ</string>
+    <string name="data_tool">أداة المطبخ</string>
+    <string name="data_tool_new">أداة مطبخ جديدة</string>
     <string name="data_tool_hint">فرن، خلاط …</string>
     <string name="data_tool_stays">تبقى الوصفات، وتُزال منها هذه الأداة فقط.</string>
     <string name="data_foods">الأطعمة</string>

@@ -2,9 +2,9 @@
 <resources>
     <string name="login_canceled">تم إلغاء تسجيل الدخول</string>
     <string name="login_wrong_link">هذا ليس الرابط الوارد في الرسالة. انسخه كاملًا والصقه هنا.</string>
-    <string name="login_error_address">%1$s (%2$s)</string>
+    <string name="login_error_address">%1$s (\u200e%2$s\u200e)</string>
     <string name="login_address_title">أين خادم\nMealie لديك؟</string>
-    <string name="login_address_text">أدخل العنوان الذي تفتح به Mealie في المتصفح، أو الصق دعوتك.</string>
+    <string name="login_address_text">أدخل العنوان الذي يُفتح به Mealie في المتصفح، أو الصق دعوتك.</string>
     <string name="login_address_hint">mealie.example.com</string>
     <string name="login_welcome">سعداء\nبرؤيتك</string>
     <string name="login_user">البريد الإلكتروني أو اسم المستخدم</string>

@@ -11,7 +11,7 @@
     <string name="error_429">محاولات كثيرة جدًا، انتظر قليلًا</string>
     <string name="error_500">حدثت مشكلة في الخادم (%1$d)</string>
     <string name="error_code">خطأ %1$d</string>
-    <string name="error_unknown_host">لم يتم العثور على الخادم. هل العنوان صحيح؟ هل أنت متصل بالإنترنت؟</string>
+    <string name="error_unknown_host">لم يتم العثور على الخادم. هل العنوان صحيح؟ هل لديك اتصال بالإنترنت؟</string>
     <string name="error_timeout">الخادم لا يستجيب</string>
     <string name="error_ssl">فشل الاتصال الآمن</string>
     <string name="error_no_connection">تعذّر الوصول إلى الخادم</string>

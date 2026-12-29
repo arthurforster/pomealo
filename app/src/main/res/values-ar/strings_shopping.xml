@@ -28,8 +28,8 @@
     <string name="shopping_name_hint">سوق الخضار، الصيدلية …</string>
     <string name="shopping_create">إنشاء</string>
     <string name="list_remove_done">إزالة ما تم شراؤه</string>
-    <string name="list_check_all">تحديد الكل</string>
-    <string name="list_uncheck_all">إلغاء تحديد الكل</string>
+    <string name="list_check_all">وضع الكل في السلة</string>
+    <string name="list_uncheck_all">إعادة الكل إلى القائمة</string>
     <string name="list_recipes">الوصفات في هذه القائمة</string>
     <string name="list_share">مشاركة كنص</string>
     <string name="list_rename">إعادة التسمية</string>

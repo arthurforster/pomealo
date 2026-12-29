@@ -118,9 +118,9 @@
     <string name="exports_delete_title">حذف كل ملفات التصدير؟</string>
     <string name="exports_delete_text">تختفي ملفات zip فقط، وتبقى وصفاتك.</string>
     <string name="exports_empty">لا توجد ملفات تصدير</string>
-    <string name="exports_empty_text">اختر ما تريد أخذه معك من «إدارة الوصفات».</string>
+    <string name="exports_empty_text">حدّد الوصفات المطلوب تصديرها من «إدارة الوصفات».</string>
     <string name="exports_text">يحتفظ Mealie بالملفات لفترة قصيرة فقط. اضغط على أحدها لحفظه.</string>
-    <string name="exports_row">الوصفات · %1$s</string>
+    <string name="exports_row">الوصفات · \u2068%1$s\u2069</string>
     <string name="exports_until">متاح حتى %1$s</string>
     <string name="exports_file">recipes-%1$s.zip</string>
     <string name="finder_title">ماذا لديك؟</string>
@@ -148,7 +148,7 @@
     <string name="finder_start">حوّل ما تبقّى إلى وجبة</string>
     <string name="finder_start_text">اختر ما في ثلاجتك، وسيرتّب Mealie وصفاتك بدءًا بأقلها نقصًا.</string>
     <string name="finder_none">لا شيء بعد</string>
-    <string name="finder_none_text">اسمح بنقص مكوّنات أكثر أو أضف مكوّنات أخرى.</string>
+    <string name="finder_none_text">اسمح بنقص مكونات أكثر أو أضف مكونات أخرى.</string>
     <string name="finder_have_all">لديك كل شيء</string>
     <string name="finder_lacks">ينقص: %1$s</string>
     <plurals name="finder_lacks_more">

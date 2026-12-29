@@ -41,13 +41,13 @@
     <string name="servings">الحصص</string>
     <plurals name="recipe_list_and_more">
         <item quantity="zero">لا شيء آخر</item>
-        <item quantity="one">واحد آخر</item>
-        <item quantity="two">اثنان آخران</item>
-        <item quantity="few">%1$d أخرى</item>
-        <item quantity="many">%1$d أخرى</item>
-        <item quantity="other">%1$d أخرى</item>
+        <item quantity="one">عنصر آخر</item>
+        <item quantity="two">عنصران آخران</item>
+        <item quantity="few">%1$d عناصر أخرى</item>
+        <item quantity="many">%1$d عنصرًا آخر</item>
+        <item quantity="other">%1$d عنصر آخر</item>
     </plurals>
-    <string name="duration_days">%1$d يوم</string>
+    <string name="duration_days">%1$d ي</string>
     <string name="duration_hours">%1$d س</string>
     <string name="duration_minutes">%1$d د</string>
     <string name="duration_seconds">%1$d ث</string>

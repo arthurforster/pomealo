@@ -20,7 +20,7 @@
     <string name="import_failed_generic">रेसिपी नहीं बन सकी</string>
     <string name="import_file_unreadable">फ़ाइल नहीं खुल सकी। पहले उसे अपने फ़ोन में सेव करें, फिर यहां चुनें।</string>
     <string name="import_connection_lost">कनेक्शन टूट गया। Mealie सर्वर पर काम कर रहा है और रेसिपी जल्द ही आपकी लिस्ट में दिखेगी।</string>
-    <string name="create_ai_later">Mealie वर्शन %1$s से फ़ोटो, टेक्स्ट और दस्तावेज़ पढ़ सकता है। अपना सर्वर अपडेट करें, फिर यह यहां भी काम करेगा।</string>
+    <string name="create_ai_later">फ़ोटो, टेक्स्ट और दस्तावेज़ पढ़ने के लिए Mealie का वर्शन %1$s या उससे नया चाहिए। अपना सर्वर अपडेट करें, फिर यह यहां भी काम करेगा।</string>
     <string name="create_title">नई रेसिपी</string>
     <string name="create_tile_link">लिंक</string>
     <string name="create_tile_link_sub">वेबसाइट से रेसिपी</string>

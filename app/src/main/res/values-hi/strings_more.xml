@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="more_title">मेन्यू</string>
+    <string name="more_title">अन्य</string>
     <string name="more_profile">प्रोफ़ाइल</string>
     <string name="more_stat_recipes">रेसिपी</string>
     <string name="more_stat_tags">टैग</string>
