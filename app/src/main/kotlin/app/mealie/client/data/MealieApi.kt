@@ -121,6 +121,7 @@ class MealieApi(private val session: SessionStore) {
             403 -> "Dafür fehlt dir die Berechtigung"
             404 -> "Nicht gefunden"
             413 -> "Die Datei ist zu groß für deinen Server"
+            422 -> detail ?: "Ein Wert fehlt oder passt nicht. Schau die Felder noch einmal durch."
             429 -> "Zu viele Versuche, bitte kurz warten"
             in 500..599 -> detail ?: "Der Server hat gerade ein Problem ($code)"
             else -> detail ?: "Fehler $code"
@@ -434,6 +435,46 @@ class MealieApi(private val session: SessionStore) {
             put("parser", "nlp"); put("ingredients", JsonArray(lines.map { JsonPrimitive(it) }))
         }),
     )
+
+    // ---- Verwaltung: direkter Zugriff auf alles, was Mealie anbietet ----------------------------
+
+    /** Eine leere Antwort (204) wird zu JsonNull. */
+    suspend fun call(method: String, path: String, body: JsonElement? = null, vararg q: Pair<String, String?>): JsonElement {
+        val text = if (method == "GET") raw(Request.Builder().url(url(path, q.toList())).build()) else send(method, path, body, *q)
+        return if (text.isBlank()) JsonNull else parse(text)
+    }
+    suspend fun one(path: String, vararg q: Pair<String, String?>): JsonObject = get(path, *q)
+    /** Alle Einträge einer Liste, egal ob Mealie sie in Seiten oder am Stück liefert. */
+    suspend fun all(path: String, vararg q: Pair<String, String?>): List<JsonObject> =
+        when (val r = call("GET", path, null, "page" to "1", "perPage" to "-1", *q)) {
+            is JsonObject -> r.list("items")
+            is JsonArray -> r.mapNotNull { it as? JsonObject }
+            else -> emptyList()
+        }
+
+    /** Wie [call], darf aber lange dauern. */
+    suspend fun callLong(method: String, path: String, body: JsonElement? = null): JsonElement {
+        val text = raw(Request.Builder().url(url(path)).method(method, (body?.toString() ?: "{}").toRequestBody(jsonType)).build(), longHttp)
+        return if (text.isBlank()) JsonNull else parse(text)
+    }
+
+    suspend fun upload(method: String, path: String, field: String, name: String, file: RequestBody, vararg more: Pair<String, String>): JsonElement {
+        val mb = MultipartBody.Builder().setType(MultipartBody.FORM).addFormDataPart(field, name, file)
+        more.forEach { (k, v) -> mb.addFormDataPart(k, v) }
+        val text = multipart(method, path, mb.build())
+        return if (text.isBlank()) JsonNull else parse(text)
+    }
+
+    /** [path] darf eine Abfrage enthalten. Der Inhalt fließt direkt nach [to]. */
+    suspend fun download(path: String, to: java.io.OutputStream) = withContext(Dispatchers.IO) {
+        val u = url(path.substringBefore('?')).newBuilder().apply { if ('?' in path) encodedQuery(path.substringAfter('?')) }.build()
+        longHttp.newCall(Request.Builder().url(u).build()).await().use { r ->
+            if (!r.isSuccessful) throw ApiException(r.code, errorText(r.code, r.body.string()))
+            r.body.byteStream().use { it.copyTo(to) }
+        }
+        Unit
+    }
+    suspend fun download(path: String, to: java.io.File): java.io.File { to.outputStream().use { download(path, it) }; return to }
 
     // ---- Medien -------------------------------------------------------------------------------
 

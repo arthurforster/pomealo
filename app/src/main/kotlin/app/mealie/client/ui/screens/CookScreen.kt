@@ -220,6 +220,14 @@ private fun CookStep(i: Int, s: Step, r: Recipe, scale: Double, slosh: SloshStat
         if (!s.summary.isNullOrBlank()) Text(s.summary, style = MaterialTheme.typography.headlineLarge)
         StepText(s.text, MaterialTheme.typography.bodyLarge.copy(fontSize = 21.sp, lineHeight = 32.sp)) { sec, _ -> start(sec) }
 
+        StepImages(s.text)
+        val notes = remember(s, r) { s.noteReferences.mapNotNull { ref -> r.notes.firstOrNull { it.referenceId != null && it.referenceId == ref.referenceId } } }
+        notes.forEach { n ->
+            Column(Modifier.fillMaxWidth().background(c.tertiaryContainer, RoundedCornerShape(18.dp)).padding(16.dp), Arrangement.spacedBy(3.dp)) {
+                if (n.title.isNotBlank()) Text(n.title, style = MaterialTheme.typography.titleMedium, color = c.onTertiaryContainer)
+                Text(n.text, style = MaterialTheme.typography.bodyLarge, color = c.onTertiaryContainer)
+            }
+        }
         val refs = remember(s, r) { s.ingredientReferences.mapNotNull { ref -> r.recipeIngredient.firstOrNull { it.referenceId == ref.referenceId } } }
         if (refs.isNotEmpty()) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             refs.forEach {

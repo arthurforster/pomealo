@@ -49,7 +49,13 @@ data class User(
     val householdSlug: String = "",
     val canManage: Boolean = false,
     val canOrganize: Boolean = false,
+    val canInvite: Boolean = false,
+    val canManageHousehold: Boolean = false,
     val admin: Boolean = false,
+    val advanced: Boolean = false,
+    val groupId: String = "",
+    val householdId: String = "",
+    val authMethod: String = "Mealie",
     val cacheKey: String = "",
 ) {
     val displayName get() = fullName?.takeIf { it.isNotBlank() } ?: username ?: email
@@ -88,6 +94,7 @@ data class RecipeSummary(
 data class Recipe(
     val id: String,
     val userId: String = "",
+    val householdId: String = "",
     val name: String = "",
     val slug: String,
     val image: String? = null,
@@ -111,6 +118,7 @@ data class Recipe(
     val nutrition: Nutrition = Nutrition(),
     val settings: RecipeSettings = RecipeSettings(),
     val notes: List<Note> = emptyList(),
+    val assets: List<Asset> = emptyList(),
     val comments: List<Comment> = emptyList(),
 ) {
     val servings: Double get() = recipeServings.takeIf { it > 0 } ?: recipeYieldQuantity.takeIf { it > 0 } ?: 1.0
@@ -123,8 +131,15 @@ data class Recipe(
 }
 
 @Serializable
+data class Asset(val name: String = "", val icon: String = "", val fileName: String? = null) {
+    val isImage get() = fileName.orEmpty().substringAfterLast('.').lowercase() in setOf("jpg", "jpeg", "png", "webp", "gif", "avif", "heic", "bmp")
+}
+
+@Serializable
 data class RecipeSettings(
+    val public: Boolean = false,
     val showNutrition: Boolean = false,
+    val showAssets: Boolean = false,
     val disableComments: Boolean = false,
     val locked: Boolean = false,
 )
@@ -196,6 +211,7 @@ data class Step(
     val summary: String? = null,
     val text: String = "",
     val ingredientReferences: List<IngredientReference> = emptyList(),
+    val noteReferences: List<IngredientReference> = emptyList(),
     val durationSeconds: Long? = null,
 )
 
@@ -203,7 +219,7 @@ data class Step(
 data class IngredientReference(val referenceId: String? = null)
 
 @Serializable
-data class Note(val title: String = "", val text: String = "")
+data class Note(val title: String = "", val text: String = "", val referenceId: String? = null)
 
 @Serializable
 data class Nutrition(
@@ -211,9 +227,21 @@ data class Nutrition(
     val carbohydrateContent: String? = null,
     val fatContent: String? = null,
     val proteinContent: String? = null,
+    val saturatedFatContent: String? = null,
+    val unsaturatedFatContent: String? = null,
+    val transFatContent: String? = null,
     val fiberContent: String? = null,
     val sugarContent: String? = null,
-)
+    val cholesterolContent: String? = null,
+    val sodiumContent: String? = null,
+) {
+    /** Alle gesetzten Werte in der Reihenfolge der Anzeige, dazu ihr Feldname. */
+    fun values(): List<Pair<String, String>> = listOf(
+        "calories" to calories, "carbohydrateContent" to carbohydrateContent, "sugarContent" to sugarContent, "proteinContent" to proteinContent, "fatContent" to fatContent,
+        "saturatedFatContent" to saturatedFatContent, "unsaturatedFatContent" to unsaturatedFatContent, "transFatContent" to transFatContent, "fiberContent" to fiberContent,
+        "cholesterolContent" to cholesterolContent, "sodiumContent" to sodiumContent,
+    ).mapNotNull { (k, v) -> v?.takeIf { it.isNotBlank() }?.let { k to it } }
+}
 
 @Serializable
 data class Comment(

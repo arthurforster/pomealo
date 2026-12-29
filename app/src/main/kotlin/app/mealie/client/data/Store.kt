@@ -14,6 +14,8 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.KSerializer
+import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.json.JsonObject
 import java.io.File
 import java.util.concurrent.ConcurrentHashMap
 
@@ -23,6 +25,12 @@ class Store(context: Context, val api: MealieApi, val session: SessionStore, pri
 
     private val _user = MutableStateFlow<User?>(null)
     val user: StateFlow<User?> = _user
+
+    /** Haushalte der Gruppe mit ihren Einstellungen; sie entscheiden, wer wessen Rezepte ändern darf. */
+    private val _households = MutableStateFlow<List<JsonObject>>(emptyList())
+    val households: StateFlow<List<JsonObject>> = _households
+    /** Eigener Haushalt mit Einstellungen, etwa dem ersten Tag der Woche. */
+    val home: JsonObject? get() = _households.value.firstOrNull { it.id == _user.value?.householdId }
 
     private val _favorites = MutableStateFlow<Set<String>>(emptySet())
     val favorites: StateFlow<Set<String>> = _favorites
@@ -73,7 +81,9 @@ class Store(context: Context, val api: MealieApi, val session: SessionStore, pri
     fun refreshProfile() {
         scope.launch {
             _user.value = _user.value ?: read("user", User.serializer())
+            if (_households.value.isEmpty()) read("households", ListSerializer(JsonObject.serializer()))?.let { _households.value = it }
             runCatching { api.self() }.onSuccess { _user.value = it; write("user", User.serializer(), it) }
+            launch { runCatching { api.all("groups/households") }.onSuccess { _households.value = it; write("households", ListSerializer(JsonObject.serializer()), it) } }
             runCatching { api.ratings() }.onSuccess { list ->
                 _favorites.value = list.filter { it.isFavorite }.mapTo(HashSet()) { it.recipeId }
                 _ratings.value = list.mapNotNull { r -> r.rating?.takeIf { it > 0 }?.let { r.recipeId to it } }.toMap()
@@ -107,6 +117,18 @@ class Store(context: Context, val api: MealieApi, val session: SessionStore, pri
         }
     }
 
+    fun setUser(u: User) { _user.value = u }
+
+    /** Dieselben Regeln wie auf dem Server, damit niemand erst beim Sichern scheitert. */
+    fun canEdit(r: Recipe): Boolean {
+        val u = _user.value ?: return true
+        if (u.admin || u.id == r.userId || r.userId.isEmpty()) return true
+        if (r.settings.locked) return false
+        if (u.householdId.isEmpty() || r.householdId.isEmpty() || u.householdId == r.householdId) return true
+        return _households.value.firstOrNull { it.id == r.householdId }?.obj("preferences")?.flag("lockRecipeEditsFromOtherHouseholds") != true
+    }
+    fun canDelete(r: Recipe): Boolean = _user.value?.let { it.admin || it.id == r.userId || r.userId.isEmpty() } ?: true
+
     fun cachedRecipe(slug: String): Recipe? = details[slug]
 
     suspend fun recipe(slug: String): Recipe {
@@ -138,7 +160,7 @@ class Store(context: Context, val api: MealieApi, val session: SessionStore, pri
         val base = session.baseUrl; val token = session.token; val id = session.tokenId
         if (base != null && token != null && id != null) scope.launch { runCatching { api.revokeToken(base, token, id) } }
         session.signOut()
-        _user.value = null; _favorites.value = emptySet(); _ratings.value = emptyMap(); _ai.value = null
+        _user.value = null; _households.value = emptyList(); _favorites.value = emptySet(); _ratings.value = emptyMap(); _ai.value = null
         details.clear(); dir.listFiles()?.forEach { it.delete() }
     }
 }

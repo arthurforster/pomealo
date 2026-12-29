@@ -23,3 +23,10 @@ Stand: `[ ]` offen, `[~]` gebaut, noch nicht geprüft, `[x]` gebaut und im Emula
 ## Offen
 - [ ] Danke-Knopf für freiwillige Unterstützung (braucht deinen Link)
 - [ ] Nie wieder die Weboberfläche: alles, was Mealie im Web kann, auch in der App
+  - [~] Rezept bearbeiten: Nährwerte, Notizen, Küchengeräte, Ertrag, Original-Link, Abschnitte, Zutat mit Menge, Einheit und Lebensmittel, Zutaten mit Schritten verknüpfen, Anhänge, Einstellungen, Foto löschen oder per Link holen
+  - [ ] Rezept-Aktionen: „Gekocht“ mit Notiz und Foto, Verlauf, Freigabe-Links verwalten, Export und Import als Zip, Drucken und PDF, Import aus HTML/JSON und vielen Links
+  - [ ] Ordnung: Kochbücher, Kategorien, Tags, Küchengeräte, Lebensmittel, Einheiten verwalten, zusammenführen, aufräumen; mehrere Rezepte auf einmal ändern
+  - [ ] Planer und Einkauf: Regeln für den Würfel, Notizen, Wochenbeginn, Kalender-Link; Einkauf mit allen Feldern, Reihenfolge der Kategorien, Rezepte auf der Liste
+  - [ ] Profil und Haushalt: Name, E-Mail, Passwort, Foto, API-Schlüssel, Mitglieder, Rechte, Einladungen, Einstellungen
+  - [ ] Automatik und Umzug: Benachrichtigungen, Webhooks, Rezept-Aktionen, Daten aus anderen Apps, Grunddaten
+  - [ ] Verwaltung (nur Admins): Nutzer, Haushalte, Gruppen, Sicherungen, Wartung, Server-Prüfung, KI-Anweisungen

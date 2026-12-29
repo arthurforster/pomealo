@@ -20,9 +20,6 @@ import androidx.compose.ui.graphics.Color
 import app.mealie.client.ui.theme.CardShape
 import android.net.Uri
 import androidx.activity.compose.BackHandler
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.PickVisualMediaRequest
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -34,7 +31,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -42,11 +38,9 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -99,39 +93,91 @@ import coil3.compose.AsyncImage
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
-import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.decodeFromJsonElement
-import kotlinx.serialization.json.jsonArray
-import kotlinx.serialization.json.jsonObject
-import kotlinx.serialization.json.jsonPrimitive
-import kotlinx.serialization.json.put
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
+import androidx.compose.foundation.lazy.items
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.mealie.client.data.PickedFile
+import app.mealie.client.data.flag
+import app.mealie.client.data.id
+import app.mealie.client.data.json
+import app.mealie.client.data.list
+import app.mealie.client.data.name
+import app.mealie.client.data.obj
+import app.mealie.client.data.rememberPhotoPicker
+import app.mealie.client.data.rememberPickFile
+import app.mealie.client.data.str
+import app.mealie.client.data.strOrNull
+import app.mealie.client.data.with
+import app.mealie.client.ui.components.Choose
+import app.mealie.client.ui.components.Fold
+import app.mealie.client.ui.components.Group
+import app.mealie.client.ui.components.Hint
+import app.mealie.client.ui.components.TextRow
+import app.mealie.client.ui.theme.divider
 import java.util.UUID
 
 /** Eine Zeile im Editor. [raw] bleibt erhalten, damit Felder, die die App nicht zeigt, nie verloren gehen. */
-class EditLine(val raw: JsonObject?, start: String, head: String = "") {
+class EditLine(raw: JsonObject?, start: String, head: String = "", title: String = "", val ref: String = UUID.randomUUID().toString()) {
     val key = UUID.randomUUID().toString()
-    val original = start
+    var raw by mutableStateOf(raw); private set
+    var original by mutableStateOf(start); private set
     var text by mutableStateOf(start)
-    val originalHead = head
+    /** Kurztitel eines Schritts. */
     var head by mutableStateOf(head)
+    var headed by mutableStateOf(head.isNotBlank())
+    /** Überschrift des Abschnitts, der mit dieser Zeile beginnt. */
+    var title by mutableStateOf(title)
+    var titled by mutableStateOf(title.isNotBlank())
+    // Nur bei Schritten: verknüpfte Zutaten und Notizen, Dauer und angehängte Bilder
+    val links = mutableStateListOf<String>()
+    val noteLinks = mutableStateListOf<String>()
+    var seconds by mutableStateOf<Long?>(null)
+    val images = mutableStateListOf<String>()
     val focus = androidx.compose.ui.focus.FocusRequester()
+
+    /** Menge, Einheit und Lebensmittel stehen jetzt fest; der Text dient nur noch der Anzeige. */
+    fun settle(o: JsonObject, line: String) { raw = o; original = line; text = line }
+    fun state() = "$key|$text|$head|${title.takeIf { titled }}|${links.joinToString()}|${noteLinks.joinToString()}|$seconds|${images.joinToString()}|${System.identityHashCode(raw)}"
 }
+
+class EditNote(title: String, text: String, val ref: String) { var title by mutableStateOf(title); var text by mutableStateOf(text); val key = UUID.randomUUID().toString() }
+class EditExtra(key: String, value: String) { var key by mutableStateOf(key); var value by mutableStateOf(value); val id = UUID.randomUUID().toString() }
+
+/** Was mit dem Foto passieren soll, sobald gesichert wird. */
+sealed interface PhotoWish { data class New(val uri: Uri) : PhotoWish; data class FromLink(val url: String) : PhotoWish; data object Remove : PhotoWish }
+
+val NutrientFields = listOf(
+    Triple("calories", "Kalorien", "kcal"), Triple("carbohydrateContent", "Kohlenhydrate", "g"), Triple("sugarContent", "davon Zucker", "g"), Triple("proteinContent", "Eiweiß", "g"),
+    Triple("fatContent", "Fett", "g"), Triple("saturatedFatContent", "davon gesättigt", "g"), Triple("unsaturatedFatContent", "davon ungesättigt", "g"), Triple("transFatContent", "davon Transfett", "g"),
+    Triple("fiberContent", "Ballaststoffe", "g"), Triple("cholesterolContent", "Cholesterin", "mg"), Triple("sodiumContent", "Natrium", "mg"),
+)
+
+/** Bilder am Ende eines Schritts, wie sie die Weboberfläche anhängt. Mitten im Text bleiben sie stehen, wo sie sind. */
+private val TrailingImages = Regex("""(?:\s*(?:<img[^>]*>|!\[[^\]]*]\([^)]+\)))+\s*$""", RegexOption.IGNORE_CASE)
+internal val OneImage = Regex("""<img[^>]*>|!\[[^\]]*]\([^)]+\)""", RegexOption.IGNORE_CASE)
 
 class EditVm(private val store: Store, private val slug: String) : ViewModel() {
     var recipe by mutableStateOf<Recipe?>(null); private set
     var error by mutableStateOf<Throwable?>(null); private set
     private var raw = JsonObject(emptyMap())
     var name by mutableStateOf(""); var description by mutableStateOf(""); var servings by mutableStateOf("")
+    var yieldAmount by mutableStateOf(""); var yieldText by mutableStateOf("")
     var prep by mutableStateOf(""); var perform by mutableStateOf(""); var total by mutableStateOf("")
+    var link by mutableStateOf("")
     val ingredients = mutableStateListOf<EditLine>()
     val steps = mutableStateListOf<EditLine>()
+    val notes = mutableStateListOf<EditNote>()
+    val extras = mutableStateListOf<EditExtra>()
+    val nutrition = androidx.compose.runtime.mutableStateMapOf<String, String>()
+    val settings = androidx.compose.runtime.mutableStateMapOf<String, Boolean>()
+    val assets = mutableStateListOf<JsonObject>()
+    var owner by mutableStateOf(""); var members by mutableStateOf<List<JsonObject>>(emptyList()); private set
     /** Neue Zeile, die gleich den Cursor bekommen soll. */
     var fresh by mutableStateOf<String?>(null)
     fun addLine(l: MutableList<EditLine>, after: EditLine? = null) {
@@ -146,18 +192,35 @@ class EditVm(private val store: Store, private val slug: String) : ViewModel() {
         val at = ingredients.indexOf(l) + 1
         ingredients.addAll(at, parts.drop(1).map { EditLine(null, "").apply { text = it } })
     }
+    /** Ganze Kochanleitungen verteilen sich auf eigene Schritte, sobald Leerzeilen dazwischen stehen. */
+    fun typedStep(l: EditLine, v: String) {
+        val parts = v.split(Regex("""\n\s*\n""")).map { it.trim() }.filter { it.isNotEmpty() }
+        if (parts.size < 2 || v.length < l.text.length + 12) { l.text = v; return }
+        l.text = parts[0]
+        steps.addAll(steps.indexOf(l) + 1, parts.drop(1).map { EditLine(null, "").apply { text = it } })
+    }
     val categories = mutableStateListOf<JsonObject>()
     val tags = mutableStateListOf<JsonObject>()
+    val tools = mutableStateListOf<JsonObject>()
     var allCategories by mutableStateOf<List<JsonObject>>(emptyList()); private set
     var allTags by mutableStateOf<List<JsonObject>>(emptyList()); private set
-    var photo by mutableStateOf<Uri?>(null)
+    var allTools by mutableStateOf<List<JsonObject>>(emptyList()); private set
+    var foods by mutableStateOf<List<JsonObject>?>(null); private set
+    var units by mutableStateOf<List<JsonObject>?>(null); private set
+    var photo by mutableStateOf<PhotoWish?>(null)
     var saving by mutableStateOf(false); private set
+    var attaching by mutableStateOf(false); private set
     private var before = ""
 
     init { load() }
 
-    private fun state() = listOf(name, description, servings, prep, perform, total, ingredients.joinToString("\n") { it.key + it.text }, steps.joinToString("\n") { it.key + it.head + it.text },
-        categories.map { it.name() }.sorted(), tags.map { it.name() }.sorted(), photo).toString()
+    private fun state() = buildString {
+        listOf(name, description, servings, yieldAmount, yieldText, prep, perform, total, link, photo, owner).joinTo(this, "|")
+        ingredients.joinTo(this, "\n") { it.state() }; steps.joinTo(this, "\n") { it.state() }
+        notes.joinTo(this, "\n") { it.ref + it.title + "|" + it.text }; extras.joinTo(this, "\n") { it.key + "=" + it.value }
+        nutrition.toSortedMap().entries.filter { it.value.isNotBlank() }.joinTo(this); settings.toSortedMap().entries.joinTo(this); assets.joinTo(this) { it.str("fileName") + it.name }
+        listOf(categories, tags, tools).forEach { l -> l.map { it.name }.sorted().joinTo(this) }
+    }
     val dirty get() = recipe != null && state() != before
 
     fun load() {
@@ -167,28 +230,86 @@ class EditVm(private val store: Store, private val slug: String) : ViewModel() {
                 raw = store.api.recipeRaw(slug)
                 withContext(Dispatchers.Default) { MealieJson.decodeFromJsonElement<Recipe>(raw) }
             }.onSuccess { r ->
-                name = r.name; description = r.description.orEmpty(); servings = Quantities.format(r.servings, false)
-                prep = r.prepTime.orEmpty(); perform = r.performTime.orEmpty(); total = r.totalTime.orEmpty()
-                ingredients.clear(); steps.clear(); categories.clear(); tags.clear()
-                raw["recipeIngredient"]?.jsonArray?.map { it.jsonObject }?.zip(r.recipeIngredient)?.forEach { (j, i) -> ingredients += EditLine(j, i.line()) }
-                raw["recipeInstructions"]?.jsonArray?.map { it.jsonObject }?.zip(r.recipeInstructions)?.forEach { (j, s) -> steps += EditLine(j, s.text, s.summary.orEmpty()) }
-                raw["recipeCategory"]?.jsonArray?.forEach { categories += it.jsonObject }
-                raw["tags"]?.jsonArray?.forEach { tags += it.jsonObject }
+                name = r.name; description = r.description.orEmpty(); servings = Quantities.format(r.recipeServings, false)
+                yieldAmount = Quantities.format(r.recipeYieldQuantity, false); yieldText = r.recipeYield.orEmpty()
+                prep = r.prepTime.orEmpty(); perform = r.performTime.orEmpty(); total = r.totalTime.orEmpty(); link = r.orgURL.orEmpty(); owner = r.userId
+                listOf(ingredients, steps, categories, tags, tools, notes, extras, assets).forEach { it.clear() }; nutrition.clear(); settings.clear()
+                raw.list("recipeIngredient").zip(r.recipeIngredient).forEach { (j, i) -> ingredients += EditLine(j, i.line(), title = i.title.orEmpty(), ref = i.referenceId ?: UUID.randomUUID().toString()) }
+                raw.list("recipeInstructions").zip(r.recipeInstructions).forEach { (j, s) ->
+                    val end = TrailingImages.find(s.text)
+                    steps += EditLine(j, if (end != null) s.text.removeRange(end.range) else s.text, s.summary.orEmpty(), s.title.orEmpty()).apply {
+                        links += s.ingredientReferences.mapNotNull { it.referenceId }; noteLinks += s.noteReferences.mapNotNull { it.referenceId }; seconds = s.durationSeconds
+                        if (end != null) images += OneImage.findAll(end.value).map { it.value }
+                    }
+                }
+                r.notes.forEach { notes += EditNote(it.title, it.text, it.referenceId ?: UUID.randomUUID().toString()) }
+                raw.obj("extras")?.forEach { (k, v) -> extras += EditExtra(k, (v as? JsonPrimitive)?.contentOrNull ?: v.toString()) }
+                raw.obj("nutrition")?.let { n -> NutrientFields.forEach { (k) -> nutrition[k] = n.str(k) } }
+                raw.obj("settings")?.forEach { (k, _) -> settings[k] = raw.obj("settings")!!.flag(k) }
+                assets += raw.list("assets")
+                categories += raw.list("recipeCategory"); tags += raw.list("tags"); tools += raw.list("tools")
                 if (ingredients.isEmpty()) ingredients += EditLine(null, "")
                 if (steps.isEmpty()) steps += EditLine(null, "")
                 recipe = r; before = state()
             }.onFailure { error = it }
         }
-        viewModelScope.launch { runCatching { store.api.organizersRaw("categories") }.onSuccess { l -> allCategories = l.sortedBy { it.name().lowercase() } } }
-        viewModelScope.launch { runCatching { store.api.organizersRaw("tags") }.onSuccess { l -> allTags = l.sortedBy { it.name().lowercase() } } }
+        fun quiet(work: suspend () -> Unit) { viewModelScope.launch { runCatching { work() } } }
+        quiet { allCategories = store.api.organizersRaw("categories").sortedBy { it.name.lowercase() } }
+        quiet { allTags = store.api.organizersRaw("tags").sortedBy { it.name.lowercase() } }
+        quiet { allTools = store.api.organizersRaw("tools").sortedBy { it.name.lowercase() } }
+        quiet { foods = store.api.all("foods", "orderBy" to "name", "orderDirection" to "asc") }
+        quiet { units = store.api.all("units", "orderBy" to "name", "orderDirection" to "asc") }
+        quiet { members = store.api.all("groups/members", "orderBy" to "full_name", "orderDirection" to "asc") }
     }
 
     fun create(kind: String, name: String) {
         viewModelScope.launch {
             runCatching { store.api.createOrganizer(kind, name) }.onSuccess { o ->
-                if (kind == "tags") { tags += o; allTags = allTags + o } else { categories += o; allCategories = allCategories + o }
+                when (kind) { "tags" -> { tags += o; allTags = allTags + o }; "tools" -> { tools += o; allTools = allTools + o }; else -> { categories += o; allCategories = allCategories + o } }
             }.onFailure(store::fail)
         }
+    }
+
+    /** Legt ein Lebensmittel oder eine Einheit an und reicht sie gleich weiter. */
+    fun createPart(kind: String, name: String, use: (JsonObject) -> Unit) {
+        viewModelScope.launch {
+            runCatching { store.api.call("POST", kind, json("name" to name)) as JsonObject }.onSuccess { o ->
+                if (kind == "foods") foods = foods.orEmpty() + o else units = units.orEmpty() + o
+                use(o)
+            }.onFailure(store::fail)
+        }
+    }
+
+    /** Anhänge liegen sofort auf dem Server, sichtbar werden sie mit dem Sichern. */
+    fun attach(file: PickedFile, done: (JsonObject) -> Unit = {}) {
+        attaching = true
+        viewModelScope.launch {
+            runCatching {
+                val icon = when { file.mime.startsWith("image/") -> "mdi-file-image"; file.extension == "pdf" -> "mdi-file-pdf-box"; else -> "mdi-file" }
+                store.api.upload("POST", "recipes/$slug/assets", "file", file.name, file.body(), "name" to file.base.ifBlank { "Anhang" }, "icon" to icon, "extension" to file.extension) as JsonObject
+            }.onSuccess { assets += it; done(it) }.onFailure(store::fail)
+            attaching = false
+        }
+    }
+    fun attachImage(l: EditLine, file: PickedFile) = attach(file) { a ->
+        l.images += """<img src="${store.session.baseUrl}/api/media/recipes/${recipe?.id}/assets/${a.str("fileName")}" height="100%" width="100%" />"""
+    }
+
+    /** Verknüpft Zutaten, deren Name im Text des Schritts vorkommt. */
+    fun autoLink(l: EditLine) {
+        val words = l.text.lowercase()
+        ingredients.filter { it.text.isNotBlank() && it.ref !in l.links }.forEach { i ->
+            val food = i.raw?.obj("food")
+            val names = if (food != null && i.text == i.original) listOf(food.name, food.str("pluralName")) else i.text.split(' ', ',').filter { w -> w.length > 3 && w.first().isUpperCase() }
+            if (names.any { it.length > 2 && it.lowercase() in words }) l.links += i.ref
+        }
+    }
+
+    fun mergeUp(l: EditLine) {
+        val i = steps.indexOf(l); if (i < 1) return
+        val up = steps[i - 1]
+        up.text = (up.text.trim() + " " + l.text.trim()).trim(); up.links += l.links.filterNot { it in up.links }; up.noteLinks += l.noteLinks.filterNot { it in up.noteLinks }; up.images += l.images
+        steps.remove(l)
     }
 
     fun save(photoBytes: suspend (Uri) -> app.mealie.client.data.Upload, done: (Recipe) -> Unit) {
@@ -197,7 +318,14 @@ class EditVm(private val store: Store, private val slug: String) : ViewModel() {
         viewModelScope.launch {
             runCatching {
                 val saved = store.api.updateRecipe(slug, body())
-                photo?.let { store.api.setImage(saved.slug, photoBytes(it)) }
+                runCatching {
+                    when (val p = photo) {
+                        is PhotoWish.New -> store.api.setImage(saved.slug, photoBytes(p.uri))
+                        is PhotoWish.FromLink -> store.api.call("POST", "recipes/${saved.slug}/image", json("url" to p.url))
+                        PhotoWish.Remove -> store.api.call("DELETE", "recipes/${saved.slug}/image")
+                        null -> {}
+                    }
+                }.onFailure { store.say(if (photo is PhotoWish.FromLink) "Gesichert, aber unter dem Link war kein Foto zu holen" else "Gesichert, nur das Foto nicht: ${it.readable()}") }
                 store.recipe(saved.slug)
             }.onSuccess { r -> if (r.slug != slug) store.forget(slug); before = state(); store.touchRecipes(); done(r) }.onFailure(store::fail)
             saving = false
@@ -208,19 +336,27 @@ class EditVm(private val store: Store, private val slug: String) : ViewModel() {
         val lines = ingredients.filter { it.text.isNotBlank() }
         val changed = lines.filter { it.raw == null || it.text != it.original }
         val parsed = if (changed.isEmpty()) emptyList() else store.api.parseIngredients(changed.map { it.text.trim() })
-        val byKey = changed.zip(parsed).associate { (l, p) -> l.key to p["ingredient"]?.jsonObject }
-        val ing = lines.map { l -> if (l.key in byKey) merge(l, byKey[l.key]) else l.raw!! }
-        val ins = steps.filter { it.text.isNotBlank() || it.head.isNotBlank() }.map { s ->
-            val r = s.raw ?: buildJsonObject { put("id", UUID.randomUUID().toString()); put("title", ""); put("ingredientReferences", JsonArray(emptyList())) }
-            JsonObject(r + mapOf("text" to JsonPrimitive(s.text.trim()), "summary" to JsonPrimitive(s.head.trim())))
+        val byKey = changed.zip(parsed).associate { (l, p) -> l.key to p.obj("ingredient") }
+        fun EditLine.section() = if (titled) title.trim() else ""
+        val ing = lines.map { l -> (if (l.key in byKey) merge(l, byKey[l.key]) else l.raw!!).with("title" to l.section(), "referenceId" to l.ref) }
+        val refs = lines.mapTo(HashSet()) { it.ref }
+        val kept = notes.filter { it.title.isNotBlank() || it.text.isNotBlank() }
+        val noteRefs = kept.mapTo(HashSet()) { it.ref }
+        val ins = steps.filter { it.text.isNotBlank() || it.head.isNotBlank() || it.images.isNotEmpty() }.map { s ->
+            (s.raw ?: json("id" to UUID.randomUUID().toString())).with(
+                "text" to (listOf(s.text.trim()) + s.images).filter { it.isNotEmpty() }.joinToString("\n\n"), "summary" to s.head.trim(), "title" to s.section(), "durationSeconds" to s.seconds,
+                "ingredientReferences" to s.links.filter { it in refs }.map { json("referenceId" to it) }, "noteReferences" to s.noteLinks.filter { it in noteRefs }.map { json("referenceId" to it) },
+            )
         }
-        val patch = mutableMapOf(
-            "name" to JsonPrimitive(name.trim()), "description" to JsonPrimitive(description.trim()),
-            "recipeIngredient" to JsonArray(ing), "recipeInstructions" to JsonArray(ins), "recipeCategory" to JsonArray(categories.toList()), "tags" to JsonArray(tags.toList()),
-        )
-        servings.replace(',', '.').toDoubleOrNull()?.let { v ->
-            patch[if ((recipe?.recipeServings ?: 0.0) <= 0 && (recipe?.recipeYieldQuantity ?: 0.0) > 0) "recipeYieldQuantity" else "recipeServings"] = JsonPrimitive(v)
-        }
+        fun num(s: String) = s.replace(',', '.').toDoubleOrNull() ?: 0.0
+        val patch = json(
+            "name" to name.trim(), "description" to description.trim(), "recipeServings" to num(servings), "recipeYieldQuantity" to num(yieldAmount), "recipeYield" to yieldText.trim(),
+            "orgURL" to link.trim().ifEmpty { null }, "recipeIngredient" to ing, "recipeInstructions" to ins, "recipeCategory" to categories.toList(), "tags" to tags.toList(), "tools" to tools.toList(),
+            "notes" to kept.map { json("title" to it.title.trim(), "text" to it.text.trim(), "referenceId" to it.ref) }, "assets" to assets.toList(),
+            "nutrition" to (raw.obj("nutrition") ?: json()).with(*nutrition.map { (k, v) -> k to v.trim().ifEmpty { null } }.toTypedArray()),
+            "settings" to (raw.obj("settings") ?: json()).with(*settings.toList().toTypedArray()), "extras" to extras.filter { it.key.isNotBlank() }.associate { it.key.trim() to it.value },
+        ).toMutableMap()
+        if (owner != recipe?.userId) { patch["userId"] = JsonPrimitive(owner); patch["householdId"] = JsonNull }
         fun time(field: String, value: String, old: String?) {
             if (value.trim() == old.orEmpty().trim()) return
             patch[field] = if (value.isBlank()) JsonNull else JsonPrimitive(value.trim())
@@ -232,21 +368,24 @@ class EditVm(private val store: Store, private val slug: String) : ViewModel() {
 
     /** Nur Lebensmittel und Einheiten, die Mealie schon kennt, werden verknüpft; sonst bleibt die Zeile Text. */
     private fun merge(l: EditLine, p: JsonObject?): JsonObject {
-        fun known(k: String) = (p?.get(k) as? JsonObject)?.takeIf { it["id"]?.jsonPrimitive?.contentOrNull != null }
-        val food = known("food"); val unitNamed = (p?.get("unit") as? JsonObject)?.get("name")?.jsonPrimitive?.contentOrNull?.isNotBlank() == true; val unit = known("unit")
+        fun known(k: String) = p?.obj(k)?.takeIf { it.id.isNotEmpty() }
+        val food = known("food"); val unitNamed = p?.obj("unit")?.strOrNull("name") != null; val unit = known("unit")
         val linked = food != null && (unit != null || !unitNamed)
-        return buildJsonObject {
-            put("referenceId", l.raw?.get("referenceId") ?: JsonPrimitive(UUID.randomUUID().toString()))
-            put("title", l.raw?.get("title") ?: JsonNull); put("originalText", l.text.trim())
-            put("quantity", if (linked) p?.get("quantity") ?: JsonNull else JsonPrimitive(0))
-            put("unit", if (linked) unit ?: JsonNull else JsonNull); put("food", if (linked) food else JsonNull)
-            put("note", if (linked) p?.get("note")?.jsonPrimitive?.contentOrNull.orEmpty() else l.text.trim())
-        }
+        return json(
+            "originalText" to l.text.trim(), "quantity" to if (linked) p?.get("quantity") else 0, "unit" to unit.takeIf { linked }, "food" to food.takeIf { linked },
+            "note" to if (linked) p?.str("note") else l.text.trim(), "substitutions" to l.raw?.get("substitutions").takeIf { linked && l.raw?.obj("food")?.id == food.id }.let { it ?: emptyList<Any>() },
+        )
+    }
+
+    /** Die Zeile mit festen Feldern, wie sie der Zutaten-Tray liefert. */
+    fun settle(l: EditLine, amount: String, unit: JsonObject?, food: JsonObject?, sub: JsonObject?, note: String, others: List<JsonObject>) {
+        val o = (l.raw ?: json()).with(
+            "quantity" to (amount.replace(',', '.').toDoubleOrNull() ?: 0.0), "unit" to unit, "food" to food, "referencedRecipe" to sub, "note" to note.trim(), "substitutions" to others, "display" to "", "referenceId" to l.ref,
+        )
+        l.settle(o, MealieJson.decodeFromJsonElement<Ingredient>(o).line())
     }
 }
 
-private fun JsonObject.name() = this["name"]?.jsonPrimitive?.contentOrNull.orEmpty()
-private fun JsonObject.id() = this["id"]?.jsonPrimitive?.contentOrNull.orEmpty()
 private fun Ingredient.line(): String {
     if (food == null && referencedRecipe == null) return listOf(amount(1.0), note.orEmpty().ifBlank { display }).filter { it.isNotBlank() }.joinToString(" ")
     return listOf(amount(1.0), label).filter { it.isNotBlank() }.joinToString(" ") + note.orEmpty().let { if (it.isBlank()) "" else ", $it" }
@@ -261,8 +400,15 @@ fun EditScreen(route: Route.Edit) {
     val c = MaterialTheme.colorScheme
     val haptics = LocalHapticFeedback.current
     val vm = viewModel(key = "edit-${route.slug}") { EditVm(app.store, route.slug) }
+    val user by app.store.user.collectAsStateWithLifecycle()
     val list = rememberLazyListState()
-    val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { if (it != null) vm.photo = it }
+    val pick = rememberPhotoPicker { vm.photo = PhotoWish.New(it) }
+    val file = rememberPickFile { vm.attach(it) }
+    // Der Schritt, der gerade auf sein Bild wartet
+    var target by remember { mutableStateOf<EditLine?>(null) }
+    val stepPhoto = rememberPhotoPicker { u -> target?.let { vm.attachImage(it, PickedFile(ctx.applicationContext, u)) } }
+    var showNutrition by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    var showSettings by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     fun leave() { if (vm.dirty) tray.open { Discard { nav.back() } } else nav.back() }
     BackHandler(vm.dirty && !tray.isOpen) { leave() }
 
@@ -282,9 +428,14 @@ fun EditScreen(route: Route.Edit) {
         if (r == null) { vm.error?.let { Empty(Ic.CloudOff, "Rezept nicht geladen", it.readable(), Modifier.statusBarsPadding().padding(top = 60.dp), "Erneut versuchen") { vm.load() } } }
         else LazyColumn(Modifier.fillMaxSize().imePadding(), list, PaddingValues(start = 16.dp, end = 16.dp, top = statusBarHeight + 70.dp, bottom = 130.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             item("photo") {
-                Box(Modifier.fillMaxWidth().aspectRatio(1.7f).pressable(scale = 0.98f, label = "Foto ändern") { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }.clip(CardShape).background(c.surfaceContainerHigh)) {
-                    if (vm.photo != null) AsyncImage(vm.photo, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
-                    else DishImage(r.id, r.image, Modifier.fillMaxSize(), MealieApi.ImageSize.Full, r.name)
+                val a = remember { Anchor() }
+                Box(Modifier.anchor(a).fillMaxWidth().aspectRatio(1.7f).pressable(scale = 0.98f, label = "Foto ändern") { tray.open(a.rect) { PhotoTray(vm, pick) } }.clip(CardShape).background(c.surfaceContainerHigh)) {
+                    when (val p = vm.photo) {
+                        is PhotoWish.New -> AsyncImage(p.uri, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+                        is PhotoWish.FromLink -> AsyncImage(p.url, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+                        PhotoWish.Remove -> DishImage(r.id, null, Modifier.fillMaxSize(), MealieApi.ImageSize.Full, r.name)
+                        null -> DishImage(r.id, r.image, Modifier.fillMaxSize(), MealieApi.ImageSize.Full, r.name)
+                    }
                     Row(Modifier.align(Alignment.BottomEnd).padding(12.dp).background(Color.Black.copy(alpha = 0.55f), CircleShape).padding(horizontal = 14.dp, vertical = 9.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
                         Icon(Ic.Camera, null, Modifier.size(16.dp), Color.White); Text("Foto ändern", style = MaterialTheme.typography.titleSmall, color = Color.White)
                     }
@@ -293,31 +444,40 @@ fun EditScreen(route: Route.Edit) {
             item("name") { Field(vm.name, { vm.name = it }, "Name", style = MaterialTheme.typography.headlineSmall, container = c.surfaceContainerLowest, singleLine = false, maxLines = 3) }
             item("desc") { Field(vm.description, { vm.description = it }, "Beschreibung", container = c.surfaceContainerLowest, singleLine = false) }
             item("nums") {
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Field(vm.servings, { vm.servings = it }, "Portionen", Modifier.weight(1f), Ic.Users, container = c.surfaceContainerLowest, keyboard = KeyboardOptions(keyboardType = KeyboardType.Decimal))
-                    Field(vm.total, { vm.total = it }, "Gesamtzeit", Modifier.weight(1f), Ic.Clock, container = c.surfaceContainerLowest)
-                }
-            }
-            item("times") {
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Field(vm.prep, { vm.prep = it }, "Vorbereitung", Modifier.weight(1f), Ic.Utensils, container = c.surfaceContainerLowest)
-                    Field(vm.perform, { vm.perform = it }, "Kochzeit", Modifier.weight(1f), Ic.Flame, container = c.surfaceContainerLowest)
+                val number = KeyboardOptions(keyboardType = KeyboardType.Decimal)
+                Group {
+                    Row(Modifier.divider(true, 0.dp, 0.dp), Arrangement.spacedBy(16.dp)) {
+                        TextRow("Portionen", vm.servings, { vm.servings = it }, Modifier.weight(1f), "4", keyboard = number)
+                        TextRow("Gesamtzeit", vm.total, { vm.total = it }, Modifier.weight(1f), "45 Min")
+                    }
+                    Row(Modifier.divider(true, 0.dp, 0.dp), Arrangement.spacedBy(16.dp)) {
+                        TextRow("Vorbereitung", vm.prep, { vm.prep = it }, Modifier.weight(1f), "15 Min")
+                        TextRow("Kochzeit", vm.perform, { vm.perform = it }, Modifier.weight(1f), "30 Min")
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                        TextRow("Ergibt (Menge)", vm.yieldAmount, { vm.yieldAmount = it }, Modifier.weight(1f), "2", keyboard = number)
+                        TextRow("Ergibt (was)", vm.yieldText, { vm.yieldText = it }, Modifier.weight(1f), "Brote")
+                    }
                 }
             }
             item("org") {
                 FlowRow(Modifier.padding(top = 4.dp), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(8.dp)) {
                     val a = remember { Anchor() }
-                    vm.categories.forEach { o -> androidx.compose.runtime.key(o.id()) { Chip(o.name(), true, icon = Ic.X) { vm.categories.removeAll { it.id() == o.id() } } } }
-                    vm.tags.forEach { o -> androidx.compose.runtime.key(o.id()) { Chip(o.name(), false, icon = Ic.X) { vm.tags.removeAll { it.id() == o.id() } } } }
-                    Chip("Kategorien und Tags", false, Modifier.anchor(a), Ic.Plus) { tray.open(a.rect) { OrganizerTray(vm) } }
+                    vm.categories.forEach { o -> androidx.compose.runtime.key(o.id) { Chip(o.name, true, icon = Ic.X) { vm.categories.removeAll { it.id == o.id } } } }
+                    vm.tags.forEach { o -> androidx.compose.runtime.key(o.id) { Chip(o.name, false, icon = Ic.X) { vm.tags.removeAll { it.id == o.id } } } }
+                    vm.tools.forEach { o -> androidx.compose.runtime.key(o.id) { Chip(o.name, false, icon = Ic.CookingPot) { vm.tools.removeAll { it.id == o.id } } } }
+                    Chip("Kategorien, Tags, Geräte", false, Modifier.anchor(a), Ic.Plus) { tray.open(a.rect) { OrganizerTray(vm) } }
                 }
             }
             item("ti") { SectionTitle("Zutaten", Modifier.padding(top = 18.dp)) }
             itemsIndexed(vm.ingredients, { _, l -> l.key }, { _, _ -> "l" }) { _, l ->
                 ReorderableItem(reorder, l.key) { dragging ->
-                    LineRow(dragging, Modifier.draggableHandle(onDragStarted = { haptics.performHapticFeedback(HapticFeedbackType.LongPress) }), { vm.ingredients.remove(l) }) {
-                        Focus(vm, l)
-                        Field(l.text, { vm.typed(l, it) }, "250 g Mehl", Modifier.focusRequester(l.focus), keyboard = KeyboardOptions(KeyboardCapitalization.Sentences, imeAction = ImeAction.Next), actions = KeyboardActions(onNext = { vm.addLine(vm.ingredients, l) }), container = c.surfaceContainerLowest, singleLine = false)
+                    Column {
+                        SectionField(l)
+                        LineRow(dragging, Modifier.draggableHandle(onDragStarted = { haptics.performHapticFeedback(HapticFeedbackType.LongPress) }), { a -> tray.open(a) { IngredientTray(vm, l) } }) {
+                            Focus(vm, l)
+                            Field(l.text, { vm.typed(l, it) }, "250 g Mehl", Modifier.focusRequester(l.focus), keyboard = KeyboardOptions(KeyboardCapitalization.Sentences, imeAction = ImeAction.Next), actions = KeyboardActions(onNext = { vm.addLine(vm.ingredients, l) }), container = c.surfaceContainerLowest, singleLine = false)
+                        }
                     }
                 }
             }
@@ -325,16 +485,77 @@ fun EditScreen(route: Route.Edit) {
             item("ts") { SectionTitle("Zubereitung", Modifier.padding(top = 18.dp)) }
             itemsIndexed(vm.steps, { _, l -> l.key }, { _, _ -> "s" }) { i, l ->
                 ReorderableItem(reorder, l.key) { dragging ->
-                    LineRow(dragging, Modifier.draggableHandle(onDragStarted = { haptics.performHapticFeedback(HapticFeedbackType.LongPress) }), { vm.steps.remove(l) }) {
-                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            if (l.head.isNotBlank() || l.originalHead.isNotBlank()) Field(l.head, { l.head = it }, "Kurztitel", container = c.surfaceContainerLowest, style = MaterialTheme.typography.titleMedium)
-                            Focus(vm, l)
-                            Field(l.text, { l.text = it }, "Schritt ${i + 1}", Modifier.focusRequester(l.focus), keyboard = KeyboardOptions(KeyboardCapitalization.Sentences), container = c.surfaceContainerLowest, singleLine = false, minLines = 2, maxLines = 14)
+                    Column {
+                        SectionField(l)
+                        LineRow(dragging, Modifier.draggableHandle(onDragStarted = { haptics.performHapticFeedback(HapticFeedbackType.LongPress) }), { a -> tray.open(a) { StepTray(vm, l) { target = l; if (it) stepPhoto.camera() else stepPhoto.gallery() } } }) {
+                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                if (l.headed) Field(l.head, { l.head = it }, "Kurztitel", container = c.surfaceContainerLowest, style = MaterialTheme.typography.titleMedium)
+                                Focus(vm, l)
+                                Field(l.text, { vm.typedStep(l, it) }, "Schritt ${i + 1}", Modifier.focusRequester(l.focus), keyboard = KeyboardOptions(KeyboardCapitalization.Sentences), container = c.surfaceContainerLowest, singleLine = false, minLines = 2, maxLines = 14)
+                                StepExtras(vm, l)
+                            }
                         }
                     }
                 }
             }
             item("as") { AddRow("Schritt") { vm.addLine(vm.steps) } }
+
+            item("tn") { SectionTitle("Notizen", Modifier.padding(top = 18.dp)) }
+            items(vm.notes, key = { it.key }) { n ->
+                Row(Modifier.animateItem(Springs.fade(), Springs.offset, Springs.fade()).fillMaxWidth().background(c.surfaceContainerLowest, CardShape)) {
+                    Column(Modifier.weight(1f)) {
+                        Field(n.title, { n.title = it }, "Titel", container = Color.Transparent, style = MaterialTheme.typography.titleMedium, keyboard = KeyboardOptions(KeyboardCapitalization.Sentences))
+                        Field(n.text, { n.text = it }, "Tipp, Variante, Lagerung …", Modifier.padding(bottom = 4.dp), container = Color.Transparent, singleLine = false, maxLines = 14, keyboard = KeyboardOptions(KeyboardCapitalization.Sentences))
+                    }
+                    Box(pressIcon { vm.notes.remove(n) }.size(44.dp, 52.dp), Alignment.Center) { Icon(Ic.X, "Notiz entfernen", Modifier.size(18.dp), c.onSurfaceVariant) }
+                }
+            }
+            item("an") { AddRow("Notiz") { vm.notes += EditNote("", "", UUID.randomUUID().toString()) } }
+
+            item("tf") { SectionTitle("Anhänge", Modifier.padding(top = 18.dp)) }
+            if (vm.assets.isNotEmpty()) item("files") {
+                Group {
+                    vm.assets.forEachIndexed { i, f ->
+                        val a = remember(f) { Anchor() }
+                        MenuRow(if (f.str("icon") == "mdi-file-image") Ic.Image else Ic.FileText, f.name, modifier = Modifier.anchor(a), divider = i < vm.assets.lastIndex, trailing = { Icon(Ic.X, "Entfernen", pressIcon { vm.assets.remove(f) }.size(18.dp), c.onSurfaceVariant) }) { openAsset(app, ctx, r.id, f.str("fileName")) }
+                    }
+                }
+            }
+            item("af") { PillButton(if (vm.attaching) "Wird hochgeladen" else "Datei", Modifier.fillMaxWidth(), Ic.Plus, loading = vm.attaching, container = c.surfaceContainerHigh, content = c.onSurface, height = 50.dp) { file(arrayOf("*/*")) } }
+
+            item("more") {
+                Column(Modifier.padding(top = 18.dp), Arrangement.spacedBy(10.dp)) {
+                    SectionTitle("Weitere Angaben")
+                    Group {
+                        TextRow("Original-Link", vm.link, { vm.link = it }, hint = "https://…", divider = true, keyboard = KeyboardOptions(keyboardType = KeyboardType.Uri))
+                        FoldRow("Nährwerte pro Portion", vm.nutrition.values.count { it.isNotBlank() }.let { if (it == 0) null else "$it Werte" }, showNutrition, true) { showNutrition = !showNutrition }
+                        Fold(showNutrition) {
+                            NutrientFields.forEachIndexed { i, (k, l, u) -> TextRow("$l ($u)", vm.nutrition[k].orEmpty(), { vm.nutrition[k] = it }, divider = true, hint = if (i == 0) "350" else "", keyboard = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Next)) }
+                            Hint("Zeigt das Rezept erst, wenn unter Einstellungen „Nährwerte zeigen“ an ist.", Modifier.padding(vertical = 10.dp))
+                        }
+                        FoldRow("Einstellungen", null, showSettings, vm.members.size > 1 || user?.advanced == true) { showSettings = !showSettings }
+                        Fold(showSettings) {
+                            val mine = user?.id == r.userId
+                            RecipeSwitches(vm.settings, mine) { k, on -> vm.settings[k] = on }
+                        }
+                        if (vm.members.size > 1 && (user?.admin == true || user?.id == r.userId)) {
+                            val a = remember { Anchor() }
+                            MenuRow(null, "Gehört", value = vm.members.firstOrNull { it.id == vm.owner }?.str("fullName"), modifier = Modifier.anchor(a), chevron = true, divider = user?.advanced == true) {
+                                tray.open(a.rect) { Choose("Wem gehört das Rezept?", vm.members, { it.id == vm.owner }, { it.str("fullName").ifBlank { it.str("username") } }) { if (it != null) vm.owner = it.id; tray.close() } }
+                            }
+                        }
+                        if (user?.advanced == true || vm.extras.isNotEmpty()) {
+                            vm.extras.forEach { e -> androidx.compose.runtime.key(e.id) {
+                                Row(Modifier.divider(true, 0.dp, 0.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+                                    TextRow("Feld", e.key, { e.key = it }, Modifier.weight(1f)); TextRow("Wert", e.value, { e.value = it }, Modifier.weight(1.4f))
+                                    Icon(Ic.X, "Feld entfernen", pressIcon { vm.extras.remove(e) }.size(18.dp), c.onSurfaceVariant)
+                                }
+                            } }
+                            MenuRow(Ic.Plus, "Zusatzfeld für die API", c.primary) { vm.extras += EditExtra("", "") }
+                        }
+                    }
+                }
+            }
         }
         }
         val slack = with(LocalDensity.current) { 14.dp.toPx() }
@@ -345,7 +566,7 @@ fun EditScreen(route: Route.Edit) {
         CompositionLocalProvider(LocalGlass provides state) {
         Row(Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
             RoundButton(Ic.X, "Schließen") { leave() }
-            PillButton("Sichern", height = 44.dp, enabled = vm.name.isNotBlank() && vm.dirty, loading = vm.saving) {
+            PillButton("Sichern", height = 44.dp, enabled = vm.name.isNotBlank() && vm.dirty && !vm.attaching, loading = vm.saving) {
                 vm.save({ u -> withContext(Dispatchers.IO) { photoUpload(ctx, u) } }) { saved ->
                     nav.back()
                     val top = nav.top
@@ -363,7 +584,7 @@ private fun Focus(vm: EditVm, l: EditLine) = LaunchedEffect(vm.fresh) {
 }
 
 @Composable
-private fun LineRow(dragging: Boolean, handle: Modifier, onRemove: () -> Unit, content: @Composable () -> Unit) {
+private fun LineRow(dragging: Boolean, handle: Modifier, onMenu: (androidx.compose.ui.geometry.Rect) -> Unit, content: @Composable () -> Unit) {
     val c = MaterialTheme.colorScheme
     val lift by animateFloatAsState(if (dragging) 1f else 0f, Springs.bouncy(), label = "lift")
     Row(
@@ -372,7 +593,8 @@ private fun LineRow(dragging: Boolean, handle: Modifier, onRemove: () -> Unit, c
     ) {
         Box(handle.padding(start = 6.dp).size(36.dp, 48.dp), Alignment.Center) { Icon(Ic.GripVertical, "Verschieben", Modifier.size(20.dp), c.outline) }
         Box(Modifier.weight(1f)) { content() }
-        Box(pressIcon(onRemove).size(44.dp, 48.dp), Alignment.Center) { Icon(Ic.X, "Entfernen", Modifier.size(18.dp), c.onSurfaceVariant) }
+        val a = remember { Anchor() }
+        Box(Modifier.anchor(a).then(pressIcon { onMenu(a.rect) }).size(44.dp, 48.dp), Alignment.Center) { Icon(Ic.Ellipsis, "Mehr zu dieser Zeile", Modifier.size(20.dp), c.onSurfaceVariant) }
     }
 }
 
@@ -393,26 +615,3 @@ private fun Discard(onDiscard: () -> Unit) {
     }
 }
 
-@Composable
-private fun OrganizerTray(vm: EditVm) {
-    var text by remember { mutableStateOf("") }
-    val q = text.trim()
-    @Composable fun group(title: String, kind: String, all: List<JsonObject>, on: MutableList<JsonObject>) {
-        Label(title)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            all.filter { q.isEmpty() || it.name().contains(q, true) }.take(40).forEach { o ->
-                val sel = on.any { it.id() == o.id() }
-                androidx.compose.runtime.key(o.id()) { Chip(o.name(), sel) { if (sel) on.removeAll { it.id() == o.id() } else on.add(o) } }
-            }
-            if (q.isNotEmpty() && all.none { it.name().equals(q, true) }) Chip("„$q“ anlegen", false, icon = Ic.Plus) { vm.create(kind, q); text = "" }
-        }
-    }
-    Column(Modifier.padding(24.dp), Arrangement.spacedBy(12.dp)) {
-        Text("Einordnen", style = MaterialTheme.typography.headlineMedium)
-        Field(text, { text = it }, "Suchen oder neu anlegen", icon = Ic.Tag)
-        Column(Modifier.heightIn(max = 380.dp).verticalScroll(rememberScrollState()), Arrangement.spacedBy(10.dp)) {
-            group("Kategorien", "categories", vm.allCategories, vm.categories)
-            group("Tags", "tags", vm.allTags, vm.tags)
-        }
-    }
-}
