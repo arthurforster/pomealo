@@ -26,7 +26,7 @@
     <string name="nutrition_grams">%1$s g</string>
     <string name="dish_source">Original på %1$s</string>
     <string name="dish_source_site">Original på hjemmesiden</string>
-    <string name="cook_close">Luk tilberedningsvisning</string>
+    <string name="cook_close">Afslut madlavningen</string>
     <string name="cook_all_ingredients">Alle ingredienser</string>
     <string name="cook_previous">Forrige trin</string>
     <string name="cook_next">Næste trin</string>
@@ -77,8 +77,8 @@
     <string name="share_create">Opret link</string>
     <string name="share_active">Aktive links</string>
     <string name="share_expired">Udløbet</string>
-    <string name="share_until">Udløber: %1$s</string>
-    <string name="share_created">Oprettet: %1$s</string>
+    <string name="share_until">Udløber den %1$s</string>
+    <string name="share_created">Oprettet den %1$s</string>
     <string name="share_delete">Slet link</string>
     <string name="export_title">Eksportér</string>
     <string name="export_archive">Mealie-arkiv</string>
@@ -89,7 +89,7 @@
     <string name="export_save">Gem</string>
     <string name="made_today">Lavet i dag</string>
     <string name="made_yesterday">Lavet i går</string>
-    <string name="made_on">Lavet %1$s</string>
+    <string name="made_on">Lavet den %1$s</string>
     <string name="made_note">Hvordan var det? (valgfrit)</string>
     <string name="made_also">Registrér også ”%1$s”</string>
     <string name="made_save">Registrér</string>
@@ -117,7 +117,7 @@
     </plurals>
     <string name="to_plan_today">På menuen i dag</string>
     <string name="to_plan_tomorrow">På menuen i morgen</string>
-    <string name="to_plan_on">På menuen: %1$s</string>
+    <string name="to_plan_on">På menuen %1$s</string>
     <string name="to_plan_add">Føj til madplan</string>
     <string name="to_plan_done">Planlagt: %1$s, %2$s</string>
     <plurals name="timers_title">

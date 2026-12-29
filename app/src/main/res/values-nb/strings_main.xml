@@ -2,7 +2,7 @@
 <resources>
     <string name="tab_recipes">Oppskrifter</string>
     <string name="tab_plan">Plan</string>
-    <string name="tab_shopping">Innkjøp</string>
+    <string name="tab_shopping">Handleliste</string>
     <string name="tab_more">Mer</string>
     <string name="dock_create">Legg til oppskrift</string>
     <string name="island_import_done">Oppskriften er klar</string>

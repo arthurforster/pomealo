@@ -78,5 +78,5 @@
     <string name="hub_backups">Sikkerhetskopier</string>
     <string name="hub_maintenance">Vedlikehold</string>
     <string name="hub_status">Status</string>
-    <string name="hub_status_sub">Versjon, sjekker og e-post</string>
+    <string name="hub_status_sub">Versjon, kontroll og e-post</string>
 </resources>

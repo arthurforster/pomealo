@@ -81,15 +81,15 @@
     </plurals>
     <string name="bulk_settings_text">Gjelder for alle valgte oppskrifter og erstatter de nåværende innstillingene deres.</string>
     <string name="bulk_settings_done">Innstillingene er tatt i bruk</string>
-    <string name="exports_title">Eksporter</string>
+    <string name="exports_title">Eksporterte filer</string>
     <string name="exports_delete_all">Slett alle</string>
-    <string name="exports_delete_title">Vil du slette alle eksporter?</string>
+    <string name="exports_delete_title">Vil du slette alle eksporterte filer?</string>
     <string name="exports_delete_text">Bare zip-filene forsvinner, oppskriftene dine blir værende.</string>
-    <string name="exports_empty">Ingen eksporter</string>
+    <string name="exports_empty">Ingen eksporterte filer</string>
     <string name="exports_empty_text">Velg hva du vil ta med deg, under «Administrer oppskrifter».</string>
     <string name="exports_text">Mealie beholder filene bare en kort stund. Trykk på en for å lagre den.</string>
     <string name="exports_row">Oppskrifter · %1$s</string>
-    <string name="exports_until">Utløper: %1$s</string>
+    <string name="exports_until">Utløper %1$s</string>
     <string name="exports_file">oppskrifter-%1$s.zip</string>
     <string name="finder_title">Hva har du?</string>
     <string name="finder_add">Legg til en ingrediens</string>

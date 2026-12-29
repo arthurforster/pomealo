@@ -21,10 +21,10 @@
     <string name="prompts_own">Din instruktion til AI’en</string>
     <string name="prompts_own_hint">For eksempel: Brug altid gram og milliliter.</string>
     <string name="prompts_own_text">Mealie føjer den til alle opgaver, der opretter opskrifter.</string>
-    <string name="prompts_tasks">Enkelte opgaver</string>
+    <string name="prompts_tasks">De enkelte opgaver</string>
     <string name="prompts_extended">Udvidet</string>
     <string name="prompts_replaced">Egen</string>
-    <string name="prompts_system">Denne opgave overfører kun det, der står i kilden. Ændringer kan gøre import mindre pålidelig.</string>
+    <string name="prompts_system">Denne opgave overfører kun det, der står i kilden. Ændringer kan gøre importen mindre pålidelig.</string>
     <string name="prompts_changed">Mealie har ændret sin skabelon, siden du erstattede den. Sammenlign de to, eller gå tilbage til standard.</string>
     <string name="prompts_mode_default">Standard</string>
     <string name="prompts_mode_append">Udvid</string>
@@ -75,9 +75,9 @@
     <string name="ai_unused">Bruges ikke</string>
     <string name="ai_connect">Tilslut udbyder</string>
     <string name="ai_connect_more">Tilslut en udbyder mere</string>
-    <string name="ai_enrich">Finpuds importer</string>
+    <string name="ai_enrich">Finpuds importerede opskrifter</string>
     <string name="ai_enrich_sub">Knytter ingredienser til trinnene og tilføjer tider, også ved almindelige links.</string>
-    <string name="ai_who">Hvem laver mad med?</string>
+    <string name="ai_who">Hvem er med i køkkenet?</string>
     <string name="ai_transcription">%1$s-transskription</string>
     <string name="ai_connected">%1$s er tilsluttet</string>
     <string name="ai_address">Adresse</string>

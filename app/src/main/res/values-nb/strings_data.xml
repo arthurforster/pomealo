@@ -133,7 +133,7 @@
     </plurals>
     <string name="data_merge_with">Slå sammen med …</string>
     <string name="data_merge">Slå sammen</string>
-    <string name="data_merge_title">Vil du slå sammen?</string>
+    <string name="data_merge_title">Vil du slå dem sammen?</string>
     <string name="data_merge_text">«%1$s» blir til «%2$s» overalt. Etter det finnes ikke «%1$s» lenger.</string>
     <string name="data_delete_title">Vil du slette «%1$s»?</string>
     <string name="data_assign_title">Etikett</string>

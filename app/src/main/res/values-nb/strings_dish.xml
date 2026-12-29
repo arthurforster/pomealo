@@ -25,8 +25,8 @@
     <string name="nutrition_kcal">kcal</string>
     <string name="nutrition_grams">%1$s g</string>
     <string name="dish_source">Original på %1$s</string>
-    <string name="dish_source_site">Original på nettstedet</string>
-    <string name="cook_close">Lukk tilberedningsmodus</string>
+    <string name="dish_source_site">Original på nettsiden</string>
+    <string name="cook_close">Avslutt matlagingen</string>
     <string name="cook_all_ingredients">Alle ingredienser</string>
     <string name="cook_previous">Forrige steg</string>
     <string name="cook_next">Neste steg</string>
@@ -77,8 +77,8 @@
     <string name="share_create">Opprett lenke</string>
     <string name="share_active">Aktive lenker</string>
     <string name="share_expired">Utløpt</string>
-    <string name="share_until">Utløper: %1$s</string>
-    <string name="share_created">Opprettet: %1$s</string>
+    <string name="share_until">Utløper %1$s</string>
+    <string name="share_created">Opprettet %1$s</string>
     <string name="share_delete">Slett lenke</string>
     <string name="export_title">Eksporter</string>
     <string name="export_archive">Mealie-arkiv</string>
@@ -103,7 +103,7 @@
     <string name="to_list_unnamed">Liste</string>
     <string name="to_list_adding">Legger til</string>
     <string name="to_list_new">Opprett en ny liste</string>
-    <string name="to_list_default_name">Innkjøp</string>
+    <string name="to_list_default_name">Handleliste</string>
     <string name="to_list_choose">Velg ingredienser</string>
     <string name="to_list_need">Hva trenger du?</string>
     <string name="to_list_ingredient">Ingrediens</string>
@@ -117,7 +117,7 @@
     </plurals>
     <string name="to_plan_today">På menyen i dag</string>
     <string name="to_plan_tomorrow">På menyen i morgen</string>
-    <string name="to_plan_on">På menyen: %1$s</string>
+    <string name="to_plan_on">På menyen %1$s</string>
     <string name="to_plan_add">Legg til i måltidsplanen</string>
     <string name="to_plan_done">Planlagt: %1$s, %2$s</string>
     <plurals name="timers_title">

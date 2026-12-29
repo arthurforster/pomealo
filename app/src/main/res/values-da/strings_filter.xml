@@ -3,7 +3,7 @@
     <string name="filter_field_category">Kategori</string>
     <string name="filter_field_tag">Mærkat</string>
     <string name="filter_field_food">Ingrediens</string>
-    <string name="filter_field_food_label">Fødevareetiket</string>
+    <string name="filter_field_food_label">Varegruppe</string>
     <string name="filter_field_tool">Redskab</string>
     <string name="filter_field_household">Husstand</string>
     <string name="filter_field_owner">Tilhører</string>
@@ -68,8 +68,8 @@
     <string name="filter_add">Betingelse</string>
     <string name="filter_bad">Mealie forstår ikke dette filter.</string>
     <plurals name="filter_matches_all">
-        <item quantity="one">Uden en betingelse passer den ene opskrift.</item>
-        <item quantity="other">Uden en betingelse passer alle %1$d opskrifter.</item>
+        <item quantity="one">Uden betingelser passer den ene opskrift.</item>
+        <item quantity="other">Uden betingelser passer alle %1$d opskrifter.</item>
     </plurals>
     <plurals name="filter_matches">
         <item quantity="one">%1$d opskrift passer.</item>

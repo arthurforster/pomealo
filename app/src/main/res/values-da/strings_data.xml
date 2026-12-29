@@ -19,22 +19,22 @@
     <string name="book_pdf_save">Gem</string>
     <string name="book_delete">Slet kogebog</string>
     <string name="book_delete_title">Vil du slette ”%1$s”?</string>
-    <string name="book_delete_text">Alle opskrifterne i den bliver.</string>
+    <string name="book_delete_text">Alle opskrifterne i den bliver bevaret.</string>
     <string name="data_categories">Kategorier</string>
     <string name="data_category">Kategori</string>
     <string name="data_category_new">Ny kategori</string>
     <string name="data_category_hint">Supper, desserter …</string>
-    <string name="data_category_stays">Opskrifterne bliver, de mister bare denne kategori.</string>
+    <string name="data_category_stays">Opskrifterne bliver bevaret. De mister bare denne kategori.</string>
     <string name="data_tags">Mærkater</string>
     <string name="data_tag">Mærkat</string>
     <string name="data_tag_new">Ny mærkat</string>
     <string name="data_tag_hint">hurtig, vegetarisk …</string>
-    <string name="data_tag_stays">Opskrifterne bliver, de mister bare denne mærkat.</string>
+    <string name="data_tag_stays">Opskrifterne bliver bevaret. De mister bare denne mærkat.</string>
     <string name="data_tools">Redskaber</string>
     <string name="data_tool">Redskab</string>
     <string name="data_tool_new">Nyt redskab</string>
     <string name="data_tool_hint">Ovn, blender …</string>
-    <string name="data_tool_stays">Opskrifterne bliver, de mister bare dette redskab.</string>
+    <string name="data_tool_stays">Opskrifterne bliver bevaret. De mister bare dette redskab.</string>
     <string name="data_foods">Fødevarer</string>
     <string name="data_food">Fødevare</string>
     <string name="data_food_new">Ny fødevare</string>
@@ -45,16 +45,16 @@
     <string name="data_unit_new">Ny enhed</string>
     <string name="data_unit_hint">Gram, spiseske …</string>
     <string name="data_unit_stays">Den kommer til at mangle i opskrifter og på indkøbslister.</string>
-    <string name="data_labels">Etiketter</string>
-    <string name="data_label">Etiket</string>
-    <string name="data_label_new">Ny etiket</string>
+    <string name="data_labels">Varegrupper</string>
+    <string name="data_label">Varegruppe</string>
+    <string name="data_label_new">Ny varegruppe</string>
     <string name="data_label_hint">Bagning, drikkevarer …</string>
-    <string name="data_label_stays">Fødevarerne bliver og står så under Andet.</string>
+    <string name="data_label_stays">Fødevarerne bliver bevaret og står så under Andet.</string>
     <string name="seed_foods_sub">Almindelige fødevarer på dansk</string>
-    <string name="seed_foods_text">Mealie tilføjer mange almindelige fødevarer på dansk. Det, der allerede findes, bliver.</string>
+    <string name="seed_foods_text">Mealie tilføjer mange almindelige fødevarer på dansk. Det, der allerede findes, bliver bevaret.</string>
     <string name="seed_foods_done">Fødevarerne er indlæst</string>
     <string name="seed_units_sub">Almindelige enheder på dansk</string>
-    <string name="seed_units_text">Mealie tilføjer mange almindelige enheder på dansk. Det, der allerede findes, bliver.</string>
+    <string name="seed_units_text">Mealie tilføjer mange almindelige enheder på dansk. Det, der allerede findes, bliver bevaret.</string>
     <string name="seed_units_done">Enhederne er indlæst</string>
     <string name="seed_title">Vil du indlæse standarddata?</string>
     <plurals name="seed_doubles">
@@ -68,7 +68,7 @@
         <item quantity="one">%1$d valgt</item>
         <item quantity="other">%1$d valgt</item>
     </plurals>
-    <string name="data_assign_label">Tildel etiket</string>
+    <string name="data_assign_label">Tildel varegruppe</string>
     <plurals name="data_delete_many">
         <item quantity="one">Vil du slette %1$d post?</item>
         <item quantity="other">Vil du slette %1$d poster?</item>
@@ -92,10 +92,10 @@
         <item quantity="other">%1$d fjernet</item>
     </plurals>
     <plurals name="data_label_for">
-        <item quantity="one">Etiket til %1$d fødevare</item>
-        <item quantity="other">Etiket til %1$d fødevarer</item>
+        <item quantity="one">Varegruppe til %1$d fødevare</item>
+        <item quantity="other">Varegruppe til %1$d fødevarer</item>
     </plurals>
-    <string name="data_label_clear">Ingen etiket</string>
+    <string name="data_label_clear">Ingen varegruppe</string>
     <plurals name="data_changed">
         <item quantity="one">%1$d ændret</item>
         <item quantity="other">%1$d ændret</item>
@@ -104,7 +104,7 @@
     <string name="data_abbreviation">Forkortelse</string>
     <string name="data_abbreviation_hint">spsk</string>
     <string name="data_abbreviation_plural">Forkortet flertal</string>
-    <string name="data_shopping_label">Etiket på indkøbslisten</string>
+    <string name="data_shopping_label">Varegruppe</string>
     <string name="data_label_none">Ingen</string>
     <string name="data_on_hand">Har vi altid</string>
     <string name="data_on_hand_sub">Kommer ikke med på indkøbslisten</string>
@@ -133,10 +133,10 @@
     </plurals>
     <string name="data_merge_with">Kombinér med …</string>
     <string name="data_merge">Kombinér</string>
-    <string name="data_merge_title">Vil du kombinere?</string>
+    <string name="data_merge_title">Vil du kombinere dem?</string>
     <string name="data_merge_text">”%1$s” bliver til ”%2$s” overalt. Derefter findes ”%1$s” ikke længere.</string>
     <string name="data_delete_title">Vil du slette ”%1$s”?</string>
-    <string name="data_assign_title">Etiket</string>
+    <string name="data_assign_title">Varegruppe</string>
     <string name="unit_gram">gram</string>
     <string name="unit_kilogram">kilogram</string>
     <string name="unit_milliliter">milliliter</string>

@@ -23,11 +23,11 @@
     <string name="create_ai_later">Mealie leser bilder, tekster og dokumenter fra versjon %1$s. Oppdater serveren din, så fungerer det her også.</string>
     <string name="create_title">Ny oppskrift</string>
     <string name="create_tile_link">Lenke</string>
-    <string name="create_tile_link_sub">Fra et nettsted</string>
+    <string name="create_tile_link_sub">Fra en nettside</string>
     <string name="create_tile_photo">Bilde</string>
     <string name="create_tile_photo_sub">Kokebok, lapp</string>
     <string name="create_tile_video">Lenke, video</string>
-    <string name="create_tile_video_sub">Nettsted, TikTok</string>
+    <string name="create_tile_video_sub">Nettside, TikTok</string>
     <string name="create_tile_text">Tekst</string>
     <string name="create_tile_text_sub">Lim inn oppskrift</string>
     <string name="create_tile_document">Dokument</string>
@@ -92,7 +92,7 @@
     <string name="migrate_cookn">Eksporter en kokebok eller meny i formatet «Cook\'n» og endre filendelsen til .zip.</string>
     <string name="migrate_chowdown">Last ned kodelageret som zip.</string>
     <string name="migrate_mealie_alpha">Eksporter oppskriftene fra den gamle installasjonen som zip.</string>
-    <string name="migrate_name_nextcloud">Nextcloud kokebok</string>
+    <string name="migrate_name_nextcloud">Nextcloud Cookbook</string>
     <string name="migrate_name_mealie_alpha">Mealie før versjon 1</string>
     <string name="migrate_choose_zip">Velg zip-fil</string>
     <string name="migrate_choose_csv">Velg CSV-fil</string>
@@ -102,7 +102,7 @@
     <string name="migrate_afterwards">Etterpå</string>
     <string name="migrate_reports">Rapporter</string>
     <string name="migrate_reports_sub">Hva som gikk bra, og hva som ikke gjorde det</string>
-    <string name="migrate_exports">Eksporter</string>
+    <string name="migrate_exports">Eksporterte filer</string>
     <string name="migrate_exports_sub">Zip-filer fra «Administrer oppskrifter»</string>
     <string name="migrate_from">Fra %1$s</string>
     <string name="migrate_tag">Merk nye oppskrifter</string>
@@ -124,7 +124,7 @@
     <string name="report_line">%1$s · %2$s</string>
     <string name="report_delete">Slett rapport</string>
     <string name="report_delete_title">Vil du slette rapporten?</string>
-    <string name="report_delete_text">Bare denne rapporten (%1$s) forsvinner. Alt som er importert, blir værende.</string>
+    <string name="report_delete_text">Bare rapporten fra %1$s forsvinner. Alt som er importert, blir værende.</string>
     <plurals name="report_done">
         <item quantity="one">%1$d fullført</item>
         <item quantity="other">%1$d fullført</item>

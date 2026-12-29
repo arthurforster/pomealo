@@ -47,12 +47,12 @@
     <string name="edit_add_file">Fil</string>
     <string name="edit_more_details">Flere oplysninger</string>
     <string name="edit_link">Oprindeligt link</string>
-    <string name="edit_nutrition">Ernæring pr. portion</string>
+    <string name="edit_nutrition">Næringsindhold pr. portion</string>
     <plurals name="edit_nutrition_count">
         <item quantity="one">%1$d værdi</item>
         <item quantity="other">%1$d værdier</item>
     </plurals>
-    <string name="edit_nutrition_hint">Vises først i opskriften, når ”Vis ernæring” er slået til under Indstillinger.</string>
+    <string name="edit_nutrition_hint">Vises først i opskriften, når ”Vis næringsindhold” er slået til under Indstillinger.</string>
     <string name="edit_settings">Indstillinger</string>
     <string name="edit_owner">Ejer</string>
     <string name="edit_owner_title">Hvem ejer opskriften?</string>
@@ -70,7 +70,7 @@
     <string name="step_image_remove">Fjern billede</string>
     <string name="setting_public">Offentlig</string>
     <string name="setting_public_sub">Kan ses uden login, hvis gruppen og husstanden er offentlige</string>
-    <string name="setting_nutrition">Vis ernæring</string>
+    <string name="setting_nutrition">Vis næringsindhold</string>
     <string name="setting_assets">Vis bilag</string>
     <string name="setting_landscape">Liggende visning</string>
     <string name="setting_landscape_sub">Bredt layout i browseren</string>
@@ -123,7 +123,7 @@
     <string name="step_from_text">Find i teksten</string>
     <string name="step_notes">Noter</string>
     <string name="step_duration_example">10 min</string>
-    <string name="step_duration_hint">Tilberedningsvisningen tilbyder en timer til det. Et tomt felt betyder, at der ikke er nogen fast varighed.</string>
+    <string name="step_duration_hint">Så får du en timer til trinnet, når du laver retten. Et tomt felt betyder: ingen fast varighed.</string>
     <string name="organize_title">Organisér</string>
     <string name="organize_tools">Redskaber</string>
 </resources>

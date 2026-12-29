@@ -29,8 +29,8 @@
     <string name="tokens_hint">Den som har et token, kan gjøre alt i ditt navn. Slett dem du ikke lenger trenger.</string>
     <string name="tokens_delete_title">Vil du slette «%1$s»?</string>
     <string name="tokens_delete_text">Enheten eller programmet med dette tokenet mister tilgangen med en gang.</string>
-    <string name="tokens_since_here">Denne telefonen, opprettet: %1$s</string>
-    <string name="tokens_since">Opprettet: %1$s</string>
+    <string name="tokens_since_here">Denne telefonen, opprettet %1$s</string>
+    <string name="tokens_since">Opprettet %1$s</string>
     <string name="tokens_name_hint">Til hva? For eksempel Home Assistant</string>
     <string name="tokens_create">Opprett</string>
     <string name="tokens_copy_now">Kopier det nå</string>
@@ -69,10 +69,10 @@
     <string name="house_private">Privat husholdning</string>
     <string name="house_private_sub">Ingenting er synlig uten innlogging. Delte lenker fungerer fortsatt.</string>
     <string name="house_lock">Beskytt oppskrifter mot andre</string>
-    <string name="house_lock_sub">Andre husholdninger kan se oppskriftene deres, men ikke endre dem</string>
+    <string name="house_lock_sub">Andre husholdninger kan se oppskriftene dine, men ikke endre dem</string>
     <string name="house_new_recipes">Nye oppskrifter er fra starten av</string>
     <string name="house_new_public">Offentlige</string>
-    <string name="house_new_nutrition">Med ernæring</string>
+    <string name="house_new_nutrition">Med næringsinnhold</string>
     <string name="house_new_assets">Med vedlegg</string>
     <string name="house_new_landscape">I landskapsvisning</string>
     <string name="house_new_landscape_sub">Bare i nettleseren</string>
@@ -153,5 +153,5 @@
     <string name="users_reset_text">Send den bare til %1$s. Den som har lenken, kan velge et nytt passord i nettleseren eller i Pomealo.</string>
     <string name="users_delete">Slett konto</string>
     <string name="users_delete_title">Vil du slette kontoen til %1$s?</string>
-    <string name="users_delete_text">Oppskriftene går over til noen andre i gruppen. Handlelistene, måltidsplanene og kommentarene til denne personen blir også slettet.</string>
+    <string name="users_delete_text">Oppskriftene går over til noen andre i gruppen. Handlelistene, de planlagte rettene og kommentarene til denne personen blir også slettet.</string>
 </resources>

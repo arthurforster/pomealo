@@ -13,7 +13,7 @@
     <string name="event_list_updated">Liste ændret</string>
     <string name="event_list_deleted">Liste slettet</string>
     <string name="event_people">Personer</string>
-    <string name="event_user_signup">En ny er kommet med</string>
+    <string name="event_user_signup">Nyt medlem</string>
     <string name="event_cookbooks">Kogebøger</string>
     <string name="event_cookbook_created">Ny kogebog</string>
     <string name="event_cookbook_updated">Kogebog ændret</string>
@@ -26,10 +26,10 @@
     <string name="event_category_created">Ny kategori</string>
     <string name="event_category_updated">Kategori ændret</string>
     <string name="event_category_deleted">Kategori slettet</string>
-    <string name="event_labels">Etiketter</string>
-    <string name="event_label_created">Ny etiket</string>
-    <string name="event_label_updated">Etiket ændret</string>
-    <string name="event_label_deleted">Etiket slettet</string>
+    <string name="event_labels">Varegrupper</string>
+    <string name="event_label_created">Ny varegruppe</string>
+    <string name="event_label_updated">Varegruppe ændret</string>
+    <string name="event_label_deleted">Varegruppe slettet</string>
     <string name="notify_title">Notifikationer</string>
     <string name="notify_new">Ny notifikation</string>
     <string name="notify_empty">Ingen notifikationer endnu</string>
@@ -96,10 +96,10 @@
     <string name="clean_done">Der er ryddet op</string>
     <string name="clean_temp_action">Slet midlertidige filer</string>
     <string name="clean_temp_title">Vil du slette midlertidige filer?</string>
-    <string name="clean_temp_text">Mealie sletter filer, der er tilovers fra importer og eksporter. Opskrifterne bliver ikke berørt.</string>
+    <string name="clean_temp_text">Mealie sletter filer, der er tilovers fra import og eksport. Opskrifterne bliver ikke berørt.</string>
     <string name="clean_images_action">Slet gamle billeder</string>
     <string name="clean_images_title">Vil du slette gamle billeder?</string>
-    <string name="clean_images_text">Mealie sletter billeder i gamle formater. De fotos, du ser på opskrifterne, bliver.</string>
+    <string name="clean_images_text">Mealie sletter billeder i gamle formater. De fotos, du ser på opskrifterne, bliver bevaret.</string>
     <plurals name="clean_images_count">
         <item quantity="one">%1$d billede</item>
         <item quantity="other">%1$d billeder</item>
@@ -154,7 +154,7 @@
     <string name="server_signup">Registrering</string>
     <string name="server_signup_open">Åben for alle</string>
     <string name="server_signup_invite">Kun med invitation</string>
-    <string name="server_token_time">Login varer</string>
+    <string name="server_token_time">Login gælder i</string>
     <plurals name="server_token_hours">
         <item quantity="one">%1$d time</item>
         <item quantity="other">%1$d timer</item>
@@ -176,7 +176,7 @@
     <string name="backup_download">Gem på telefonen</string>
     <string name="backup_restore_row">Gendan denne backup</string>
     <string name="backup_restore">Gendan</string>
-    <string name="backup_restore_title">Hele serveren bliver ført tilbage til denne backup: %1$s</string>
+    <string name="backup_restore_title">Hele serveren bliver, som den var den %1$s.</string>
     <string name="backup_restore_text">Alt, der er kommet til siden da, forsvinder for alle: opskrifter, billeder, madplaner, indkøbslister og brugere. Det kan ikke fortrydes. Du skal måske logge ind igen bagefter.</string>
     <string name="backup_restore_ok">Ja, det nuværende indhold må overskrives</string>
     <string name="backup_restore_tip">Tip: Lav en frisk backup først.</string>

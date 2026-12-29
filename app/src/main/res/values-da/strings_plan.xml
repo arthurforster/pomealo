@@ -21,14 +21,14 @@
     <string name="plan_note_text_hint">Bord klokken syv</string>
     <string name="plan_move_up">Flyt op</string>
     <string name="plan_move_down">Flyt ned</string>
-    <string name="plan_reroll">Slå igen</string>
-    <string name="plan_roll_recipe">Slå om en opskrift</string>
+    <string name="plan_reroll">Slå terningen igen</string>
+    <string name="plan_roll_recipe">Lad terningen vælge en opskrift</string>
     <string name="plan_entry_to_shopping">Føj til indkøbsliste</string>
     <string name="plan_remove">Fjern fra madplan</string>
     <string name="plan_roll_title">Hvad skal terningen vælge?</string>
     <string name="plan_roll_today">En tilfældig opskrift til i dag</string>
     <string name="plan_roll_tomorrow">En tilfældig opskrift til i morgen</string>
-    <string name="plan_roll_on">%1$s: en tilfældig opskrift</string>
+    <string name="plan_roll_on">En tilfældig opskrift til %1$s</string>
     <string name="plan_roll_rules">Regler for terningen</string>
     <string name="plan_pick_title">%1$s, %2$s</string>
     <string name="plan_pick_title_week">%1$s, denne uge</string>
@@ -55,7 +55,7 @@
     <string name="rule_recipes">Disse opskrifter kan vælges</string>
     <string name="rule_delete">Slet regel</string>
     <string name="rule_delete_title">Vil du slette reglen?</string>
-    <string name="rule_delete_text">Reglen ”%1$s”. Dine opskrifter bliver.</string>
+    <string name="rule_delete_text">Reglen ”%1$s”. Dine opskrifter bliver bevaret.</string>
     <string name="discard_title">Vil du kassere ændringerne?</string>
     <string name="discard_action">Kassér</string>
     <string name="ical_title">Kalenderabonnement</string>
@@ -85,8 +85,8 @@
     <string name="ical_turn_off_text">Kalendere, der bruger linket, bliver ikke længere opdateret.</string>
     <string name="ical_turn_off_action">Slå fra</string>
     <string name="order_title">Rækkefølge</string>
-    <string name="order_empty">Ingen etiketter endnu</string>
-    <string name="order_empty_text">Opret først etiketter, så kan du ordne dem her ligesom gangene i din butik.</string>
-    <string name="order_text">Træk etiketterne i den rækkefølge, du går gennem butikken. Den gælder kun for denne liste.</string>
+    <string name="order_empty">Ingen varegrupper endnu</string>
+    <string name="order_empty_text">Opret først varegrupper, så kan du ordne dem her ligesom gangene i din butik.</string>
+    <string name="order_text">Træk varegrupperne på plads i den rækkefølge, du møder dem i butikken. Den gælder kun for denne liste.</string>
     <string name="order_move">Flyt</string>
 </resources>

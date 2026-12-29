@@ -70,7 +70,7 @@
     </plurals>
     <string name="bulk_delete_text">%1$s. Det kan ikke fortrydes.</string>
     <string name="bulk_sort_title">Kategorisér</string>
-    <string name="bulk_sort_text">Disse bliver tilføjet. Det, opskrifterne allerede har, bliver.</string>
+    <string name="bulk_sort_text">Disse bliver tilføjet. Det, opskrifterne allerede har, bliver bevaret.</string>
     <plurals name="bulk_apply">
         <item quantity="one">Anvend på %1$d opskrift</item>
         <item quantity="other">Anvend på %1$d opskrifter</item>
@@ -81,15 +81,15 @@
     </plurals>
     <string name="bulk_settings_text">Gælder for alle valgte opskrifter og erstatter deres nuværende indstillinger.</string>
     <string name="bulk_settings_done">Indstillingerne er anvendt</string>
-    <string name="exports_title">Eksporter</string>
+    <string name="exports_title">Eksporterede filer</string>
     <string name="exports_delete_all">Slet alle</string>
-    <string name="exports_delete_title">Vil du slette alle eksporter?</string>
-    <string name="exports_delete_text">Kun zip-filerne forsvinder, dine opskrifter bliver.</string>
-    <string name="exports_empty">Ingen eksporter</string>
+    <string name="exports_delete_title">Vil du slette alle eksporterede filer?</string>
+    <string name="exports_delete_text">Kun zip-filerne forsvinder. Dine opskrifter bliver bevaret.</string>
+    <string name="exports_empty">Ingen eksporterede filer</string>
     <string name="exports_empty_text">Vælg under ”Administrér opskrifter”, hvad du vil tage med.</string>
     <string name="exports_text">Mealie gemmer kun filerne i kort tid. Tryk på en for at gemme den på telefonen.</string>
     <string name="exports_row">Opskrifter · %1$s</string>
-    <string name="exports_until">Udløber: %1$s</string>
+    <string name="exports_until">Udløber den %1$s</string>
     <string name="exports_file">opskrifter-%1$s.zip</string>
     <string name="finder_title">Hvad har du?</string>
     <string name="finder_add">Tilføj en ingrediens</string>

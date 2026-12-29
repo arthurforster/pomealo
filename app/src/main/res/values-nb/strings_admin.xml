@@ -8,7 +8,7 @@
     <string name="event_plan_created">Noe er planlagt</string>
     <string name="event_plan_updated">Måltidsplan endret</string>
     <string name="event_plan_deleted">Fjernet fra måltidsplanen</string>
-    <string name="event_shopping">Innkjøp</string>
+    <string name="event_shopping">Handlelister</string>
     <string name="event_list_created">Ny liste</string>
     <string name="event_list_updated">Liste endret</string>
     <string name="event_list_deleted">Liste slettet</string>
@@ -96,7 +96,7 @@
     <string name="clean_done">Ryddet opp</string>
     <string name="clean_temp_action">Slett midlertidige filer</string>
     <string name="clean_temp_title">Vil du slette midlertidige filer?</string>
-    <string name="clean_temp_text">Mealie sletter filer som er til overs fra importer og eksporter. Oppskriftene blir ikke berørt.</string>
+    <string name="clean_temp_text">Mealie sletter filer som er til overs fra import og eksport. Oppskriftene blir ikke berørt.</string>
     <string name="clean_images_action">Slett gamle bilder</string>
     <string name="clean_images_title">Vil du slette gamle bilder?</string>
     <string name="clean_images_text">Mealie sletter bilder i gamle formater. Bildene du ser i oppskriftene, blir værende.</string>
@@ -116,7 +116,7 @@
     <string name="server_copy">Kopier opplysninger</string>
     <string name="server_details">Mealie %1$s (%2$s), database %3$s, scraper %4$s</string>
     <string name="server_copied">Opplysningene er kopiert</string>
-    <string name="server_check">Sjekker</string>
+    <string name="server_check">Kontroll</string>
     <string name="server_up_to_date">Mealie er oppdatert</string>
     <string name="server_update">Det finnes en ny versjon</string>
     <string name="server_update_text">Du har %1$s, den nyeste er %2$s. Du kan bare oppdatere på selve serveren.</string>
@@ -154,7 +154,7 @@
     <string name="server_signup">Registrering</string>
     <string name="server_signup_open">Åpen for alle</string>
     <string name="server_signup_invite">Bare med invitasjon</string>
-    <string name="server_token_time">Innlogging varer</string>
+    <string name="server_token_time">Innlogging gjelder i</string>
     <plurals name="server_token_hours">
         <item quantity="one">%1$d time</item>
         <item quantity="other">%1$d timer</item>
@@ -176,7 +176,7 @@
     <string name="backup_download">Lagre på telefonen</string>
     <string name="backup_restore_row">Gjenopprett denne sikkerhetskopien</string>
     <string name="backup_restore">Gjenopprett</string>
-    <string name="backup_restore_title">Hele serveren blir ført tilbake til denne sikkerhetskopien: %1$s</string>
+    <string name="backup_restore_title">Hele serveren blir slik den var %1$s.</string>
     <string name="backup_restore_text">Alt som er kommet til siden da, forsvinner for alle: oppskrifter, bilder, måltidsplaner, handlelister og brukere. Dette kan ikke angres. Du må kanskje logge inn på nytt etterpå.</string>
     <string name="backup_restore_ok">Ja, det nåværende innholdet kan overskrives</string>
     <string name="backup_restore_tip">Tips: Ta en fersk sikkerhetskopi først.</string>

@@ -10,7 +10,7 @@
     <string name="shopping_new_list">Ny liste</string>
     <string name="shopping_hint">For eksempel: 500 g mel, 2 citroner</string>
     <string name="shopping_add">Tilføj</string>
-    <string name="shopping_edit_label">Redigér etiket</string>
+    <string name="shopping_edit_label">Redigér varegruppe</string>
     <string name="label_color">Farve</string>
     <string name="shopping_no_list">Ingen liste endnu</string>
     <string name="shopping_no_list_text">Opret en liste, så kan du tilføje ingredienser direkte fra opskrifter.</string>
@@ -29,8 +29,8 @@
     <string name="list_recipes">Opskrifter på listen</string>
     <string name="list_share">Del som tekst</string>
     <string name="list_rename">Omdøb</string>
-    <string name="list_order">Etiketternes rækkefølge</string>
-    <string name="list_labels">Etiketter</string>
+    <string name="list_order">Varegruppernes rækkefølge</string>
+    <string name="list_labels">Varegrupper</string>
     <string name="list_delete">Slet liste</string>
     <string name="list_delete_title">Vil du slette ”%1$s”?</string>
     <plurals name="list_delete_left">
@@ -48,15 +48,15 @@
     <string name="item_food_none">Ingen</string>
     <string name="item_text">Tekst</string>
     <string name="item_note">Note</string>
-    <string name="item_label">Etiket</string>
+    <string name="item_label">Varegruppe</string>
     <string name="item_remember">Husk for %1$s</string>
-    <string name="item_remember_sub">Kommer fremover altid under denne etiket</string>
+    <string name="item_remember_sub">Kommer fremover altid i denne varegruppe</string>
     <string name="item_remove">Fjern fra listen</string>
-    <string name="label_new">Ny etiket</string>
+    <string name="label_new">Ny varegruppe</string>
     <string name="label_hint">Bagning, drikkevarer …</string>
-    <string name="label_taken">Etiketten findes allerede.</string>
+    <string name="label_taken">Varegruppen findes allerede.</string>
     <string name="label_save">Gem</string>
-    <string name="label_delete">Slet etiket</string>
+    <string name="label_delete">Slet varegruppe</string>
     <string name="label_delete_sure">Er du sikker?</string>
-    <string name="label_delete_text">Fødevarerne bliver og står så under Andet.</string>
+    <string name="label_delete_text">Fødevarerne bliver bevaret og står så under Andet.</string>
 </resources>

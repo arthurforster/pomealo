@@ -47,12 +47,12 @@
     <string name="edit_add_file">Fil</string>
     <string name="edit_more_details">Flere opplysninger</string>
     <string name="edit_link">Opprinnelig lenke</string>
-    <string name="edit_nutrition">Ernæring per porsjon</string>
+    <string name="edit_nutrition">Næringsinnhold per porsjon</string>
     <plurals name="edit_nutrition_count">
         <item quantity="one">%1$d verdi</item>
         <item quantity="other">%1$d verdier</item>
     </plurals>
-    <string name="edit_nutrition_hint">Vises først i oppskriften når «Vis ernæring» er slått på under Innstillinger.</string>
+    <string name="edit_nutrition_hint">Vises først i oppskriften når «Vis næringsinnhold» er slått på under Innstillinger.</string>
     <string name="edit_settings">Innstillinger</string>
     <string name="edit_owner">Eier</string>
     <string name="edit_owner_title">Hvem eier oppskriften?</string>
@@ -70,7 +70,7 @@
     <string name="step_image_remove">Fjern bilde</string>
     <string name="setting_public">Offentlig</string>
     <string name="setting_public_sub">Synlig uten innlogging hvis gruppen og husholdningen er offentlige</string>
-    <string name="setting_nutrition">Vis ernæring</string>
+    <string name="setting_nutrition">Vis næringsinnhold</string>
     <string name="setting_assets">Vis vedlegg</string>
     <string name="setting_landscape">Landskapsvisning</string>
     <string name="setting_landscape_sub">Bred visning i nettleseren</string>
@@ -123,7 +123,7 @@
     <string name="step_from_text">Finn i teksten</string>
     <string name="step_notes">Notater</string>
     <string name="step_duration_example">10 min</string>
-    <string name="step_duration_hint">Tilberedningsmodus tilbyr en tidtaker for dette. Et tomt felt betyr at det ikke er noen fast varighet.</string>
+    <string name="step_duration_hint">Da får du en tidtaker for steget når du lager retten. Et tomt felt betyr: ingen fast varighet.</string>
     <string name="organize_title">Organiser</string>
     <string name="organize_tools">Kjøkkenredskaper</string>
 </resources>

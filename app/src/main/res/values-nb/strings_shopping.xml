@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="shopping_title">Innkjøp</string>
+    <string name="shopping_title">Handleliste</string>
     <string name="shopping_all_done">Alt er i kurven</string>
     <plurals name="shopping_left">
         <item quantity="one">%1$d ting igjen</item>

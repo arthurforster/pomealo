@@ -29,14 +29,14 @@
     <string name="tokens_hint">Den, der har et token, kan gøre alt i dit navn. Slet dem, du ikke længere bruger.</string>
     <string name="tokens_delete_title">Vil du slette ”%1$s”?</string>
     <string name="tokens_delete_text">Enheden eller programmet med dette token mister adgangen med det samme.</string>
-    <string name="tokens_since_here">Denne telefon, oprettet: %1$s</string>
-    <string name="tokens_since">Oprettet: %1$s</string>
+    <string name="tokens_since_here">Denne telefon, oprettet den %1$s</string>
+    <string name="tokens_since">Oprettet den %1$s</string>
     <string name="tokens_name_hint">Til hvad? For eksempel Home Assistant</string>
     <string name="tokens_create">Opret</string>
     <string name="tokens_copy_now">Kopiér det nu</string>
     <string name="tokens_copy_text">Mealie viser kun dit token denne ene gang.</string>
     <string name="tokens_copy">Kopiér</string>
-    <string name="tokens_copied">Token er kopieret</string>
+    <string name="tokens_copied">Tokenet er kopieret</string>
     <string name="right_organize">Organisér</string>
     <string name="right_organize_sub">Ændre kategorier, mærkater, fødevarer og enheder</string>
     <string name="right_invite">Invitér</string>
@@ -46,10 +46,10 @@
     <string name="right_group">Administrér gruppe</string>
     <string name="right_group_sub">Medlemmers rettigheder og AI-udbydere</string>
     <string name="members_title">Medlemmer</string>
-    <string name="members_all_rights">Kan alt</string>
-    <string name="members_no_rights">Laver mad med</string>
+    <string name="members_all_rights">Må gøre alt</string>
+    <string name="members_no_rights">Er med i køkkenet</string>
     <string name="members_self">Kun en anden kan ændre dine egne rettigheder.</string>
-    <string name="members_admin">Administratorer kan altid alt.</string>
+    <string name="members_admin">Administratorer må altid gøre alt.</string>
     <string name="members_need_group">Den, der administrerer gruppen, kan ændre rettigheder.</string>
     <string name="invite_title">Invitér</string>
     <string name="invite_sent">Invitationen er sendt</string>
@@ -72,7 +72,7 @@
     <string name="house_lock_sub">Andre husstande kan se jeres opskrifter, men ikke ændre dem</string>
     <string name="house_new_recipes">Nye opskrifter er fra start</string>
     <string name="house_new_public">Offentlige</string>
-    <string name="house_new_nutrition">Med ernæring</string>
+    <string name="house_new_nutrition">Med næringsindhold</string>
     <string name="house_new_assets">Med bilag</string>
     <string name="house_new_landscape">I liggende visning</string>
     <string name="house_new_landscape_sub">Kun i browseren</string>
@@ -145,7 +145,7 @@
     <string name="users_sign_in_by">Logger ind med</string>
     <string name="users_rights">Rettigheder</string>
     <string name="users_admin_self">Du kan ikke fratage dig selv denne rolle</string>
-    <string name="users_admin_sub">Kan alt, også administrere brugere og backups</string>
+    <string name="users_admin_sub">Må gøre alt, også administrere brugere og backups</string>
     <string name="users_account">Konto</string>
     <string name="users_reset">Nulstil adgangskode</string>
     <string name="users_reset_sub">Opretter et link til at vælge en ny adgangskode</string>
@@ -153,5 +153,5 @@
     <string name="users_reset_text">Send det kun til %1$s. Den, der har linket, kan vælge en ny adgangskode i browseren eller i Pomealo.</string>
     <string name="users_delete">Slet konto</string>
     <string name="users_delete_title">Vil du slette kontoen for %1$s?</string>
-    <string name="users_delete_text">Opskrifterne går videre til en anden i gruppen. Personens indkøbslister, madplaner og kommentarer bliver også slettet.</string>
+    <string name="users_delete_text">Opskrifterne går videre til en anden i gruppen. Personens indkøbslister, planlagte retter og kommentarer bliver også slettet.</string>
 </resources>

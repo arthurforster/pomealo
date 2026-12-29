@@ -22,13 +22,13 @@
     <string name="plan_move_up">Flytt opp</string>
     <string name="plan_move_down">Flytt ned</string>
     <string name="plan_reroll">Trill på nytt</string>
-    <string name="plan_roll_recipe">Trill en oppskrift</string>
+    <string name="plan_roll_recipe">La terningen velge en oppskrift</string>
     <string name="plan_entry_to_shopping">Legg til i handlelisten</string>
     <string name="plan_remove">Fjern fra måltidsplanen</string>
     <string name="plan_roll_title">Hva skal terningen velge?</string>
     <string name="plan_roll_today">En tilfeldig oppskrift for i dag</string>
     <string name="plan_roll_tomorrow">En tilfeldig oppskrift for i morgen</string>
-    <string name="plan_roll_on">%1$s: en tilfeldig oppskrift</string>
+    <string name="plan_roll_on">En tilfeldig oppskrift for %1$s</string>
     <string name="plan_roll_rules">Regler for terningen</string>
     <string name="plan_pick_title">%1$s, %2$s</string>
     <string name="plan_pick_title_week">%1$s, denne uken</string>
@@ -87,6 +87,6 @@
     <string name="order_title">Rekkefølge</string>
     <string name="order_empty">Ingen etiketter ennå</string>
     <string name="order_empty_text">Opprett etiketter først, så kan du ordne dem her på samme måte som gangene i butikken din.</string>
-    <string name="order_text">Dra etikettene i den rekkefølgen du går gjennom butikken. Den gjelder bare for denne listen.</string>
+    <string name="order_text">Dra etikettene i samme rekkefølge som du går gjennom butikken. Den gjelder bare for denne listen.</string>
     <string name="order_move">Flytt</string>
 </resources>

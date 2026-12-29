@@ -102,7 +102,7 @@
     <string name="migrate_afterwards">Bagefter</string>
     <string name="migrate_reports">Rapporter</string>
     <string name="migrate_reports_sub">Hvad der lykkedes, og hvad der ikke gjorde</string>
-    <string name="migrate_exports">Eksporter</string>
+    <string name="migrate_exports">Eksporterede filer</string>
     <string name="migrate_exports_sub">Zip-filer fra ”Administrér opskrifter”</string>
     <string name="migrate_from">Fra %1$s</string>
     <string name="migrate_tag">Markér nye opskrifter</string>
@@ -116,7 +116,7 @@
     <string name="report_other">Rapport</string>
     <string name="report_running">Er stadig i gang</string>
     <string name="report_success">Alt lykkedes</string>
-    <string name="report_partial">Delvist lykkedes</string>
+    <string name="report_partial">Lykkedes delvist</string>
     <string name="report_failed">Mislykkedes</string>
     <string name="reports_title">Rapporter</string>
     <string name="reports_empty">Ingen rapporter endnu</string>
@@ -124,7 +124,7 @@
     <string name="report_line">%1$s · %2$s</string>
     <string name="report_delete">Slet rapport</string>
     <string name="report_delete_title">Vil du slette rapporten?</string>
-    <string name="report_delete_text">Kun denne rapport (%1$s) forsvinder. Alt det importerede bliver.</string>
+    <string name="report_delete_text">Kun rapporten fra den %1$s forsvinder. Alt det importerede bliver bevaret.</string>
     <plurals name="report_done">
         <item quantity="one">%1$d lykkedes</item>
         <item quantity="other">%1$d lykkedes</item>

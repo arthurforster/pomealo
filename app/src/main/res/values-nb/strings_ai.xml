@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="prompt_build">Opprett oppskrift</string>
-    <string name="prompt_build_sub">Gjør et nettsted, et bilde eller en tekst om til en oppskrift</string>
-    <string name="prompt_enrich">Utfyll steg</string>
+    <string name="prompt_build_sub">Gjør en nettside, et bilde eller en tekst om til en oppskrift</string>
+    <string name="prompt_enrich">Suppler steg</string>
     <string name="prompt_enrich_sub">Knytter ingredienser, varighet og tittel til stegene</string>
     <string name="prompt_parse">Del opp ingredienser</string>
     <string name="prompt_parse_sub">Skiller mengde, enhet, matvare og notat</string>
@@ -75,7 +75,7 @@
     <string name="ai_unused">Ikke i bruk</string>
     <string name="ai_connect">Koble til leverandør</string>
     <string name="ai_connect_more">Koble til en leverandør til</string>
-    <string name="ai_enrich">Finpuss importer</string>
+    <string name="ai_enrich">Finpuss importerte oppskrifter</string>
     <string name="ai_enrich_sub">Knytter ingredienser til stegene og legger til tider, også for vanlige lenker.</string>
     <string name="ai_who">Hvem er med og lager mat?</string>
     <string name="ai_transcription">%1$s-transkribering</string>
