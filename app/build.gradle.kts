@@ -97,4 +97,5 @@ dependencies {
     implementation(libs.haze)
     implementation(libs.haze.blur)
     implementation(libs.reorderable)
+    testImplementation(libs.junit)
 }

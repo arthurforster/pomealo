@@ -7,6 +7,7 @@ import kotlinx.coroutines.channels.trySendBlocking
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.buffer
 import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
@@ -306,10 +307,11 @@ class MealieApi(private val session: SessionStore) {
         return sse("recipes/create/ai/stream", mb.build())
     }
 
-    fun importUrl(link: String, tags: Boolean): Flow<ImportEvent> = sse(
-        "recipes/create/url/stream",
-        buildJsonObject { put("url", link); put("includeTags", tags); put("includeCategories", tags) }.toString().toRequestBody(jsonType),
-    )
+    fun importUrl(link: String, tags: Boolean): Flow<ImportEvent> {
+        val body = buildJsonObject { put("url", link); put("includeTags", tags); put("includeCategories", tags) }.toString().toRequestBody(jsonType)
+        if (session.server supports Feature.LinkProgress) return sse("recipes/create/url/stream", body)
+        return flow { emit(ImportEvent.Done(parse(raw(Request.Builder().url(url("recipes/create/url")).post(body).build(), longHttp)))) }
+    }
 
     private fun sse(path: String, body: RequestBody): Flow<ImportEvent> = callbackFlow {
         val call = longHttp.newCall(Request.Builder().url(url(path)).header("Accept", "text/event-stream").post(body).build())
@@ -368,8 +370,9 @@ class MealieApi(private val session: SessionStore) {
         put("name", name); put("baseUrl", baseUrl); put("apiKey", key); put("model", model)
         put("timeout", 300); putJsonObject("requestHeaders") {}; putJsonObject("requestParams") {}
     }
+    /** Ältere Server können nicht vorab testen; dort zeigt sich ein Fehler erst beim ersten Rezept. */
     suspend fun testAiProvider(name: String, baseUrl: String?, key: String, model: String): AiTestResult =
-        parse(raw(Request.Builder().url(url("groups/ai-providers/providers/test")).post(providerBody(name, baseUrl, key, model).toString().toRequestBody(jsonType)).build(), longHttp))
+        if (!(session.server supports Feature.AiProviderTest)) AiTestResult(true) else parse(raw(Request.Builder().url(url("groups/ai-providers/providers/test")).post(providerBody(name, baseUrl, key, model).toString().toRequestBody(jsonType)).build(), longHttp))
     suspend fun createAiProvider(name: String, baseUrl: String?, key: String, model: String): AiProviderSummary =
         parse(send("POST", "groups/ai-providers/providers", providerBody(name, baseUrl, key, model)))
     suspend fun deleteAiProvider(id: String) { send("DELETE", "groups/ai-providers/providers/$id") }

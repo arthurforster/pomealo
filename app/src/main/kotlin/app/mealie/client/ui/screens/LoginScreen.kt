@@ -76,7 +76,11 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import app.mealie.client.MealieApp
 import app.mealie.client.data.AppInfo
+import app.mealie.client.data.Feature
+import app.mealie.client.data.ServerTooOld
+import app.mealie.client.data.ServerVersion
 import app.mealie.client.data.StaySignedIn
+import app.mealie.client.data.supports
 import app.mealie.client.data.readable
 import app.mealie.client.ui.LocalApp
 import app.mealie.client.ui.components.Field
@@ -181,6 +185,9 @@ fun LoginScreen() {
                         // Keine Antwort, und die Erlaubnis fürs Heimnetz fehlt noch: das ist der wahrscheinlichste Grund.
                         if (HomeNetwork.missing(ctx) && homeAccess()) app.connect(url) else throw e
                     }
+                    val version = ServerVersion.parse(i.version)
+                    if (version != null && version < ServerVersion.OLDEST) throw ServerTooOld(version)
+                    app.session.setServer(i.version)
                     info = i; base = u; haptics.performHapticFeedback(HapticFeedbackType.Confirm)
                 } else app.finishLogin(b, if (useToken) pass.trim() else app.api.login(b, user.trim(), pass))
             } catch (e: Exception) { denied = e is HomeNetworkDenied; fail(e)
@@ -248,7 +255,12 @@ fun LoginScreen() {
             ) { submit() }
             AnimatedVisibility(base != null, enter = expandVertically(Springs.size) + fadeIn(), exit = shrinkVertically(Springs.size) + fadeOut()) {
                 Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(6.dp), Alignment.CenterHorizontally) {
-                    if (info?.enableOidc == true) {
+                    if (info?.enableOidc == true && !(app.session.server supports Feature.BrowserLogin)) {
+                        Text(
+                            "„${info?.oidcProviderName}“ geht in der App ab Mealie ${Feature.BrowserLogin.since}. Nimm bis dahin Passwort oder API-Token.",
+                            style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant,
+                        )
+                    } else if (info?.enableOidc == true) {
                         PillButton("Weiter mit ${info?.oidcProviderName}", Modifier.fillMaxWidth(), icon = Ic.Globe, container = c.surfaceContainerHighest, content = c.onSurface) {
                             scope.launch {
                                 runCatching { CustomTabsIntent.Builder().build().launchUrl(ctx, Oidc.authUrl(app, base!!)) }.onFailure(::fail)

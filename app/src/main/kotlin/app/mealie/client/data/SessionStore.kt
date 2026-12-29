@@ -44,6 +44,12 @@ class SessionStore(context: Context) {
 
     fun setTheme(mode: ThemeMode) { _theme.value = mode; prefs.edit { putInt("theme", mode.ordinal) } }
 
+    private val _serverText = MutableStateFlow(prefs.getString("server", null).orEmpty())
+    /** Version des Servers, wie er sie nennt. Bleibt gespeichert, damit beim Start sofort das Richtige erscheint. */
+    val serverText: StateFlow<String> = _serverText
+    val server get() = ServerVersion.parse(_serverText.value)
+    fun setServer(version: String) { _serverText.value = version; prefs.edit { putString("server", version) } }
+
     var lastShoppingList: String?
         get() = prefs.getString("list", null)
         set(v) = prefs.edit { putString("list", v) }
