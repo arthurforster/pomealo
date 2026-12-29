@@ -50,7 +50,13 @@ android {
         targetCompatibility = JavaVersion.VERSION_21
     }
     packaging.resources.excludes += setOf("/META-INF/{AL2.0,LGPL2.1}", "DebugProbesKt.bin")
-    androidResources.localeFilters += listOf("de", "en")
+    androidResources {
+        // Aus den Ordnern values-… entsteht die Sprachauswahl des Systems. Welche Sprache values/ enthält, steht in res/resources.properties.
+        generateLocaleConfig = true
+        // Nur unsere Sprachen, nicht die aller Bibliotheken.
+        localeFilters += "en"
+        localeFilters += file("src/main/res").list().orEmpty().filter { it.startsWith("values-") }.map { it.removePrefix("values-") }.filter { it.matches(Regex("""[a-z]{2,3}(-r[A-Z]{2})?|b\+.+""")) }
+    }
 }
 
 composeCompiler {

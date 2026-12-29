@@ -5,11 +5,12 @@ import java.util.Locale
 /**
  * Wörter, an denen die App Zeitangaben in Rezepten erkennt. Deutsch und Englisch gelten immer, dazu die Sprache der App.
  * Für eine neue Sprache reicht hier eine Zeile. Die Kürzel aus `duration_…` in den Texten müssen dabei sein; das prüft ein Test.
+ * [never] steht für Wendungen, die nur so anfangen wie eine Zeit, etwa der russische Teelöffel „ч. л.“ neben der Stunde „ч.“.
  */
-class TimeWords(val days: List<String>, val hours: List<String>, val minutes: List<String>, val seconds: List<String>, val to: List<String>) {
+class TimeWords(val days: List<String>, val hours: List<String>, val minutes: List<String>, val seconds: List<String>, val to: List<String>, val never: List<String>) {
     companion object {
-        private fun words(days: String, hours: String, minutes: String, seconds: String, to: String) =
-            TimeWords(days.split(' '), hours.split(' '), minutes.split(' '), seconds.split(' '), to.split(' '))
+        private fun words(days: String, hours: String, minutes: String, seconds: String, to: String, never: List<String> = emptyList()) =
+            TimeWords(days.split(' '), hours.split(' '), minutes.split(' '), seconds.split(' '), to.split(' '), never)
 
         val all = mapOf(
             "de" to words("tag tage tagen tg", "stunde stunden std std. h", "minute minuten min min. m", "sekunde sekunden sek sek. s", "bis"),
@@ -22,24 +23,24 @@ class TimeWords(val days: List<String>, val hours: List<String>, val minutes: Li
             "fi" to words("päivä päivää pv", "tunti tuntia t", "minuutti minuuttia min", "sekunti sekuntia sek s", "tai"),
             "fr" to words("jour jours j", "heure heures h", "minute minutes min min. mn", "seconde secondes sec sec. s", "à ou"),
             "he" to words("יום ימים יומיים", "שעה שעות שעתיים שע׳", "דקה דקות דק׳ דק", "שנייה שניות שנ׳", "עד"),
-            "hi" to words("दिन", "घंटा घंटे घंटों घं॰ घं", "मिनट मि॰ मि", "सेकंड सेकेंड से॰ से", "से"),
+            "hi" to words("दिन", "घंटा घंटे घंटों घं॰ घं", "मिनट मि॰ मि", "सेकंड सेकेंड से॰", "से"),
             "hu" to words("nap napig", "óra órát óráig ó", "perc percig percet p", "másodperc másodpercig mp", "vagy"),
             "id" to words("hari", "jam j", "menit mnt mnt. min", "detik dtk dtk.", "sampai hingga"),
-            "it" to words("giorno giorni g", "ora ore h", "minuto minuti min min.", "secondo secondi sec sec. s", "a o"),
-            "ja" to words("日間 日", "時間", "分間 分", "秒間 秒", "から"),
-            "ko" to words("일간 일", "시간", "분간 분", "초간 초", "에서"),
+            "it" to words("giorno giorni gg gg.", "ora ore h", "minuto minuti min min.", "secondo secondi sec sec. s", "a o"),
+            "ja" to words("日間 日", "時間", "分間 分", "秒間 秒", "から", listOf("分の")),
+            "ko" to words("일간 일", "시간", "분간 분", "초간 초", "에서", listOf("분의")),
             "nb" to words("dag dager d", "time timer t t.", "minutt minutter min min.", "sekund sekunder sek sek.", "til"),
             "nl" to words("dag dagen d", "uur uren u", "minuut minuten min min.", "seconde seconden sec sec. s", "tot à"),
             "pl" to words("dzień dni", "godzina godziny godzin godzinę godz godz. h", "minuta minuty minut minutę min min.", "sekunda sekundy sekund sekundę sek sek. s", "do"),
             "pt" to words("dia dias d", "hora horas h", "minuto minutos min min.", "segundo segundos seg seg. s", "a ou"),
             "ro" to words("zi zile", "oră ore h", "minut minute min min.", "secundă secunde sec sec. s", "până sau"),
-            "ru" to words("день дня дней дн дн.", "час часа часов ч ч.", "минута минуты минут минуту мин мин.", "секунда секунды секунд секунду сек сек. с", "до"),
+            "ru" to words("день дня дней дн дн.", "час часа часов ч ч.", "минута минуты минут минуту мин мин.", "секунда секунды секунд секунду сек сек. с", "до", listOf("ч. л", "ч.л", "ч л")),
             "sv" to words("dag dagar d", "timme timmar tim tim. h t", "minut minuter min min.", "sekund sekunder sek sek. s", "till"),
             "th" to words("วัน", "ชั่วโมง ชม.", "นาที", "วินาที", "ถึง"),
             "tr" to words("gün", "saat sa sa.", "dakika dk dk.", "saniye sn sn.", "ila"),
             "uk" to words("день дні днів дн дн.", "година години годин годину год год.", "хвилина хвилини хвилин хвилину хв хв.", "секунда секунди секунд секунду сек сек. с", "до"),
             "vi" to words("ngày", "giờ tiếng", "phút", "giây", "đến tới"),
-            "zh" to words("天", "小时 小時 个小时 個小時", "分钟 分鐘 分", "秒钟 秒鐘 秒", "到 至"),
+            "zh" to words("天", "小时 小時 个小时 個小時", "分钟 分鐘 分", "秒钟 秒鐘 秒", "到 至", listOf("分之")),
         )
 
         fun of(l: Locale): List<TimeWords> {

@@ -66,7 +66,8 @@ object Durations {
             val to = (listOf("-", "–", "—", "~", "〜", "～") + words.flatMap { it.to }).distinct().joinToString("|", transform = Regex::escape)
             // Nach dem Wort darf kein Buchstabe folgen, sonst wäre „3 Mehl“ eine Minute. Schriften ohne Leerzeichen kennen diese Grenze nicht.
             val unit = factors.keys.sortedByDescending { it.length }.joinToString("|") { Regex.escape(it) + if (it.last().spaced) """(?!\p{L})""" else "" }
-            Regex("""$number\s*(?:(?:$to)\s*$number\s*)?($unit)""", RegexOption.IGNORE_CASE)
+            val never = words.flatMap { it.never }.joinToString("") { "(?!${Regex.escape(it)})" }
+            Regex("""$number\s*(?:(?:$to)\s*$number\s*)?$never($unit)""", RegexOption.IGNORE_CASE)
         }
 
         fun find(text: String): Sequence<Pair<IntRange, Long>> = regex.findAll(text).map { m ->
