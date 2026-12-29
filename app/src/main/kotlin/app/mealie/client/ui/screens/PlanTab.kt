@@ -16,6 +16,10 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import java.time.temporal.ChronoUnit
+import androidx.compose.ui.layout.positionInParent
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -33,7 +37,6 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -157,7 +160,7 @@ fun PlanTab() {
     val tray = LocalTray.current
     val c = MaterialTheme.colorScheme
     val vm = viewModel { PlanVm(app.store) }
-    val list = rememberLazyListState()
+    val scroll = rememberScrollState()
     val scope = rememberCoroutineScope()
     val haptics = LocalHapticFeedback.current
     val today = remember { LocalDate.now() }
@@ -166,17 +169,27 @@ fun PlanTab() {
     var drag by remember { mutableStateOf<Drag?>(null) }
     val pos = remember { Animatable(Offset.Zero, Offset.VectorConverter) }
     val lift = remember { Animatable(0f) }
-    val days = remember { HashMap<LocalDate, Rect>() }
+    val finger = remember { arrayOf(Offset.Zero) } // gilt sofort, pos folgt im nächsten Bild
+    val days = remember { arrayOfNulls<Rect>(7) }
     var over by remember { mutableStateOf<LocalDate?>(null) }
     var root by remember { mutableStateOf(Rect.Zero) }
     val edge = with(LocalDensity.current) { 130.dp.toPx() }
+    val tops = remember { FloatArray(7) }
     val inset = with(LocalDensity.current) { 16.dp.toPx() }
+
+    // Der nächstgelegene sichtbare Tag gewinnt, auch wenn der Finger gerade zwischen zwei Karten ist.
+    fun aim() {
+        val y = finger[0].y + (drag ?: return).from.height / 2
+        val i = days.indices.filter { (days[it]?.height ?: 0f) > 0f }.minByOrNull { val d = days[it]!!; maxOf(d.top - y, y - d.bottom, 0f) } ?: return
+        val hit = vm.monday.plusDays(i.toLong())
+        if (hit != over) { over = hit; haptics.performHapticFeedback(HapticFeedbackType.SegmentTick) }
+    }
 
     LaunchedEffect(drag) {
         while (drag != null && isActive) {
-            val y = pos.value.y + drag!!.from.height / 2
+            val y = finger[0].y + drag!!.from.height / 2
             val v = when { y < root.top + edge -> -(root.top + edge - y) / edge; y > root.bottom - edge * 1.3f -> (y - root.bottom + edge * 1.3f) / edge; else -> 0f }
-            if (v != 0f) list.scrollBy(v.coerceIn(-1f, 1f) * 18f)
+            if (v != 0f && over != null) { scroll.scrollBy(v.coerceIn(-1f, 1f) * 18f); aim() }
             delay(8)
         }
     }
@@ -189,21 +202,20 @@ fun PlanTab() {
         },
         overlay = { drag?.let { g -> Carried(g, pos.value, root, lift.value) } },
     ) { top ->
-        LazyColumn(Modifier.fillMaxSize(), list, PaddingValues(start = 16.dp, end = 16.dp, top = top, bottom = 160.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            item("head") { MorphText(rangeLabel(vm.monday), Modifier.padding(start = 4.dp), style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant) }
-            item("strip") {
+        // Nur sieben Tage: alle bleiben bestehen, damit eine gezogene Karte auch beim Weiterscrollen am Finger bleibt.
+        Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(start = 16.dp, end = 16.dp, top = top, bottom = 160.dp), Arrangement.spacedBy(14.dp)) {
+            MorphText(rangeLabel(vm.monday), Modifier.padding(start = 4.dp), style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
                 AnimatedContent(vm.monday, label = "week", transitionSpec = {
                     val d = if (targetState > initialState) 1 else -1
                     (slideInHorizontally(Springs.offset) { d * it } + fadeIn(Springs.fade())) togetherWith (slideOutHorizontally(Springs.offset) { -d * it } + fadeOut(Springs.fade()))
-                }) { m -> WeekStrip(m, today, vm) { i -> scope.launch { list.animateScrollToItem(i + 2) } } }
-            }
-            items(7, key = { "day$it" }) { i ->
+                }) { m -> WeekStrip(m, today, vm) { i -> scope.launch { scroll.animateScrollTo(tops[i].toInt().coerceAtLeast(0), Springs.smooth()) } } }
+            repeat(7) { i ->
                 val day = vm.monday.plusDays(i.toLong())
                 val entries = vm.of(day)
                 val hot = over == day && drag != null
                 val glow by animateFloatAsState(if (hot) 1f else 0f, Springs.smooth(), label = "hot")
                 Column(
-                    Modifier.fillMaxWidth().onGloballyPositioned { days[day] = it.boundsInRoot() }
+                    Modifier.fillMaxWidth().onGloballyPositioned { days[i] = it.boundsInRoot(); tops[i] = it.positionInParent().y }
                         .graphicsLayer { val s = 1f + 0.018f * glow; scaleX = s; scaleY = s }
                         .clip(CardShape).background(c.surfaceContainerLowest).drawBehind { drawRect(c.primaryContainer, alpha = glow) }.padding(16.dp),
                     Arrangement.spacedBy(10.dp),
@@ -218,18 +230,17 @@ fun PlanTab() {
                         key(e.id) {
                             PlanRow(
                                 e, hidden = drag?.entry?.id == e.id, vm,
-                                onLift = { r -> drag = Drag(e, r); over = day; haptics.performHapticFeedback(HapticFeedbackType.LongPress); scope.launch { pos.snapTo(r.topLeft); lift.animateTo(1f, Springs.bouncy()) } },
+                                onLift = { r -> finger[0] = r.topLeft; drag = Drag(e, r); over = day; haptics.performHapticFeedback(HapticFeedbackType.LongPress); scope.launch { pos.snapTo(r.topLeft); lift.animateTo(1f, Springs.bouncy()) } },
                                 onDrag = { d ->
-                                    scope.launch { pos.snapTo(pos.value + d) }
-                                    val f = drag!!.from; val p = pos.value + Offset(f.width / 2, f.height / 2)
-                                    val hit = (0L..6L).map { vm.monday.plusDays(it) }.firstOrNull { days[it]?.let { r -> p.y in r.top..r.bottom } == true }
-                                    if (hit != null && hit != over) { over = hit; haptics.performHapticFeedback(HapticFeedbackType.SegmentTick) }
+                                    finger[0] += d
+                                    scope.launch { pos.snapTo(finger[0]) }
+                                    aim()
                                 },
                                 onDrop = {
                                     val g = drag; val target = over
                                     if (g != null) scope.launch {
                                         val move = target != null && target.toString() != g.entry.date
-                                        val to = if (move) days[target]?.let { Offset(it.left + inset, it.bottom) } ?: g.from.topLeft else g.from.topLeft
+                                        val to = if (move) days[ChronoUnit.DAYS.between(vm.monday, target).toInt().coerceIn(0, 6)]?.let { Offset(it.left + inset, it.bottom) } ?: g.from.topLeft else g.from.topLeft
                                         launch { lift.animateTo(0f, Springs.smooth()) }
                                         if (move) { vm.move(g.entry, target); haptics.performHapticFeedback(HapticFeedbackType.Confirm) }
                                         over = null
@@ -241,11 +252,9 @@ fun PlanTab() {
                     }
                 } }
             }
-            item("shop") {
                 val ids = (0L..6L).flatMap { vm.of(vm.monday.plusDays(it)) }.mapNotNull { e -> e.recipeId?.let { it to e.recipeScale } }
                 val a = remember { Anchor() }
                 if (ids.isNotEmpty()) PillButton("Woche auf die Einkaufsliste", Modifier.anchor(a).fillMaxWidth(), Ic.ShoppingBasket) { tray.open(a.rect) { ToShoppingTray(ids) } }
-            }
         }
     }
 }

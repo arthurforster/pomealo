@@ -5,7 +5,7 @@ Native App für [Mealie](https://mealie.io), gebaut mit Kotlin und Jetpack Compo
 ## Was sie kann
 
 - **Rezepte**: Suche, Filter, Favoriten, Bewertungen, Kommentare, Portionen umrechnen, Bearbeiten
-- **Mit KI anlegen**: aus Fotos, Dokumenten, Links, Videos oder einer Idee, mit Live-Fortschritt. Der Anbieter wird in der App eingerichtet, der Schlüssel liegt nur auf dem Mealie-Server.
+- **Rezepte per KI einlesen**: Text, Foto, Dokument, Link oder Video hineingeben, Mealie liest Zutaten und Schritte aus und legt das Rezept an, mit Live-Fortschritt. Der Anbieter wird in der App eingerichtet, der Schlüssel liegt nur auf dem Mealie-Server.
 - **Kochmodus**: Schritt für Schritt, mit Timern, die auch bei geschlossener App klingeln
 - **Planer**: Woche per Ziehen und Ablegen planen, Gerichte auswürfeln
 - **Einkauf**: Listen, Freitext-Eingabe, ganze Rezepte oder Wochen übernehmen

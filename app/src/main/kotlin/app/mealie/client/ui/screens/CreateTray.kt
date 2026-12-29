@@ -104,7 +104,7 @@ private data class Attachment(val uri: Uri, val name: String, val mime: String) 
 
 private enum class Mode(val title: String, val hint: String) {
     Link("Link oder Video", "https://…"), Photo("Foto", "Hinweis für die KI (optional)"), Doc("Dokument", "Hinweis für die KI (optional)"),
-    Text("Idee oder Text", "Rezepttext einfügen oder beschreiben, worauf du Lust hast"), Blank("Eigenes Rezept", "Wie heißt dein Gericht?"),
+    Text("Rezepttext", "Rezept hier einfügen, egal wie unordentlich. Mealie liest Zutaten und Schritte aus."), Blank("Eigenes Rezept", "Wie heißt dein Gericht?"),
 }
 
 private sealed interface Page { data object Menu : Page; data class Compose(val mode: Mode) : Page; data class Run(val s: ImportState) : Page }
@@ -152,7 +152,7 @@ private fun Menu(pick: (Mode, List<Attachment>) -> Unit) {
             BigTile(Ic.Link, "Link, Video", "Webseite, TikTok", Tile.Blue, Modifier.weight(1f)) { pick(Mode.Link, emptyList()) }
         }
         Row(Modifier.padding(top = 12.dp, bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            BigTile(Ic.WandSparkles, "Idee, Text", "Die KI schreibt es aus", Tile.Violet, Modifier.weight(1f)) { pick(Mode.Text, emptyList()) }
+            BigTile(Ic.WandSparkles, "Text", "Rezept einfügen", Tile.Violet, Modifier.weight(1f)) { pick(Mode.Text, emptyList()) }
             BigTile(Ic.FileText, "Dokument", "PDF, Word, Text", Tile.Green, Modifier.weight(1f)) { pick(Mode.Doc, emptyList()) }
         }
         MenuRow(Ic.Pencil, "Selbst schreiben", chevron = true) { pick(Mode.Blank, emptyList()) }
@@ -251,9 +251,9 @@ private fun Compose(mode: Mode, files: List<Attachment>, setFiles: (List<Attachm
         Field(
             text, { text = it }, mode.hint, Modifier.focusRequester(focus), icon = when (mode) { Mode.Link -> Ic.Link; Mode.Blank -> Ic.CookingPot; else -> null },
             singleLine = mode == Mode.Link || mode == Mode.Blank, minLines = if (mode == Mode.Text) 4 else 1, maxLines = if (mode == Mode.Link || mode == Mode.Blank) 1 else 8,
-            trailing = if (mode == Mode.Link && text.isEmpty()) { {
+            trailing = if ((mode == Mode.Link || mode == Mode.Text) && text.isEmpty()) { {
                 Text("Einfügen", pressIcon {
-                    (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).primaryClip?.getItemAt(0)?.coerceToText(ctx)?.toString()?.let { text = URL.find(it)?.value ?: it }
+                    (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).primaryClip?.getItemAt(0)?.coerceToText(ctx)?.toString()?.let { text = if (mode == Mode.Link) URL.find(it)?.value ?: it else it }
                 }, c.primary, style = MaterialTheme.typography.labelLarge)
             } } else null,
         )
