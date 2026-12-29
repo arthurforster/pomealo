@@ -3,6 +3,11 @@
 Hier steht jeder Wunsch zur App, damit nichts verloren geht. Neues kommt unten unter „Offen“ dazu.
 Stand: `[ ]` offen, `[~]` gebaut, noch nicht geprüft, `[x]` gebaut und im Emulator geprüft.
 
+## Gilt immer
+- Zu jeder Version gehört ein Eintrag im [Changelog](CHANGELOG.md), geschrieben für Nutzer
+- Keine GitHub Actions ohne ausdrückliche Zustimmung, die APK wird lokal gebaut
+- Als Autoren stehen immer Arthur Forster und Claude
+
 ## Version 1.0.3
 - [x] Suche: „x Treffer“ springt beim Tippen nicht mehr
 - [x] Rezept nach unten wischen: schließt ohne Sprung, ohne Weiß, ohne Überschneiden
@@ -27,6 +32,7 @@ Stand: `[ ]` offen, `[~]` gebaut, noch nicht geprüft, `[x]` gebaut und im Emula
 - [ ] Repo umbenennen und öffentlich stellen. Lizenz, neuer Schlüssel und Autor sind drin, es fehlt noch: App auf main
 - [ ] Code für andere aufräumen: automatische Tests, einheitliche Formatierung, Texte in Sprachdateien (Deutsch und Englisch), große Dateien teilen, Abbrüche sauber behandeln, Anleitung zum Mitmachen
 - [~] Aktuell bleiben: Abgleich mit neuen Mealie-Versionen als Skript, Funktionen nur zeigen, wenn der Server sie kann
+- [~] Anmeldebildschirm: Kern der Avocado sitzt mittig
 - [~] Anmeldebildschirm: aufgeschnittene Pomelo groß statt der Tomate, Tomate statt der Aubergine
 - [~] Name: Pomealo, im Store „Pomealo for Mealie“, Kennung app.pomealo
 - [x] Symbol: dampfende Schale aus einer halben Pomelo, auf gemeinsamem Raster, geprüft in allen Formen, einfarbig und klein

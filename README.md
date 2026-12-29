@@ -36,6 +36,8 @@ Die APK liegt danach in `app/build/outputs/apk/release/`. Der Signaturschlüssel
 
 Wie sich alles bewegt und warum, mit allen Werten: [ANIMATIONEN.md](ANIMATIONEN.md).
 
+Was sich je Version geändert hat, steht im [Changelog](CHANGELOG.md).
+
 ## Mit neuen Mealie-Versionen Schritt halten
 
 Ein kleines Skript vergleicht, was die App von Mealie benutzt, mit der Schnittstelle eines Servers. Es braucht nur Python und keine weiteren Pakete:
