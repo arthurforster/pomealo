@@ -32,7 +32,8 @@ Stand: `[ ]` offen, `[~]` gebaut, noch nicht geprüft, `[x]` gebaut und im Emula
 - [ ] Repo umbenennen und öffentlich stellen. Lizenz, neuer Schlüssel und Autor sind drin, es fehlt noch: App auf main
 - [ ] Code für andere aufräumen: automatische Tests, einheitliche Formatierung, Texte in Sprachdateien (Deutsch und Englisch), große Dateien teilen, Abbrüche sauber behandeln, Anleitung zum Mitmachen
 - [~] Aktuell bleiben: Abgleich mit neuen Mealie-Versionen als Skript, Funktionen nur zeigen, wenn der Server sie kann
-- [~] Anmeldebildschirm: Kern der Avocado sitzt mittig
+- [~] Anmeldebildschirm: Kern der Avocado sitzt mittig, Pomelo und Zitrone ohne Blatt
+- [~] Anmeldebildschirm: Obst bewegt sich von allein, lässt sich schieben und werfen und reagiert aufs Antippen
 - [~] Anmeldebildschirm: aufgeschnittene Pomelo groß statt der Tomate, Tomate statt der Aubergine
 - [~] Name: Pomealo, im Store „Pomealo for Mealie“, Kennung app.pomealo
 - [x] Symbol: dampfende Schale aus einer halben Pomelo, auf gemeinsamem Raster, geprüft in allen Formen, einfarbig und klein

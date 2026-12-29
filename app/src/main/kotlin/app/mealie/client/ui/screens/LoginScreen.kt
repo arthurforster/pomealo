@@ -1,13 +1,9 @@
 package app.mealie.client.ui.screens
 
-import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
 import app.mealie.client.data.HomeNetwork
-import app.mealie.client.ui.art.Fruit
 import app.mealie.client.data.HomeNetworkDenied
 import app.mealie.client.ui.rememberHomeAccess
 import android.util.Base64
@@ -17,11 +13,6 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -29,7 +20,6 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -46,11 +36,8 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.ui.graphics.asComposePath
-import androidx.graphics.shapes.toPath
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -61,9 +48,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Matrix
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
@@ -83,6 +67,7 @@ import app.mealie.client.data.StaySignedIn
 import app.mealie.client.data.supports
 import app.mealie.client.data.readable
 import app.mealie.client.ui.LocalApp
+import app.mealie.client.ui.art.FloatingFruit
 import app.mealie.client.ui.components.Field
 import app.mealie.client.ui.components.PillButton
 import app.mealie.client.ui.motion.MorphText
@@ -92,8 +77,6 @@ import app.mealie.client.ui.theme.Ic
 import kotlinx.coroutines.launch
 import java.security.MessageDigest
 import java.security.SecureRandom
-import kotlin.math.PI
-import kotlin.math.sin
 
 /** Anmeldung über den Identitätsanbieter (OIDC mit PKCE) im System-Browser, Mealie 3.23+. */
 object Oidc {
@@ -202,7 +185,7 @@ fun LoginScreen() {
         // Die Tastatur schiebt die Formen mit nach oben, damit der Text frei steht.
         val ime = androidx.compose.foundation.layout.WindowInsets.ime
         val density = androidx.compose.ui.platform.LocalDensity.current
-        Produce(if (base == null) 0f else 1f, Modifier.fillMaxSize().graphicsLayer { translationY = -ime.getBottom(density) * 0.72f })
+        FloatingFruit(if (base == null) 0f else 1f, Modifier.fillMaxSize().graphicsLayer { translationY = -ime.getBottom(density) * 0.72f })
         Column(
             Modifier.align(Alignment.BottomCenter).imePadding().navigationBarsPadding().verticalScroll(rememberScrollState())
                 .padding(horizontal = 24.dp, vertical = 24.dp).widthIn(max = 480.dp).fillMaxWidth(),
@@ -273,42 +256,6 @@ fun LoginScreen() {
                     )
                 }
             }
-        }
-    }
-}
-
-/** Schwebendes Obst und Gemüse. Beim Schrittwechsel ordnet es sich federnd neu. */
-@Composable
-private fun Produce(step: Float, modifier: Modifier) {
-    val t by rememberInfiniteTransition(label = "float").animateFloat(0f, 1f, infiniteRepeatable(tween(26_000, easing = LinearEasing)), label = "t")
-    val s = remember { Animatable(step) }
-    val open = remember { Animatable(0f) }
-    LaunchedEffect(step) { s.animateTo(step, Springs.bouncy()) }
-    LaunchedEffect(Unit) { open.animateTo(1f, Springs.bouncy()) }
-    // x, y (Anteil), Größe, dann dieselben Werte für Schritt 2, zuletzt die Neigung. Hinten zuerst.
-    val spots = remember {
-        listOf(
-            floatArrayOf(0.7f, 0.07f, 0.27f, 0.44f, 0.075f, 0.3f, 8f),
-            floatArrayOf(0.11f, 0.37f, 0.19f, 0.93f, 0.33f, 0.22f, -10f),
-            floatArrayOf(0.86f, 0.215f, 0.5f, 0.14f, 0.22f, 0.56f, 16f),
-            floatArrayOf(0.27f, 0.155f, 0.6f, 0.82f, 0.13f, 0.5f, -8f),
-            floatArrayOf(0.585f, 0.368f, 0.28f, 0.54f, 0.32f, 0.25f, -24f),
-            floatArrayOf(0.345f, 0.318f, 0.17f, 0.27f, 0.385f, 0.18f, 14f),
-        )
-    }
-    val fruits = remember { listOf(Fruit.Tomato, Fruit.Blueberry, Fruit.Avocado, Fruit.Pomelo, Fruit.Lemon, Fruit.Strawberry) }
-    Canvas(modifier) {
-        val w = size.width
-        spots.forEachIndexed { i, p ->
-            val k = s.value
-            val o = (open.value - i * 0.02f).coerceAtLeast(0f)
-            val a = (t + i * 0.17f) * 2f * PI.toFloat()
-            val x = (p[0] + (p[3] - p[0]) * k) * w + sin(a) * 9.dp.toPx()
-            val y = (p[1] + (p[4] - p[1]) * k) * size.height + sin(a * 2 + i) * 7.dp.toPx()
-            val r = (p[2] + (p[5] - p[2]) * k) * w * o
-            // Beim Umsortieren kullern sie einmal leicht mit.
-            val tilt = p[6] + sin(a + i) * 3.5f + sin(k * PI.toFloat()) * (if (i % 2 == 0) 16f else -16f)
-            if (r > 1f) with(fruits[i]) { draw(Offset(x, y), r, tilt) }
         }
     }
 }

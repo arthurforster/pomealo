@@ -12,13 +12,14 @@ Die App heißt jetzt **Pomealo** und hat eine neue Kennung. Sie erscheint deshal
 - Planer: Antippen eines Tages lässt ihn aufleuchten, neben jedem Tag steht klein das Datum
 - Planer: Der Knopf „Heute“ springt zurück in die aktuelle Woche
 - Planer: Der Würfel fragt, für welche Mahlzeit
+- Anmeldebildschirm: Das Obst wiegt sich von allein, lässt sich greifen, schieben und werfen und spritzt beim Antippen
 - Leiste unten: Mit dem Finger darübergleiten wechselt den Bereich
 - Nochmal auf „Rezepte“ tippen öffnet die Suche mit Tastatur
 - Anmeldung erkennt die Adresse selbst, mit oder ohne https://
 - Funktionen erscheinen passend zur Version des Mealie-Servers, mindestens nötig ist Mealie 3.0
 
 ### Verbessert
-- Anmeldebildschirm mit aufgeschnittener Pomelo und Tomate, der Kern der Avocado sitzt mittig
+- Anmeldebildschirm mit aufgeschnittener Pomelo und Tomate, der Kern der Avocado sitzt mittig, Pomelo und Zitrone ohne Blatt
 - Herunterziehen aktualisiert, sobald der Kreis voll ist
 - Einträge im Planer fallen beim Entfernen in sich zusammen
 - Buttons leuchten sanfter, die Leiste zeigt beim Antippen keine Welle mehr
