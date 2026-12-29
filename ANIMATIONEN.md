@@ -111,6 +111,12 @@ Quelle: `motion/Springs.kt`. Masse ist immer 1. Dämpfung = 2 · Dämpfungsgrad 
 - Timer: Flüssigkeit im Topf, die der Neigung des Handys folgt und nachschwappt.
 - Anmeldung: Obst und Gemüse schwebt und kullert beim Schrittwechsel an neue Plätze.
 
+### Schwebendes Obst · `ui/art/FloatingFruit.kt`, `ui/art/FruitPhysics.kt`
+- **Ruhe:** Zwei langsame Schwingungen mit krummem Verhältnis je Richtung, 12 dp weit. So wiederholt sich nie etwas sichtbar. Dazu atmet jede Frucht um 1,2 % und etwa alle vier Sekunden wackelt eine kurz.
+- **Greifen:** Die Frucht folgt dem Finger an einer straffen Feder (Steifigkeit 620, Dämpfung 0,8), legt sich in die Kurve und schiebt andere weg. Losgelassen schwingt sie an einer weichen Feder zurück (52, 0,36) und nimmt den Schwung mit.
+- **Antippen:** zusammendrücken, vom Finger weghüpfen, elf Tropfen in der Farbe der Frucht. Runde Früchte rollen einmal herum.
+- Die Rechnung läuft in festen Schritten von höchstens 1/240 Sekunde und kennt keine Oberfläche. Darum bleibt sie bei jeder Bildrate gleich und lässt sich testen.
+
 ## 4. Vibration
 Sparsam, immer genau im Moment der Wirkung: Tippen leicht, Ticken beim Gleiten über Felder, etwas kräftiger beim Überschreiten einer Schwelle, lang nur beim langen Drücken.
 

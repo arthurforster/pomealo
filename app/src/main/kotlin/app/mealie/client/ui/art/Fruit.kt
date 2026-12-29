@@ -12,12 +12,13 @@ import androidx.compose.ui.graphics.vector.PathParser
 private class Layer(d: String, val fill: Brush) { val path: Path = PathParser().parsePathString(d).toPath() }
 
 /** Gezeichnetes Obst und Gemüse, in jeder Größe scharf. Jede Zeichnung liegt in einem Feld von 200 mal 200. */
-class Fruit private constructor(private val tint: Color, private val layers: List<Layer>) {
+class Fruit private constructor(val tint: Color, private val layers: List<Layer>) {
     private val glow = Brush.radialGradient(listOf(tint.copy(alpha = 0.42f), tint.copy(alpha = 0f)), Offset.Zero, 100f)
 
-    fun DrawScope.draw(center: Offset, size: Float, degrees: Float) {
+    /** [squash] drückt die Frucht breit und flach, negative Werte ziehen sie in die Höhe. */
+    fun DrawScope.draw(center: Offset, size: Float, degrees: Float, squash: Float = 0f) {
         withTransform({ translate(center.x, center.y + size * 0.16f); scale(size * 0.0062f, size * 0.0062f, Offset.Zero) }) { drawCircle(glow, 100f, Offset.Zero) }
-        withTransform({ translate(center.x, center.y); rotate(degrees, Offset.Zero); scale(size / 200f, size / 200f, Offset.Zero); translate(-100f, -100f) }) {
+        withTransform({ translate(center.x, center.y); scale(1f + squash, 1f - squash, Offset.Zero); rotate(degrees, Offset.Zero); scale(size / 200f, size / 200f, Offset.Zero); translate(-100f, -100f) }) {
             layers.forEach { drawPath(it.path, it.fill) }
         }
     }
@@ -50,12 +51,12 @@ class Fruit private constructor(private val tint: Color, private val layers: Lis
         val Avocado by lazy {
             Fruit(Color(0xFF6DB63A), listOf(
                 Layer("M100 8 C126 8 136 34 144 62 C153 91 174 108 174 139 C174 173 141 195 100 195 C59 195 26 173 26 139 C26 108 47 91 56 62 C64 34 74 8 100 8 Z", Brush.radialGradient(0f to Color(0xFF7FB848), 0.5f to Color(0xFF3F7D2A), 1f to Color(0xFF1F4A1C), center = Offset(70.0f, 50.0f), radius = 170.0f)),
-                Layer("M 100 19.3 C 123 19.3 131.9 42.3 138.9 67.1 C 146.9 92.7 165.5 107.8 165.5 135.2 C 165.5 165.3 136.3 184.8 100 184.8 C 63.7 184.8 34.5 165.3 34.5 135.2 C 34.5 107.8 53.1 92.7 61.1 67.1 C 68.1 42.3 77 19.3 100 19.3 Z", Brush.radialGradient(0f to Color(0xFFFFF7BE), 0.42f to Color(0xFFF6F1A0), 0.72f to Color(0xFFCBE36B), 1f to Color(0xFF86C441), center = Offset(100.0f, 136.0f), radius = 108.0f)),
+                Layer("M 100 19.3 C 123 19.3 131.9 42.3 138.9 67.1 C 146.9 92.7 165.5 107.8 165.5 135.2 C 165.5 165.3 136.3 184.8 100 184.8 C 63.7 184.8 34.5 165.3 34.5 135.2 C 34.5 107.8 53.1 92.7 61.1 67.1 C 68.1 42.3 77 19.3 100 19.3 Z", Brush.radialGradient(0f to Color(0xFFFFF7BE), 0.42f to Color(0xFFF6F1A0), 0.72f to Color(0xFFCBE36B), 1f to Color(0xFF86C441), center = Offset(100.0f, 125.0f), radius = 108.0f)),
                 Layer("M 100 19.3 C 123 19.3 131.9 42.3 138.9 67.1 C 146.9 92.7 165.5 107.8 165.5 135.2 C 165.5 165.3 136.3 184.8 100 184.8 C 63.7 184.8 34.5 165.3 34.5 135.2 C 34.5 107.8 53.1 92.7 61.1 67.1 C 68.1 42.3 77 19.3 100 19.3 Z", Brush.radialGradient(0f to Color(0x8CFFFFFF), 1f to Color(0x00FFFFFF), center = Offset(74.0f, 54.0f), radius = 52.0f)),
-                Layer("M 57 138 C 57 114.3 76.3 95 100 95 C 123.7 95 143 114.3 143 138 C 143 161.7 123.7 181 100 181 C 76.3 181 57 161.7 57 138 Z", Brush.radialGradient(0.6f to Color(0x578A7A1C), 1f to Color(0x008A7A1C), center = Offset(100.0f, 144.0f), radius = 44.0f)),
-                Layer("M 65 137 C 65 117.7 80.7 102 100 102 C 119.3 102 135 117.7 135 137 C 135 156.3 119.3 172 100 172 C 80.7 172 65 156.3 65 137 Z", Brush.radialGradient(0f to Color(0xFFE0A264), 0.45f to Color(0xFFA35F2C), 1f to Color(0xFF56280F), center = Offset(88.0f, 122.0f), radius = 56.0f)),
-                Layer("M 65 137 C 65 117.7 80.7 102 100 102 C 119.3 102 135 117.7 135 137 C 135 156.3 119.3 172 100 172 C 80.7 172 65 156.3 65 137 Z", Brush.radialGradient(0f to Color(0x4CFFFFFF), 1f to Color(0x00FFFFFF), center = Offset(112.0f, 164.0f), radius = 24.0f)),
-                Layer("M 79.6 129.1 C 76.7 125.7 78.2 119.8 82.9 115.9 C 87.5 112 93.6 111.5 96.4 114.9 C 99.3 118.3 97.8 124.2 93.1 128.1 C 88.5 132 82.4 132.5 79.6 129.1 Z", Brush.radialGradient(0f to Color(0xD9FFFFFF), 1f to Color(0x00FFFFFF), center = Offset(88.0f, 122.0f), radius = 12.0f)),
+                Layer("M 57 127 C 57 103.3 76.3 84 100 84 C 123.7 84 143 103.3 143 127 C 143 150.7 123.7 170 100 170 C 76.3 170 57 150.7 57 127 Z", Brush.radialGradient(0.6f to Color(0x578A7A1C), 1f to Color(0x008A7A1C), center = Offset(100.0f, 133.0f), radius = 44.0f)),
+                Layer("M 65 126 C 65 106.7 80.7 91 100 91 C 119.3 91 135 106.7 135 126 C 135 145.3 119.3 161 100 161 C 80.7 161 65 145.3 65 126 Z", Brush.radialGradient(0f to Color(0xFFE0A264), 0.45f to Color(0xFFA35F2C), 1f to Color(0xFF56280F), center = Offset(88.0f, 111.0f), radius = 56.0f)),
+                Layer("M 65 126 C 65 106.7 80.7 91 100 91 C 119.3 91 135 106.7 135 126 C 135 145.3 119.3 161 100 161 C 80.7 161 65 145.3 65 126 Z", Brush.radialGradient(0f to Color(0x4CFFFFFF), 1f to Color(0x00FFFFFF), center = Offset(112.0f, 153.0f), radius = 24.0f)),
+                Layer("M 79.6 118.1 C 76.7 114.7 78.2 108.8 82.9 104.9 C 87.5 101 93.6 100.5 96.4 103.9 C 99.3 107.3 97.8 113.2 93.1 117.1 C 88.5 121 82.4 121.5 79.6 118.1 Z", Brush.radialGradient(0f to Color(0xD9FFFFFF), 1f to Color(0x00FFFFFF), center = Offset(88.0f, 111.0f), radius = 12.0f)),
             ))
         }
         val Lemon by lazy {
@@ -77,8 +78,6 @@ class Fruit private constructor(private val tint: Color, private val layers: Lis
                 Layer("M10 100 C12 90 24 90 33 76 C49 50 76 37 104 37 C133 37 156 51 168 75 C175 88 187 90 190 100 C187 110 175 112 168 125 C156 149 133 163 104 163 C76 163 49 150 33 124 C24 110 12 110 10 100 Z", Brush.radialGradient(0f to Color(0x80FFFFFF), 1f to Color(0x00FFFFFF), center = Offset(130.0f, 156.0f), radius = 54.0f)),
                 Layer("M10 100 C12 90 24 90 33 76 C49 50 76 37 104 37 C133 37 156 51 168 75 C175 88 187 90 190 100 C187 110 175 112 168 125 C156 149 133 163 104 163 C76 163 49 150 33 124 C24 110 12 110 10 100 Z", Brush.radialGradient(0f to Color(0xD9FFFFFF), 1f to Color(0x00FFFFFF), center = Offset(68.0f, 70.0f), radius = 34.0f)),
                 Layer("M 50.1 73.4 C 48.1 70.1 51.7 64.2 58.3 60.1 C 64.8 56 71.8 55.3 73.9 58.6 C 75.9 61.9 72.3 67.8 65.7 71.9 C 59.2 76 52.2 76.7 50.1 73.4 Z", Brush.radialGradient(0f to Color(0xE6FFFFFF), 1f to Color(0x00FFFFFF), center = Offset(62.0f, 66.0f), radius = 15.0f)),
-                Layer("M 176 92 C 177.3 78.5 192.7 64.7 211.6 63.1 C 219.4 61.8 225.6 62.8 231.2 62.7 C 227.9 67.2 225.3 72.9 219.8 78.6 C 207.9 93.4 187.9 98.4 176 92 Z", Brush.linearGradient(0f to Color(0xFF2B7A2E), 0.5f to Color(0xFF4FA83A), 1f to Color(0xFFA6E05A), start = Offset(176.0f, 92.0f), end = Offset(230.0f, 62.0f))),
-                Layer("M 180.4 89.7 C 193.1 81.5 206.3 74.5 222.4 67.4 C 207.5 76.7 194.2 83.7 180.4 89.7 Z", Brush.linearGradient(0f to Color(0x1AE9FFC0), 0.5f to Color(0x99E9FFC0), 1f to Color(0x1AE9FFC0), start = Offset(176.0f, 92.0f), end = Offset(230.0f, 62.0f))),
             ))
         }
         val Blueberry by lazy {
@@ -94,8 +93,6 @@ class Fruit private constructor(private val tint: Color, private val layers: Lis
         }
         val Pomelo by lazy {
             Fruit(Color(0xFFFF7A5A), listOf(
-                Layer("M 150.0 38.0 C 150.4 25.9 163.2 12.6 180.0 10.0 C 186.9 8.3 192.5 8.8 197.5 8.3 C 194.9 12.6 192.9 17.8 188.3 23.3 C 178.6 37.3 161.0 43.0 150.0 38.0 Z", Brush.linearGradient(0f to Color(0xFF2B7A2E), 0.5f to Color(0xFF4FA83A), 1f to Color(0xFFA6E05A), start = Offset(150.0f, 38.0f), end = Offset(198.0f, 8.0f))),
-                Layer("M 153.8 35.6 C 164.6 27.6 176.0 20.4 189.9 13.1 C 177.2 22.3 165.8 29.5 153.8 35.6 Z", Brush.linearGradient(0f to Color(0x1AE9FFC0), 0.5f to Color(0x99E9FFC0), 1f to Color(0x1AE9FFC0), start = Offset(150.0f, 38.0f), end = Offset(198.0f, 8.0f))),
                 Layer("M 12.0 107.0 C 12.0 60.1 51.8 22.0 101.0 22.0 C 150.2 22.0 190.0 60.1 190.0 107.0 C 190.0 153.9 150.2 192.0 101.0 192.0 C 51.8 192.0 12.0 153.9 12.0 107.0 Z", Brush.radialGradient(0f to Color(0xFFFFE98A), 0.5f to Color(0xFFF8C93C), 1f to Color(0xFFD9920F), center = Offset(66.0f, 80.0f), radius = 150.0f)),
                 Layer("M 12.0 107.0 C 12.0 60.1 51.8 22.0 101.0 22.0 C 150.2 22.0 190.0 60.1 190.0 107.0 C 190.0 153.9 150.2 192.0 101.0 192.0 C 51.8 192.0 12.0 153.9 12.0 107.0 Z", Brush.radialGradient(0.74f to Color(0x009A5A00), 1f to Color(0x579A5A00), center = Offset(101.0f, 107.0f), radius = 92.0f)),
                 Layer("M 12.0 107.0 C 12.0 60.1 51.8 22.0 101.0 22.0 C 150.2 22.0 190.0 60.1 190.0 107.0 C 190.0 153.9 150.2 192.0 101.0 192.0 C 51.8 192.0 12.0 153.9 12.0 107.0 Z", Brush.radialGradient(0f to Color(0x8CFFFFFF), 1f to Color(0x00FFFFFF), center = Offset(150.0f, 176.0f), radius = 46.0f)),

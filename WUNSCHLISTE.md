@@ -3,6 +3,12 @@
 Hier steht jeder Wunsch zur App, damit nichts verloren geht. Neues kommt unten unter „Offen“ dazu.
 Stand: `[ ]` offen, `[~]` gebaut, noch nicht geprüft, `[x]` gebaut und im Emulator geprüft.
 
+## Gilt immer
+- Repo und App: Englisch ist die Hauptsprache, Deutsch die zweite
+- Zu jeder Version gehört ein Eintrag im [Changelog](CHANGELOG.md), geschrieben für Nutzer
+- Keine GitHub Actions ohne ausdrückliche Zustimmung, die APK wird lokal gebaut
+- Autoren im Repo und in den Commits: immer Arthur Forster und Claude. In der App selbst steht nur Arthur Forster
+
 ## Version 1.0.3
 - [x] Suche: „x Treffer“ springt beim Tippen nicht mehr
 - [x] Rezept nach unten wischen: schließt ohne Sprung, ohne Weiß, ohne Überschneiden
@@ -23,12 +29,19 @@ Stand: `[ ]` offen, `[~]` gebaut, noch nicht geprüft, `[x]` gebaut und im Emula
 - [~] Herunterziehen aktualisiert, sobald der Kreis voll ist, nicht erst beim Loslassen
 
 ## Offen
-- [ ] Danke-Knopf unter „Mehr“ (Empfehlung Ko-fi, wartet auf den Link)
+- [ ] Danke-Knopf unter „Mehr“ über Ko-fi, in beiden Fassungen, schaltet nichts frei (wartet auf den Link). Dazu .github/FUNDING.yml für den Sponsor-Knopf auf GitHub
 - [ ] Repo umbenennen und öffentlich stellen. Lizenz, neuer Schlüssel und Autor sind drin, es fehlt noch: App auf main
-- [ ] Code für andere aufräumen: automatische Tests, einheitliche Formatierung, Texte in Sprachdateien (Deutsch und Englisch), große Dateien teilen, Abbrüche sauber behandeln, Anleitung zum Mitmachen
+- [ ] Aufräumrunde vor dem Veröffentlichen, sobald die Arbeit des Agenten übernommen ist:
+  - [ ] App auf Englisch (Hauptsprache) und Deutsch
+  - [ ] Einheitliche Formatierung, große Dateien teilen, Logik von der Oberfläche trennen
+  - [ ] Mehr automatische Tests, abgebrochene Ladevorgänge nicht als Fehler behandeln
+  - [ ] Kommentare, Animationsregeln und Werkzeuge auf Englisch
+  - [x] README, Changelog und Anleitung zum Mitmachen auf Englisch, README zusätzlich auf Deutsch
 - [~] Aktuell bleiben: Abgleich mit neuen Mealie-Versionen als Skript, Funktionen nur zeigen, wenn der Server sie kann
+- [~] Anmeldebildschirm: Kern der Avocado sitzt mittig, Pomelo und Zitrone ohne Blatt
+- [~] Anmeldebildschirm: Obst bewegt sich von allein, lässt sich schieben und werfen und reagiert aufs Antippen
 - [~] Anmeldebildschirm: aufgeschnittene Pomelo groß statt der Tomate, Tomate statt der Aubergine
-- [~] Name: Pomealo, im Store „Pomealo for Mealie“, Kennung app.pomealo
+- [x] Name: Pomealo, im Store „Pomealo for Mealie“, Kennung app.pomealo
 - [x] Symbol: dampfende Schale aus einer halben Pomelo, auf gemeinsamem Raster, geprüft in allen Formen, einfarbig und klein
 - [ ] Nie wieder die Weboberfläche: alles, was Mealie im Web kann, auch in der App
   - [~] Rezept bearbeiten: Nährwerte, Notizen, Küchengeräte, Ertrag, Original-Link, Abschnitte, Zutat mit Menge, Einheit und Lebensmittel, Zutaten mit Schritten verknüpfen, Anhänge, Einstellungen, Foto löschen oder per Link holen

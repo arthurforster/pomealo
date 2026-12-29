@@ -1,57 +1,62 @@
 # Pomealo for Mealie
 
-Inoffizielle Android-App für [Mealie](https://mealie.io), gebaut mit Kotlin und Jetpack Compose. Getestet gegen Mealie 3.33, Android 8 oder neuer.
+**English** · [Deutsch](README.de.md)
 
-## Was sie kann
+An unofficial Android app for [Mealie](https://mealie.io), built with Kotlin and Jetpack Compose. Runs on Android 8 or newer and works with Mealie 3.0 or newer. Developed against Mealie 3.33.
 
-- **Rezepte**: Suche, Filter, Favoriten, Bewertungen, Kommentare, Portionen umrechnen, Bearbeiten
-- **Rezepte per KI einlesen**: Text, Foto, Dokument, Link oder Video hineingeben, Mealie liest Zutaten und Schritte aus und legt das Rezept an, mit Live-Fortschritt. Der Anbieter wird in der App eingerichtet, der Schlüssel liegt nur auf dem Mealie-Server.
-- **Kochmodus**: Schritt für Schritt, mit Timern, die auch bei geschlossener App klingeln
-- **Planer**: Woche per Ziehen und Ablegen planen, Gerichte auswürfeln
-- **Einkauf**: Listen, Kategorien, Freitext-Eingabe, ganze Rezepte oder Wochen übernehmen
-- **Kochen, was da ist**: Vorschläge aus vorhandenen Zutaten
+> The app itself is still in German only. English is on its way and will become the default language.
 
-## Angemeldet bleiben
+## What it does
 
-Beim Anmelden legt die App auf dem Server ein eigenes API-Token für das Gerät an und erneuert es selbst, bevor es abläuft. Die Anmeldung endet nur, wenn du dich abmeldest, das Token in Mealie löschst oder der Server sein Geheimnis neu erzeugt.
+- **Recipes**: search, filters, favourites, ratings, comments, scaling servings, editing
+- **Recipes read by AI**: hand over text, a photo, a document, a link or a video. Mealie extracts ingredients and steps and creates the recipe while you watch the progress. You set up the provider in the app; the key is stored on your Mealie server only.
+- **Cooking mode**: step by step, with timers that ring even when the app is closed
+- **Meal planner**: plan the week by drag and drop, or roll the dice
+- **Shopping**: lists, categories, free text input, add whole recipes or weeks
+- **Cook what you have**: suggestions based on the ingredients at home
 
-## Bauen
+## Staying signed in
 
-Android SDK 37 und JDK 21 genügen, es gibt keine GitHub Actions:
+When you sign in, the app creates its own API token for the device on your server and renews it before it expires. You are only signed out if you do so yourself, delete the token in Mealie, or the server regenerates its secret.
 
-```
+## Building
+
+You need Android SDK 37 and JDK 21. There are no GitHub Actions:
+
+```bash
 ./gradlew :app:assembleRelease
 ```
 
-Die APK liegt danach in `app/build/outputs/apk/release/`. Der Signaturschlüssel gehört nach `signing/pomealo-release.jks`, Passwort und Alias nach `signing/signing.properties`. Beides ist nicht im Repo; fehlt etwas davon, wird mit dem Debug-Schlüssel signiert. Updates lassen sich nur über eine Installation mit demselben Schlüssel einspielen.
+The APK ends up in `app/build/outputs/apk/release/`. Put your signing key in `signing/pomealo-release.jks`, and its password and alias in `signing/signing.properties`. Neither is part of this repository; without them the build is signed with the debug key. Updates only install over a version signed with the same key.
 
-## Aufbau
+## Structure
 
-| Ordner | Inhalt |
+| Folder | Contents |
 | --- | --- |
-| `data` | Schnittstelle zu Mealie, Anmeldung, Zwischenspeicher, Importe, Timer |
-| `ui/motion` | Federn, Tippen mit Lichtschein, Overshoot an Listenkanten, Textübergänge, Shader |
-| `ui/theme` | Farben, Glas, weiche Ecken, Symbole |
-| `ui/components`, `ui/screens` | Bausteine und Bildschirme |
+| `data` | Mealie API, session, cache, imports, timers |
+| `ui/motion` | springs, press feedback, overscroll, text transitions, shaders |
+| `ui/art` | drawn fruit and its physics |
+| `ui/theme` | colours, glass, soft corners, icons |
+| `ui/components`, `ui/screens` | building blocks and screens |
 
-Wie sich alles bewegt und warum, mit allen Werten: [ANIMATIONEN.md](ANIMATIONEN.md).
+How everything moves and why, with all values: [ANIMATIONEN.md](ANIMATIONEN.md) (German). What changed in each version: [CHANGELOG.md](CHANGELOG.md). Want to help? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Mit neuen Mealie-Versionen Schritt halten
+## Keeping up with new Mealie versions
 
-Ein kleines Skript vergleicht, was die App von Mealie benutzt, mit der Schnittstelle eines Servers. Es braucht nur Python und keine weiteren Pakete:
+A small script compares the calls this app makes with the API of a Mealie server. It needs Python and nothing else:
 
 ```bash
-python3 werkzeuge/api-abgleich.py https://mein-mealie.example
+python3 werkzeuge/api-abgleich.py https://my-mealie.example
 ```
 
-Es zeigt, was die App kaputt machen könnte, was sich sonst geändert hat und was neu ist. Passt alles, speichert `--merken 3.34.0` diesen Stand als neuen Vergleich in `werkzeuge/mealie-api.json`.
+It lists what could break the app, what else changed and what is new. If all is well, `--merken 3.34.0` stores that state as the new reference in `werkzeuge/mealie-api.json`.
 
-Die App läuft mit Mealie ab Version 3.0. Funktionen, die es erst später gab, stehen in [`ServerVersion.kt`](app/src/main/kotlin/app/mealie/client/data/ServerVersion.kt) und erscheinen nur, wenn der Server sie kann.
+Features that arrived after Mealie 3.0 are listed in [`ServerVersion.kt`](app/src/main/kotlin/app/mealie/client/data/ServerVersion.kt) and only show up if your server supports them.
 
-## Autoren und Lizenz
+## Authors and licence
 
-Entwickelt von **Arthur Forster** ([@arthurforster](https://github.com/arthurforster)) und **Claude**.
+Developed by **Arthur Forster** ([@arthurforster](https://github.com/arthurforster)) and **Claude**.
 
-© 2026 Arthur Forster. Veröffentlicht unter der [GNU General Public License v3.0](LICENSE): Du darfst die App nutzen, weitergeben und verändern. Veröffentlichst du eine veränderte Fassung, muss ihr Quellcode ebenfalls offen sein.
+© 2026 Arthur Forster. Released under the [GNU General Public License v3.0](LICENSE): you may use, share and change the app. If you publish a modified version, its source code must be open as well.
 
-Pomealo ist ein unabhängiges Projekt und gehört nicht zum Mealie-Team. Symbole: [Lucide](https://lucide.dev), siehe [LIZENZEN.md](LIZENZEN.md).
+Pomealo is an independent project and not affiliated with the Mealie team. Icons: [Lucide](https://lucide.dev), see [LIZENZEN.md](LIZENZEN.md).
