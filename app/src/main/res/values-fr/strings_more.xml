@@ -75,7 +75,7 @@
     <string name="hub_webhooks">Webhooks</string>
     <string name="hub_webhooks_sub">Transmettent chaque jour le menu</string>
     <string name="hub_actions">Actions de recette</string>
-    <string name="hub_actions_sub">Vos propres entrées dans les options de chaque recette</string>
+    <string name="hub_actions_sub">Vos propres actions dans les options de chaque recette</string>
 
     <string name="hub_admin">Administration</string>
     <string name="hub_users">Utilisateurs</string>

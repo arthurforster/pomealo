@@ -184,7 +184,7 @@
     <string name="backup_download">Enregistrer sur le téléphone</string>
     <string name="backup_restore_row">Restaurer cette sauvegarde</string>
     <string name="backup_restore">Restaurer</string>
-    <string name="backup_restore_title">Tout le serveur va revenir à cet état : %1$s.</string>
+    <string name="backup_restore_title">Tout le serveur va revenir à l’état du %1$s.</string>
     <string name="backup_restore_text">Tout ce qui a été ajouté depuis sera perdu, pour tout le monde : recettes, images, menus, listes de courses et utilisateurs. Cette action est irréversible. Vous devrez peut-être vous reconnecter ensuite.</string>
     <string name="backup_restore_ok">Oui, l’état actuel peut être écrasé</string>
     <string name="backup_restore_tip">Conseil : créez d’abord une nouvelle sauvegarde.</string>

@@ -18,5 +18,5 @@
 
     <string name="favorite_remove">Rimuovi dai preferiti</string>
     <string name="favorite_add">Aggiungi ai preferiti</string>
-    <string name="rating_stars">%1$d stelle su 5</string>
+    <string name="rating_stars">Valutazione: %1$d su 5</string>
 </resources>

@@ -5,7 +5,7 @@
     <string name="prompt_enrich">Enrichir les étapes</string>
     <string name="prompt_enrich_sub">Associe à chaque étape ses ingrédients, une durée et un titre</string>
     <string name="prompt_parse">Analyser les ingrédients</string>
-    <string name="prompt_parse_sub">Sépare quantité, unité, aliment et remarque</string>
+    <string name="prompt_parse_sub">Sépare quantité, unité, aliment et note</string>
     <string name="prompt_video">Recette depuis une vidéo</string>
     <string name="prompt_video_sub">Lit les paroles et la description</string>
     <string name="prompt_organize">Attribuer catégories et étiquettes</string>

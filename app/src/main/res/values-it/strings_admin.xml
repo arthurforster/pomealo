@@ -4,7 +4,7 @@
     <string name="event_recipe_created">Nuova ricetta</string>
     <string name="event_recipe_updated">Ricetta modificata</string>
     <string name="event_recipe_deleted">Ricetta eliminata</string>
-    <string name="event_plan">Piano alimentare</string>
+    <string name="event_plan">Piano dei pasti</string>
     <string name="event_plan_created">Nuovo pasto nel piano</string>
     <string name="event_plan_updated">Piano modificato</string>
     <string name="event_plan_deleted">Pasto rimosso dal piano</string>
@@ -174,7 +174,7 @@
     <string name="backup_uploaded">Backup caricato</string>
     <string name="backup_title">Backup</string>
     <string name="backup_upload">Carica un backup</string>
-    <string name="backup_text">Un backup contiene tutto quello che c’è sul server: ricette, immagini, piani alimentari e utenti. Scaricalo per averne una copia anche altrove.</string>
+    <string name="backup_text">Un backup contiene tutto quello che c’è sul server: ricette, immagini, piani dei pasti e utenti. Scaricalo per averne una copia anche altrove.</string>
     <string name="backup_busy">Backup in corso</string>
     <string name="backup_now">Crea un backup ora</string>
     <string name="backup_created">Backup creato</string>
@@ -185,7 +185,7 @@
     <string name="backup_restore_row">Ripristina questo backup</string>
     <string name="backup_restore">Ripristina</string>
     <string name="backup_restore_title">Tutto il server tornerà a questo stato: %1$s.</string>
-    <string name="backup_restore_text">Tutto quello che è stato aggiunto dopo andrà perso, per tutti: ricette, immagini, piani alimentari, liste della spesa e utenti. L’operazione non si può annullare. Dopo potresti dover accedere di nuovo.</string>
+    <string name="backup_restore_text">Tutto quello che è stato aggiunto dopo andrà perso, per tutti: ricette, immagini, piani dei pasti, liste della spesa e utenti. L’operazione non si può annullare. Dopo potresti dover accedere di nuovo.</string>
     <string name="backup_restore_ok">Sì, lo stato attuale può essere sovrascritto</string>
     <string name="backup_restore_tip">Consiglio: prima crea un nuovo backup.</string>
     <string name="backup_restore_busy">Attendi, tieni aperta l’app</string>

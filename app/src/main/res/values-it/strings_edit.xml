@@ -44,7 +44,7 @@
     <string name="edit_note_hint">Consiglio, variante, conservazione…</string>
     <string name="edit_note_remove">Rimuovi nota</string>
     <string name="edit_add_note">Nota</string>
-    <string name="edit_assets">Risorse</string>
+    <string name="edit_assets">Allegati</string>
     <string name="edit_uploading">Caricamento in corso</string>
     <string name="edit_add_file">File</string>
     <string name="edit_more_details">Altri dettagli</string>
@@ -75,7 +75,7 @@
     <string name="setting_public">Pubblica</string>
     <string name="setting_public_sub">Visibile senza accesso se gruppo e famiglia sono pubblici</string>
     <string name="setting_nutrition">Mostra valori nutrizionali</string>
-    <string name="setting_assets">Mostra risorse</string>
+    <string name="setting_assets">Mostra allegati</string>
     <string name="setting_landscape">Vista orizzontale</string>
     <string name="setting_landscape_sub">Layout largo nel browser</string>
     <string name="setting_comments_off">Disattiva i commenti</string>
@@ -112,7 +112,7 @@
     <string name="ingredient_below">Ingrediente qui sotto</string>
     <string name="ingredient_remove">Rimuovi ingrediente</string>
     <string name="pick_recipe_hint">Cerca una ricetta</string>
-    <string name="pick_recipe_failed">Le ricette non sono arrivate. Controlla la connessione.</string>
+    <string name="pick_recipe_failed">Non è stato possibile caricare le ricette. Controlla la connessione.</string>
 
     <string name="step_title">Passo %1$d</string>
     <string name="step_link_ingredients">Collega ingredienti</string>

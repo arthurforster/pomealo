@@ -125,7 +125,7 @@
 
     <string name="sorting_hint">Organizza (facoltativo)</string>
 
-    <string name="timeline_title">Linea temporale</string>
+    <string name="timeline_title">Cronologia</string>
     <string name="timeline_add">Segna come preparato</string>
     <string name="timeline_all">Tutto</string>
     <string name="timeline_made">Preparato</string>
@@ -133,7 +133,7 @@
     <string name="timeline_empty">Non è ancora successo niente</string>
     <string name="timeline_empty_text">Dopo aver cucinato, annota com’è andata. Con una nota e una foto.</string>
     <string name="timeline_delete_title">Eliminare la voce?</string>
-    <string name="timeline_delete_text">“%1$s” (%2$s) sparirà dalla linea temporale.</string>
+    <string name="timeline_delete_text">“%1$s” (%2$s) sparirà dalla cronologia.</string>
     <string name="timeline_edit">Modifica voce</string>
     <string name="timeline_delete">Elimina voce</string>
     <string name="timeline_cooked">%1$s l’ha preparato</string>

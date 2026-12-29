@@ -128,7 +128,7 @@
     <string name="data_alias_hint">Un autre nom</string>
     <string name="data_alias_add">Ajouter</string>
     <string name="data_substitutes">Peut être remplacé par</string>
-    <string name="data_substitute_note">Remarque à ce sujet</string>
+    <string name="data_substitute_note">Note à ce sujet</string>
     <string name="data_substitute">Substitution</string>
     <string name="data_create">Créer</string>
     <plurals name="data_see_recipes">

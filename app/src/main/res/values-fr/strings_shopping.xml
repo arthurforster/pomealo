@@ -8,7 +8,7 @@
     </plurals>
     <string name="shopping_unnamed">Liste</string>
     <string name="shopping_new_list">Nouvelle liste</string>
-    <string name="shopping_hint">Par exemple : 500 g de farine, 2 citrons</string>
+    <string name="shopping_hint">Par exemple : 500 g de farine, 2 citrons</string>
     <string name="shopping_add">Ajouter</string>
     <string name="shopping_edit_label">Modifier le rayon</string>
     <string name="label_color">Couleur</string>
@@ -50,7 +50,7 @@
     <string name="item_food">Aliment</string>
     <string name="item_food_none">Aucun</string>
     <string name="item_text">Texte</string>
-    <string name="item_note">Remarque</string>
+    <string name="item_note">Note</string>
     <string name="item_label">Rayon</string>
     <string name="item_remember">Retenir pour %1$s</string>
     <string name="item_remember_sub">Sera toujours dans ce rayon</string>

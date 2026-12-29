@@ -12,14 +12,14 @@
     <string name="plan_scaled">Quantité × %1$s</string>
     <string name="plan_options">Options</string>
 
-    <string name="plan_entry_note">Remarque</string>
+    <string name="plan_entry_note">Note</string>
     <string name="plan_whole_week">Toute la semaine</string>
     <string name="plan_amount">Quantité</string>
     <string name="plan_amount_sub">Vaut aussi pour la liste de courses</string>
     <string name="plan_less">Moins</string>
     <string name="plan_more">Plus</string>
     <string name="plan_note_title_hint">Restaurant</string>
-    <string name="plan_note_text_hint">Table réservée à 20 h</string>
+    <string name="plan_note_text_hint">Table réservée à 20 h</string>
     <string name="plan_move_up">Monter</string>
     <string name="plan_move_down">Descendre</string>
     <string name="plan_reroll">Relancer le dé</string>
@@ -36,7 +36,7 @@
     <string name="plan_pick_title">%1$s, %2$s</string>
     <string name="plan_pick_title_week">%1$s, cette semaine</string>
     <string name="plan_by_rules">Selon vos règles</string>
-    <string name="plan_pick_hint">Recette ou remarque</string>
+    <string name="plan_pick_hint">Recette ou note</string>
     <string name="plan_pick_note">Noter « %1$s »</string>
 
     <string name="rules_title">Règles du menu</string>
@@ -69,7 +69,7 @@
     <string name="ical_off_ask">Demandez à une personne qui gère votre foyer d’activer l’abonnement.</string>
     <string name="ical_turn_on">Activer</string>
     <string name="ical_what">Ce qui va dans le calendrier</string>
-    <string name="ical_notes">Remarques du menu</string>
+    <string name="ical_notes">Notes du menu</string>
     <string name="ical_times">Horaires</string>
     <string name="ical_all_day">Toute la journée</string>
     <string name="ical_duration">Durée en minutes</string>

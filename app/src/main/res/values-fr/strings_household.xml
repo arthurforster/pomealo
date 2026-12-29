@@ -31,12 +31,12 @@
     <string name="tokens_hint">Toute personne qui a un jeton peut tout faire en votre nom. Supprimez ceux dont vous n’avez plus besoin.</string>
     <string name="tokens_delete_title">Supprimer « %1$s » ?</string>
     <string name="tokens_delete_text">L’appareil ou le programme qui utilise ce jeton perdra immédiatement l’accès.</string>
-    <string name="tokens_since_here">Ce téléphone · %1$s</string>
-    <string name="tokens_since">Création : %1$s</string>
+    <string name="tokens_since_here">Ce téléphone, depuis le %1$s</string>
+    <string name="tokens_since">Depuis le %1$s</string>
     <string name="tokens_name_hint">Pour quoi ? Par exemple Home Assistant</string>
     <string name="tokens_create">Créer</string>
     <string name="tokens_copy_now">Copiez-le maintenant</string>
-    <string name="tokens_copy_text">Mealie n’affiche le jeton que cette seule fois.</string>
+    <string name="tokens_copy_text">Mealie n’affiche le jeton qu’une seule fois.</string>
     <string name="tokens_copy">Copier</string>
     <string name="tokens_copied">Jeton copié</string>
 
@@ -79,7 +79,7 @@
     <string name="house_new_recipes">Par défaut, les nouvelles recettes sont</string>
     <string name="house_new_public">Publiques</string>
     <string name="house_new_nutrition">Avec valeurs nutritionnelles</string>
-    <string name="house_new_assets">Avec ressources</string>
+    <string name="house_new_assets">Avec pièces jointes</string>
     <string name="house_new_landscape">En vue paysage</string>
     <string name="house_new_landscape_sub">Uniquement dans le navigateur</string>
     <string name="house_new_comments">Sans commentaires</string>

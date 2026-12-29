@@ -56,7 +56,7 @@
 
     <string name="manage_title">Gérer les recettes</string>
     <string name="manage_select">Sélectionner</string>
-    <string name="manage_select_none">Effacer la sélection</string>
+    <string name="manage_select_none">Tout désélectionner</string>
     <string name="manage_select_all">Tout sélectionner</string>
     <string name="manage_change">Modifier</string>
     <string name="manage_empty_text">Aucune recette pour cette sélection.</string>
@@ -95,7 +95,7 @@
     <string name="exports_empty_text">Choisissez ce que vous voulez emporter dans « Gérer les recettes ».</string>
     <string name="exports_text">Mealie ne garde les fichiers que peu de temps. Touchez-en un pour l’enregistrer.</string>
     <string name="exports_row">Recettes · %1$s</string>
-    <string name="exports_until">Expiration : %1$s</string>
+    <string name="exports_until">Disponible jusqu’au %1$s</string>
     <string name="exports_file">recettes-%1$s.zip</string>
 
     <string name="finder_title">Qu’avez-vous chez vous ?</string>
@@ -131,11 +131,11 @@
     <string name="timeline_made">Cuisiné</string>
     <string name="timeline_changes">Modifications</string>
     <string name="timeline_empty">Il ne s’est encore rien passé</string>
-    <string name="timeline_empty_text">Après avoir cuisiné, notez comment c’était. Avec une remarque et une photo.</string>
-    <string name="timeline_delete_title">Supprimer l’entrée ?</string>
-    <string name="timeline_delete_text">« %1$s » (%2$s) disparaîtra de l’historique.</string>
-    <string name="timeline_edit">Modifier l’entrée</string>
-    <string name="timeline_delete">Supprimer l’entrée</string>
+    <string name="timeline_empty_text">Après avoir cuisiné, notez comment c’était. Avec quelques mots et une photo.</string>
+    <string name="timeline_delete_title">Supprimer l’événement ?</string>
+    <string name="timeline_delete_text">« %1$s » du %2$s disparaîtra de l’historique.</string>
+    <string name="timeline_edit">Modifier l’événement</string>
+    <string name="timeline_delete">Supprimer l’événement</string>
     <string name="timeline_cooked">%1$s l’a cuisiné</string>
     <string name="timeline_cooked_someone">Quelqu’un l’a cuisiné</string>
 </resources>

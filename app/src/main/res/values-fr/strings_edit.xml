@@ -34,17 +34,17 @@
     <string name="edit_yield_what_hint">Pains</string>
     <string name="edit_organize">Catégories, étiquettes, ustensiles</string>
     <string name="edit_ingredients">Ingrédients</string>
-    <string name="edit_ingredient_hint">250 g de farine</string>
+    <string name="edit_ingredient_hint">250 g de farine</string>
     <string name="edit_add_ingredient">Ingrédient</string>
     <string name="edit_steps">Préparation</string>
     <string name="edit_step_title">Titre court</string>
     <string name="edit_step">Étape %1$d</string>
     <string name="edit_add_step">Étape</string>
-    <string name="edit_notes">Remarques</string>
+    <string name="edit_notes">Notes</string>
     <string name="edit_note_hint">Astuce, variante, conservation…</string>
-    <string name="edit_note_remove">Retirer la remarque</string>
-    <string name="edit_add_note">Remarque</string>
-    <string name="edit_assets">Ressources</string>
+    <string name="edit_note_remove">Retirer la note</string>
+    <string name="edit_add_note">Note</string>
+    <string name="edit_assets">Pièces jointes</string>
     <string name="edit_uploading">Envoi en cours</string>
     <string name="edit_add_file">Fichier</string>
     <string name="edit_more_details">Plus de détails</string>
@@ -65,7 +65,7 @@
     <string name="edit_close">Fermer</string>
     <string name="edit_move">Déplacer</string>
     <string name="edit_line_more">Plus d’options pour cette ligne</string>
-    <string name="edit_keep_editing">Continuer</string>
+    <string name="edit_keep_editing">Continuer à modifier</string>
 
     <string name="section_name">Nom de la section</string>
     <string name="section_remove">Retirer la section</string>
@@ -75,7 +75,7 @@
     <string name="setting_public">Publique</string>
     <string name="setting_public_sub">Visible sans connexion si le groupe et le foyer sont publics</string>
     <string name="setting_nutrition">Afficher les valeurs nutritionnelles</string>
-    <string name="setting_assets">Afficher les ressources</string>
+    <string name="setting_assets">Afficher les pièces jointes</string>
     <string name="setting_landscape">Vue paysage</string>
     <string name="setting_landscape_sub">Affichage large dans le navigateur</string>
     <string name="setting_comments_off">Désactiver les commentaires</string>
@@ -104,7 +104,7 @@
     <string name="ingredient_recipe_none">Aucune recette</string>
     <string name="ingredient_or">Ou %1$s</string>
     <string name="ingredient_or_other">autre chose</string>
-    <string name="ingredient_or_note">Remarque à ce sujet</string>
+    <string name="ingredient_or_note">Note à ce sujet</string>
     <string name="ingredient_or_remove">Retirer l’alternative</string>
     <string name="ingredient_alternative">Alternative</string>
     <string name="ingredient_note_hint">finement haché</string>
@@ -116,7 +116,7 @@
 
     <string name="step_title">Étape %1$d</string>
     <string name="step_link_ingredients">Associer des ingrédients</string>
-    <string name="step_link_notes">Associer des remarques</string>
+    <string name="step_link_notes">Associer des notes</string>
     <string name="step_duration">Durée</string>
     <string name="step_add_image">Joindre une image</string>
     <string name="step_title_remove">Retirer le titre court</string>
@@ -128,7 +128,7 @@
     <string name="step_remove">Retirer l’étape</string>
     <string name="step_ingredients">Ingrédients</string>
     <string name="step_from_text">Détecter dans le texte</string>
-    <string name="step_notes">Remarques</string>
+    <string name="step_notes">Notes</string>
     <string name="step_duration_example">10 min</string>
     <string name="step_duration_hint">Le mode cuisine propose un minuteur pour cette durée. Laissez vide s’il n’y a pas de durée fixe.</string>
 

@@ -3,10 +3,10 @@
     <string name="dish_not_loaded">Impossibile caricare la ricetta</string>
     <string name="dish_to_shopping">Aggiungi alla lista della spesa</string>
     <string name="dish_steps">Preparazione</string>
-    <string name="dish_timeline">Linea temporale</string>
+    <string name="dish_timeline">Cronologia</string>
     <string name="dish_last_made">Ultima volta: %1$s</string>
     <string name="dish_never_made">Non ancora preparato</string>
-    <string name="dish_plan">Aggiungi al piano alimentare</string>
+    <string name="dish_plan">Aggiungi al piano dei pasti</string>
     <string name="dish_cook">Cucina ora</string>
 
     <string name="dish_time_prep">%1$s di preparazione</string>
@@ -18,7 +18,7 @@
     <string name="dish_fewer">Meno</string>
     <string name="dish_more_servings">Più</string>
     <string name="dish_substitute">o %1$s</string>
-    <string name="dish_assets">Risorse</string>
+    <string name="dish_assets">Allegati</string>
     <string name="dish_step">Passo %1$d</string>
 
     <string name="nutrition_per_serving">Per porzione</string>
@@ -64,7 +64,7 @@
 
     <string name="menu_made">L’ho preparato</string>
     <string name="menu_made_sub">Registralo con una nota e una foto</string>
-    <string name="menu_timeline">Linea temporale</string>
+    <string name="menu_timeline">Cronologia</string>
     <string name="menu_share_link">Condividi link</string>
     <string name="menu_export">Stampa ed esporta</string>
     <string name="menu_duplicate">Duplica</string>
@@ -75,7 +75,7 @@
     <string name="copy_done">Copia creata</string>
 
     <string name="dish_delete_title">Eliminare la ricetta?</string>
-    <string name="dish_delete_text">“%1$s” sparirà per tutti, insieme a foto, commenti e linea temporale. L’operazione non si può annullare.</string>
+    <string name="dish_delete_text">“%1$s” sparirà per tutti, insieme a foto, commenti e cronologia. L’operazione non si può annullare.</string>
     <string name="dish_deleted">Ricetta eliminata</string>
 
     <string name="share_delete_title">Eliminare il link?</string>
@@ -95,14 +95,14 @@
     <string name="export_title">Esporta</string>
     <string name="export_archive">Archivio Mealie</string>
     <string name="export_photo">Con foto</string>
-    <string name="export_archive_text">Con foto e risorse. Qualsiasi Mealie può importarlo di nuovo.</string>
+    <string name="export_archive_text">Con foto e allegati. Qualsiasi Mealie può importarlo di nuovo.</string>
     <string name="export_json_text">Tutti i dati come testo, ad esempio per i tuoi script.</string>
     <string name="export_print">Stampa</string>
     <string name="export_save">Salva</string>
 
     <string name="made_today">Preparato oggi</string>
     <string name="made_yesterday">Preparato ieri</string>
-    <string name="made_on">Preparato il %1$s</string>
+    <string name="made_on">Preparato il giorno %1$s</string>
     <string name="made_note">Com’era? (facoltativo)</string>
     <string name="made_also">Registra anche “%1$s”</string>
     <string name="made_save">Registra</string>
@@ -132,8 +132,8 @@
     </plurals>
 
     <string name="to_plan_today">Da cucinare oggi</string>
-    <string name="to_plan_tomorrow">Cucina domani</string>
-    <string name="to_plan_on">Da cucinare: %1$s</string>
+    <string name="to_plan_tomorrow">Da cucinare domani</string>
+    <string name="to_plan_on">Da cucinare %1$s</string>
     <string name="to_plan_add">Aggiungi al piano</string>
     <string name="to_plan_done">Nel piano: %1$s, %2$s</string>
 

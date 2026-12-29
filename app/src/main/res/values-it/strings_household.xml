@@ -31,8 +31,8 @@
     <string name="tokens_hint">Chi ha un token può fare tutto a tuo nome. Elimina quelli che non ti servono più.</string>
     <string name="tokens_delete_title">Eliminare “%1$s”?</string>
     <string name="tokens_delete_text">Il dispositivo o il programma con questo token perde subito l’accesso.</string>
-    <string name="tokens_since_here">Questo telefono · %1$s</string>
-    <string name="tokens_since">Creazione: %1$s</string>
+    <string name="tokens_since_here">Questo telefono, dal giorno %1$s</string>
+    <string name="tokens_since">Dal giorno %1$s</string>
     <string name="tokens_name_hint">Per cosa? Ad esempio Home Assistant</string>
     <string name="tokens_create">Crea</string>
     <string name="tokens_copy_now">Copialo adesso</string>
@@ -79,7 +79,7 @@
     <string name="house_new_recipes">Le nuove ricette sono da subito</string>
     <string name="house_new_public">Pubbliche</string>
     <string name="house_new_nutrition">Con valori nutrizionali</string>
-    <string name="house_new_assets">Con risorse</string>
+    <string name="house_new_assets">Con allegati</string>
     <string name="house_new_landscape">In vista orizzontale</string>
     <string name="house_new_landscape_sub">Solo per il browser</string>
     <string name="house_new_comments">Senza commenti</string>
@@ -110,11 +110,11 @@
     <string name="households_new">Nuova famiglia</string>
     <string name="households_name">Nome</string>
     <string name="households_group">Gruppo</string>
-    <string name="households_hint">Le famiglie dello stesso gruppo condividono le ricette. Piani alimentari e liste della spesa restano separati.</string>
+    <string name="households_hint">Le famiglie dello stesso gruppo condividono le ricette. Piani dei pasti e liste della spesa restano separati.</string>
     <string name="households_one">Famiglia</string>
     <string name="households_delete">Elimina famiglia</string>
     <string name="households_delete_title">Eliminare “%1$s”?</string>
-    <string name="households_delete_text">Andranno persi anche i piani alimentari, le liste della spesa e i libri di cucina di questa famiglia.</string>
+    <string name="households_delete_text">Andranno persi anche i piani dei pasti, le liste della spesa e i libri di cucina di questa famiglia.</string>
     <plurals name="households_not_empty">
         <item quantity="one">Qui vive ancora %1$d persona. Puoi eliminare solo una famiglia vuota.</item>
         <item quantity="other">Qui vivono ancora %1$d persone. Puoi eliminare solo una famiglia vuota.</item>

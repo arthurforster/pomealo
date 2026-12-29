@@ -25,7 +25,7 @@
     <string name="plan_reroll">Tira di nuovo il dado</string>
     <string name="plan_roll_recipe">Ricetta a caso</string>
     <string name="plan_entry_to_shopping">Aggiungi alla lista della spesa</string>
-    <string name="plan_remove">Rimuovi dal piano alimentare</string>
+    <string name="plan_remove">Rimuovi dal piano</string>
 
     <string name="plan_roll_title">Cosa sceglie il dado?</string>
     <string name="plan_roll_today">Una ricetta a caso per oggi</string>
@@ -39,10 +39,10 @@
     <string name="plan_pick_hint">Ricetta o nota</string>
     <string name="plan_pick_note">Annota “%1$s”</string>
 
-    <string name="rules_title">Regole del piano alimentare</string>
+    <string name="rules_title">Regole del piano</string>
     <string name="rules_new">Nuova regola</string>
     <string name="rules_empty">Ancora nessuna regola</string>
-    <string name="rules_empty_text">Ad esempio: il lunedì sera solo ricette sotto i 30 minuti. Il dado del piano alimentare le rispetterà.</string>
+    <string name="rules_empty_text">Ad esempio: il lunedì sera solo ricette sotto i 30 minuti. Il dado del piano dei pasti le rispetterà.</string>
     <string name="rules_create">Crea una regola</string>
     <string name="rules_hint">Se più regole corrispondono, valgono tutte insieme.</string>
     <string name="rules_all_recipes">Tutte le ricette</string>
@@ -64,7 +64,7 @@
     <string name="discard_action">Scarta</string>
 
     <string name="ical_title">Abbonamento al calendario</string>
-    <string name="ical_off">Il tuo piano alimentare nel calendario</string>
+    <string name="ical_off">Il tuo piano dei pasti nel calendario</string>
     <string name="ical_off_text">Mealie crea un link segreto. Aggiungilo come abbonamento nella tua app calendario e il piano sarà sempre aggiornato accanto ai tuoi appuntamenti.</string>
     <string name="ical_off_ask">Chiedi a chi gestisce la tua famiglia di attivare l’abbonamento.</string>
     <string name="ical_turn_on">Attiva</string>

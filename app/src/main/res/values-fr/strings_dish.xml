@@ -18,7 +18,7 @@
     <string name="dish_fewer">Moins</string>
     <string name="dish_more_servings">Plus</string>
     <string name="dish_substitute">ou %1$s</string>
-    <string name="dish_assets">Ressources</string>
+    <string name="dish_assets">Pièces jointes</string>
     <string name="dish_step">Étape %1$d</string>
 
     <string name="nutrition_per_serving">Par portion</string>
@@ -63,7 +63,7 @@
     <string name="comments_edit_hint">Astuce ou avis</string>
 
     <string name="menu_made">Je l’ai cuisiné</string>
-    <string name="menu_made_sub">Avec une remarque et une photo</string>
+    <string name="menu_made_sub">Avec quelques mots et une photo</string>
     <string name="menu_timeline">Historique</string>
     <string name="menu_share_link">Partager le lien</string>
     <string name="menu_export">Imprimer et exporter</string>
@@ -88,14 +88,14 @@
     <string name="share_create">Créer un lien</string>
     <string name="share_active">Liens actifs</string>
     <string name="share_expired">Expiré</string>
-    <string name="share_until">Expiration : %1$s</string>
-    <string name="share_created">Création : %1$s</string>
+    <string name="share_until">Valable jusqu’au %1$s</string>
+    <string name="share_created">Créé le %1$s</string>
     <string name="share_delete">Supprimer le lien</string>
 
     <string name="export_title">Exporter</string>
     <string name="export_archive">Archive Mealie</string>
     <string name="export_photo">Avec photo</string>
-    <string name="export_archive_text">Avec la photo et les ressources. N’importe quel Mealie peut la réimporter.</string>
+    <string name="export_archive_text">Avec la photo et les pièces jointes. N’importe quel Mealie peut la réimporter.</string>
     <string name="export_json_text">Toutes les informations sous forme de texte, par exemple pour vos propres scripts.</string>
     <string name="export_print">Imprimer</string>
     <string name="export_save">Enregistrer</string>
@@ -132,8 +132,8 @@
     </plurals>
 
     <string name="to_plan_today">À cuisiner aujourd’hui</string>
-    <string name="to_plan_tomorrow">Cuisiner demain</string>
-    <string name="to_plan_on">À cuisiner : %1$s</string>
+    <string name="to_plan_tomorrow">À cuisiner demain</string>
+    <string name="to_plan_on">À cuisiner %1$s</string>
     <string name="to_plan_add">Ajouter au menu</string>
     <string name="to_plan_done">Au menu : %1$s, %2$s</string>
 

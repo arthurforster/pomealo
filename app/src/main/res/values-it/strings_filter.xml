@@ -12,7 +12,7 @@
     <string name="filter_field_time">Tempo totale</string>
     <string name="filter_field_last_made">Ultima preparazione</string>
     <string name="filter_field_created">Creazione</string>
-    <string name="filter_field_updated">Modifica</string>
+    <string name="filter_field_updated">Ultima modifica</string>
 
     <string name="filter_op_any_of">almeno uno</string>
     <string name="filter_op_none_of">nessuno</string>
@@ -47,12 +47,12 @@
         <item quantity="one">nell’ultimo giorno</item>
         <item quantity="other">negli ultimi %1$d giorni</item>
     </plurals>
-    <string name="filter_line_from">dal %1$s</string>
-    <string name="filter_line_until">fino al %1$s</string>
-    <string name="filter_line_on">il %1$s</string>
-    <string name="filter_line_not_on">non il %1$s</string>
-    <string name="filter_line_after">dopo il %1$s</string>
-    <string name="filter_line_before">prima del %1$s</string>
+    <string name="filter_line_from">dal giorno %1$s</string>
+    <string name="filter_line_until">fino al giorno %1$s</string>
+    <string name="filter_line_on">il giorno %1$s</string>
+    <string name="filter_line_not_on">non il giorno %1$s</string>
+    <string name="filter_line_after">dopo il giorno %1$s</string>
+    <string name="filter_line_before">prima del giorno %1$s</string>
     <string name="filter_line_at_least">almeno %1$s</string>
     <string name="filter_line_at_most">al massimo %1$s</string>
     <string name="filter_line_exactly">esattamente %1$s</string>
@@ -71,12 +71,12 @@
     <string name="filter_add">Condizione</string>
     <string name="filter_bad">Mealie non capisce questo filtro.</string>
     <plurals name="filter_matches_all">
-        <item quantity="one">Senza condizioni va bene l’unica ricetta.</item>
-        <item quantity="other">Senza condizioni vanno bene tutte le %1$d ricette.</item>
+        <item quantity="one">Senza condizioni corrisponde l’unica ricetta.</item>
+        <item quantity="other">Senza condizioni corrispondono tutte le %1$d ricette.</item>
     </plurals>
     <plurals name="filter_matches">
-        <item quantity="one">Va bene %1$d ricetta.</item>
-        <item quantity="other">Vanno bene %1$d ricette.</item>
+        <item quantity="one">%1$d ricetta corrisponde.</item>
+        <item quantity="other">%1$d ricette corrispondono.</item>
     </plurals>
     <string name="filter_as_rules">Una per una</string>
     <string name="filter_as_text">Come testo</string>

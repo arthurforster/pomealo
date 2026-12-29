@@ -10,9 +10,9 @@
     <string name="filter_field_favorite">Favori de</string>
     <string name="filter_field_rating">Note</string>
     <string name="filter_field_time">Temps total</string>
-    <string name="filter_field_last_made">Cuisiné la dernière fois</string>
+    <string name="filter_field_last_made">Cuisiné pour la dernière fois</string>
     <string name="filter_field_created">Création</string>
-    <string name="filter_field_updated">Modification</string>
+    <string name="filter_field_updated">Dernière modification</string>
 
     <string name="filter_op_any_of">au moins un</string>
     <string name="filter_op_none_of">aucun</string>
@@ -82,7 +82,7 @@
     <string name="filter_as_text">En texte</string>
     <string name="filter_not_splittable">Ce texte ne peut pas être divisé en conditions</string>
     <string name="filter_hint_stars">Étoiles de 0 à 5</string>
-    <string name="filter_hint_time">Par exemple 30 min ou 1 h 15 min</string>
+    <string name="filter_hint_time">Par exemple 30 min ou 1 h 15 min</string>
     <string name="filter_hint_days">Nombre de jours</string>
     <string name="filter_hint_date">Jour, mois et année, par exemple %1$s</string>
 </resources>

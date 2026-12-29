@@ -69,7 +69,7 @@
     </plurals>
     <string name="create_button_ai">Créer la recette</string>
     <string name="create_needs_provider">Votre Mealie a besoin d’un fournisseur d’IA pour cela. Configurez-le maintenant.</string>
-    <string name="create_wait">Continuez votre visite, un message vous préviendra dès que c’est prêt.</string>
+    <string name="create_wait">Vous pouvez continuer à naviguer, un message vous préviendra dès que c’est prêt.</string>
     <string name="create_background">Laisser en arrière-plan</string>
     <string name="create_done_counts">%1$s, %2$s</string>
     <plurals name="create_done_ingredients">
@@ -130,7 +130,7 @@
     <string name="report_line">%1$s · %2$s</string>
     <string name="report_delete">Supprimer le rapport</string>
     <string name="report_delete_title">Supprimer le rapport ?</string>
-    <string name="report_delete_text">Seul ce rapport disparaîtra (%1$s). Tout ce qui a été importé reste.</string>
+    <string name="report_delete_text">Seul le rapport du %1$s disparaîtra. Tout ce qui a été importé reste.</string>
     <plurals name="report_done">
         <item quantity="one">%1$d réussite</item>
         <item quantity="other">%1$d réussites</item>
