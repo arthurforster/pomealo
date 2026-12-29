@@ -166,10 +166,10 @@ private suspend fun Window.snapshot(): ImageBitmap? = suspendCancellableCoroutin
 }
 
 private fun dishIn(): ContentTransform = fadeIn(Springs.calm()) togetherWith (fadeOut(Springs.calm(), 0.4f) + scaleOut(Springs.smooth(), 0.95f))
-/** Das Rezept blendet sich selbst ein und aus, sonst wäre auch das fliegende Foto durchsichtig. */
-private val dish = NavDisplay.transitionSpec { EnterTransition.None togetherWith (fadeOut(Springs.calm(), 0.4f) + scaleOut(Springs.smooth(), 0.95f)) } +
-    NavDisplay.popTransitionSpec { dishClose() } + NavDisplay.predictivePopTransitionSpec { dishClose() }
-private fun dishClose(): ContentTransform = (fadeIn(Springs.calm(), 0.4f) + scaleIn(Springs.smooth(), 0.95f)) togetherWith ExitTransition.None
+/** Das Rezept wächst selbst aus seiner Karte und schrumpft dorthin zurück; die Seite darunter steht dabei still. */
+private val dish = NavDisplay.transitionSpec { EnterTransition.None togetherWith ExitTransition.KeepUntilTransitionsFinished } +
+    NavDisplay.popTransitionSpec { EnterTransition.None togetherWith ExitTransition.KeepUntilTransitionsFinished } +
+    NavDisplay.predictivePopTransitionSpec { EnterTransition.None togetherWith ExitTransition.KeepUntilTransitionsFinished }
 private fun dishOut(): ContentTransform = (fadeIn(Springs.calm(), 0.4f) + scaleIn(Springs.smooth(), 0.95f)) togetherWith fadeOut(Springs.calm())
 private fun pushIn(): ContentTransform = (slideInHorizontally(Springs.offset) { it / 3 } + fadeIn(Springs.fade())) togetherWith (slideOutHorizontally(Springs.offset) { -it / 6 } + fadeOut(Springs.fade()))
 private fun pushOut(): ContentTransform = (slideInHorizontally(Springs.offset) { -it / 6 } + fadeIn(Springs.fade())) togetherWith (slideOutHorizontally(Springs.offset) { it / 3 } + fadeOut(Springs.fade()))

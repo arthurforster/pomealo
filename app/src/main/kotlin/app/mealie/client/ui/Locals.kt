@@ -11,7 +11,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.graphics.GraphicsLayerScope
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.RoundRect
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Outline
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.boundsInParent
 import androidx.compose.ui.layout.onPlaced
@@ -29,6 +37,8 @@ val LocalNav = staticCompositionLocalOf<Navigator> { error("Navigator fehlt") }
 
 class Navigator(private val stack: MutableList<androidx.navigation3.runtime.NavKey>) {
     val top get() = stack.lastOrNull()
+    /** Wie weit die Rezeptseite offen ist: 0 liegt sie genau auf ihrer Karte, 1 füllt sie den Bildschirm. */
+    var flight by mutableFloatStateOf(1f)
     /** Liegt eine andere Seite über [r], ohne dass [r] geschlossen wurde? */
     fun covers(r: Route) = stack.lastOrNull() != r && r in stack
     fun go(r: Route) { if (stack.lastOrNull() != r) stack.add(r) }
@@ -38,29 +48,32 @@ class Navigator(private val stack: MutableList<androidx.navigation3.runtime.NavK
 }
 
 /**
- * Foto auf einer Karte, das beim Öffnen auf die Rezeptseite fliegt. Fliegen tut immer das Foto der Rezeptseite
- * ([sharedHero]); das der Karte macht sich so lange unsichtbar. So bleiben Text und Tasten auf dem Weg darüber.
- * Steht auf der Karte Text im Bild, bleibt sie mit [stay] stehen, und das fliegende Foto blendet weich über sie.
+ * Foto auf einer Karte, aus dem beim Öffnen die Rezeptseite wächst. Unterwegs ist nur die Seite zu sehen ([sharedHero]),
+ * das Foto der Karte ist so lange unsichtbar. Kurz vor der Landung, wenn die Seite es genau verdeckt, ist es schon
+ * wieder da. So gibt es beim Übergeben weder Lücke noch Sprung. Mit [stay] bleibt die Karte die ganze Zeit stehen.
  */
 @Composable
 fun Modifier.shared(key: String, stay: Boolean = false): Modifier {
     val scope = LocalShared.current ?: return this
+    val nav = LocalNav.current
     val state = scope.rememberSharedContentState(key)
-    return flying(scope, state).graphicsLayer { alpha = if (state.isMatchFound && !stay) 0f else 1f }
+    return flying(scope, state).graphicsLayer { alpha = if (!stay && state.isMatchFound && nav.flight > 0.02f) 0f else 1f }
 }
 
-/** Gegenstück auf der Rezeptseite. [onBounds] meldet, wo das Foto gerade ist, [corner] ist die kleinste Rundung, [layer] erfährt, ob es eine Karte dazu gibt. */
 @Composable
-fun Modifier.sharedHero(key: String, cardCorner: Dp, onBounds: (Rect) -> Unit, corner: () -> Dp, layer: GraphicsLayerScope.(matched: Boolean) -> Unit): Modifier {
+fun rememberHero(key: String): SharedTransitionScope.SharedContentState? = LocalShared.current?.rememberSharedContentState(key)
+
+/** Gegenstück auf der Rezeptseite. [onBounds] meldet, wo das Foto gerade ist. */
+@Composable
+fun Modifier.sharedHero(state: SharedTransitionScope.SharedContentState?, onBounds: (Rect) -> Unit): Modifier {
     val scope = LocalShared.current ?: return this
-    val state = scope.rememberSharedContentState(key)
-    val r by LocalNavAnimatedContentScope.current.transition.animateDp({ Springs.smooth() }, label = "corner") { if (it == EnterExitState.Visible) 0.dp else cardCorner }
-    return flying(scope, state).onPlaced { onBounds(it.boundsInParent()) }.graphicsLayer {
-        val round = maxOf(r, corner())
-        clip = round > 0.5.dp && state.isMatchFound
-        shape = RoundedCornerShape(round.coerceAtLeast(0.dp))
-        layer(state.isMatchFound)
-    }
+    return flying(scope, state ?: return this).onPlaced { onBounds(it.boundsInParent()) }
+}
+
+/** Ausschnitt mit runden Ecken, frei auf der Fläche platziert. */
+data class Frame(val rect: Rect, val radius: Float) : Shape {
+    override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density) =
+        Outline.Rounded(RoundRect(rect, CornerRadius(radius)))
 }
 
 @Composable

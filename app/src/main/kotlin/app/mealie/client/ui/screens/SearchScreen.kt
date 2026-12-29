@@ -108,12 +108,14 @@ fun SearchScreen() {
     }) { top ->
         LazyColumn(Modifier.fillMaxSize(), list, PaddingValues(start = 16.dp, end = 16.dp, top = top + 4.dp, bottom = 60.dp)) {
             item("count") {
+                // Beschreibt immer die Liste darunter, nicht die laufende Suche. Sonst springt der Text bei jedem Buchstaben.
+                val p = vm.pager
                 MorphText(
-                    if (vm.text.isBlank()) "Neueste Rezepte" else if (vm.pager.loading) "Suche" else if (vm.pager.total == 1) "1 Treffer" else "${vm.pager.total} Treffer",
+                    if (p.error != null && p.items.isNotEmpty()) "Keine Verbindung" else if (p.shown?.search.isNullOrBlank()) "Neueste Rezepte" else if (p.total == 1) "1 Treffer" else "${p.total} Treffer",
                     Modifier.padding(start = 16.dp, bottom = 8.dp), MaterialTheme.typography.bodyMedium, c.onSurfaceVariant,
                 )
             }
-            if (vm.pager.items.isEmpty() && !vm.pager.loading) item("none") {
+            if (vm.pager.items.isEmpty() && (vm.pager.shown != null || vm.pager.error != null)) item("none") {
                 val e = vm.pager.error
                 if (e != null) Empty(Ic.CloudOff, "Keine Verbindung", e.readable()) else Empty(Ic.Search, "Kein Treffer", "Versuch es mit einer Zutat oder einem kürzeren Wort.")
             }

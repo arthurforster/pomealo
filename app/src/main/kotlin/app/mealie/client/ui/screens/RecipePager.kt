@@ -20,6 +20,8 @@ class RecipePager(private val store: Store, private val scope: CoroutineScope, p
     var refreshing by mutableStateOf(false); private set
     var error by mutableStateOf<Throwable?>(null); private set
     var total by mutableStateOf(0); private set
+    /** Die Anfrage, zu der [items] und [total] gehören. Bleibt stehen, bis die nächste Antwort da ist. */
+    var shown by mutableStateOf<RecipeQuery?>(null); private set
     private var page = 0
     private var last = 1
     private var job: Job? = null
@@ -28,7 +30,7 @@ class RecipePager(private val store: Store, private val scope: CoroutineScope, p
     fun load(q: RecipeQuery, keepOld: Boolean = true) {
         query = q; job?.cancel()
         if (!keepOld) items = emptyList()
-        loading = true; error = null
+        loading = true
         job = scope.launch {
             if (items.isEmpty() && cacheKey != null) {
                 store.read(cacheKey, Page.serializer(RecipeSummary.serializer()))?.let { items = it.items }
@@ -54,7 +56,7 @@ class RecipePager(private val store: Store, private val scope: CoroutineScope, p
     private suspend fun fetch(n: Int) {
         try {
             val r = store.api.recipes(query, n)
-            page = n; last = r.totalPages; total = r.total
+            page = n; last = r.totalPages; total = r.total; shown = query
             items = if (n == 1) r.items else (items + r.items).distinctBy { it.id }
             error = null
         } catch (e: kotlinx.coroutines.CancellationException) { throw e }

@@ -133,7 +133,11 @@ import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.platform.LocalHapticFeedback
 import app.mealie.client.ui.motion.pressable
 import app.mealie.client.ui.motion.shimmer
+import app.mealie.client.ui.Frame
+import app.mealie.client.ui.rememberHero
 import app.mealie.client.ui.sharedHero
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.animation.core.spring
 import app.mealie.client.ui.theme.DishTheme
 import app.mealie.client.ui.theme.Ic
 import app.mealie.client.ui.theme.LocalDark
@@ -201,27 +205,44 @@ fun DishScreen(route: Route.Dish) = DishTheme(Seeds[route.id]) {
     val rise = remember { Animatable(if (again) 1f else 0f) }
     LaunchedEffect(Unit) { opened = true; delay(90); rise.animateTo(1f, Springs.smooth()) }
 
-    // Das Foto fliegt voll sichtbar, nur Fläche, Text und Tasten blenden ein und aus.
+    // Tasten blenden ein und aus; ohne passende Karte auch die ganze Seite.
     val covered = nav.covers(route)
     val appear = LocalNavAnimatedContentScope.current.transition.animateFloat({ if (targetState == EnterExitState.PostExit) tween(300, easing = FastOutSlowInEasing) else Springs.calm() }, label = "appear") {
         when (it) { EnterExitState.PreEnter -> if (again) 1f else 0f; EnterExitState.Visible -> 1f; EnterExitState.PostExit -> if (covered) 1f else 0f }
     }
-    // Text und Fläche hängen am Foto: Schrumpft es in seine Karte zurück, geht die ganze Seite mit.
+    // Foto und Text sind eine einzige, deckende Karte. Beim Schließen schrumpft ihr Ausschnitt genau auf das Foto der
+    // Liste, und der Text gleitet unter dem Foto heraus. Nichts ist unterwegs durchsichtig, also scheint auch nichts durch.
+    val shared = rememberHero("img-${route.source}-${route.id}")
+    val flight = LocalNavAnimatedContentScope.current.transition.animateFloat({ spring(0.84f, 340f, 0.0005f) }, label = "flight") {
+        when (it) { EnterExitState.PreEnter -> if (again) 1f else 0f; EnterExitState.Visible -> 1f; EnterExitState.PostExit -> if (covered) 1f else 0f }
+    }
+    LaunchedEffect(Unit) { snapshotFlow { flight.value }.collect { nav.flight = it } }
     var photo by remember { mutableStateOf(Rect.Zero) }
     val overlap = with(LocalDensity.current) { 36.dp.toPx() }
+    val cardCorner = if (route.source == "search" || route.source.startsWith("plan")) 14.dp else if (route.source.startsWith("today")) 24.dp else 20.dp
+    fun matched() = shared?.isMatchFound == true
+    fun open() = if (matched()) flight.value.coerceIn(0f, 1f) else 1f
     // Sobald man die Seite herunterzieht, wird sie zur Karte: Ecken rund, Tasten weichen dem, was darunter liegt.
     fun loose() = (stretch.pull / (heroPx * 0.22f)).coerceIn(0f, 1f)
-    fun corner() = 28.dp * (loose() * 4f).coerceAtMost(1f)
     fun chrome() = appear.value.coerceIn(0f, 1f) * (1f - loose())
-    fun GraphicsLayerScope.page() {
-        val b = photo
+    fun GraphicsLayerScope.card() {
+        val b = photo; val t = open()
+        // Die große Karte trägt ihren Titel im Bild: Über sie blendet die Seite erst ganz am Ende.
+        alpha = if (!matched()) appear.value.coerceIn(0f, 1f) else if (route.source.startsWith("today")) (t * 4f).coerceAtMost(1f) else 1f
+        if (b.width <= 0f || (t == 1f && stretch.pull <= 0f)) return
+        val k = b.width / size.width
+        val y = stretch.pull * FOLLOW
+        val round = (cardCorner + (28.dp - cardCorner) * t) * maxOf((1f - t) * 12f, loose() * 4f).coerceAtMost(1f)
+        clip = true
+        shape = Frame(Rect(b.left, b.top + y, b.right, b.bottom + y + (size.height - heroPx - overlap) * k * t), round.toPx())
+    }
+    fun GraphicsLayerScope.text() {
+        val b = photo; val t = open()
         val k = if (b.width > 0f && size.width > 0f) b.width / size.width else 1f
+        val sink = (1f - t) * (heroPx + overlap - (heroPx - scrolled()).coerceAtLeast(0f))
         scaleX = k; scaleY = k; transformOrigin = TransformOrigin(0f, 0f)
         translationX = b.left
-        translationY = (if (b.width > 0f) b.bottom - (heroPx + overlap) * k else 0f) + stretch.pull * FOLLOW
-        alpha = appear.value.coerceIn(0f, 1f)
-        val round = maxOf(28.dp * ((1f - k) * 6f).coerceIn(0f, 1f), corner())
-        if (round > 0.dp) { clip = true; shape = RoundedCornerShape(round / k) }
+        translationY = (if (b.width > 0f) b.bottom - (heroPx + overlap - sink) * k else 0f) + stretch.pull * FOLLOW
     }
 
     // Über dem Foto und auf der abgedunkelten Kopfleiste helle Symbole in der Statusleiste.
@@ -232,16 +253,12 @@ fun DishScreen(route: Route.Dish) = DishTheme(Seeds[route.id]) {
     CompositionLocalProvider(LocalGlass provides glass) {
     Box(Modifier.fillMaxSize()) {
         Box(Modifier.fillMaxSize().hazeSource(glass)) { CompositionLocalProvider(LocalGlass provides null) {
-        Box(Modifier.fillMaxSize().graphicsLayer { page() }.background(c.background))
-        Box(
-            Modifier.sharedHero("img-${route.source}-${route.id}", if (route.source == "search" || route.source.startsWith("plan")) 14.dp else 20.dp, { photo = it }, ::corner) { matched ->
-                translationY = stretch.pull * FOLLOW
-                // Die große Karte trägt ihren Titel im Bild: Über sie blendet das Foto, statt ihn abrupt zu verdecken.
-                alpha = if (!matched) appear.value.coerceIn(0f, 1f) else if (route.source.startsWith("today")) (appear.value * 2.5f).coerceIn(0f, 1f) else 1f
-            }.fillMaxWidth().height(hero + 36.dp),
-        ) {
+        // Die Liste dahinter bleibt stehen, wo sie ist, und wird nur etwas dunkler.
+        Box(Modifier.fillMaxSize().drawBehind { drawRect(Color.Black, alpha = 0.26f * (if (matched()) open() else appear.value.coerceIn(0f, 1f))) })
+        Box(Modifier.fillMaxSize().graphicsLayer { card() }.background(c.background)) {
+        Box(Modifier.sharedHero(shared) { photo = it }.graphicsLayer { translationY = stretch.pull * FOLLOW }.fillMaxWidth().height(hero + 36.dp)) {
             Box(Modifier.fillMaxSize().graphicsLayer {
-                translationY = -scrolled() * 0.42f * appear.value
+                translationY = -scrolled() * 0.42f * open()
                 val z = 1f + stretch.value / size.height * 1.15f
                 scaleX = z; scaleY = z; transformOrigin = TransformOrigin(0.5f, 0f)
             }) {
@@ -250,12 +267,12 @@ fun DishScreen(route: Route.Dish) = DishTheme(Seeds[route.id]) {
             }
         }
 
-        LazyColumn(Modifier.fillMaxSize().graphicsLayer { page() }.nestedScroll(stretch), list, PaddingValues(bottom = 150.dp)) {
+        LazyColumn(Modifier.fillMaxSize().graphicsLayer { text() }.nestedScroll(stretch), list, PaddingValues(bottom = 150.dp)) {
             item("gap") { Spacer(Modifier.fillMaxWidth().height(hero)) }
             item("head") {
                 Column(
-                    Modifier.fillMaxWidth().graphicsLayer { translationY = (1f - rise.value) * 90.dp.toPx() + stretch.value * 0.9f; alpha = (rise.value * 1.4f).coerceIn(0f, 1f) }
-                        .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)).background(c.background).background(remember(c) { Brush.verticalGradient(listOf(c.primary.copy(alpha = 0.10f), Color.Transparent)) }).padding(start = 20.dp, end = 20.dp, top = 24.dp, bottom = 6.dp),
+                    Modifier.fillMaxWidth().graphicsLayer { translationY = (1f - rise.value) * 90.dp.toPx() + stretch.value * 0.9f; clip = true; (28.dp * open()).let { shape = RoundedCornerShape(topStart = it, topEnd = it) } }
+                        .background(c.background).background(remember(c) { Brush.verticalGradient(listOf(c.primary.copy(alpha = 0.10f), Color.Transparent)) }).graphicsLayer { alpha = (rise.value * 1.4f).coerceIn(0f, 1f) }.padding(start = 20.dp, end = 20.dp, top = 24.dp, bottom = 6.dp),
                     Arrangement.spacedBy(12.dp),
                 ) {
                     Text(r?.name ?: route.name, style = MaterialTheme.typography.displaySmall)
@@ -298,11 +315,12 @@ fun DishScreen(route: Route.Dish) = DishTheme(Seeds[route.id]) {
                 r.orgURL?.takeIf { it.isNotBlank() }?.let { u -> sheetItem("src", rise, stretch) { Source(u) } }
             }
         }
+        }
 
         } }
 
         // Kopfleiste: Name übernimmt, sobald die große Überschrift verschwunden ist.
-        EdgeBlur(glass, Modifier.graphicsLayer { alpha = ((scrolled() - heroPx * 0.70f) / (heroPx * 0.2f)).coerceIn(0f, 1f) })
+        EdgeBlur(glass, Modifier.graphicsLayer { alpha = ((scrolled() - heroPx * 0.70f) / (heroPx * 0.2f)).coerceIn(0f, 1f) * chrome() })
         EdgeVeil(Modifier.align(Alignment.BottomCenter).graphicsLayer { alpha = chrome() })
         Row(
             Modifier.fillMaxWidth().graphicsLayer { alpha = chrome() }.statusBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp),
