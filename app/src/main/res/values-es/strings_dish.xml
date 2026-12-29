@@ -18,7 +18,7 @@
     <string name="dish_fewer">Menos</string>
     <string name="dish_more_servings">Más</string>
     <string name="dish_substitute">o bien %1$s</string>
-    <string name="dish_assets">Recursos</string>
+    <string name="dish_assets">Adjuntos</string>
     <string name="dish_step">Paso %1$d</string>
 
     <string name="nutrition_per_serving">Por porción</string>
@@ -88,14 +88,14 @@
     <string name="share_create">Crear enlace</string>
     <string name="share_active">Enlaces activos</string>
     <string name="share_expired">Caducado</string>
-    <string name="share_until">Válido hasta: %1$s</string>
-    <string name="share_created">Creado: %1$s</string>
+    <string name="share_until">Válido hasta el %1$s</string>
+    <string name="share_created">Creado el %1$s</string>
     <string name="share_delete">Eliminar enlace</string>
 
     <string name="export_title">Exportar</string>
     <string name="export_archive">Archivo de Mealie</string>
     <string name="export_photo">Con foto</string>
-    <string name="export_archive_text">Con foto y recursos. Se puede volver a importar en cualquier Mealie.</string>
+    <string name="export_archive_text">Con foto y adjuntos. Se puede volver a importar en cualquier Mealie.</string>
     <string name="export_json_text">Todos los datos como texto, por ejemplo para tus propios scripts.</string>
     <string name="export_print">Imprimir</string>
     <string name="export_save">Guardar</string>
@@ -133,7 +133,7 @@
 
     <string name="to_plan_today">Cocinar hoy</string>
     <string name="to_plan_tomorrow">Cocinar mañana</string>
-    <string name="to_plan_on">Cocinar: %1$s</string>
+    <string name="to_plan_on">Cocinar el %1$s</string>
     <string name="to_plan_add">Añadir al plan</string>
     <string name="to_plan_done">En el plan: %1$s, %2$s</string>
 

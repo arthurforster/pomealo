@@ -44,7 +44,7 @@
     <string name="edit_note_hint">Consejo, variante, conservación…</string>
     <string name="edit_note_remove">Quitar nota</string>
     <string name="edit_add_note">Nota</string>
-    <string name="edit_assets">Recursos</string>
+    <string name="edit_assets">Adjuntos</string>
     <string name="edit_uploading">Subiendo</string>
     <string name="edit_add_file">Archivo</string>
     <string name="edit_more_details">Más datos</string>
@@ -75,7 +75,7 @@
     <string name="setting_public">Pública</string>
     <string name="setting_public_sub">Visible sin iniciar sesión si el grupo y la casa son públicos</string>
     <string name="setting_nutrition">Mostrar valores nutricionales</string>
-    <string name="setting_assets">Mostrar recursos</string>
+    <string name="setting_assets">Mostrar adjuntos</string>
     <string name="setting_landscape">Vista horizontal</string>
     <string name="setting_landscape_sub">Diseño ancho en el navegador</string>
     <string name="setting_comments_off">Desactivar comentarios</string>

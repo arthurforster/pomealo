@@ -88,8 +88,8 @@
     <string name="share_create">Criar link</string>
     <string name="share_active">Links ativos</string>
     <string name="share_expired">Expirado</string>
-    <string name="share_until">Válido até: %1$s</string>
-    <string name="share_created">Criado: %1$s</string>
+    <string name="share_until">Válido até %1$s</string>
+    <string name="share_created">Criado em %1$s</string>
     <string name="share_delete">Excluir link</string>
 
     <string name="export_title">Exportar</string>
@@ -133,7 +133,7 @@
 
     <string name="to_plan_today">Cozinhar hoje</string>
     <string name="to_plan_tomorrow">Cozinhar amanhã</string>
-    <string name="to_plan_on">Cozinhar: %1$s</string>
+    <string name="to_plan_on">Cozinhar %1$s</string>
     <string name="to_plan_add">Adicionar ao plano</string>
     <string name="to_plan_done">No plano: %1$s, %2$s</string>
 

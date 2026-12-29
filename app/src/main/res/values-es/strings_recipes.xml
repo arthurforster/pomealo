@@ -95,7 +95,7 @@
     <string name="exports_empty_text">Elige en “Administrar recetas” lo que quieres llevarte.</string>
     <string name="exports_text">Mealie solo guarda los archivos por poco tiempo. Toca uno para guardarlo en el teléfono.</string>
     <string name="exports_row">Recetas · %1$s</string>
-    <string name="exports_until">Disponible hasta: %1$s</string>
+    <string name="exports_until">Disponible hasta el %1$s</string>
     <string name="exports_file">recetas-%1$s.zip</string>
 
     <string name="finder_title">¿Qué tienes en casa?</string>

@@ -30,7 +30,7 @@
     <string name="plan_roll_title">O que vamos sortear?</string>
     <string name="plan_roll_today">Uma receita aleatória para hoje</string>
     <string name="plan_roll_tomorrow">Uma receita aleatória para amanhã</string>
-    <string name="plan_roll_on">Uma receita aleatória: %1$s</string>
+    <string name="plan_roll_on">Uma receita aleatória para %1$s</string>
     <string name="plan_roll_rules">Regras do sorteio</string>
 
     <string name="plan_pick_title">%1$s, %2$s</string>

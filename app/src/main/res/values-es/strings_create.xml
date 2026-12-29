@@ -35,7 +35,7 @@
     <string name="create_tile_text_sub">Pega una receta</string>
     <string name="create_tile_document">Documento</string>
     <string name="create_tile_document_sub">PDF, Word, texto</string>
-    <string name="create_write">Escribirla a mano</string>
+    <string name="create_write">Escribir la receta</string>
     <string name="create_more">Más opciones</string>
     <string name="create_more_sub">Muchos enlaces, código fuente, archivo de Mealie</string>
     <string name="create_ai_setup">Configurar la IA</string>
@@ -130,7 +130,7 @@
     <string name="report_line">%1$s · %2$s</string>
     <string name="report_delete">Eliminar informe</string>
     <string name="report_delete_title">¿Eliminar el informe?</string>
-    <string name="report_delete_text">Solo desaparece este informe (%1$s). Todo lo importado se conserva.</string>
+    <string name="report_delete_text">Solo desaparece el informe del %1$s. Todo lo importado se conserva.</string>
     <plurals name="report_done">
         <item quantity="one">%1$d con éxito</item>
         <item quantity="other">%1$d con éxito</item>

@@ -39,7 +39,7 @@
     <string name="forgot_button">Enviar enlace</string>
     <string name="reset_title">Nueva contraseña</string>
     <string name="reset_text">Revisa tu bandeja de entrada. Copia el enlace del correo y pégalo aquí.</string>
-    <string name="reset_text_link">Después tu sesión se inicia enseguida.</string>
+    <string name="reset_text_link">Después entrarás directamente.</string>
     <string name="reset_link">Enlace del correo</string>
     <string name="reset_button">Guardar contraseña</string>
     <string name="login_back">Volver al inicio de sesión</string>

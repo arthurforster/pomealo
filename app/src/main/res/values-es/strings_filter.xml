@@ -66,7 +66,7 @@
 
     <string name="filter_or">o</string>
     <string name="filter_and">y</string>
-    <string name="filter_custom">Condición propia</string>
+    <string name="filter_custom">Condición personalizada</string>
     <string name="filter_remove">Quitar condición</string>
     <string name="filter_add">Condición</string>
     <string name="filter_bad">Mealie no entiende este filtro.</string>
@@ -75,8 +75,8 @@
         <item quantity="other">Sin condiciones, entran las %1$d recetas.</item>
     </plurals>
     <plurals name="filter_matches">
-        <item quantity="one">%1$d receta coincide.</item>
-        <item quantity="other">%1$d recetas coinciden.</item>
+        <item quantity="one">%1$d receta encontrada.</item>
+        <item quantity="other">%1$d recetas encontradas.</item>
     </plurals>
     <string name="filter_as_rules">Una a una</string>
     <string name="filter_as_text">Como texto</string>

@@ -20,11 +20,11 @@
     <string name="prompts_title">Instruções para a IA</string>
     <string name="prompts_always">Vale sempre</string>
     <string name="prompts_own">Sua instrução para a IA</string>
-    <string name="prompts_own_hint">Por exemplo: Use sempre gramas e mililitros.</string>
+    <string name="prompts_own_hint">Por exemplo: use sempre gramas e mililitros.</string>
     <string name="prompts_own_text">O Mealie adiciona isso a cada tarefa que cria receitas.</string>
     <string name="prompts_tasks">Tarefas individuais</string>
     <string name="prompts_extended">Ampliada</string>
-    <string name="prompts_replaced">Própria</string>
+    <string name="prompts_replaced">Personalizada</string>
     <string name="prompts_system">Esta tarefa só copia o que está na fonte. Mudanças podem deixar as importações menos confiáveis.</string>
     <string name="prompts_changed">O Mealie mudou o template dele desde que você o substituiu. Compare os dois ou volte ao padrão.</string>
     <string name="prompts_mode_default">Padrão</string>

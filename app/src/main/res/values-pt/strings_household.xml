@@ -28,11 +28,11 @@
     <string name="tokens_new">Novo token</string>
     <string name="tokens_empty">Nenhum token</string>
     <string name="tokens_empty_text">Com um token, outros programas, como o Home Assistant, podem acessar o Mealie.</string>
-    <string name="tokens_hint">Quem tem um token pode fazer qualquer coisa em seu nome. Exclua os que não precisa mais.</string>
+    <string name="tokens_hint">Quem tem um token pode fazer qualquer coisa em seu nome. Exclua os que você não usa mais.</string>
     <string name="tokens_delete_title">Excluir “%1$s”?</string>
     <string name="tokens_delete_text">O dispositivo ou programa com este token perde o acesso na hora.</string>
-    <string name="tokens_since_here">Este celular. Criado: %1$s</string>
-    <string name="tokens_since">Criado: %1$s</string>
+    <string name="tokens_since_here">Este celular, desde %1$s</string>
+    <string name="tokens_since">Desde %1$s</string>
     <string name="tokens_name_hint">Para quê? Por exemplo, Home Assistant</string>
     <string name="tokens_create">Criar</string>
     <string name="tokens_copy_now">Copie agora</string>
@@ -153,7 +153,7 @@
     <string name="users_choose">Escolher</string>
     <string name="users_sign_in_by">Entra com</string>
     <string name="users_rights">Permissões</string>
-    <string name="users_admin_self">Você não pode tirar isso de si</string>
+    <string name="users_admin_self">Você não pode remover sua própria permissão</string>
     <string name="users_admin_sub">Pode fazer tudo, inclusive gerenciar usuários e backups</string>
     <string name="users_account">Conta</string>
     <string name="users_reset">Redefinir senha</string>

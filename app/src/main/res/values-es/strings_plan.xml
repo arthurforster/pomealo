@@ -30,7 +30,7 @@
     <string name="plan_roll_title">¿Qué elige el dado?</string>
     <string name="plan_roll_today">Una receta al azar para hoy</string>
     <string name="plan_roll_tomorrow">Una receta al azar para mañana</string>
-    <string name="plan_roll_on">Una receta al azar: %1$s</string>
+    <string name="plan_roll_on">Una receta al azar para el %1$s</string>
     <string name="plan_roll_rules">Reglas para el dado</string>
 
     <string name="plan_pick_title">%1$s, %2$s</string>

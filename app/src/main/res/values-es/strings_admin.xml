@@ -184,7 +184,7 @@
     <string name="backup_download">Guardar en el teléfono</string>
     <string name="backup_restore_row">Restaurar esta copia</string>
     <string name="backup_restore">Restaurar</string>
-    <string name="backup_restore_title">Todo el servidor volverá a este punto: %1$s.</string>
+    <string name="backup_restore_title">Todo el servidor volverá al estado del %1$s.</string>
     <string name="backup_restore_text">Se perderá todo lo añadido desde entonces: recetas, imágenes, planes de comidas, listas de compras y usuarios, para todo el mundo. Esto no se puede deshacer. Es posible que después tengas que volver a iniciar sesión.</string>
     <string name="backup_restore_ok">Sí, se puede sobrescribir el estado actual</string>
     <string name="backup_restore_tip">Consejo: crea antes una copia reciente.</string>

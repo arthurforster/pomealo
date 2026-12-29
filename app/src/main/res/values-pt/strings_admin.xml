@@ -184,7 +184,7 @@
     <string name="backup_download">Salvar no celular</string>
     <string name="backup_restore_row">Restaurar este backup</string>
     <string name="backup_restore">Restaurar</string>
-    <string name="backup_restore_title">O servidor inteiro voltará a este ponto: %1$s.</string>
+    <string name="backup_restore_title">O servidor inteiro voltará ao estado de %1$s.</string>
     <string name="backup_restore_text">Tudo o que foi adicionado desde então será perdido: receitas, imagens, planos de refeições, listas de compras e usuários, para todos. Isso não pode ser desfeito. Talvez seja preciso entrar de novo depois.</string>
     <string name="backup_restore_ok">Sim, o estado atual pode ser substituído</string>
     <string name="backup_restore_tip">Dica: antes, crie um backup novo.</string>
