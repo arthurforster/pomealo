@@ -1,5 +1,6 @@
 package app.mealie.client.ui.screens
 
+import app.mealie.client.ui.motion.fromStart
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import app.mealie.client.R
@@ -368,7 +369,7 @@ private fun ProgressBar(value: Float) {
     Box(Modifier.fillMaxWidth().height(7.dp).drawBehind {
         val r = CornerRadius(size.height / 2)
         drawRoundRect(c.surfaceContainerHigh, cornerRadius = r)
-        if (p > 0.004f) drawRoundRect(c.secondary, size = Size((size.width * p.coerceIn(0f, 1f)).coerceAtLeast(size.height), size.height), cornerRadius = r)
+        if (p > 0.004f) { val w = (size.width * p.coerceIn(0f, 1f)).coerceAtLeast(size.height); drawRoundRect(c.secondary, Offset(fromStart(0f, w), 0f), Size(w, size.height), r) }
     })
 }
 

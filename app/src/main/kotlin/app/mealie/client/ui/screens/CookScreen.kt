@@ -1,5 +1,6 @@
 package app.mealie.client.ui.screens
 
+import app.mealie.client.ui.motion.fromStart
 import app.mealie.client.data.Quantities
 import app.mealie.client.ui.motion.written
 import androidx.compose.ui.res.stringResource
@@ -147,7 +148,7 @@ private fun Cooking(r: Recipe, scale: Double) {
                     Spacer(Modifier.weight(1f).height(6.dp).drawBehind {
                         val p = (pager.currentPage + pager.currentPageOffsetFraction - i + 1f).coerceIn(0f, 1f)
                         drawRoundRect(c.surfaceContainerHighest, cornerRadius = CornerRadius(size.height / 2))
-                        if (p > 0f) drawRoundRect(c.primary, size = Size((size.width * p).coerceAtLeast(size.height), size.height), cornerRadius = CornerRadius(size.height / 2))
+                        if (p > 0f) { val w = (size.width * p).coerceAtLeast(size.height); drawRoundRect(c.primary, Offset(fromStart(0f, w), 0f), Size(w, size.height), CornerRadius(size.height / 2)) }
                     })
                 }
             }
