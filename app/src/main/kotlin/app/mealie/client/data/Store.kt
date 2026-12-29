@@ -91,8 +91,13 @@ class Store(context: Context, val api: MealieApi, val session: SessionStore, pri
                 _ratings.value = list.mapNotNull { r -> r.rating?.takeIf { it > 0 }?.let { r.recipeId to it } }.toMap()
             }
         }
-        refreshAi()
+        refreshAi(); refreshActions()
     }
+
+    private val _actions = MutableStateFlow<List<kotlinx.serialization.json.JsonObject>>(emptyList())
+    /** Eigene Einträge im Menü jedes Rezepts. */
+    val actions: StateFlow<List<kotlinx.serialization.json.JsonObject>> = _actions
+    fun refreshActions() { scope.launch { runCatching { api.all("households/recipe-actions") }.onSuccess { _actions.value = it } } }
 
     fun refreshAi() { scope.launch { runCatching { api.aiSettings() }.onSuccess { _ai.value = it } } }
     fun setAi(s: AiSettings) { _ai.value = s }
@@ -170,7 +175,7 @@ class Store(context: Context, val api: MealieApi, val session: SessionStore, pri
         val base = session.baseUrl; val token = session.token; val id = session.tokenId
         if (base != null && token != null && id != null) scope.launch { runCatching { api.revokeToken(base, token, id) } }
         session.signOut()
-        _user.value = null; _households.value = emptyList(); _favorites.value = emptySet(); _ratings.value = emptyMap(); _ai.value = null
+        _user.value = null; _households.value = emptyList(); _favorites.value = emptySet(); _ratings.value = emptyMap(); _ai.value = null; _actions.value = emptyList()
         details.clear(); dir.listFiles()?.forEach { it.delete() }
     }
 }

@@ -22,6 +22,8 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.mealie.client.data.supports
+import app.mealie.client.data.Feature
 import app.mealie.client.data.Files
 import app.mealie.client.data.flag
 import app.mealie.client.data.id
@@ -144,7 +146,7 @@ fun BookEditScreen(id: String) {
         if (id.isNotEmpty()) item("more") {
             Group(Modifier.padding(top = 24.dp)) {
                 MenuRow(Ic.BookOpen, "Kochbuch ansehen", chevron = true, divider = true) { nav.go(Route.Book(v.str("slug"), v.name, v.str("description"))) }
-                MenuRow(Ic.Printer, "Als PDF", sub = if (pdf) "Mealie setzt die Seiten, das dauert etwas" else "Alle Rezepte in einem Dokument", divider = true, trailing = {
+                if (app.session.server supports Feature.PdfExport) MenuRow(Ic.Printer, "Als PDF", sub = if (pdf) "Mealie setzt die Seiten, das dauert etwas" else "Alle Rezepte in einem Dokument", divider = true, trailing = {
                     Row(horizontalArrangement = Arrangement.spacedBy(18.dp)) {
                         Icon(Ic.Download, "Speichern", pressIcon { savePdf("${v.name}.pdf") { app.api.download("households/cookbooks/$id/pdf?include_images=true", it) } }.size(20.dp), c.primary)
                     }

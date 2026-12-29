@@ -86,14 +86,16 @@ fun MoreTab() {
 
     val scroll = rememberScrollState()
     Pinned("Mehr", scroll) { top -> Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(start = 16.dp, end = 16.dp, top = top + 6.dp, bottom = 160.dp)) {
-        Row(Modifier.padding(horizontal = 4.dp), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
-            Box(Modifier.pressable(scale = 0.9f, light = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.5f)) {}.size(64.dp).luminous(c.primary, CircleShape), Alignment.Center) {
+        Row(Modifier.fillMaxWidth().pressable(scale = 0.98f, corner = 20.dp, label = "Profil") { nav.go(Route.Panel(Route.Sub.Profile)) }.padding(horizontal = 4.dp, vertical = 4.dp), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
+            Box(Modifier.size(64.dp).luminous(c.primary, CircleShape).clip(CircleShape), Alignment.Center) {
                 Text(user?.displayName?.take(1)?.uppercase().orEmpty(), style = MaterialTheme.typography.headlineLarge, color = c.onPrimary)
+                user?.let { coil3.compose.AsyncImage("${app.session.baseUrl}/api/media/users/${it.id}/profile.webp?v=${it.cacheKey}", null, Modifier.fillMaxSize(), contentScale = androidx.compose.ui.layout.ContentScale.Crop) }
             }
-            Column {
+            Column(Modifier.weight(1f)) {
                 Text(user?.displayName.orEmpty(), style = MaterialTheme.typography.headlineLarge)
                 Text(listOfNotNull(user?.household?.takeIf { it.isNotBlank() }, app.session.baseUrl?.toUri()?.host).joinToString(" · "), style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
             }
+            Icon(Ic.ChevronRight, null, Modifier.size(18.dp), c.outline)
         }
         Row(Modifier.fillMaxWidth().padding(top = 24.dp, bottom = 8.dp), Arrangement.spacedBy(10.dp)) {
             Stat(stats?.totalRecipes, "Rezepte", Modifier.weight(1f))
@@ -114,6 +116,13 @@ fun MoreTab() {
             MenuRow(Ic.ListChecks, "Rezepte verwalten", duo = Tile.Orange, sub = "Mehrere auf einmal ändern", divider = true, chevron = true) { nav.go(Route.Panel(Route.Sub.Recipes)) }
             MenuRow(Ic.Library, "Kochbücher", duo = Tile.Clay, divider = true, chevron = true) { nav.go(Route.Panel(Route.Sub.Books)) }
             MenuRow(Ic.Tags, "Kategorien und Zutaten", duo = Tile.Violet, chevron = true) { nav.go(Route.Panel(Route.Sub.Sorting)) }
+        }
+        Caption("Zuhause", Modifier.padding(top = 8.dp))
+        Group {
+            MenuRow(Ic.House, "Haushalt", duo = Tile.Leaf, sub = "Menschen, Würfelregeln und Kalender", divider = true, chevron = true) { nav.go(Route.Panel(Route.Sub.Home)) }
+            if (user?.canManageHousehold == true || user?.canOrganize == true) MenuRow(Ic.Zap, "Automatik", duo = Tile.Orange, sub = "Benachrichtigungen und andere Programme", divider = true, chevron = true) { nav.go(Route.Panel(Route.Sub.Automation)) }
+            MenuRow(Ic.Download, "Rezepte umziehen", duo = Tile.Blue, sub = "Aus Paprika, Tandoor und anderen", divider = user?.admin == true, chevron = true) { nav.go(Route.Panel(Route.Sub.Import)) }
+            if (user?.admin == true) MenuRow(Ic.ShieldCheck, "Verwaltung", duo = Tile.Red, sub = "Nutzer, Sicherungen und Server", chevron = true) { nav.go(Route.Panel(Route.Sub.Admin)) }
         }
         Caption("Darstellung", Modifier.padding(top = 8.dp))
         ThemePicker()

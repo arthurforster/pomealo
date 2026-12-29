@@ -147,4 +147,6 @@ object Ic {
     val ListPlus: ImageVector by icon("ListPlus", "M16 5H3", "M11 12H3", "M16 19H3", "M18 9v6", "M21 12h-6")
     val Dice: ImageVector by icon("Dice", "M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2z", "M16 8h.01", "M8 8h.01", "M8 16h.01", "M16 16h.01", "M12 12h.01")
     val CircleHelp: ImageVector by icon("CircleHelp", "M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0", "M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5", "M12 17h.01")
+    val CircleAlert: ImageVector by icon("CircleAlert", "M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0", "M12 8L12 12", "M12 16L12.01 16")
+    val Smartphone: ImageVector by icon("Smartphone", "M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-16a2 2 0 0 1 2 -2z", "M12 18h.01")
 }

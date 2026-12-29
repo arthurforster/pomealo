@@ -117,6 +117,15 @@ fun TextRow(
 fun SwitchRow(text: String, on: Boolean, modifier: Modifier = Modifier, icon: ImageVector? = null, duo: Color? = null, sub: String? = null, divider: Boolean = false, enabled: Boolean = true, onChange: (Boolean) -> Unit) =
     MenuRow(icon, text, if (enabled) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant, sub, modifier, duo, divider = divider, trailing = { Toggle(on) }) { if (enabled) onChange(!on) }
 
+/** Zeile, die nur etwas zeigt und nicht antippbar ist. */
+@Composable
+fun InfoRow(text: String, value: String?, divider: Boolean = false, sub: String? = null, lead: @Composable () -> Unit = {}) =
+    Row(Modifier.fillMaxWidth().divider(divider, 0.dp, 0.dp).heightIn(min = 54.dp).padding(vertical = 10.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
+        lead()
+        Lines(text, sub, maxSub = 6)
+        if (value != null) Text(value, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+
 /** Kleiner farbiger Punkt für Zustände. */
 @Composable
 fun Dot(color: Color, modifier: Modifier = Modifier, size: Dp = 10.dp) = Box(modifier.size(size).background(color, androidx.compose.foundation.shape.CircleShape))
@@ -139,7 +148,7 @@ fun Confirm(title: String, text: String?, action: String, danger: Boolean = true
         PillButton(action, Modifier.fillMaxWidth(), loading = busy, container = if (danger) c.error else c.primary, content = if (danger) c.onError else c.onPrimary) {
             busy = true; error = null
             app.scope.launch {
-                runCatching { run() }.onSuccess { if (back != null) back() else tray.close() }.onFailure { if (it !is CancellationException) error = it.readable() }
+                runCatching { run() }.onSuccess { if (back != null && tray.isOpen) back() else tray.close() }.onFailure { if (it !is CancellationException) error = it.readable() }
                 busy = false
             }
         }

@@ -35,6 +35,7 @@ Stand: `[ ]` offen, `[~]` gebaut, noch nicht geprüft, `[x]` gebaut und im Emula
   - [~] Rezept-Aktionen: „Gekocht“ mit Notiz und Foto, Verlauf, Freigabe-Links verwalten, Export und Import als Zip, Drucken und PDF, Import aus HTML/JSON und vielen Links
   - [~] Ordnung: Kochbücher, Kategorien, Tags, Küchengeräte, Lebensmittel, Einheiten verwalten, zusammenführen, aufräumen; mehrere Rezepte auf einmal ändern
   - [~] Planer und Einkauf: Regeln für den Würfel, Notizen, Wochenbeginn, Kalender-Link; Einkauf mit allen Feldern, Reihenfolge der Kategorien, Rezepte auf der Liste
-  - [ ] Profil und Haushalt: Name, E-Mail, Passwort, Foto, API-Schlüssel, Mitglieder, Rechte, Einladungen, Einstellungen
-  - [ ] Automatik und Umzug: Benachrichtigungen, Webhooks, Rezept-Aktionen, Daten aus anderen Apps, Grunddaten
-  - [ ] Verwaltung (nur Admins): Nutzer, Haushalte, Gruppen, Sicherungen, Wartung, Server-Prüfung, KI-Anweisungen
+  - [~] Profil und Haushalt: Name, E-Mail, Passwort, Foto, API-Schlüssel, Mitglieder, Rechte, Einladungen, Einstellungen
+  - [~] Automatik und Umzug: Benachrichtigungen, Webhooks, Rezept-Aktionen, Daten aus anderen Apps, Grunddaten
+  - [~] Verwaltung (nur Admins): Nutzer, Haushalte, Gruppen, Sicherungen, Wartung, Server-Prüfung, KI-Anweisungen
+  - [ ] Nachtrag: eigene Kommentare bearbeiten und löschen; eingerichteten KI-Anbieter bearbeiten und erneut testen

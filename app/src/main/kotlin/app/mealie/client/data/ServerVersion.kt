@@ -24,14 +24,36 @@ data class ServerVersion(val major: Int, val minor: Int, val patch: Int = 0) : C
  * gibt, und fragt an der passenden Stelle [supports]. Ob ein Aufruf existiert, zeigt werkzeuge/api-abgleich.py.
  */
 enum class Feature(val since: ServerVersion) {
-    /** Fortschritt beim Holen eines Links. */
+    /** Umzug aus DVO Cook'n. */
+    ImportCookn(ServerVersion(3, 4)),
+    DeletePhoto(ServerVersion(3, 5)),
+    /** Mehrere Rezepte zusammen als Zip-Datei. */
+    BulkExport(ServerVersion(3, 8)),
+    /** Umrechnen von Einheiten über eine feste Größe. */
+    StandardUnits(ServerVersion(3, 13)),
+    /** Fortschritt beim Holen eines Links und beim Einfügen von Quelltext. */
     LinkProgress(ServerVersion(3, 13)),
     AiProviders(ServerVersion(3, 19)),
     /** Rezepte aus Fotos, Texten und Dokumenten. */
     AiImport(ServerVersion(3, 23)),
     /** Anmeldung über den Identitätsanbieter aus einer App heraus. */
     BrowserLogin(ServerVersion(3, 23)),
+    /** Kategorien und Tags zusammenführen. */
+    MergeTags(ServerVersion(3, 25)),
+    /** Ersatz für ein Lebensmittel, am Lebensmittel und an der Zutat. */
+    Substitutions(ServerVersion(3, 26)),
     AiProviderTest(ServerVersion(3, 27)),
+    /** Küchengeräte und Einkaufskategorien zusammenführen, Unbenutztes auch bei Lebensmitteln finden. */
+    TidyFoods(ServerVersion(3, 29)),
+    /** Eigene Menge je Eintrag im Planer. */
+    PlanAmount(ServerVersion(3, 29)),
+    CalendarFeed(ServerVersion(3, 29)),
+    /** Einträge für eine ganze Woche ohne festen Tag. */
+    WholeWeek(ServerVersion(3, 30)),
+    AiPrompts(ServerVersion(3, 30)),
+    PdfExport(ServerVersion(3, 31)),
+    /** Reihenfolge innerhalb eines Tages. */
+    PlanOrder(ServerVersion(3, 32)),
 }
 
 infix fun ServerVersion?.supports(feature: Feature) = this == null || this >= feature.since

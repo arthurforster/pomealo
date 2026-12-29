@@ -43,6 +43,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.mealie.client.data.supports
+import app.mealie.client.data.Feature
 import app.mealie.client.data.Files
 import app.mealie.client.data.MealieApi
 import app.mealie.client.data.Recipe
@@ -88,11 +90,13 @@ private enum class DishPage { Main, Share, Export, Copy, Delete }
 
 /** Alles, was sich mit einem Rezept anstellen lässt. */
 @Composable
-internal fun DishMenu(r: Recipe) {
+internal fun DishMenu(r: Recipe, scale: Double = 1.0) {
     val app = LocalApp.current
     val nav = LocalNav.current
     val tray = LocalTray.current
     val c = MaterialTheme.colorScheme
+    val ctx = LocalContext.current
+    val actions by app.store.actions.collectAsStateWithLifecycle()
     var page by remember { mutableStateOf(DishPage.Main) }
     TrayPages(page, { if (it == DishPage.Main) 0 else 1 }) { p ->
         when (p) {
@@ -103,6 +107,7 @@ internal fun DishMenu(r: Recipe) {
                 MenuRow(Ic.Share, "Link teilen", chevron = true) { page = DishPage.Share }
                 MenuRow(Ic.Printer, "Drucken und exportieren", chevron = true) { page = DishPage.Export }
                 MenuRow(Ic.Copy, "Duplizieren", chevron = true) { page = DishPage.Copy }
+                actions.forEach { a -> MenuRow(if (a.str("actionType") == "post") Ic.Send else Ic.ExternalLink, a.str("title")) { tray.close(); app.scope.launch { runCatching { app.runAction(ctx, a, r, scale) }.onFailure(app.store::fail) } } }
                 if (app.store.canDelete(r)) MenuRow(Ic.Trash, "Löschen", c.error) { page = DishPage.Delete }
             }
             DishPage.Share -> SharePage(r) { page = DishPage.Main }
@@ -182,7 +187,8 @@ private fun ExportPage(r: Recipe, back: () -> Unit) {
     val ctx = LocalContext.current
     val activity = LocalActivity.current
     val c = MaterialTheme.colorScheme
-    var format by remember { mutableStateOf(Format.Pdf) }
+    val formats = Format.entries.filter { it != Format.Pdf || app.session.server supports Feature.PdfExport }
+    var format by remember { mutableStateOf(formats.first()) }
     var photo by remember { mutableStateOf(true) }
     var busy by remember { mutableStateOf("") }
     val save = rememberSaveAs(format.mime) { tray.close() }
@@ -202,7 +208,7 @@ private fun ExportPage(r: Recipe, back: () -> Unit) {
     }
     Column(Modifier.padding(24.dp), Arrangement.spacedBy(14.dp)) {
         BackTitle("Exportieren", back)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { Format.entries.forEach { f -> Chip(f.label, f == format) { format = f } } }
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { formats.forEach { f -> Chip(f.label, f == format) { format = f } } }
         if (format == Format.Pdf) SwitchRow("Mit Foto", photo) { photo = it }
         else Hint(if (format == Format.Zip) "Mit Foto und Anhängen. Lässt sich in jedem Mealie wieder einlesen." else "Alle Angaben als Text, zum Beispiel für eigene Skripte.")
         if (format == Format.Pdf) PillButton("Drucken", Modifier.fillMaxWidth(), Ic.Printer, loading = busy == "print") { fetch("print") { f -> activity?.let { printPdf(it, r.name, f) } } }

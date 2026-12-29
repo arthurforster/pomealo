@@ -34,6 +34,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
+import app.mealie.client.data.supports
+import app.mealie.client.data.Feature
 import app.mealie.client.data.Files
 import app.mealie.client.data.RecipeQuery
 import app.mealie.client.data.RecipeSummary
@@ -156,7 +158,7 @@ private fun BulkTray(recipes: Map<String, String>, organize: Boolean, done: () -
                     TrayTitle(n)
                     MenuRow(Ic.Tags, "Kategorien und Tags geben", chevron = true) { page = Bulk.Sort }
                     MenuRow(Ic.SlidersHorizontal, "Einstellungen", chevron = true) { page = Bulk.Settings }
-                    MenuRow(Ic.FileArchive, "Exportieren", sub = "Alles zusammen in einer Zip-Datei") {
+                    if (app.session.server supports Feature.BulkExport) MenuRow(Ic.FileArchive, "Exportieren", sub = "Alles zusammen in einer Zip-Datei") {
                         if (!busy) { busy = true; app.scope.launch { runCatching { app.api.callLong("POST", "recipes/bulk-actions/export", json("recipes" to slugs, "exportType" to "json")) }.onSuccess { tray.close(); done(); nav.go(Route.Panel(Route.Sub.Exports)) }.onFailure(app.store::fail); busy = false } }
                     }
                     MenuRow(Ic.Trash, "Löschen", c.error) {

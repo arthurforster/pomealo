@@ -10,9 +10,12 @@ import app.mealie.client.ui.components.Fold
 import app.mealie.client.ui.components.TextRow
 import app.mealie.client.ui.components.Group
 import app.mealie.client.ui.Route
+import app.mealie.client.data.supports
+import app.mealie.client.data.Feature
 import app.mealie.client.data.ruleFilter
 import app.mealie.client.data.Quantities
 import app.mealie.client.data.int
+import app.mealie.client.data.json
 import app.mealie.client.ui.theme.floating
 import app.mealie.client.ui.components.Pinned
 import androidx.compose.runtime.CompositionLocalProvider
@@ -149,9 +152,9 @@ class PlanVm(val store: Store) : ViewModel() {
     fun weekOf(d: LocalDate): LocalDate = d.with(TemporalAdjusters.previousOrSame(DayOfWeek.of(store.session.weekStart.let { if (it == 0) 7 else it })))
 
     fun week(d: LocalDate) { monday = d; load() }
-    fun of(day: LocalDate): List<PlanEntry> { val s = day.toString(); return entries.values.filter { it.date == s && it.endDate == null }.sortedWith(compareBy({ it.entryType.ordinal }, { it.id })) }
+    fun of(day: LocalDate): List<PlanEntry> { val s = day.toString(); return entries.values.filter { it.date == s && it.endDate == null }.sortedWith(compareBy({ it.entryType.ordinal }, { it.position }, { it.id })) }
     /** Für die ganze Woche geplant, ohne festen Tag. */
-    fun whole(m: LocalDate): List<PlanEntry> { val a = m.toString(); val b = m.plusDays(6).toString(); return entries.values.filter { it.endDate != null && it.date <= b && it.endDate >= a }.sortedWith(compareBy({ it.entryType.ordinal }, { it.id })) }
+    fun whole(m: LocalDate): List<PlanEntry> { val a = m.toString(); val b = m.plusDays(6).toString(); return entries.values.filter { it.endDate != null && it.date <= b && it.endDate >= a }.sortedWith(compareBy({ it.entryType.ordinal }, { it.position }, { it.id })) }
 
     fun load() {
         job?.cancel()
@@ -166,6 +169,20 @@ class PlanVm(val store: Store) : ViewModel() {
         }
     }
 
+    private fun around(e: PlanEntry) = LocalDate.parse(e.date).let { d -> if (e.endDate == null) of(d) else whole(d).filter { it.date == e.date } }
+    /** Nachbar derselben Mahlzeit, mit dem [e] den Platz tauschen kann. */
+    fun beside(e: PlanEntry, by: Int): PlanEntry? = around(e).let { l -> l.getOrNull(l.indexOfFirst { it.id == e.id } + by) }?.takeIf { it.entryType == e.entryType && store.session.server supports Feature.PlanOrder }
+    fun shift(e: PlanEntry, by: Int) {
+        val l = around(e).toMutableList(); val i = l.indexOfFirst { it.id == e.id }; val j = i + by
+        if (i < 0 || j !in l.indices) return
+        val old = l.toList()
+        java.util.Collections.swap(l, i, j)
+        l.forEachIndexed { n, x -> entries[x.id] = x.copy(position = n) }
+        viewModelScope.launch {
+            runCatching { store.api.call("PUT", "households/mealplans/reorder", kotlinx.serialization.json.JsonArray(listOf(json("date" to e.date, "endDate" to e.endDate, "entryIds" to l.map { it.id })))) }
+                .onSuccess { store.touchPlan() }.onFailure { old.forEach { x -> entries[x.id] = x }; store.fail(it) }
+        }
+    }
     fun move(e: PlanEntry, day: LocalDate) = update(e, e.copy(date = day.toString(), endDate = null))
     fun update(e: PlanEntry, new: PlanEntry) {
         entries[e.id] = new
@@ -427,11 +444,11 @@ private fun EntryTray(start: PlanEntry, vm: PlanVm) {
         DayPicker(LocalDate.parse(e.date).let { if (e.endDate == null) it else LocalDate.MIN }) { vm.move(e, it); tray.close() }
         FlowRow(Modifier.padding(vertical = 8.dp), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(8.dp)) {
             MealType.entries.forEach { t -> Chip(t.label, t == e.entryType) { if (t != e.entryType) set(e.copy(entryType = t)) } }
-            Chip("Ganze Woche", e.endDate != null, icon = Ic.CalendarDays) {
+            if (vm.store.session.server supports Feature.WholeWeek) Chip("Ganze Woche", e.endDate != null, icon = Ic.CalendarDays) {
                 if (e.endDate == null) { val m = vm.weekOf(LocalDate.parse(e.date)); set(e.copy(date = m.toString(), endDate = m.plusDays(6).toString())) } else set(e.copy(endDate = null))
             }
         }
-        if (e.recipeId != null) Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
+        if (e.recipeId != null && vm.store.session.server supports Feature.PlanAmount) Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text("Menge", style = MaterialTheme.typography.titleMedium)
                 Text("Gilt auch für die Einkaufsliste", style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant)
@@ -439,7 +456,8 @@ private fun EntryTray(start: PlanEntry, vm: PlanVm) {
             RoundButton(Ic.Minus, "Weniger", size = 38.dp) { if (e.recipeScale > 0.5) set(e.copy(recipeScale = e.recipeScale - 0.5)) }
             MorphText("${Quantities.format(e.recipeScale, false)}×", Modifier.widthIn(min = 40.dp), style = NumberStyle.copy(fontSize = MaterialTheme.typography.titleLarge.fontSize))
             RoundButton(Ic.Plus, "Mehr", size = 38.dp) { set(e.copy(recipeScale = e.recipeScale + 0.5)) }
-        } else {
+        }
+        if (e.recipeId == null) {
             Group {
                 TextRow("Titel", title, { title = it }, hint = "Essen gehen", divider = true, keyboard = KeyboardOptions(KeyboardCapitalization.Sentences))
                 TextRow("Notiz", text, { text = it }, hint = "Tisch um sieben", singleLine = false, keyboard = KeyboardOptions(KeyboardCapitalization.Sentences))
@@ -448,6 +466,8 @@ private fun EntryTray(start: PlanEntry, vm: PlanVm) {
                 PillButton("Sichern", Modifier.fillMaxWidth().padding(top = 10.dp), enabled = title.isNotBlank() || text.isNotBlank()) { set(e.copy(title = title.trim(), text = text.trim())); tray.close() }
             }
         }
+        if (vm.beside(e, -1) != null) MenuRow(Ic.ArrowUp, "Nach oben") { vm.shift(e, -1); tray.close() }
+        if (vm.beside(e, 1) != null) MenuRow(Ic.ArrowDown, "Nach unten") { vm.shift(e, 1); tray.close() }
         MenuRow(Ic.Dices, if (e.recipeId != null) "Neu würfeln" else "Rezept würfeln", modifier = Modifier.padding(top = 4.dp)) { vm.reroll(e); tray.close() }
         if (e.recipeId != null) MenuRow(Ic.ShoppingBasket, "Auf die Einkaufsliste") { tray.open { ToShoppingTray(listOf(e.recipeId!! to e.recipeScale)) } }
         MenuRow(Ic.Trash, "Aus dem Plan nehmen", c.error) { vm.remove(e); tray.close() }
@@ -492,7 +512,7 @@ private fun PickTray(day: LocalDate, vm: PlanVm) {
         MorphText("${type.label}, ${if (whole) "diese Woche" else day.dayName()}", style = MaterialTheme.typography.headlineMedium)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             MealType.entries.forEach { t -> Chip(t.label, t == type) { type = t } }
-            Chip("Ganze Woche", whole, icon = Ic.CalendarDays) { whole = !whole }
+            if (store.session.server supports Feature.WholeWeek) Chip("Ganze Woche", whole, icon = Ic.CalendarDays) { whole = !whole }
             if (where != null) Chip("Nach deinen Regeln", strict, icon = Ic.SlidersHorizontal) { strict = !strict }
         }
         Field(text, { text = it }, "Rezept oder Notiz", icon = Ic.Search)

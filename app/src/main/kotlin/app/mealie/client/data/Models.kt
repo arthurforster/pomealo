@@ -17,6 +17,7 @@ data class AppInfo(
     val enableOidc: Boolean = false,
     val oidcProviderName: String = "OAuth",
     val allowPasswordLogin: Boolean = true,
+    val allowSignup: Boolean = false,
 )
 
 @Serializable

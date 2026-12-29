@@ -359,7 +359,7 @@ fun DishScreen(route: Route.Dish) = DishTheme(Seeds[route.id]) {
             )
             HeartButton(route.id in favorites, { app.store.toggleFavorite(route.id, route.slug) }, tint = c.onSurface)
             val a = remember { Anchor() }
-            RoundButton(Ic.Ellipsis, "Mehr", Modifier.anchor(a)) { if (r != null) tray.open(a.rect) { DishMenu(r) } }
+            RoundButton(Ic.Ellipsis, "Mehr", Modifier.anchor(a)) { if (r != null) tray.open(a.rect) { DishMenu(r, vm.scale) } }
         }
 
         AnimatedVisibility(

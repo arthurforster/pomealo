@@ -45,6 +45,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.mealie.client.MealieApp
+import app.mealie.client.data.supports
+import app.mealie.client.data.Feature
 import app.mealie.client.data.MLabel
 import app.mealie.client.data.Quantities
 import app.mealie.client.data.flag
@@ -93,14 +95,16 @@ import kotlinx.serialization.json.JsonObject
 /** Alles, womit Mealie Ordnung hält. Aufbau und Handgriffe sind überall gleich. */
 enum class DataKind(
     val path: String, val title: String, val one: String, val article: String, val hint: String, val stays: String, val filter: String?,
-    val from: String = "fromId", val to: String = "toId", val mergeBy: String = "POST", val unused: Boolean = true, val seed: String? = null,
+    val from: String = "fromId", val to: String = "toId", val mergeBy: String = "POST", val seed: String? = null,
+    /** Ab wann sich Einträge zusammenführen und unbenutzte finden lassen; null heißt schon immer. */
+    val mergeSince: Feature? = null, val unusedSince: Feature? = null, val unused: Boolean = true,
 ) {
-    Categories("organizers/categories", "Kategorien", "Kategorie", "Neue Kategorie", "Suppen, Desserts …", "Die Rezepte bleiben, nur die Kategorie fehlt ihnen dann.", "recipe_category.id"),
-    Tags("organizers/tags", "Tags", "Tag", "Neuer Tag", "schnell, vegetarisch …", "Die Rezepte bleiben, nur der Tag fehlt ihnen dann.", "tags.id"),
-    Tools("organizers/tools", "Küchengeräte", "Küchengerät", "Neues Küchengerät", "Backofen, Mixer …", "Die Rezepte bleiben, nur das Gerät fehlt ihnen dann.", "tools.id"),
-    Foods("foods", "Lebensmittel", "Lebensmittel", "Neues Lebensmittel", "Mehl, Tomate …", "In Rezepten und Einkaufslisten fehlt es dann.", "recipe_ingredient.food.id", "fromFood", "toFood", "PUT", seed = "foods"),
-    Units("units", "Einheiten", "Einheit", "Neue Einheit", "Gramm, Esslöffel …", "In Rezepten und Einkaufslisten fehlt sie dann.", null, "fromUnit", "toUnit", "PUT", unused = false, seed = "units"),
-    Labels("groups/labels", "Einkaufskategorien", "Kategorie", "Neue Kategorie", "Backen, Getränke …", "Die Lebensmittel bleiben und stehen dann unter Sonstiges.", "recipe_ingredient.food.label_id"),
+    Categories("organizers/categories", "Kategorien", "Kategorie", "Neue Kategorie", "Suppen, Desserts …", "Die Rezepte bleiben, nur die Kategorie fehlt ihnen dann.", "recipe_category.id", mergeSince = Feature.MergeTags),
+    Tags("organizers/tags", "Tags", "Tag", "Neuer Tag", "schnell, vegetarisch …", "Die Rezepte bleiben, nur der Tag fehlt ihnen dann.", "tags.id", mergeSince = Feature.MergeTags),
+    Tools("organizers/tools", "Küchengeräte", "Küchengerät", "Neues Küchengerät", "Backofen, Mixer …", "Die Rezepte bleiben, nur das Gerät fehlt ihnen dann.", "tools.id", mergeSince = Feature.TidyFoods, unusedSince = Feature.TidyFoods),
+    Foods("foods", "Lebensmittel", "Lebensmittel", "Neues Lebensmittel", "Mehl, Tomate …", "In Rezepten und Einkaufslisten fehlt es dann.", "recipe_ingredient.food.id", "fromFood", "toFood", "PUT", seed = "foods", unusedSince = Feature.TidyFoods),
+    Units("units", "Einheiten", "Einheit", "Neue Einheit", "Gramm, Esslöffel …", "In Rezepten und Einkaufslisten fehlt sie dann.", null, "fromUnit", "toUnit", "PUT", seed = "units", unused = false),
+    Labels("groups/labels", "Einkaufskategorien", "Kategorie", "Neue Kategorie", "Backen, Getränke …", "Die Lebensmittel bleiben und stehen dann unter Sonstiges.", "recipe_ingredient.food.label_id", mergeSince = Feature.TidyFoods, unusedSince = Feature.TidyFoods),
 }
 
 /** Leiste am unteren Rand, solange etwas ausgewählt ist. */
@@ -200,7 +204,7 @@ private fun DataMenu(kind: DataKind, load: Load<List<JsonObject>>, select: () ->
         }
         else -> Column(Modifier.padding(24.dp)) {
             MenuRow(Ic.ListChecks, "Mehrere auswählen") { tray.close(); select() }
-            if (kind.unused) MenuRow(Ic.Eraser, "Unbenutzte löschen", c.error) {
+            if (kind.unused && (kind.unusedSince == null || app.session.server supports kind.unusedSince)) MenuRow(Ic.Eraser, "Unbenutzte löschen", c.error) {
                 app.scope.launch { runCatching { app.api.all("${kind.path}/empty") }.onSuccess { if (it.isEmpty()) { tray.close(); app.store.say("Alles wird benutzt") } else empty = it }.onFailure(app.store::fail) }
             }
             if (kind.seed != null) MenuRow(Ic.Package, "Grundbestand laden", sub = "Übliche ${kind.title} auf Deutsch") { seed = true }
@@ -279,7 +283,7 @@ internal fun DataTray(kind: DataKind, o: JsonObject?, load: Load<List<JsonObject
                     } else {
                         SwitchRow("Kürzel anzeigen", d.flag("useAbbreviation"), divider = true) { set("useAbbreviation" to it) }
                         SwitchRow("Als Bruch anzeigen", d.flag("fraction"), sub = "½ statt 0,5", divider = true) { set("fraction" to it) }
-                        MenuRow(null, "Entspricht", sub = "Damit Mealie umrechnen kann", value = if (d.strOrNull("standardUnit") == null) "Nicht festgelegt" else "${Quantities.format(d.number("standardQuantity"), false)} ${Standards.firstOrNull { it.first == d.str("standardUnit") }?.second}", chevron = true) { page = DataPage.Standard }
+                        if (app.session.server supports Feature.StandardUnits) MenuRow(null, "Entspricht", sub = "Damit Mealie umrechnen kann", value = if (d.strOrNull("standardUnit") == null) "Nicht festgelegt" else "${Quantities.format(d.number("standardQuantity"), false)} ${Standards.firstOrNull { it.first == d.str("standardUnit") }?.second}", chevron = true) { page = DataPage.Standard }
                     }
                 }
                 if (taken) Text("Das gibt es schon.", style = MaterialTheme.typography.bodySmall, color = c.error)
@@ -291,7 +295,7 @@ internal fun DataTray(kind: DataKind, o: JsonObject?, load: Load<List<JsonObject
                     if (al.isNotEmpty()) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { al.forEachIndexed { i, x -> key(i, x.name) { Chip(x.name, true, icon = Ic.X) { set("aliases" to al.filterIndexed { j, _ -> j != i }) } } } }
                     Field(alias, { alias = it }, "Weiterer Name", keyboard = KeyboardOptions(imeAction = ImeAction.Done), actions = KeyboardActions(onDone = { addAlias() }), trailing = if (alias.isBlank()) null else { { Icon(Ic.Plus, "Hinzufügen", pressIcon { addAlias() }.size(20.dp), c.primary) } })
                 }
-                if (kind == DataKind.Foods) {
+                if (kind == DataKind.Foods && app.session.server supports Feature.Substitutions) {
                     val subs = d.list("substitutions")
                     Label("Lässt sich ersetzen durch")
                     Group {
@@ -308,7 +312,7 @@ internal fun DataTray(kind: DataKind, o: JsonObject?, load: Load<List<JsonObject
                 if (o != null) Column {
                     if (kind.filter != null && o.int("recipeCount") > 0) MenuRow(Ic.BookOpen, if (o.int("recipeCount") == 1) "1 Rezept ansehen" else "${o.int("recipeCount")} Rezepte ansehen", chevron = true) { tray.close(); nav.go(Route.Panel(Route.Sub.Recipes, "${kind.filter} IN [\"${o.id}\"]", o.name)) }
                     if (can) {
-                        MenuRow(Ic.Merge, "Zusammenführen mit …", chevron = true) { page = DataPage.Merge }
+                        if (kind.mergeSince == null || app.session.server supports kind.mergeSince) MenuRow(Ic.Merge, "Zusammenführen mit …", chevron = true) { page = DataPage.Merge }
                         MenuRow(Ic.Trash, "Löschen", c.error) { into = null; page = DataPage.Sure }
                     }
                 }

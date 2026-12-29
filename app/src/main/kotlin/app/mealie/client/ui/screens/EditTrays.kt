@@ -38,6 +38,8 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.mealie.client.data.supports
+import app.mealie.client.data.Feature
 import app.mealie.client.data.Durations
 import app.mealie.client.data.Files
 import app.mealie.client.data.PhotoPicker
@@ -144,6 +146,7 @@ internal fun openAsset(app: MealieApp, ctx: Context, recipeId: String, fileName:
 
 @Composable
 internal fun PhotoTray(vm: EditVm, pick: PhotoPicker) {
+    val app = LocalApp.current
     val tray = LocalTray.current
     val c = MaterialTheme.colorScheme
     var page by remember { mutableStateOf(0) }
@@ -155,7 +158,7 @@ internal fun PhotoTray(vm: EditVm, pick: PhotoPicker) {
                 MenuRow(Ic.Camera, "Kamera") { tray.close(); pick.camera() }
                 MenuRow(Ic.Link, "Von einem Link holen") { page = 1 }
                 if (vm.photo != null) MenuRow(Ic.Undo, "Bisheriges Foto behalten") { vm.photo = null; tray.close() }
-                else if (!vm.recipe?.image.isNullOrBlank()) MenuRow(Ic.Trash, "Foto entfernen", c.error, "Wird mit dem Sichern gelöscht") { vm.photo = PhotoWish.Remove; tray.close() }
+                else if (!vm.recipe?.image.isNullOrBlank() && app.session.server supports Feature.DeletePhoto) MenuRow(Ic.Trash, "Foto entfernen", c.error, "Wird mit dem Sichern gelöscht") { vm.photo = PhotoWish.Remove; tray.close() }
             } else {
                 var url by remember { mutableStateOf("") }
                 val ok = url.trim().let { it.startsWith("http://") || it.startsWith("https://") }
@@ -221,7 +224,7 @@ internal fun IngredientTray(vm: EditVm, l: EditLine) {
                                 Icon(Ic.X, "Alternative entfernen", pressIcon { others.remove(o); touched = true }.size(18.dp), c.onSurfaceVariant)
                             }
                         }
-                        if (food != null) MenuRow(Ic.Plus, "Alternative", c.primary, divider = true) { page = IngredientPage.Other }
+                        if (food != null && app.session.server supports Feature.Substitutions) MenuRow(Ic.Plus, "Alternative", c.primary, divider = true) { page = IngredientPage.Other }
                         TextRow("Notiz", note, { note = it; touched = true }, hint = "fein gehackt", singleLine = false, keyboard = KeyboardOptions(KeyboardCapitalization.None))
                     }
                 }

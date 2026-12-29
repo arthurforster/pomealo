@@ -116,7 +116,7 @@ class MealieApi(private val session: SessionStore) {
                 is JsonPrimitive -> d.contentOrNull
                 else -> null
             }
-        }.getOrNull()
+        }.getOrNull()?.let { when (it) { "Invalid group token" -> "Diese Einladung gilt nicht mehr. Lass dir eine neue schicken."; "Invalid token" -> "Dieser Link gilt nicht mehr. Fordere einen neuen an."; else -> it } }
         return when (code) {
             401 -> "Anmeldung fehlgeschlagen oder abgelaufen"
             403 -> "Dafür fehlt dir die Berechtigung"
@@ -151,6 +151,10 @@ class MealieApi(private val session: SessionStore) {
         val form = FormBody.Builder().add("username", user).add("password", password).add("remember_me", "true").build()
         return parse<AuthToken>(raw(Request.Builder().url(url("auth/token", base = base)).post(form).build())).accessToken
     }
+
+    /** Aufrufe ohne Anmeldung: Konto anlegen, Passwort vergessen. */
+    suspend fun open(base: String, path: String, body: JsonObject): String =
+        raw(Request.Builder().url(url(path, base = base)).post(body.toString().toRequestBody(jsonType)).build())
 
     suspend fun oidcConfig(base: String): OidcConfig =
         parse(raw(Request.Builder().url(url("auth/oauth/native/config", base = base)).build()))
@@ -246,9 +250,11 @@ class MealieApi(private val session: SessionStore) {
         try { download("recipes/shared/$token/zip", to) } finally { withContext(kotlinx.coroutines.NonCancellable) { runCatching { call("DELETE", "shared/recipes/$token") } } }
     }
 
-    fun importCode(data: String, link: String?, tags: Boolean): Flow<ImportEvent> = sse(
-        "recipes/create/html-or-json/stream", app.mealie.client.data.json("data" to data, "url" to link, "includeTags" to tags, "includeCategories" to tags).toString().toRequestBody(jsonType),
-    )
+    fun importCode(data: String, link: String?, tags: Boolean): Flow<ImportEvent> {
+        val body = json("data" to data, "url" to link, "includeTags" to tags, "includeCategories" to tags)
+        if (session.server supports Feature.LinkProgress) return sse("recipes/create/html-or-json/stream", body.toString().toRequestBody(jsonType))
+        return kotlinx.coroutines.flow.flow { emit(ImportEvent.Done((callLong("POST", "recipes/create/html-or-json", body) as JsonPrimitive).content)) }
+    }
     fun importZip(file: PickedFile): Flow<ImportEvent> = kotlinx.coroutines.flow.flow {
         emit(ImportEvent.Done((upload("POST", "recipes/create/zip", "archive", file.name, file.body()) as JsonPrimitive).content))
     }

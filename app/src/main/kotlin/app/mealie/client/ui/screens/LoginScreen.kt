@@ -75,6 +75,10 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import app.mealie.client.MealieApp
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import app.mealie.client.ui.components.SwitchRow
+import app.mealie.client.ui.components.Group
+import app.mealie.client.data.json
 import app.mealie.client.data.AppInfo
 import app.mealie.client.data.Feature
 import app.mealie.client.data.ServerTooOld
@@ -146,6 +150,13 @@ private suspend fun MealieApp.connect(input: String): Pair<String, AppInfo> {
     throw err!!
 }
 
+/** Was nach der Adresse kommt. Einladungen und Links zum Zurücksetzen führen direkt zur passenden Seite. */
+internal enum class Step { Address, SignIn, Register, Forgot, Reset }
+
+private val LinkForm = Regex("""^(\S+?)/(register|reset-password)/?\?(?:\S*&)?token=([^&#\s]+)""")
+/** Zerlegt einen solchen Link in Adresse, Seite und Schlüssel; null, wenn es keiner ist. */
+internal fun ticketOf(link: String) = LinkForm.find(link.trim())?.groupValues?.let { Triple(it[1], if (it[2] == "register") Step.Register else Step.Reset, java.net.URLDecoder.decode(it[3], "UTF-8")) }
+
 @Composable
 fun LoginScreen() {
     val app = LocalApp.current
@@ -158,6 +169,15 @@ fun LoginScreen() {
     var info by remember { mutableStateOf<AppInfo?>(null) }
     var user by rememberSaveable { mutableStateOf("") }
     var pass by remember { mutableStateOf("") }
+    var way by rememberSaveable { mutableStateOf(Step.SignIn) }
+    var ticket by rememberSaveable { mutableStateOf<String?>(null) }
+    var link by rememberSaveable { mutableStateOf("") }
+    var name by rememberSaveable { mutableStateOf("") }
+    var mail by rememberSaveable { mutableStateOf("") }
+    var home by rememberSaveable { mutableStateOf("") }
+    var seed by rememberSaveable { mutableStateOf(true) }
+    var again by remember { mutableStateOf("") }
+    val step = if (base == null) Step.Address else way
     var useToken by rememberSaveable { mutableStateOf(false) }
     var show by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
@@ -167,29 +187,54 @@ fun LoginScreen() {
     val shake = remember { Animatable(0f) }
 
     LaunchedEffect(Unit) { app.store.messages.collect { error = it } }
-    BackHandler(base != null) { base = null; error = null }
+    BackHandler(base != null) { error = null; pass = ""; again = ""; if (way == Step.SignIn) base = null else { way = Step.SignIn; ticket = null } }
+
+    val ready = when (step) {
+        Step.Address -> url.isNotBlank()
+        Step.SignIn -> pass.isNotBlank() && (useToken || user.isNotBlank())
+        Step.Register -> name.isNotBlank() && user.isNotBlank() && '@' in mail && pass.length >= 8 && pass == again && (ticket != null || home.isNotBlank())
+        Step.Forgot -> '@' in mail
+        Step.Reset -> (ticket != null || link.isNotBlank()) && user.isNotBlank() && pass.length >= 8 && pass == again
+    }
 
     fun fail(e: Throwable) {
         error = e.readable(); haptics.performHapticFeedback(HapticFeedbackType.Reject)
         scope.launch { shake.snapTo(0f); shake.animateTo(0f, androidx.compose.animation.core.spring(0.25f, 900f), 2600f) }
     }
     fun submit() {
-        if (busy) return
+        if (busy || !ready) return
         focus.clearFocus(); busy = true; error = null; denied = false
         scope.launch {
             try {
                 val b = base
-                if (HomeNetwork.blocks(ctx, b ?: url) && !homeAccess()) throw HomeNetworkDenied()
+                val t = if (b == null) ticketOf(url) else null
+                val to = t?.first ?: url
+                if (HomeNetwork.blocks(ctx, b ?: to) && !homeAccess()) throw HomeNetworkDenied()
                 if (b == null) {
-                    val (u, i) = try { app.connect(url) } catch (e: java.net.SocketTimeoutException) {
+                    val (u, i) = try { app.connect(to) } catch (e: java.net.SocketTimeoutException) {
                         // Keine Antwort, und die Erlaubnis fürs Heimnetz fehlt noch: das ist der wahrscheinlichste Grund.
-                        if (HomeNetwork.missing(ctx) && homeAccess()) app.connect(url) else throw e
+                        if (HomeNetwork.missing(ctx) && homeAccess()) app.connect(to) else throw e
                     }
                     val version = ServerVersion.parse(i.version)
                     if (version != null && version < ServerVersion.OLDEST) throw ServerTooOld(version)
                     app.session.setServer(i.version)
-                    info = i; base = u; haptics.performHapticFeedback(HapticFeedbackType.Confirm)
-                } else app.finishLogin(b, if (useToken) pass.trim() else app.api.login(b, user.trim(), pass))
+                    info = i; way = t?.second ?: Step.SignIn; ticket = t?.third; base = u; haptics.performHapticFeedback(HapticFeedbackType.Confirm)
+                } else when (way) {
+                    Step.Register -> {
+                        val house = if (ticket == null) arrayOf("group" to home.trim(), "household" to home.trim(), "private" to true, "seedData" to seed) else arrayOf("groupToken" to ticket)
+                        app.api.open(b, "users/register", json("fullName" to name.trim(), "username" to user.trim(), "email" to mail.trim(), "password" to pass, "passwordConfirm" to again, "locale" to "de-DE", *house))
+                        // Das Konto steht schon. Klappt das Anmelden nicht, geht es auf der normalen Seite weiter.
+                        user = user.trim().lowercase(); way = Step.SignIn; ticket = null
+                        app.finishLogin(b, app.api.login(b, user, pass))
+                    }
+                    Step.Forgot -> { app.api.open(b, "users/forgot-password", json("email" to mail.trim())); user = mail.trim(); link = ""; way = Step.Reset; ticket = null }
+                    Step.Reset -> {
+                        val key = ticket ?: ticketOf(link)?.third ?: throw java.io.IOException("Das ist nicht der Link aus der E-Mail. Kopiere ihn ganz und füge ihn ein.")
+                        app.api.open(b, "users/reset-password", json("token" to key, "email" to user.trim(), "password" to pass, "passwordConfirm" to again))
+                        way = Step.SignIn; ticket = null; app.finishLogin(b, app.api.login(b, user.trim(), pass))
+                    }
+                    else -> app.finishLogin(b, if (useToken) pass.trim() else app.api.login(b, user.trim(), pass))
+                }
             } catch (e: Exception) { denied = e is HomeNetworkDenied; fail(e)
                 if (e is java.net.SocketTimeoutException || e is java.net.ConnectException) HomeNetwork.resolve(base ?: url)?.let { error = "${e.readable()} ($it)" }
             }
@@ -209,22 +254,45 @@ fun LoginScreen() {
             Arrangement.spacedBy(18.dp),
         ) {
             AnimatedContent(
-                base, label = "step", contentKey = { it == null },
+                step, label = "step",
                 transitionSpec = {
-                    val d = if (targetState != null) 1 else -1
+                    val d = if (targetState > initialState) 1 else -1
                     (slideInHorizontally(Springs.offset) { it / 3 * d } + fadeIn(Springs.fade())) togetherWith
                         (slideOutHorizontally(Springs.offset) { -it / 3 * d } + fadeOut(Springs.fade())) using SizeTransform(false) { _, _ -> Springs.size }
                 },
-            ) { b ->
+            ) { now ->
                 Column(Modifier.graphicsLayer { translationX = shake.value }, Arrangement.spacedBy(14.dp)) {
-                    if (b == null) {
+                    val clean = KeyboardOptions(imeAction = ImeAction.Next, autoCorrectEnabled = false)
+                    @Composable fun Head(title: String, text: String) {
+                        Text(title, style = MaterialTheme.typography.displayMedium)
+                        Text(text, style = MaterialTheme.typography.bodyLarge, color = c.onSurfaceVariant)
+                    }
+                    if (now == Step.Register) {
+                        Head("Koch doch mit", if (ticket != null) "Du bist eingeladen. Leg dir ein Konto an, und los geht’s." else "Leg ein Konto und deinen Haushalt an.")
+                        Field(name, { name = it; error = null }, "Dein Name", icon = Ic.User, container = c.surfaceContainerLowest, keyboard = KeyboardOptions(KeyboardCapitalization.Words, imeAction = ImeAction.Next))
+                        Field(user, { user = it.filterNot(Char::isWhitespace); error = null }, "Benutzername", icon = Ic.IdCard, container = c.surfaceContainerLowest, keyboard = clean)
+                        Field(mail, { mail = it.trim(); error = null }, "E-Mail", icon = Ic.Mail, container = c.surfaceContainerLowest, keyboard = clean.copy(keyboardType = KeyboardType.Email))
+                        if (ticket == null) {
+                            Field(home, { home = it; error = null }, "Name eures Haushalts", icon = Ic.House, container = c.surfaceContainerLowest, keyboard = KeyboardOptions(KeyboardCapitalization.Words, imeAction = ImeAction.Next))
+                            Group { SwitchRow("Mit Lebensmitteln und Einheiten starten", seed) { seed = it } }
+                        }
+                        NewPassword(pass, again, { pass = it; error = null }, { again = it; error = null }) { submit() }
+                    } else if (now == Step.Forgot) {
+                        Head("Passwort\nvergessen?", "Mealie schickt dir einen Link, mit dem du ein neues wählst.")
+                        Field(mail, { mail = it.trim(); error = null }, "Deine E-Mail", icon = Ic.Mail, container = c.surfaceContainerLowest, keyboard = clean.copy(keyboardType = KeyboardType.Email, imeAction = ImeAction.Go), actions = KeyboardActions(onGo = { submit() }))
+                    } else if (now == Step.Reset) {
+                        Head("Neues Passwort", if (ticket == null) "Schau in dein Postfach. Kopiere den Link aus der E-Mail und füge ihn hier ein." else "Danach bist du gleich angemeldet.")
+                        if (ticket == null) Field(link, { link = it; error = null }, "Link aus der E-Mail", icon = Ic.Link, container = c.surfaceContainerLowest, keyboard = clean.copy(keyboardType = KeyboardType.Uri))
+                        Field(user, { user = it.trim(); error = null }, "Deine E-Mail", icon = Ic.Mail, container = c.surfaceContainerLowest, keyboard = clean.copy(keyboardType = KeyboardType.Email))
+                        NewPassword(pass, again, { pass = it; error = null }, { again = it; error = null }) { submit() }
+                    } else if (now == Step.Address) {
                         Text("Wo steht dein\nMealie?", style = MaterialTheme.typography.displayMedium)
-                        Text("Gib die Adresse ein, unter der du Mealie im Browser öffnest.", style = MaterialTheme.typography.bodyLarge, color = c.onSurfaceVariant)
+                        Text("Gib die Adresse ein, unter der du Mealie im Browser öffnest, oder füge deine Einladung ein.", style = MaterialTheme.typography.bodyLarge, color = c.onSurfaceVariant)
                         Field(url, { url = it; error = null }, "mealie.beispiel.de", icon = Ic.Server, container = c.surfaceContainerLowest,
                             keyboard = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Go, autoCorrectEnabled = false), actions = KeyboardActions(onGo = { submit() }))
                     } else {
                         Text("Schön, dass\ndu da bist", style = MaterialTheme.typography.displayMedium)
-                        Text(b.substringAfter("://"), Modifier.pressable { base = null }, c.primary, style = MaterialTheme.typography.titleMedium)
+                        Text(base.orEmpty().substringAfter("://"), Modifier.pressable { base = null }, c.primary, style = MaterialTheme.typography.titleMedium)
                         if (info?.allowPasswordLogin != false || useToken) {
                             AnimatedVisibility(!useToken, enter = expandVertically(Springs.size) + fadeIn(), exit = shrinkVertically(Springs.size) + fadeOut()) {
                                 Field(user, { user = it; error = null }, "E-Mail oder Benutzername", icon = Ic.Mail, container = c.surfaceContainerLowest,
@@ -249,11 +317,20 @@ fun LoginScreen() {
                 }
             }
             PillButton(
-                if (busy) (if (base == null) "Verbinde" else "Melde an") else if (base == null) "Verbinden" else "Anmelden",
+                when (step) {
+                    Step.Address -> if (busy) "Verbinde" else "Verbinden"
+                    Step.SignIn -> if (busy) "Melde an" else "Anmelden"
+                    Step.Register -> "Konto anlegen"
+                    Step.Forgot -> "Link schicken"
+                    Step.Reset -> "Passwort speichern"
+                },
                 Modifier.fillMaxWidth(), loading = busy, height = 54.dp,
-                enabled = if (base == null) url.isNotBlank() else pass.isNotBlank() && (useToken || user.isNotBlank()),
+                enabled = ready,
             ) { submit() }
-            AnimatedVisibility(base != null, enter = expandVertically(Springs.size) + fadeIn(), exit = shrinkVertically(Springs.size) + fadeOut()) {
+            AnimatedVisibility(step > Step.SignIn, enter = expandVertically(Springs.size) + fadeIn(), exit = shrinkVertically(Springs.size) + fadeOut()) {
+                Text("Zurück zur Anmeldung", Modifier.fillMaxWidth().pressable { error = null; pass = ""; again = ""; ticket = null; way = Step.SignIn }.padding(12.dp), c.onSurfaceVariant, style = MaterialTheme.typography.labelLarge, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+            }
+            AnimatedVisibility(step == Step.SignIn, enter = expandVertically(Springs.size) + fadeIn(), exit = shrinkVertically(Springs.size) + fadeOut()) {
                 Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(6.dp), Alignment.CenterHorizontally) {
                     if (info?.enableOidc == true && !(app.session.server supports Feature.BrowserLogin)) {
                         Text(
@@ -267,6 +344,8 @@ fun LoginScreen() {
                             }
                         }
                     }
+                    if (info?.allowPasswordLogin != false && !useToken) Text("Passwort vergessen?", Modifier.pressable { if ('@' in user) mail = user.trim(); pass = ""; again = ""; error = null; way = Step.Forgot }.padding(horizontal = 12.dp, vertical = 10.dp), c.onSurfaceVariant, style = MaterialTheme.typography.labelLarge)
+                    if (info?.allowSignup == true) Text("Neues Konto anlegen", Modifier.pressable { pass = ""; again = ""; error = null; way = Step.Register }.padding(horizontal = 12.dp, vertical = 10.dp), c.onSurfaceVariant, style = MaterialTheme.typography.labelLarge)
                     MorphText(
                         if (useToken) "Mit Passwort anmelden" else "Mit API-Token anmelden",
                         Modifier.pressable { useToken = !useToken; pass = "" }.padding(12.dp), MaterialTheme.typography.labelLarge, c.onSurfaceVariant,
