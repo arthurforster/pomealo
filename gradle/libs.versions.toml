@@ -19,6 +19,7 @@ palette = "1.1.0"
 reorderable = "3.1.0"
 
 [libraries]
+junit = { module = "junit:junit", version = "4.13.2" }
 compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }
 compose-ui = { module = "androidx.compose.ui:ui" }
 compose-foundation = { module = "androidx.compose.foundation:foundation" }

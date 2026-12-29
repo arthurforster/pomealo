@@ -70,9 +70,12 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.mealie.client.MealieApp
+import app.mealie.client.data.Feature
 import app.mealie.client.data.ImportState
 import app.mealie.client.data.MealieApi
+import app.mealie.client.data.ServerVersion
 import app.mealie.client.data.Upload
+import app.mealie.client.data.supports
 import app.mealie.client.ui.LocalApp
 import app.mealie.client.ui.LocalNav
 import app.mealie.client.ui.LocalTray
@@ -141,15 +144,31 @@ fun CreateTray(input: SharedInput?) {
     }
 }
 
+private val AI_LATER = "Fotos, Texte und Dokumente liest Mealie ab Version ${Feature.AiImport.since}. Aktualisiere deinen Server, dann geht es auch hier."
+
+@Composable
+private fun canImportWithAi(): Boolean {
+    val server by LocalApp.current.session.serverText.collectAsStateWithLifecycle()
+    return ServerVersion.parse(server) supports Feature.AiImport
+}
+
 @Composable
 private fun Menu(pick: (Mode, List<Attachment>) -> Unit) {
     val app = LocalApp.current
     val nav = LocalNav.current
     val tray = LocalTray.current
     val ai by app.store.ai.collectAsStateWithLifecycle()
+    val canAi = canImportWithAi()
     val c = MaterialTheme.colorScheme
     Column(Modifier.padding(24.dp)) {
         TrayTitle("Neues Rezept")
+        // Ohne KI-Import bleiben Link und Selbstschreiben; die übrigen Kacheln würden nur ins Leere führen.
+        if (!canAi) {
+            BigTile(Ic.Link, "Link", "Rezept von einer Webseite", Tile.Blue, Modifier.padding(bottom = 8.dp)) { pick(Mode.Link, emptyList()) }
+            MenuRow(Ic.Pencil, "Selbst schreiben", chevron = true) { pick(Mode.Blank, emptyList()) }
+            Text(AI_LATER, Modifier.padding(top = 10.dp), c.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+            return@Column
+        }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             BigTile(Ic.Camera, "Foto", "Kochbuch, Zettel", Tile.Orange, Modifier.weight(1f)) { pick(Mode.Photo, emptyList()) }
             BigTile(Ic.Link, "Link, Video", "Webseite, TikTok", Tile.Blue, Modifier.weight(1f)) { pick(Mode.Link, emptyList()) }
@@ -202,7 +221,8 @@ private fun Compose(mode: Mode, files: List<Attachment>, setFiles: (List<Attachm
 
     // Reine Links holt Mealie auch ohne KI; mit Übersetzung oder Anhängen übernimmt die KI.
     val url = if (mode == Mode.Link) URL.find(text.trim())?.value ?: text.trim().takeIf { it.contains('.') && !it.contains(' ') }?.let { "https://$it" } else null
-    val aiOn = ai?.aiEnabled == true
+    val canAi = canImportWithAi()
+    val aiOn = ai?.aiEnabled == true && canAi
     val needsAi = mode == Mode.Photo || mode == Mode.Doc || mode == Mode.Text
     val ready = when (mode) {
         Mode.Link -> url != null; Mode.Photo, Mode.Doc -> files.isNotEmpty(); Mode.Text, Mode.Blank -> text.trim().length > 2
@@ -268,7 +288,8 @@ private fun Compose(mode: Mode, files: List<Attachment>, setFiles: (List<Attachm
             if (mode != Mode.Link) Chip("Auf Deutsch", translate, icon = Ic.Languages) { translate = !translate }
             Chip("Tags anlegen", organize, icon = Ic.Tags) { organize = !organize }
         }
-        if (needsAi && ai != null && !aiOn) AiHint { tray.close(); nav.go(Route.Ai) }
+        if (needsAi && !canAi) Text(AI_LATER, style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
+        else if (needsAi && ai != null && !aiOn) AiHint { tray.close(); nav.go(Route.Ai) }
         PillButton(if (mode == Mode.Blank) "Rezept anlegen" else if (mode == Mode.Link) "Rezept holen" else "Rezept erstellen", Modifier.fillMaxWidth(), if (needsAi) Ic.Sparkles else null, ready, busy) { go() }
     }
 }

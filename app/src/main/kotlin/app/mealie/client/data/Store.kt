@@ -71,6 +71,8 @@ class Store(context: Context, val api: MealieApi, val session: SessionStore, pri
     fun reloadAll() { refreshProfile(); touchRecipes(); touchPlan(); touchShopping() }
 
     fun refreshProfile() {
+        // Der Server kann inzwischen aktualisiert worden sein und mehr können als beim letzten Mal.
+        scope.launch { runCatching { api.probe(session.baseUrl!!) }.onSuccess { session.setServer(it.version) } }
         scope.launch {
             _user.value = _user.value ?: read("user", User.serializer())
             runCatching { api.self() }.onSuccess { _user.value = it; write("user", User.serializer(), it) }
@@ -146,7 +148,7 @@ class Store(context: Context, val api: MealieApi, val session: SessionStore, pri
 fun Throwable.readable(): String = when (this) {
     is ApiException -> message ?: "Fehler $code"
     is java.net.UnknownHostException -> "Server nicht gefunden. Stimmt die Adresse, bist du online?"
-    is HomeNetworkDenied -> message!!
+    is HomeNetworkDenied, is ServerTooOld -> message!!
     is java.net.SocketTimeoutException -> "Der Server antwortet nicht"
     is javax.net.ssl.SSLException -> "Sichere Verbindung fehlgeschlagen"
     is java.net.ConnectException -> "Keine Verbindung zum Server"

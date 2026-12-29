@@ -36,6 +36,18 @@ Die APK liegt danach in `app/build/outputs/apk/release/`. Der Signaturschlüssel
 
 Wie sich alles bewegt und warum, mit allen Werten: [ANIMATIONEN.md](ANIMATIONEN.md).
 
+## Mit neuen Mealie-Versionen Schritt halten
+
+Ein kleines Skript vergleicht, was die App von Mealie benutzt, mit der Schnittstelle eines Servers. Es braucht nur Python und keine weiteren Pakete:
+
+```bash
+python3 werkzeuge/api-abgleich.py https://mein-mealie.example
+```
+
+Es zeigt, was die App kaputt machen könnte, was sich sonst geändert hat und was neu ist. Passt alles, speichert `--merken 3.34.0` diesen Stand als neuen Vergleich in `werkzeuge/mealie-api.json`.
+
+Die App läuft mit Mealie ab Version 3.0. Funktionen, die es erst später gab, stehen in [`ServerVersion.kt`](app/src/main/kotlin/app/mealie/client/data/ServerVersion.kt) und erscheinen nur, wenn der Server sie kann.
+
 ## Autoren und Lizenz
 
 Entwickelt von **Arthur Forster** ([@arthurforster](https://github.com/arthurforster)) und **Claude**.

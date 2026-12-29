@@ -49,7 +49,10 @@ import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.mealie.client.BuildConfig
+import app.mealie.client.data.Feature
+import app.mealie.client.data.ServerVersion
 import app.mealie.client.data.Statistics
+import app.mealie.client.data.supports
 import app.mealie.client.data.ThemeMode
 import app.mealie.client.ui.LocalApp
 import app.mealie.client.ui.LocalNav
@@ -77,8 +80,8 @@ fun MoreTab() {
     val user by app.store.user.collectAsStateWithLifecycle()
     val ai by app.store.ai.collectAsStateWithLifecycle()
     var stats by remember { mutableStateOf<Statistics?>(null) }
-    var version by rememberSaveable { mutableStateOf("") }
-    LaunchedEffect(Unit) { launch { runCatching { app.api.statistics() }.onSuccess { stats = it } }; launch { runCatching { app.api.probe(app.session.baseUrl!!) }.onSuccess { version = it.version } } }
+    val version by app.session.serverText.collectAsStateWithLifecycle()
+    LaunchedEffect(Unit) { runCatching { app.api.statistics() }.onSuccess { stats = it } }
 
     val scroll = rememberScrollState()
     Pinned("Mehr", scroll) { top -> Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(start = 16.dp, end = 16.dp, top = top + 6.dp, bottom = 160.dp)) {
@@ -99,7 +102,7 @@ fun MoreTab() {
         Caption("Küche")
         Column(Modifier.background(c.surfaceContainerLowest, CardShape).padding(horizontal = 16.dp)) {
             MenuRow(Ic.Salad, "Kochen, was da ist", duo = Tile.Leaf, sub = "Vorschläge aus deinen Vorräten", divider = true, chevron = true) { nav.go(Route.Finder) }
-            MenuRow(Ic.Sparkles, "KI-Anbieter", duo = Tile.Sand, value = when (ai?.aiEnabled) { true -> ai?.providers?.firstOrNull { it.id == ai?.defaultProviderId }?.name ?: "An"; false -> "Aus"; null -> null }, divider = true, chevron = true) { nav.go(Route.Ai) }
+            if (ServerVersion.parse(version) supports Feature.AiProviders) MenuRow(Ic.Sparkles, "KI-Anbieter", duo = Tile.Sand, value = when (ai?.aiEnabled) { true -> ai?.providers?.firstOrNull { it.id == ai?.defaultProviderId }?.name ?: "An"; false -> "Aus"; null -> null }, divider = true, chevron = true) { nav.go(Route.Ai) }
             MenuRow(Ic.Globe, "Mealie im Browser", duo = Tile.Sky, chevron = true) {
                 runCatching { androidx.browser.customtabs.CustomTabsIntent.Builder().build().launchUrl(ctx, app.session.baseUrl!!.toUri()) }
             }
