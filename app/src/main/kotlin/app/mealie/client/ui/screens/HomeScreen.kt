@@ -199,7 +199,7 @@ private fun RecipesTab() {
             .collect { (l, n) -> if (n > 8 && l > n - 8) pager.more() }
     }
 
-    Pinned("Mealie", grid, actions = {
+    Pinned("Pomealo", grid, actions = {
         RoundButton(Ic.Search, "Suchen", Modifier.sharedContainer("search", 24.dp), size = 46.dp) { nav.go(Route.Search) }
         Box(
             Modifier.anchor(filterAnchor).pressable(scale = 0.86f, label = "Filter") { tray.open(filterAnchor.rect) { FilterTray(vm.query, app.store) { vm.set(it) } } }

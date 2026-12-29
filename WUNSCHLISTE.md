@@ -23,6 +23,6 @@ Stand: `[ ]` offen, `[~]` gebaut, noch nicht geprüft, `[x]` gebaut und im Emula
 - [~] Herunterziehen aktualisiert, sobald der Kreis voll ist, nicht erst beim Loslassen
 
 ## Offen
-- [ ] Danke-Knopf für freiwillige Unterstützung (braucht deinen Link)
-- [ ] Name für die App finden (dann auch Symbol, App-Titel und Texte anpassen)
+- [ ] Danke-Knopf unter „Mehr“ (Empfehlung Ko-fi, wartet auf den Link)
+- [~] Name: Pomealo, im Store „Pomealo for Mealie“, mit neuem Symbol
 - [ ] Nie wieder die Weboberfläche: alles, was Mealie im Web kann, auch in der App

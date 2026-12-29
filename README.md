@@ -1,6 +1,6 @@
-# Mealie für Android
+# Pomealo for Mealie
 
-Native App für [Mealie](https://mealie.io), gebaut mit Kotlin und Jetpack Compose. Getestet gegen Mealie 3.33, Android 8 oder neuer.
+Inoffizielle Android-App für [Mealie](https://mealie.io), gebaut mit Kotlin und Jetpack Compose. Getestet gegen Mealie 3.33, Android 8 oder neuer.
 
 ## Was sie kann
 
