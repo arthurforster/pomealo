@@ -11,8 +11,11 @@ import kotlinx.coroutines.launch
 
 sealed interface ImportState {
     data object Idle : ImportState
+
     data class Working(val message: Txt, val stage: Int) : ImportState
+
     data class Done(val recipe: Recipe) : ImportState
+
     data class Failed(val message: Txt) : ImportState
 }
 
@@ -22,18 +25,26 @@ class ImportCenter(private val store: Store, private val scope: CoroutineScope) 
     val state: StateFlow<ImportState> = _state
     private var job: Job? = null
 
-    val busy get() = _state.value is ImportState.Working
+    val busy
+        get() = _state.value is ImportState.Working
 
     fun start(intro: Txt, events: suspend () -> Flow<ImportEvent>) {
         if (busy) return
         _state.value = ImportState.Working(intro, 0)
         job = scope.launch {
             var finished = false
-            // Schon das Vorbereiten kann scheitern, etwa bei einer Datei ohne Leserecht: dann war nie etwas unterwegs.
-            val flow = try { events() } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) {
-                Log.w("Import", "Datei nicht lesbar", e)
-                _state.value = ImportState.Failed(txt(R.string.import_file_unreadable)); return@launch
-            }
+            // Schon das Vorbereiten kann scheitern, etwa bei einer Datei ohne Leserecht: dann war
+            // nie etwas unterwegs.
+            val flow =
+                try {
+                    events()
+                } catch (e: kotlinx.coroutines.CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Log.w("Import", "Datei nicht lesbar", e)
+                    _state.value = ImportState.Failed(txt(R.string.import_file_unreadable))
+                    return@launch
+                }
             var started = false
             try {
                 flow.collect { e ->
@@ -48,19 +59,31 @@ class ImportCenter(private val store: Store, private val scope: CoroutineScope) 
                             _state.value = ImportState.Done(store.recipe(e.slug))
                             store.touchRecipes()
                         }
-                        is ImportEvent.Failed -> { finished = true; _state.value = ImportState.Failed(e.message) }
+                        is ImportEvent.Failed -> {
+                            finished = true
+                            _state.value = ImportState.Failed(e.message)
+                        }
                     }
                 }
-                if (!finished) _state.value = ImportState.Failed(txt(R.string.import_connection_lost))
+                if (!finished)
+                    _state.value = ImportState.Failed(txt(R.string.import_connection_lost))
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
             } catch (e: Exception) {
                 Log.w("Import", "Import abgebrochen", e)
-                _state.value = ImportState.Failed(if (e is ApiException || finished || !started) e.readable() else txt(R.string.import_connection_lost))
+                _state.value =
+                    ImportState.Failed(
+                        if (e is ApiException || finished || !started) e.readable()
+                        else txt(R.string.import_connection_lost)
+                    )
                 store.touchRecipes()
             }
         }
     }
 
-    fun reset() { job?.cancel(); job = null; _state.value = ImportState.Idle }
+    fun reset() {
+        job?.cancel()
+        job = null
+        _state.value = ImportState.Idle
+    }
 }

@@ -19,7 +19,6 @@ import androidx.compose.ui.unit.dp
 import app.mealie.client.R
 import app.mealie.client.data.Feature
 import app.mealie.client.data.PickedFile
-import app.mealie.client.data.Recipe
 import app.mealie.client.data.id
 import app.mealie.client.data.name
 import app.mealie.client.data.rememberPickFile
@@ -41,20 +40,42 @@ import app.mealie.client.ui.theme.Tile
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonObject
 
-private class Source(val key: String, @param:StringRes val title: Int, @param:StringRes val how: Int, @param:StringRes val choose: Int = R.string.migrate_choose_zip, val since: Feature? = null)
-
-private val Sources = listOf(
-    Source("paprika", R.string.migrate_name_paprika, R.string.migrate_paprika),
-    Source("tandoor", R.string.migrate_name_tandoor, R.string.migrate_tandoor),
-    Source("copymethat", R.string.migrate_name_copymethat, R.string.migrate_copymethat),
-    Source("plantoeat", R.string.migrate_name_plantoeat, R.string.migrate_plantoeat, R.string.migrate_choose_any),
-    Source("recipekeeper", R.string.migrate_name_recipekeeper, R.string.migrate_recipekeeper),
-    Source("myrecipebox", R.string.migrate_name_myrecipebox, R.string.migrate_myrecipebox, R.string.migrate_choose_csv),
-    Source("nextcloud", R.string.migrate_name_nextcloud, R.string.migrate_nextcloud),
-    Source("cookn", R.string.migrate_name_cookn, R.string.migrate_cookn, since = Feature.ImportCookn),
-    Source("chowdown", R.string.migrate_name_chowdown, R.string.migrate_chowdown),
-    Source("mealie_alpha", R.string.migrate_name_mealie_alpha, R.string.migrate_mealie_alpha),
+private class Source(
+    val key: String,
+    @param:StringRes val title: Int,
+    @param:StringRes val how: Int,
+    @param:StringRes val choose: Int = R.string.migrate_choose_zip,
+    val since: Feature? = null,
 )
+
+private val Sources =
+    listOf(
+        Source("paprika", R.string.migrate_name_paprika, R.string.migrate_paprika),
+        Source("tandoor", R.string.migrate_name_tandoor, R.string.migrate_tandoor),
+        Source("copymethat", R.string.migrate_name_copymethat, R.string.migrate_copymethat),
+        Source(
+            "plantoeat",
+            R.string.migrate_name_plantoeat,
+            R.string.migrate_plantoeat,
+            R.string.migrate_choose_any,
+        ),
+        Source("recipekeeper", R.string.migrate_name_recipekeeper, R.string.migrate_recipekeeper),
+        Source(
+            "myrecipebox",
+            R.string.migrate_name_myrecipebox,
+            R.string.migrate_myrecipebox,
+            R.string.migrate_choose_csv,
+        ),
+        Source("nextcloud", R.string.migrate_name_nextcloud, R.string.migrate_nextcloud),
+        Source(
+            "cookn",
+            R.string.migrate_name_cookn,
+            R.string.migrate_cookn,
+            since = Feature.ImportCookn,
+        ),
+        Source("chowdown", R.string.migrate_name_chowdown, R.string.migrate_chowdown),
+        Source("mealie_alpha", R.string.migrate_name_mealie_alpha, R.string.migrate_mealie_alpha),
+    )
 
 @Composable
 fun ImportScreen() {
@@ -64,16 +85,44 @@ fun ImportScreen() {
     Hub(stringResource(R.string.migrate_title)) {
         Hint(stringResource(R.string.migrate_text), Modifier.padding(bottom = 14.dp))
         Group {
-            val sources = Sources.filter { it.since == null || app.session.server supports it.since }
+            val sources = Sources.filter {
+                it.since == null || app.session.server supports it.since
+            }
             sources.forEachIndexed { i, s ->
                 val a = remember { Anchor() }
-                MenuRow(null, stringResource(s.title), modifier = Modifier.anchor(a), divider = i < sources.lastIndex, chevron = true) { tray.open(a.rect) { SourceTray(s) } }
+                MenuRow(
+                    null,
+                    stringResource(s.title),
+                    modifier = Modifier.anchor(a),
+                    divider = i < sources.lastIndex,
+                    chevron = true,
+                ) {
+                    tray.open(a.rect) { SourceTray(s) }
+                }
             }
         }
         Caption(stringResource(R.string.migrate_afterwards), Modifier.padding(top = 8.dp))
         Group {
-            MenuRow(Ic.ClipboardList, stringResource(R.string.migrate_reports), duo = Tile.Blue, sub = stringResource(R.string.migrate_reports_sub), divider = app.session.server supports Feature.BulkExport, chevron = true) { nav.go(Route.Panel(Sub.Reports)) }
-            if (app.session.server supports Feature.BulkExport) MenuRow(Ic.FileArchive, stringResource(R.string.migrate_exports), duo = Tile.Sand, sub = stringResource(R.string.migrate_exports_sub), chevron = true) { nav.go(Route.Panel(Sub.Exports)) }
+            MenuRow(
+                Ic.ClipboardList,
+                stringResource(R.string.migrate_reports),
+                duo = Tile.Blue,
+                sub = stringResource(R.string.migrate_reports_sub),
+                divider = app.session.server supports Feature.BulkExport,
+                chevron = true,
+            ) {
+                nav.go(Route.Panel(Sub.Reports))
+            }
+            if (app.session.server supports Feature.BulkExport)
+                MenuRow(
+                    Ic.FileArchive,
+                    stringResource(R.string.migrate_exports),
+                    duo = Tile.Sand,
+                    sub = stringResource(R.string.migrate_exports_sub),
+                    chevron = true,
+                ) {
+                    nav.go(Route.Panel(Sub.Exports))
+                }
         }
     }
 }
@@ -93,18 +142,62 @@ private fun SourceTray(s: Source) {
         if (busy) return
         busy = true
         app.scope.launch {
-            runCatching { app.api.upload("POST", "groups/migrations", "archive", f.name, f.body(), "migration_type" to s.key, "add_migration_tag" to "$tag") as JsonObject }
-                .onSuccess { tray.close(); app.store.reloadAll(); nav.go(Route.Panel(Sub.Report, it.id)) }.onFailure(app.store::fail)
+            runCatching {
+                    app.api.upload(
+                        "POST",
+                        "groups/migrations",
+                        "archive",
+                        f.name,
+                        f.body(),
+                        "migration_type" to s.key,
+                        "add_migration_tag" to "$tag",
+                    ) as JsonObject
+                }
+                .onSuccess {
+                    tray.close()
+                    app.store.reloadAll()
+                    nav.go(Route.Panel(Sub.Report, it.id))
+                }
+                .onFailure(app.store::fail)
             busy = false
         }
     }
     Column(Modifier.padding(24.dp), Arrangement.spacedBy(12.dp)) {
-        Text(stringResource(R.string.migrate_from, stringResource(s.title)), style = MaterialTheme.typography.headlineMedium)
-        Text(stringResource(s.how), style = MaterialTheme.typography.bodyLarge, color = c.onSurfaceVariant)
+        Text(
+            stringResource(R.string.migrate_from, stringResource(s.title)),
+            style = MaterialTheme.typography.headlineMedium,
+        )
+        Text(
+            stringResource(s.how),
+            style = MaterialTheme.typography.bodyLarge,
+            color = c.onSurfaceVariant,
+        )
         Group {
-            MenuRow(Ic.FileArchive, file?.name ?: stringResource(s.choose), divider = true, chevron = true) { pick(arrayOf("*/*")) }
-            SwitchRow(stringResource(R.string.migrate_tag), tag, sub = stringResource(R.string.migrate_tag_sub)) { tag = it }
+            MenuRow(
+                Ic.FileArchive,
+                file?.name ?: stringResource(s.choose),
+                divider = true,
+                chevron = true,
+            ) {
+                pick(arrayOf("*/*"))
+            }
+            SwitchRow(
+                stringResource(R.string.migrate_tag),
+                tag,
+                sub = stringResource(R.string.migrate_tag_sub),
+            ) {
+                tag = it
+            }
         }
-        PillButton(if (busy) stringResource(R.string.migrate_busy) else stringResource(R.string.migrate_start), Modifier.fillMaxWidth(), Ic.Upload, enabled = file != null, loading = busy) { go() }
+        PillButton(
+            if (busy) stringResource(R.string.migrate_busy)
+            else stringResource(R.string.migrate_start),
+            Modifier.fillMaxWidth(),
+            Ic.Upload,
+            enabled = file != null,
+            loading = busy,
+        ) {
+            go()
+        }
     }
 }

@@ -63,39 +63,98 @@ fun BackupsScreen() {
     var busy by remember { mutableStateOf(false) }
     var sending by remember { mutableStateOf(false) }
     val pick = rememberPickFile { f ->
-        if (f.extension.lowercase() != "zip") { app.store.say(R.string.backup_no_zip); return@rememberPickFile }
+        if (f.extension.lowercase() != "zip") {
+            app.store.say(R.string.backup_no_zip)
+            return@rememberPickFile
+        }
         sending = true
-        app.scope.launch { runCatching { app.api.upload("POST", "admin/backups/upload", "archive", f.name, f.body()) }.onSuccess { app.store.say(R.string.backup_uploaded) }.onFailure(app.store::fail); sending = false; load.reload() }
+        app.scope.launch {
+            runCatching {
+                    app.api.upload("POST", "admin/backups/upload", "archive", f.name, f.body())
+                }
+                .onSuccess { app.store.say(R.string.backup_uploaded) }
+                .onFailure(app.store::fail)
+            sending = false
+            load.reload()
+        }
     }
-    LoadPage(stringResource(R.string.backup_title), load, actions = { RoundButton(if (sending) Ic.RotateCw else Ic.Upload, stringResource(R.string.backup_upload)) { if (!sending) pick(arrayOf("application/zip", "application/octet-stream")) } }) { l ->
+    LoadPage(
+        stringResource(R.string.backup_title),
+        load,
+        actions = {
+            RoundButton(
+                if (sending) Ic.RotateCw else Ic.Upload,
+                stringResource(R.string.backup_upload),
+            ) {
+                if (!sending) pick(arrayOf("application/zip", "application/octet-stream"))
+            }
+        },
+    ) { l ->
         item("new") {
             Column(Modifier.padding(bottom = 18.dp), Arrangement.spacedBy(12.dp)) {
                 Hint(stringResource(R.string.backup_text))
-                PillButton(if (busy) stringResource(R.string.backup_busy) else stringResource(R.string.backup_now), Modifier.fillMaxWidth(), Ic.Archive, loading = busy) {
+                PillButton(
+                    if (busy) stringResource(R.string.backup_busy)
+                    else stringResource(R.string.backup_now),
+                    Modifier.fillMaxWidth(),
+                    Ic.Archive,
+                    loading = busy,
+                ) {
                     if (busy) return@PillButton
                     busy = true
-                    app.scope.launch { runCatching { app.api.callLong("POST", "admin/backups", null) }.onSuccess { app.store.say(R.string.backup_created) }.onFailure(app.store::fail); busy = false; load.reload() }
+                    app.scope.launch {
+                        runCatching { app.api.callLong("POST", "admin/backups", null) }
+                            .onSuccess { app.store.say(R.string.backup_created) }
+                            .onFailure(app.store::fail)
+                        busy = false
+                        load.reload()
+                    }
                 }
             }
         }
-        if (l.isEmpty()) item("e") { Empty(Ic.Archive, stringResource(R.string.backup_empty), stringResource(R.string.backup_empty_text)) }
+        if (l.isEmpty())
+            item("e") {
+                Empty(
+                    Ic.Archive,
+                    stringResource(R.string.backup_empty),
+                    stringResource(R.string.backup_empty_text),
+                )
+            }
         itemsIndexed(l, key = { _, b -> b.name }) { i, b ->
             val a = remember { Anchor() }
-            GroupLine(i == 0, i == l.lastIndex, Modifier.anchor(a), { tray.open(a.rect) { BackupTray(b, save) { load.reload() } } }) {
+            GroupLine(
+                i == 0,
+                i == l.lastIndex,
+                Modifier.anchor(a),
+                { tray.open(a.rect) { BackupTray(b, save) { load.reload() } } },
+            ) {
                 Icon(Ic.FileArchive, null, Modifier.size(22.dp), c.onSurfaceVariant)
-                Lines(backupDate(b).text(), stringResource(R.string.two_facts, b.str("size"), b.name), maxSub = 1)
+                Lines(
+                    backupDate(b).text(),
+                    stringResource(R.string.two_facts, b.str("size"), b.name),
+                    maxSub = 1,
+                )
                 Icon(Ic.ChevronRight, null, Modifier.size(17.dp), c.outline)
             }
         }
     }
 }
 
-private fun backupDate(b: JsonObject): Txt = if (moment(b.str("date")) != null) stamp(b.str("date")) else plain(b.name)
+private fun backupDate(b: JsonObject): Txt =
+    if (moment(b.str("date")) != null) stamp(b.str("date")) else plain(b.name)
 
-private enum class BackupPage { Main, Restore, Sure }
+private enum class BackupPage {
+    Main,
+    Restore,
+    Sure,
+}
 
 @Composable
-private fun BackupTray(b: JsonObject, save: (String, suspend (java.io.OutputStream) -> Unit) -> Unit, done: () -> Unit) {
+private fun BackupTray(
+    b: JsonObject,
+    save: (String, suspend (java.io.OutputStream) -> Unit) -> Unit,
+    done: () -> Unit,
+) {
     val app = LocalApp.current
     val tray = LocalTray.current
     val c = MaterialTheme.colorScheme
@@ -105,33 +164,89 @@ private fun BackupTray(b: JsonObject, save: (String, suspend (java.io.OutputStre
     val path = "admin/backups/" + android.net.Uri.encode(b.name)
     TrayPages(page, { if (it == BackupPage.Main) 0 else 1 }) { p ->
         when (p) {
-            BackupPage.Main -> Column(Modifier.padding(24.dp)) {
-                TrayTitle(backupDate(b).text())
-                Hint(stringResource(R.string.backup_file, b.name, b.str("size")), Modifier.padding(bottom = 8.dp))
-                MenuRow(Ic.Download, stringResource(R.string.backup_download)) {
-                    tray.close()
-                    save(b.name) { out -> val t = (app.api.call("GET", path) as JsonObject).str("fileToken"); app.api.download("utils/download?token=" + android.net.Uri.encode(t), out) }
-                }
-                MenuRow(Ic.History, stringResource(R.string.backup_restore_row)) { page = BackupPage.Restore }
-                MenuRow(Ic.Trash, stringResource(R.string.action_delete), c.error) { page = BackupPage.Sure }
-            }
-            BackupPage.Restore -> Column(Modifier.padding(24.dp).verticalScroll(rememberScrollState()), Arrangement.spacedBy(12.dp)) {
-                BackTitle(stringResource(R.string.backup_restore)) { page = BackupPage.Main }
-                Text(stringResource(R.string.backup_restore_title, stampWritten(b.str("date")).ifEmpty { b.name }), style = MaterialTheme.typography.titleMedium)
-                Text(stringResource(R.string.backup_restore_text), style = MaterialTheme.typography.bodyLarge, color = c.onSurfaceVariant)
-                Group { SwitchRow(stringResource(R.string.backup_restore_ok), ok, enabled = !busy) { ok = it } }
-                Hint(stringResource(R.string.backup_restore_tip))
-                PillButton(if (busy) stringResource(R.string.backup_restore_busy) else stringResource(R.string.backup_restore_go), Modifier.fillMaxWidth(), enabled = ok, loading = busy, container = c.error, content = c.onError) {
-                    if (busy) return@PillButton
-                    busy = true
-                    app.scope.launch {
-                        runCatching { app.api.callLong("POST", "$path/restore", null) }.onSuccess { tray.close(); app.store.say(R.string.backup_restored); app.store.reloadAll() }
-                            .onFailure(app.store::fail)
-                        busy = false; done()
+            BackupPage.Main ->
+                Column(Modifier.padding(24.dp)) {
+                    TrayTitle(backupDate(b).text())
+                    Hint(
+                        stringResource(R.string.backup_file, b.name, b.str("size")),
+                        Modifier.padding(bottom = 8.dp),
+                    )
+                    MenuRow(Ic.Download, stringResource(R.string.backup_download)) {
+                        tray.close()
+                        save(b.name) { out ->
+                            val t = (app.api.call("GET", path) as JsonObject).str("fileToken")
+                            app.api.download(
+                                "utils/download?token=" + android.net.Uri.encode(t),
+                                out,
+                            )
+                        }
+                    }
+                    MenuRow(Ic.History, stringResource(R.string.backup_restore_row)) {
+                        page = BackupPage.Restore
+                    }
+                    MenuRow(Ic.Trash, stringResource(R.string.action_delete), c.error) {
+                        page = BackupPage.Sure
                     }
                 }
-            }
-            BackupPage.Sure -> Confirm(stringResource(R.string.backup_delete_title), stringResource(R.string.backup_delete_text, backupDate(b).text(), b.name), stringResource(R.string.action_delete), back = { page = BackupPage.Main }) { app.api.call("DELETE", path); tray.close(); done() }
+            BackupPage.Restore ->
+                Column(
+                    Modifier.padding(24.dp).verticalScroll(rememberScrollState()),
+                    Arrangement.spacedBy(12.dp),
+                ) {
+                    BackTitle(stringResource(R.string.backup_restore)) { page = BackupPage.Main }
+                    Text(
+                        stringResource(
+                            R.string.backup_restore_title,
+                            stampWritten(b.str("date")).ifEmpty { b.name },
+                        ),
+                        style = MaterialTheme.typography.titleMedium,
+                    )
+                    Text(
+                        stringResource(R.string.backup_restore_text),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = c.onSurfaceVariant,
+                    )
+                    Group {
+                        SwitchRow(stringResource(R.string.backup_restore_ok), ok, enabled = !busy) {
+                            ok = it
+                        }
+                    }
+                    Hint(stringResource(R.string.backup_restore_tip))
+                    PillButton(
+                        if (busy) stringResource(R.string.backup_restore_busy)
+                        else stringResource(R.string.backup_restore_go),
+                        Modifier.fillMaxWidth(),
+                        enabled = ok,
+                        loading = busy,
+                        container = c.error,
+                        content = c.onError,
+                    ) {
+                        if (busy) return@PillButton
+                        busy = true
+                        app.scope.launch {
+                            runCatching { app.api.callLong("POST", "$path/restore", null) }
+                                .onSuccess {
+                                    tray.close()
+                                    app.store.say(R.string.backup_restored)
+                                    app.store.reloadAll()
+                                }
+                                .onFailure(app.store::fail)
+                            busy = false
+                            done()
+                        }
+                    }
+                }
+            BackupPage.Sure ->
+                Confirm(
+                    stringResource(R.string.backup_delete_title),
+                    stringResource(R.string.backup_delete_text, backupDate(b).text(), b.name),
+                    stringResource(R.string.action_delete),
+                    back = { page = BackupPage.Main },
+                ) {
+                    app.api.call("DELETE", path)
+                    tray.close()
+                    done()
+                }
         }
     }
 }

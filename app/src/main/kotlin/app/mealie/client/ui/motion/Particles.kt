@@ -32,34 +32,56 @@ fun DrawScope.drawBurst(t: Float, colors: List<Color>, radius: Float) {
         val a = i / 12f * 2f * PI.toFloat() + if (i % 2 == 0) 0f else 0.16f
         val r = radius * (0.35f + out * if (i % 2 == 0) 0.9f else 0.62f)
         val dot = radius * (if (i % 2 == 0) 0.105f else 0.07f) * (1f - t)
-        drawCircle(colors[i % colors.size], dot.coerceAtLeast(0f), c + Offset(cos(a) * r, sin(a) * r))
+        drawCircle(
+            colors[i % colors.size],
+            dot.coerceAtLeast(0f),
+            c + Offset(cos(a) * r, sin(a) * r),
+        )
     }
 }
 
 private class Bit(
-    val x: Float, val vx: Float, val vy: Float, val size: Float, val spin: Float, val flip: Float,
-    val color: Int, val kind: Int, val delay: Float,
+    val x: Float,
+    val vx: Float,
+    val vy: Float,
+    val size: Float,
+    val spin: Float,
+    val flip: Float,
+    val color: Int,
+    val kind: Int,
+    val delay: Float,
 )
 
-/** Konfetti aus zwei Kanonen. Positionen sind reine Funktionen der Zeit, deshalb gibt es keine Allokation pro Bild. */
+/**
+ * Konfetti aus zwei Kanonen. Positionen sind reine Funktionen der Zeit, deshalb gibt es keine
+ * Allokation pro Bild.
+ */
 @Composable
 fun Confetti(trigger: Int, colors: List<Color>, modifier: Modifier = Modifier, count: Int = 130) {
     val time = remember { Animatable(1f) }
-    val bits = remember(trigger) {
-        val r = Random(trigger * 31 + 7)
-        List(count) { i ->
-            val left = i % 2 == 0
-            Bit(
-                x = if (left) -0.02f else 1.02f,
-                vx = (if (left) 1 else -1) * (0.25f + r.nextFloat() * 0.95f),
-                vy = -(0.95f + r.nextFloat() * 1.05f),
-                size = 7f + r.nextFloat() * 8f, spin = (r.nextFloat() - 0.5f) * 900f, flip = 5f + r.nextFloat() * 9f,
-                color = r.nextInt(colors.size), kind = r.nextInt(3), delay = r.nextFloat() * 0.09f,
-            )
+    val bits =
+        remember(trigger) {
+            val r = Random(trigger * 31 + 7)
+            List(count) { i ->
+                val left = i % 2 == 0
+                Bit(
+                    x = if (left) -0.02f else 1.02f,
+                    vx = (if (left) 1 else -1) * (0.25f + r.nextFloat() * 0.95f),
+                    vy = -(0.95f + r.nextFloat() * 1.05f),
+                    size = 7f + r.nextFloat() * 8f,
+                    spin = (r.nextFloat() - 0.5f) * 900f,
+                    flip = 5f + r.nextFloat() * 9f,
+                    color = r.nextInt(colors.size),
+                    kind = r.nextInt(3),
+                    delay = r.nextFloat() * 0.09f,
+                )
+            }
         }
-    }
     LaunchedEffect(trigger) {
-        if (trigger > 0) { time.snapTo(0f); time.animateTo(1f, tween(3400, easing = LinearEasing)) }
+        if (trigger > 0) {
+            time.snapTo(0f)
+            time.animateTo(1f, tween(3400, easing = LinearEasing))
+        }
     }
     Canvas(modifier.fillMaxSize()) {
         val g = time.value
@@ -73,14 +95,27 @@ fun Confetti(trigger: Int, colors: List<Color>, modifier: Modifier = Modifier, c
             val y = size.height * (0.72f + b.vy * drag * 0.85f + 0.21f * t * t)
             if (y > size.height + 40f) return@forEach
             val alpha = ((1f - g) * 5f).coerceIn(0f, 1f)
-            val p = Offset(x, y); val s = b.size * dp
+            val p = Offset(x, y)
+            val s = b.size * dp
             val col = colors[b.color].copy(alpha = alpha)
             rotate(b.spin * t, p) {
                 scale(1f, abs(cos(t * b.flip)).coerceAtLeast(0.12f), p) {
                     when (b.kind) {
-                        0 -> drawRoundRect(col, p - Offset(s / 2, s / 3.4f), Size(s, s / 1.7f), CornerRadius(s / 6))
+                        0 ->
+                            drawRoundRect(
+                                col,
+                                p - Offset(s / 2, s / 3.4f),
+                                Size(s, s / 1.7f),
+                                CornerRadius(s / 6),
+                            )
                         1 -> drawCircle(col, s / 2.6f, p)
-                        else -> drawRoundRect(col, p - Offset(s / 6, s / 1.6f), Size(s / 3f, s * 1.25f), CornerRadius(s / 6))
+                        else ->
+                            drawRoundRect(
+                                col,
+                                p - Offset(s / 6, s / 1.6f),
+                                Size(s / 3f, s * 1.25f),
+                                CornerRadius(s / 6),
+                            )
                     }
                 }
             }

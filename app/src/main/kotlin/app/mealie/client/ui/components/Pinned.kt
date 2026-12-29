@@ -1,9 +1,9 @@
 package app.mealie.client.ui.components
 
-import androidx.compose.ui.res.stringResource
-import app.mealie.client.R
-import kotlin.math.pow
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.ScrollableState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -17,9 +17,13 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -28,21 +32,16 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.foundation.ScrollState
-import androidx.compose.foundation.gestures.ScrollableState
-import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridState
-import androidx.compose.runtime.derivedStateOf
-import androidx.compose.runtime.getValue
-import app.mealie.client.ui.motion.Springs
-import app.mealie.client.ui.theme.StatusBar
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import app.mealie.client.R
 import app.mealie.client.ui.motion.MorphText
+import app.mealie.client.ui.motion.Springs
 import app.mealie.client.ui.theme.Ic
 import app.mealie.client.ui.theme.LocalDark
 import app.mealie.client.ui.theme.LocalGlass
+import app.mealie.client.ui.theme.StatusBar
 import dev.chrisbanes.haze.HazeInput
 import dev.chrisbanes.haze.HazeProgressive
 import dev.chrisbanes.haze.HazeState
@@ -51,28 +50,59 @@ import dev.chrisbanes.haze.blur.HazeColorEffect
 import dev.chrisbanes.haze.blur.hazeBlur
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
+import kotlin.math.pow
 
-// Die Kurven sind an der Fotos-App von ColorOS 17 nachgemessen: Dunkelheit und Helligkeit in Prozent des Verlaufs.
-private val TopShade = shade(Color.Black, 0f to 0.53f, 0.07f to 0.50f, 0.17f to 0.455f, 0.27f to 0.41f, 0.37f to 0.345f, 0.47f to 0.278f, 0.565f to 0.221f, 0.66f to 0.155f, 0.76f to 0.092f, 0.86f to 0.044f, 0.96f to 0.008f, 1f to 0f)
+// Die Kurven sind an der Fotos-App von ColorOS 17 nachgemessen: Dunkelheit und Helligkeit in
+// Prozent des Verlaufs.
+private val TopShade =
+    shade(
+        Color.Black,
+        0f to 0.53f,
+        0.07f to 0.50f,
+        0.17f to 0.455f,
+        0.27f to 0.41f,
+        0.37f to 0.345f,
+        0.47f to 0.278f,
+        0.565f to 0.221f,
+        0.66f to 0.155f,
+        0.76f to 0.092f,
+        0.86f to 0.044f,
+        0.96f to 0.008f,
+        1f to 0f,
+    )
 
-private fun shade(tone: Color, vararg stops: Pair<Float, Float>) = Brush.verticalGradient(*stops.map { (y, a) -> y to tone.copy(alpha = a) }.toTypedArray())
+private fun shade(tone: Color, vararg stops: Pair<Float, Float>) =
+    Brush.verticalGradient(*stops.map { (y, a) -> y to tone.copy(alpha = a) }.toTypedArray())
 
 /**
- * Oberer Rand: Der Inhalt wird unter Uhr und Titel ganz fein unscharf und dunkler, ohne sichtbare Kante.
- * Die Unschärfe ist schon kurz unter dem Titel zu Ende, das Dunkel läuft darunter noch weich aus.
+ * Oberer Rand: Der Inhalt wird unter Uhr und Titel ganz fein unscharf und dunkler, ohne sichtbare
+ * Kante. Die Unschärfe ist schon kurz unter dem Titel zu Ende, das Dunkel läuft darunter noch weich
+ * aus.
  */
 @Composable
 fun EdgeBlur(state: HazeState, modifier: Modifier = Modifier) {
     val ground = MaterialTheme.colorScheme.background
     val bar = statusBarHeight
     val (start, end) = with(LocalDensity.current) { (bar + 2.dp).toPx() to (bar + 75.dp).toPx() }
-    val style = remember(ground, start, end) {
-        HazeBlurStyle {
-            backgroundColor(ground); blurRadius(5.6.dp); noiseFactor(0f)
-            colorEffects(listOf(HazeColorEffect.tint(ground.copy(alpha = 0f)))); fallbackColorEffect(HazeColorEffect.tint(ground.copy(alpha = 0f)))
-            progressive(HazeProgressive.verticalGradient(easing = { it.pow(1.85f) }, startY = start, startIntensity = 1f, endY = end, endIntensity = 0f))
+    val style =
+        remember(ground, start, end) {
+            HazeBlurStyle {
+                backgroundColor(ground)
+                blurRadius(5.6.dp)
+                noiseFactor(0f)
+                colorEffects(listOf(HazeColorEffect.tint(ground.copy(alpha = 0f))))
+                fallbackColorEffect(HazeColorEffect.tint(ground.copy(alpha = 0f)))
+                progressive(
+                    HazeProgressive.verticalGradient(
+                        easing = { it.pow(1.85f) },
+                        startY = start,
+                        startIntensity = 1f,
+                        endY = end,
+                        endIntensity = 0f,
+                    )
+                )
+            }
         }
-    }
     Box(modifier.fillMaxWidth().height(bar + 126.dp)) {
         Box(Modifier.fillMaxWidth().height(bar + 75.dp).hazeBlur(HazeInput.Backdrop(state), style))
         Box(Modifier.fillMaxSize().background(TopShade))
@@ -83,29 +113,56 @@ fun EdgeBlur(state: HazeState, modifier: Modifier = Modifier) {
 @Composable
 fun EdgeVeil(modifier: Modifier = Modifier) {
     val ground = MaterialTheme.colorScheme.background
-    val veil = remember(ground) { shade(ground, 0f to 0f, 0.085f to 0.07f, 0.17f to 0.13f, 0.25f to 0.18f, 0.34f to 0.25f, 0.42f to 0.30f, 0.60f to 0.335f, 0.76f to 0.42f, 0.90f to 0.48f, 1f to 0.52f) }
+    val veil =
+        remember(ground) {
+            shade(
+                ground,
+                0f to 0f,
+                0.085f to 0.07f,
+                0.17f to 0.13f,
+                0.25f to 0.18f,
+                0.34f to 0.25f,
+                0.42f to 0.30f,
+                0.60f to 0.335f,
+                0.76f to 0.42f,
+                0.90f to 0.48f,
+                1f to 0.52f,
+            )
+        }
     Box(modifier.fillMaxWidth().height(95.dp).background(veil))
 }
 
 /** Zurückgelegter Weg in Pixeln, solange das erste Element zu sehen ist; danach „weit genug". */
-fun ScrollableState.travelled(): Float = when (this) {
-    is ScrollState -> value.toFloat()
-    is LazyStaggeredGridState -> if (firstVisibleItemIndex == 0) firstVisibleItemScrollOffset.toFloat() else Float.MAX_VALUE
-    is LazyListState -> if (firstVisibleItemIndex == 0) firstVisibleItemScrollOffset.toFloat() else Float.MAX_VALUE
-    else -> if (canScrollBackward) Float.MAX_VALUE else 0f
-}
+fun ScrollableState.travelled(): Float =
+    when (this) {
+        is ScrollState -> value.toFloat()
+        is LazyStaggeredGridState ->
+            if (firstVisibleItemIndex == 0) firstVisibleItemScrollOffset.toFloat()
+            else Float.MAX_VALUE
+        is LazyListState ->
+            if (firstVisibleItemIndex == 0) firstVisibleItemScrollOffset.toFloat()
+            else Float.MAX_VALUE
+        else -> if (canScrollBackward) Float.MAX_VALUE else 0f
+    }
 
-val statusBarHeight: Dp @Composable get() = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+val statusBarHeight: Dp
+    @Composable get() = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
 
 /**
- * Seite mit stehendem Kopf: Titel und Glasknöpfe bleiben, der Inhalt läuft darunter durch und wird zum Rand hin unscharf.
- * [content] bekommt den Abstand, mit dem es unter dem Kopf beginnt.
- * Sobald [scroll] den Ruhezustand verlässt, dunkelt der Rand ab, Titel und Uhr werden weiß.
+ * Seite mit stehendem Kopf: Titel und Glasknöpfe bleiben, der Inhalt läuft darunter durch und wird
+ * zum Rand hin unscharf. [content] bekommt den Abstand, mit dem es unter dem Kopf beginnt. Sobald
+ * [scroll] den Ruhezustand verlässt, dunkelt der Rand ab, Titel und Uhr werden weiß.
  */
 @Composable
 fun Pinned(
-    title: String, scroll: ScrollableState, modifier: Modifier = Modifier, onBack: (() -> Unit)? = null, bar: (@Composable RowScope.() -> Unit)? = null,
-    actions: @Composable RowScope.() -> Unit = {}, overlay: @Composable BoxScope.() -> Unit = {}, content: @Composable (Dp) -> Unit,
+    title: String,
+    scroll: ScrollableState,
+    modifier: Modifier = Modifier,
+    onBack: (() -> Unit)? = null,
+    bar: (@Composable RowScope.() -> Unit)? = null,
+    actions: @Composable RowScope.() -> Unit = {},
+    overlay: @Composable BoxScope.() -> Unit = {},
+    content: @Composable (Dp) -> Unit,
 ) {
     val state = rememberHazeState()
     val c = MaterialTheme.colorScheme
@@ -116,12 +173,35 @@ fun Pinned(
     val night = animateFloatAsState(if (over) 1f else 0f, Springs.calm(), label = "night")
     StatusBar(LocalDark.current || over)
     Box(modifier.fillMaxSize()) {
-        Box(Modifier.fillMaxSize().hazeSource(state).background(c.background)) { CompositionLocalProvider(LocalGlass provides null) { content(top) } }
+        Box(Modifier.fillMaxSize().hazeSource(state).background(c.background)) {
+            CompositionLocalProvider(LocalGlass provides null) { content(top) }
+        }
         EdgeBlur(state, Modifier.graphicsLayer { alpha = night.value })
         CompositionLocalProvider(LocalGlass provides state) {
-            Row(Modifier.fillMaxWidth().statusBarsPadding().padding(start = if (onBack == null) 20.dp else 16.dp, end = 16.dp, top = 4.dp).height(row), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
-                if (onBack != null) RoundButton(Ic.ArrowLeft, stringResource(R.string.action_back), onClick = onBack)
-                if (bar != null) bar() else MorphText(title, Modifier.weight(1f), color = lerp(c.onSurface, Color.White, night.value), style = if (onBack == null) MaterialTheme.typography.displayMedium else MaterialTheme.typography.headlineSmall)
+            Row(
+                Modifier.fillMaxWidth()
+                    .statusBarsPadding()
+                    .padding(start = if (onBack == null) 20.dp else 16.dp, end = 16.dp, top = 4.dp)
+                    .height(row),
+                Arrangement.spacedBy(10.dp),
+                Alignment.CenterVertically,
+            ) {
+                if (onBack != null)
+                    RoundButton(
+                        Ic.ArrowLeft,
+                        stringResource(R.string.action_back),
+                        onClick = onBack,
+                    )
+                if (bar != null) bar()
+                else
+                    MorphText(
+                        title,
+                        Modifier.weight(1f),
+                        color = lerp(c.onSurface, Color.White, night.value),
+                        style =
+                            if (onBack == null) MaterialTheme.typography.displayMedium
+                            else MaterialTheme.typography.headlineSmall,
+                    )
                 actions()
             }
         }

@@ -16,7 +16,10 @@ import javax.crypto.KeyGeneratorSpi
 import javax.crypto.SecretKey
 import javax.crypto.spec.SecretKeySpec
 
-/** Auf dem Rechner gibt es keinen Android-Keystore. Dieser hier h채lt einen einzigen Schl체ssel im Speicher, nur f체r Tests. */
+/**
+ * Auf dem Rechner gibt es keinen Android-Keystore. Dieser hier h채lt einen einzigen Schl체ssel im
+ * Speicher, nur f체r Tests.
+ */
 @Suppress("DEPRECATION")
 class FakeKeystore : Provider("AndroidKeyStore", 1.0, "Schl체ssel im Speicher f체r Tests") {
     init {
@@ -26,32 +29,66 @@ class FakeKeystore : Provider("AndroidKeyStore", 1.0, "Schl체ssel im Speicher f�
 
     class Generator : KeyGeneratorSpi() {
         override fun engineInit(random: SecureRandom?) = Unit
+
         override fun engineInit(params: AlgorithmParameterSpec?, random: SecureRandom?) = Unit
+
         override fun engineInit(keysize: Int, random: SecureRandom?) = Unit
-        override fun engineGenerateKey(): SecretKey = SecretKeySpec(ByteArray(32) { it.toByte() }, "AES").also { saved = it }
+
+        override fun engineGenerateKey(): SecretKey =
+            SecretKeySpec(ByteArray(32) { it.toByte() }, "AES").also { saved = it }
     }
 
     class Store : KeyStoreSpi() {
         override fun engineGetKey(alias: String?, password: CharArray?): Key? = saved
+
         override fun engineLoad(stream: InputStream?, password: CharArray?) = Unit
+
         override fun engineStore(stream: OutputStream?, password: CharArray?) = Unit
+
         override fun engineGetCertificateChain(alias: String?): Array<Certificate>? = null
+
         override fun engineGetCertificate(alias: String?): Certificate? = null
+
         override fun engineGetCreationDate(alias: String?): Date? = null
-        override fun engineSetKeyEntry(alias: String?, key: Key?, password: CharArray?, chain: Array<out Certificate>?) = Unit
-        override fun engineSetKeyEntry(alias: String?, key: ByteArray?, chain: Array<out Certificate>?) = Unit
+
+        override fun engineSetKeyEntry(
+            alias: String?,
+            key: Key?,
+            password: CharArray?,
+            chain: Array<out Certificate>?,
+        ) = Unit
+
+        override fun engineSetKeyEntry(
+            alias: String?,
+            key: ByteArray?,
+            chain: Array<out Certificate>?,
+        ) = Unit
+
         override fun engineSetCertificateEntry(alias: String?, cert: Certificate?) = Unit
-        override fun engineDeleteEntry(alias: String?) { saved = null }
+
+        override fun engineDeleteEntry(alias: String?) {
+            saved = null
+        }
+
         override fun engineAliases(): Enumeration<String> = Collections.emptyEnumeration()
+
         override fun engineContainsAlias(alias: String?) = saved != null
+
         override fun engineSize() = if (saved == null) 0 else 1
+
         override fun engineIsKeyEntry(alias: String?) = saved != null
+
         override fun engineIsCertificateEntry(alias: String?) = false
+
         override fun engineGetCertificateAlias(cert: Certificate?): String? = null
     }
 
     companion object {
         @Volatile private var saved: SecretKey? = null
-        fun install() { if (Security.getProvider("AndroidKeyStore") == null) Security.addProvider(FakeKeystore()) }
+
+        fun install() {
+            if (Security.getProvider("AndroidKeyStore") == null)
+                Security.addProvider(FakeKeystore())
+        }
     }
 }

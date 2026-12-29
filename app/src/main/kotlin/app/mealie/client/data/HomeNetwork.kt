@@ -4,37 +4,55 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
 import app.mealie.client.R
+import java.net.Inet6Address
+import java.net.InetAddress
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
-import java.net.Inet6Address
-import java.net.InetAddress
 
 /**
- * Ab Android 17 laufen Verbindungen zu Adressen im Heimnetz ohne Erlaubnis kommentarlos in die Zeitüberschreitung.
- * Das trifft auch öffentliche Namen, die der Router zu Hause auf eine lokale Adresse umbiegt.
+ * Ab Android 17 laufen Verbindungen zu Adressen im Heimnetz ohne Erlaubnis kommentarlos in die
+ * Zeitüberschreitung. Das trifft auch öffentliche Namen, die der Router zu Hause auf eine lokale
+ * Adresse umbiegt.
  */
 object HomeNetwork {
     const val PERMISSION = "android.permission.ACCESS_LOCAL_NETWORK"
 
-    fun missing(ctx: Context) = Build.VERSION.SDK_INT >= 37 && ctx.checkSelfPermission(PERMISSION) != PackageManager.PERMISSION_GRANTED
+    fun missing(ctx: Context) =
+        Build.VERSION.SDK_INT >= 37 &&
+            ctx.checkSelfPermission(PERMISSION) != PackageManager.PERMISSION_GRANTED
 
-    /** Wahr, wenn der Server gerade über eine lokale Adresse erreicht würde und die Erlaubnis dafür fehlt. */
+    /**
+     * Wahr, wenn der Server gerade über eine lokale Adresse erreicht würde und die Erlaubnis dafür
+     * fehlt.
+     */
     suspend fun blocks(ctx: Context, address: String): Boolean {
         if (!missing(ctx)) return false
         val host = host(address) ?: return false
         return withTimeoutOrNull(5_000) {
-            withContext(Dispatchers.IO) { runCatching { InetAddress.getAllByName(host).any(::isLocal) }.getOrDefault(host.endsWith(".local")) }
+            withContext(Dispatchers.IO) {
+                runCatching { InetAddress.getAllByName(host).any(::isLocal) }
+                    .getOrDefault(host.endsWith(".local"))
+            }
         } ?: false
     }
 
-    private fun host(address: String) = address.trim().let { if (it.contains("://")) it else "https://$it" }.toHttpUrlOrNull()?.host
+    private fun host(address: String) =
+        address.trim().let { if (it.contains("://")) it else "https://$it" }.toHttpUrlOrNull()?.host
 
     /** Die Adressen, auf die der Name gerade zeigt. Macht Verbindungsfehler nachvollziehbar. */
-    suspend fun resolve(address: String): String? = withTimeoutOrNull(3_000) {
-        withContext(Dispatchers.IO) { runCatching { InetAddress.getAllByName(host(address)!!).take(2).joinToString { it.hostAddress.orEmpty() } }.getOrNull() }
-    }
+    suspend fun resolve(address: String): String? =
+        withTimeoutOrNull(3_000) {
+            withContext(Dispatchers.IO) {
+                runCatching {
+                        InetAddress.getAllByName(host(address)!!).take(2).joinToString {
+                            it.hostAddress.orEmpty()
+                        }
+                    }
+                    .getOrNull()
+            }
+        }
 
     fun isLocal(a: InetAddress): Boolean {
         if (a.isLoopbackAddress) return false

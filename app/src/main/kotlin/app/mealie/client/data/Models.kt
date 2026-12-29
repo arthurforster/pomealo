@@ -30,15 +30,16 @@ data class OidcConfig(
     val clientId: String? = null,
     val scope: String = "openid email profile",
 ) {
-    val endpoint get() = authorizationEndpoint ?: endpointSnake.orEmpty()
-    val client get() = clientId ?: clientIdSnake.orEmpty()
+    val endpoint
+        get() = authorizationEndpoint ?: endpointSnake.orEmpty()
+
+    val client
+        get() = clientId ?: clientIdSnake.orEmpty()
 }
 
-@Serializable
-data class AuthToken(@SerialName("access_token") val accessToken: String)
+@Serializable data class AuthToken(@SerialName("access_token") val accessToken: String)
 
-@Serializable
-data class DeviceToken(val token: String, val id: Int? = null)
+@Serializable data class DeviceToken(val token: String, val id: Int? = null)
 
 @Serializable
 data class User(
@@ -61,12 +62,20 @@ data class User(
     val authMethod: String = "Mealie",
     val cacheKey: String = "",
 ) {
-    val displayName get() = fullName?.takeIf { it.isNotBlank() } ?: username ?: email
-    val firstName get() = displayName.substringBefore(' ')
+    val displayName
+        get() = fullName?.takeIf { it.isNotBlank() } ?: username ?: email
+
+    val firstName
+        get() = displayName.substringBefore(' ')
 }
 
 @Serializable
-data class Organizer(val id: String, val name: String, val slug: String = "", val recipeCount: Int = 0)
+data class Organizer(
+    val id: String,
+    val name: String,
+    val slug: String = "",
+    val recipeCount: Int = 0,
+)
 
 @Serializable
 data class RecipeSummary(
@@ -89,8 +98,10 @@ data class RecipeSummary(
     val rating: Double? = null,
     val orgURL: String? = null,
 ) {
-    val timeLabel: Txt? get() = Durations.label(totalTimeSeconds, totalTime)
-        ?: Durations.label(performTimeSeconds, performTime)
+    val timeLabel: Txt?
+        get() =
+            Durations.label(totalTimeSeconds, totalTime)
+                ?: Durations.label(performTimeSeconds, performTime)
 }
 
 @Serializable
@@ -124,18 +135,43 @@ data class Recipe(
     val assets: List<Asset> = emptyList(),
     val comments: List<Comment> = emptyList(),
 ) {
-    val servings: Double get() = recipeServings.takeIf { it > 0 } ?: recipeYieldQuantity.takeIf { it > 0 } ?: 1.0
-    val yieldLabel: Txt get() = recipeYield?.takeIf { recipeServings <= 0 && it.isNotBlank() }?.let(::plain) ?: txt(R.string.servings)
+    val servings: Double
+        get() = recipeServings.takeIf { it > 0 } ?: recipeYieldQuantity.takeIf { it > 0 } ?: 1.0
 
-    fun summary() = RecipeSummary(
-        id, name, slug, image, recipeServings, recipeYieldQuantity, recipeYield, totalTime, prepTime, performTime,
-        totalTimeSeconds, prepTimeSeconds, performTimeSeconds, description, recipeCategory, tags, rating, orgURL,
-    )
+    val yieldLabel: Txt
+        get() =
+            recipeYield?.takeIf { recipeServings <= 0 && it.isNotBlank() }?.let(::plain)
+                ?: txt(R.string.servings)
+
+    fun summary() =
+        RecipeSummary(
+            id,
+            name,
+            slug,
+            image,
+            recipeServings,
+            recipeYieldQuantity,
+            recipeYield,
+            totalTime,
+            prepTime,
+            performTime,
+            totalTimeSeconds,
+            prepTimeSeconds,
+            performTimeSeconds,
+            description,
+            recipeCategory,
+            tags,
+            rating,
+            orgURL,
+        )
 }
 
 @Serializable
 data class Asset(val name: String = "", val icon: String = "", val fileName: String? = null) {
-    val isImage get() = fileName.orEmpty().substringAfterLast('.').lowercase() in setOf("jpg", "jpeg", "png", "webp", "gif", "avif", "heic", "bmp")
+    val isImage
+        get() =
+            fileName.orEmpty().substringAfterLast('.').lowercase() in
+                setOf("jpg", "jpeg", "png", "webp", "gif", "avif", "heic", "bmp")
 }
 
 @Serializable
@@ -162,15 +198,17 @@ data class Ingredient(
 ) {
     /** Name ohne Menge, z. B. „Tomate" – für Chips und Listen. */
     val label: String
-        get() = food?.nameFor(quantity) ?: referencedRecipe?.name
-            ?: note?.takeIf { it.isNotBlank() } ?: display
+        get() =
+            food?.nameFor(quantity)
+                ?: referencedRecipe?.name
+                ?: note?.takeIf { it.isNotBlank() }
+                ?: display
 }
 
 @Serializable
 data class RecipeRef(val id: String? = null, val name: String? = null, val slug: String = "")
 
-@Serializable
-data class Substitution(val note: String? = null, val substituteFood: Food? = null)
+@Serializable data class Substitution(val note: String? = null, val substituteFood: Food? = null)
 
 @Serializable
 data class MUnit(
@@ -185,7 +223,8 @@ data class MUnit(
     fun labelFor(q: Double?): String {
         val plural = q != null && q > 1.0
         if (useAbbreviation && abbreviation.isNotBlank()) {
-            return if (plural) pluralAbbreviation?.takeIf { it.isNotBlank() } ?: abbreviation else abbreviation
+            return if (plural) pluralAbbreviation?.takeIf { it.isNotBlank() } ?: abbreviation
+            else abbreviation
         }
         return if (plural) pluralName?.takeIf { it.isNotBlank() } ?: name else name
     }
@@ -205,7 +244,12 @@ data class Food(
 }
 
 @Serializable
-data class MLabel(val id: String = "", val name: String = "", val color: String = "", val groupId: String = "")
+data class MLabel(
+    val id: String = "",
+    val name: String = "",
+    val color: String = "",
+    val groupId: String = "",
+)
 
 @Serializable
 data class Step(
@@ -218,8 +262,7 @@ data class Step(
     val durationSeconds: Long? = null,
 )
 
-@Serializable
-data class IngredientReference(val referenceId: String? = null)
+@Serializable data class IngredientReference(val referenceId: String? = null)
 
 @Serializable
 data class Note(val title: String = "", val text: String = "", val referenceId: String? = null)
@@ -239,11 +282,21 @@ data class Nutrition(
     val sodiumContent: String? = null,
 ) {
     /** Alle gesetzten Werte in der Reihenfolge der Anzeige, dazu ihr Feldname. */
-    fun values(): List<Pair<String, String>> = listOf(
-        "calories" to calories, "carbohydrateContent" to carbohydrateContent, "sugarContent" to sugarContent, "proteinContent" to proteinContent, "fatContent" to fatContent,
-        "saturatedFatContent" to saturatedFatContent, "unsaturatedFatContent" to unsaturatedFatContent, "transFatContent" to transFatContent, "fiberContent" to fiberContent,
-        "cholesterolContent" to cholesterolContent, "sodiumContent" to sodiumContent,
-    ).mapNotNull { (k, v) -> v?.takeIf { it.isNotBlank() }?.let { k to it } }
+    fun values(): List<Pair<String, String>> =
+        listOf(
+                "calories" to calories,
+                "carbohydrateContent" to carbohydrateContent,
+                "sugarContent" to sugarContent,
+                "proteinContent" to proteinContent,
+                "fatContent" to fatContent,
+                "saturatedFatContent" to saturatedFatContent,
+                "unsaturatedFatContent" to unsaturatedFatContent,
+                "transFatContent" to transFatContent,
+                "fiberContent" to fiberContent,
+                "cholesterolContent" to cholesterolContent,
+                "sodiumContent" to sodiumContent,
+            )
+            .mapNotNull { (k, v) -> v?.takeIf { it.isNotBlank() }?.let { k to it } }
 }
 
 @Serializable
@@ -256,13 +309,20 @@ data class Comment(
 )
 
 @Serializable
-data class CommentUser(val id: String = "", val username: String? = null, val fullName: String? = null)
+data class CommentUser(
+    val id: String = "",
+    val username: String? = null,
+    val fullName: String? = null,
+)
 
 @Serializable
-data class UserRating(val recipeId: String, val rating: Double? = null, val isFavorite: Boolean = false)
+data class UserRating(
+    val recipeId: String,
+    val rating: Double? = null,
+    val isFavorite: Boolean = false,
+)
 
-@Serializable
-data class UserRatings(val ratings: List<UserRating> = emptyList())
+@Serializable data class UserRatings(val ratings: List<UserRating> = emptyList())
 
 @Serializable
 data class Cookbook(
@@ -300,8 +360,7 @@ data class PlanEntry(
     val recipe: RecipeSummary? = null,
 )
 
-@Serializable
-data class ShoppingListSummary(val id: String, val name: String? = null)
+@Serializable data class ShoppingListSummary(val id: String, val name: String? = null)
 
 @Serializable
 data class ShoppingList(
@@ -314,10 +373,20 @@ data class ShoppingList(
 )
 
 @Serializable
-data class LabelPlace(val id: String, val shoppingListId: String, val labelId: String, val position: Int = 0, val label: MLabel? = null)
+data class LabelPlace(
+    val id: String,
+    val shoppingListId: String,
+    val labelId: String,
+    val position: Int = 0,
+    val label: MLabel? = null,
+)
 
 @Serializable
-data class ListRecipe(val recipeId: String, val recipeQuantity: Double = 0.0, val recipe: RecipeSummary? = null)
+data class ListRecipe(
+    val recipeId: String,
+    val recipeQuantity: Double = 0.0,
+    val recipe: RecipeSummary? = null,
+)
 
 @Serializable
 data class ShoppingItem(
@@ -335,22 +404,31 @@ data class ShoppingItem(
     val unitId: String? = null,
     val label: MLabel? = null,
 ) {
-    val title: String get() = food?.nameFor(quantity) ?: note?.takeIf { it.isNotBlank() } ?: display
+    val title: String
+        get() = food?.nameFor(quantity) ?: note?.takeIf { it.isNotBlank() } ?: display
+
     val detail: String
         get() {
             val u = unit?.labelFor(quantity).orEmpty()
-            val q = if (quantity == 0.0 || (quantity == 1.0 && u.isEmpty())) "" else Quantities.format(quantity, unit?.fraction ?: true)
+            val q =
+                if (quantity == 0.0 || (quantity == 1.0 && u.isEmpty())) ""
+                else Quantities.format(quantity, unit?.fraction ?: true)
             val n = if (food != null) note.orEmpty() else ""
             return listOf("$q $u".trim(), n).filter { it.isNotBlank() }.joinToString(" · ")
         }
 }
 
-/** Antwort auf neue Einträge. Gibt es den Artikel schon, erhöht Mealie dessen Menge und meldet ihn als geändert. */
+/**
+ * Antwort auf neue Einträge. Gibt es den Artikel schon, erhöht Mealie dessen Menge und meldet ihn
+ * als geändert.
+ */
 @Serializable
-data class ShoppingChange(val createdItems: List<ShoppingItem> = emptyList(), val updatedItems: List<ShoppingItem> = emptyList())
+data class ShoppingChange(
+    val createdItems: List<ShoppingItem> = emptyList(),
+    val updatedItems: List<ShoppingItem> = emptyList(),
+)
 
-@Serializable
-data class ParsedIngredient(val input: String? = null, val ingredient: Ingredient)
+@Serializable data class ParsedIngredient(val input: String? = null, val ingredient: Ingredient)
 
 @Serializable
 data class AiSettings(
@@ -364,14 +442,16 @@ data class AiSettings(
     val imageProviderEnabled: Boolean = false,
 )
 
-@Serializable
-data class AiProviderSummary(val id: String, val name: String)
+@Serializable data class AiProviderSummary(val id: String, val name: String)
 
 @Serializable
-data class AiTestResult(val success: Boolean = false, val message: String? = null, val supportsImages: Boolean? = null)
+data class AiTestResult(
+    val success: Boolean = false,
+    val message: String? = null,
+    val supportsImages: Boolean? = null,
+)
 
-@Serializable
-data class SuggestionResponse(val items: List<SuggestionItem> = emptyList())
+@Serializable data class SuggestionResponse(val items: List<SuggestionItem> = emptyList())
 
 @Serializable
 data class SuggestionItem(val recipe: RecipeSummary, val missingFoods: List<Food> = emptyList())
@@ -385,5 +465,4 @@ data class Statistics(
     val totalTools: Int = 0,
 )
 
-@Serializable
-data class ShareToken(val id: String)
+@Serializable data class ShareToken(val id: String)

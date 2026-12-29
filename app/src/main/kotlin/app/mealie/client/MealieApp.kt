@@ -49,14 +49,25 @@ class MealieApp : Application(), SingletonImageLoader.Factory {
     private fun doubtSession() {
         scope.launch {
             if (doubt?.isActive == true || session.token == null) return@launch
-            doubt = launch { if (api.isRejected()) { store.signOut(); store.say(R.string.error_signed_out) } }
+            doubt = launch {
+                if (api.isRejected()) {
+                    store.signOut()
+                    store.say(R.string.error_signed_out)
+                }
+            }
         }
     }
 
-    override fun newImageLoader(context: PlatformContext): ImageLoader = ImageLoader.Builder(context)
-        .components { add(OkHttpNetworkFetcherFactory(callFactory = { api.http })) }
-        .memoryCache { MemoryCache.Builder().maxSizePercent(context, 0.3).build() }
-        .diskCache { DiskCache.Builder().directory(cacheDir.resolve("images")).maxSizeBytes(300L * 1024 * 1024).build() }
-        .crossfade(220)
-        .build()
+    override fun newImageLoader(context: PlatformContext): ImageLoader =
+        ImageLoader.Builder(context)
+            .components { add(OkHttpNetworkFetcherFactory(callFactory = { api.http })) }
+            .memoryCache { MemoryCache.Builder().maxSizePercent(context, 0.3).build() }
+            .diskCache {
+                DiskCache.Builder()
+                    .directory(cacheDir.resolve("images"))
+                    .maxSizeBytes(300L * 1024 * 1024)
+                    .build()
+            }
+            .crossfade(220)
+            .build()
 }

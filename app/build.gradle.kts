@@ -21,7 +21,14 @@ android {
     }
 
     // Schlüssel und Passwort liegen nur lokal in signing/ und nie im Repo.
-    val signing = Properties().apply { rootProject.file("signing/signing.properties").takeIf { it.exists() }?.inputStream()?.use(::load) }
+    val signing =
+        Properties().apply {
+            rootProject
+                .file("signing/signing.properties")
+                .takeIf { it.exists() }
+                ?.inputStream()
+                ?.use(::load)
+        }
     signingConfigs {
         create("release") {
             storeFile = rootProject.file("signing/pomealo-release.jks")
@@ -35,9 +42,16 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            // Ohne den Schlüssel (er liegt absichtlich nicht im Repo) wird mit dem Debug-Schlüssel signiert.
-            signingConfig = signingConfigs.getByName("release").takeIf { it.storeFile?.exists() == true && it.storePassword != null } ?: signingConfigs.getByName("debug")
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
+            // Ohne den Schlüssel (er liegt absichtlich nicht im Repo) wird mit dem Debug-Schlüssel
+            // signiert.
+            signingConfig =
+                signingConfigs.getByName("release").takeIf {
+                    it.storeFile?.exists() == true && it.storePassword != null
+                } ?: signingConfigs.getByName("debug")
         }
     }
 
@@ -51,20 +65,32 @@ android {
     }
     packaging.resources.excludes += setOf("/META-INF/{AL2.0,LGPL2.1}", "DebugProbesKt.bin")
     androidResources {
-        // Aus den Ordnern values-… entsteht die Sprachauswahl des Systems. Welche Sprache values/ enthält, steht in res/resources.properties.
+        // Aus den Ordnern values-… entsteht die Sprachauswahl des Systems. Welche Sprache values/
+        // enthält, steht in res/resources.properties.
         generateLocaleConfig = true
         // Nur unsere Sprachen, nicht die aller Bibliotheken.
         localeFilters += "en"
-        localeFilters += file("src/main/res").list().orEmpty().filter { it.startsWith("values-") }.map { it.removePrefix("values-") }.filter { it.matches(Regex("""[a-z]{2,3}(-r[A-Z]{2})?|b\+.+""")) }
+        localeFilters +=
+            file("src/main/res")
+                .list()
+                .orEmpty()
+                .filter { it.startsWith("values-") }
+                .map { it.removePrefix("values-") }
+                .filter { it.matches(Regex("""[a-z]{2,3}(-r[A-Z]{2})?|b\+.+""")) }
     }
     testOptions.unitTests {
         isIncludeAndroidResources = true
         all { t ->
             t.maxHeapSize = "2g"
             t.systemProperty("robolectric.pixelCopyRenderMode", "hardware")
-            // Für die Bildschirm-Tour: ./gradlew :app:testDebugUnitTest --tests '*ScreenTour*' -Ptour.script=… (siehe ScreenTour.kt)
-            providers.gradlePropertiesPrefixedBy("tour.").get().forEach { (k, v) -> t.systemProperty(k, v) }
-            providers.gradlePropertiesPrefixedBy("robolectric.").get().forEach { (k, v) -> t.systemProperty(k, v) }
+            // Für die Bildschirm-Tour: ./gradlew :app:testDebugUnitTest --tests '*ScreenTour*'
+            // -Ptour.script=… (siehe ScreenTour.kt)
+            providers.gradlePropertiesPrefixedBy("tour.").get().forEach { (k, v) ->
+                t.systemProperty(k, v)
+            }
+            providers.gradlePropertiesPrefixedBy("robolectric.").get().forEach { (k, v) ->
+                t.systemProperty(k, v)
+            }
         }
     }
 }

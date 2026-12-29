@@ -77,7 +77,7 @@
         <item quantity="other">%1$d löschen?</item>
     </plurals>
     <string name="data_empty">Noch nichts da</string>
-    <string name="data_empty_can">Lege oben rechts den ersten Eintrag an.</string>
+    <string name="data_empty_can">Lege mit dem Plus oben den ersten Eintrag an.</string>
     <string name="data_empty_cannot">Hier hat noch niemand etwas angelegt.</string>
     <string name="data_select_many">Mehrere auswählen</string>
     <string name="data_unused_delete">Unbenutzte löschen</string>

@@ -88,7 +88,7 @@
     <string name="edit_photo_from_link">Von einem Link holen</string>
     <string name="edit_photo_keep">Bisheriges Foto behalten</string>
     <string name="edit_photo_remove">Foto entfernen</string>
-    <string name="edit_photo_remove_sub">Wird mit dem Sichern gelöscht</string>
+    <string name="edit_photo_remove_sub">Wird beim Speichern gelöscht</string>
     <string name="edit_photo_link_title">Foto vom Link</string>
     <string name="edit_photo_link_hint">Der Link muss direkt zu einem Bild führen.</string>
 

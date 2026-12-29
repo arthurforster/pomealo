@@ -25,14 +25,24 @@ data class RecipeQuery(
     val where: String? = null,
 ) {
     val activeFilters: Int
-        get() = categories.size + tags.size + (if (maxMinutes != null) 1 else 0) + (if (minRating != null) 1 else 0) + (if (favoritesOf != null) 1 else 0)
+        get() =
+            categories.size +
+                tags.size +
+                (if (maxMinutes != null) 1 else 0) +
+                (if (minRating != null) 1 else 0) +
+                (if (favoritesOf != null) 1 else 0)
 
     fun filter(): String? = buildList {
-        where?.takeIf { it.isNotBlank() }?.let { add(if (" OR " in it.uppercase()) "($it)" else it) }
+        where
+            ?.takeIf { it.isNotBlank() }
+            ?.let { add(if (" OR " in it.uppercase()) "($it)" else it) }
         maxMinutes?.let { add("total_time_seconds <= ${it * 60}") }
         minRating?.let { add("rating >= $it") }
         favoritesOf?.let { ids ->
-            if (ids.isEmpty()) add("""slug = "-"""") else add("id IN [${ids.joinToString(",") { "\"$it\"" }}]")
+            if (ids.isEmpty()) add("""slug = "-"""")
+            else add("id IN [${ids.joinToString(",") { "\"$it\"" }}]")
         }
-    }.takeIf { it.isNotEmpty() }?.joinToString(" AND ")
+    }
+        .takeIf { it.isNotEmpty() }
+        ?.joinToString(" AND ")
 }

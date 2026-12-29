@@ -21,10 +21,15 @@ import androidx.compose.ui.unit.IntSize
 
 /**
  * Spalte, in der entfernte Einträge in sich zusammenfallen und neue sich ihren Platz öffnen.
- * [content] erhält `true`, solange der Eintrag zur Liste gehört, und `false`, während er verschwindet.
+ * [content] erhält `true`, solange der Eintrag zur Liste gehört, und `false`, während er
+ * verschwindet.
  */
 @Composable
-fun <T> CollapsingColumn(items: List<T>, id: (T) -> Any, content: @Composable (T, Boolean) -> Unit) {
+fun <T> CollapsingColumn(
+    items: List<T>,
+    id: (T) -> Any,
+    content: @Composable (T, Boolean) -> Unit,
+) {
     var leaving by remember { mutableStateOf<List<Pair<Int, T>>>(emptyList()) }
     val last = remember { arrayOf(items) }
     val first = remember { booleanArrayOf(true) }
@@ -32,10 +37,20 @@ fun <T> CollapsingColumn(items: List<T>, id: (T) -> Any, content: @Composable (T
     if (last[0] != items) {
         // Wer gerade noch da war und jetzt fehlt, bleibt an seinem Platz, bis er eingeklappt ist.
         val known = leaving.mapTo(HashSet()) { id(it.second) }
-        leaving = leaving.filter { id(it.second) !in ids } + last[0].withIndex().filter { (_, e) -> id(e) !in ids && id(e) !in known }.map { it.index to it.value }
+        leaving =
+            leaving.filter { id(it.second) !in ids } +
+                last[0]
+                    .withIndex()
+                    .filter { (_, e) -> id(e) !in ids && id(e) !in known }
+                    .map { it.index to it.value }
         last[0] = items
     }
-    val all = items.toMutableList().apply { leaving.sortedBy { it.first }.forEach { (i, e) -> if (id(e) !in ids) add(i.coerceAtMost(size), e) } }
+    val all =
+        items.toMutableList().apply {
+            leaving
+                .sortedBy { it.first }
+                .forEach { (i, e) -> if (id(e) !in ids) add(i.coerceAtMost(size), e) }
+        }
     Column {
         all.forEach { e ->
             key(id(e)) {
@@ -44,10 +59,21 @@ fun <T> CollapsingColumn(items: List<T>, id: (T) -> Any, content: @Composable (T
                 state.targetState = here
                 AnimatedVisibility(
                     state,
-                    enter = expandVertically(spring(0.86f, 420f, IntSize(1, 1)), Alignment.CenterVertically) + fadeIn(Springs.fade()),
-                    exit = shrinkVertically(spring(1f, 420f, IntSize(1, 1)), Alignment.CenterVertically) + scaleOut(spring(1f, 420f), 0.55f) + fadeOut(spring(1f, 520f)),
-                ) { content(e, here) }
-                if (!here && state.isIdle && !state.currentState) LaunchedEffect(Unit) { leaving = leaving.filterNot { id(it.second) == id(e) } }
+                    enter =
+                        expandVertically(
+                            spring(0.86f, 420f, IntSize(1, 1)),
+                            Alignment.CenterVertically,
+                        ) + fadeIn(Springs.fade()),
+                    exit =
+                        shrinkVertically(
+                            spring(1f, 420f, IntSize(1, 1)),
+                            Alignment.CenterVertically,
+                        ) + scaleOut(spring(1f, 420f), 0.55f) + fadeOut(spring(1f, 520f)),
+                ) {
+                    content(e, here)
+                }
+                if (!here && state.isIdle && !state.currentState)
+                    LaunchedEffect(Unit) { leaving = leaving.filterNot { id(it.second) == id(e) } }
             }
         }
     }

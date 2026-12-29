@@ -8,10 +8,13 @@ import org.junit.Test
 
 class KcalTest {
     private val before = Locale.getDefault()
+
     @Before fun english() = Locale.setDefault(Locale.ENGLISH)
+
     @After fun reset() = Locale.setDefault(before)
 
-    @Test fun `liest die Kalorien aus den üblichen Schreibweisen`() {
+    @Test
+    fun `liest die Kalorien aus den üblichen Schreibweisen`() {
         assertEquals("340", kcal("340 kcal"))
         assertEquals("340", kcal("340.5"))
         assertEquals("1200", kcal("1,200 kcal"))
