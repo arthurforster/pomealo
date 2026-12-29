@@ -264,6 +264,9 @@ private fun RecipesTab() {
     }
 }
 
+/** Das Foto der großen Karte ist etwas vergrößert, damit es sich beim Blättern verschieben kann. */
+const val BANNER_ZOOM = 1.18f
+
 /** Ruhiger Rhythmus statt Zufall: hohe und kompakte Karten wechseln sich ab. */
 fun ratio(i: Int) = when (i % 6) { 0 -> 0.80f; 1 -> 1.0f; 2 -> 0.92f; 3 -> 0.76f; 4 -> 1.05f; else -> 0.86f }
 
@@ -286,7 +289,7 @@ private fun Today(entries: List<PlanEntry>) {
             }.floating(RoundedCornerShape(24.dp))) {
             DishBanner(
                 e.recipe!!, "today${e.id}", e.entryType.label, Modifier.fillMaxSize(),
-                imageModifier = Modifier.graphicsLayer { scaleX = 1.18f; scaleY = 1.18f; translationX = state.offset(i) * size.width * 0.09f },
+                imageModifier = Modifier.graphicsLayer { scaleX = BANNER_ZOOM; scaleY = BANNER_ZOOM; translationX = state.offset(i) * size.width * 0.09f },
             )
             }
         }

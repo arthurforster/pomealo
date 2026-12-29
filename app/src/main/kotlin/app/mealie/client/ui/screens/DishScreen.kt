@@ -207,7 +207,7 @@ fun DishScreen(route: Route.Dish) = DishTheme(Seeds[route.id]) {
 
     // Tasten blenden ein und aus; ohne passende Karte auch die ganze Seite.
     val covered = nav.covers(route)
-    val appear = LocalNavAnimatedContentScope.current.transition.animateFloat({ if (targetState == EnterExitState.PostExit) tween(300, easing = FastOutSlowInEasing) else Springs.calm() }, label = "appear") {
+    val appear = LocalNavAnimatedContentScope.current.transition.animateFloat({ if (targetState == EnterExitState.PostExit) tween(220, easing = FastOutSlowInEasing) else Springs.calm() }, label = "appear") {
         when (it) { EnterExitState.PreEnter -> if (again) 1f else 0f; EnterExitState.Visible -> 1f; EnterExitState.PostExit -> if (covered) 1f else 0f }
     }
     // Foto und Text sind eine einzige, deckende Karte. Beim Schließen schrumpft ihr Ausschnitt genau auf das Foto der
@@ -220,18 +220,21 @@ fun DishScreen(route: Route.Dish) = DishTheme(Seeds[route.id]) {
     var photo by remember { mutableStateOf(Rect.Zero) }
     val overlap = with(LocalDensity.current) { 36.dp.toPx() }
     val cardCorner = if (route.source == "search" || route.source.startsWith("plan")) 14.dp else if (route.source.startsWith("today")) 24.dp else 20.dp
+    val banner = route.source.startsWith("today")
     fun matched() = shared?.isMatchFound == true
     fun open() = if (matched()) flight.value.coerceIn(0f, 1f) else 1f
+    /** Wie tief der Finger die Seite gezogen hat. Beim Flug auf die Karte geht das im selben Maß zurück. */
+    fun lowered() = stretch.pull * FOLLOW * open()
     // Sobald man die Seite herunterzieht, wird sie zur Karte: Ecken rund, Tasten weichen dem, was darunter liegt.
     fun loose() = (stretch.pull / (heroPx * 0.22f)).coerceIn(0f, 1f)
     fun chrome() = appear.value.coerceIn(0f, 1f) * (1f - loose())
     fun GraphicsLayerScope.card() {
         val b = photo; val t = open()
-        // Die große Karte trägt ihren Titel im Bild: Über sie blendet die Seite erst ganz am Ende.
-        alpha = if (!matched()) appear.value.coerceIn(0f, 1f) else if (route.source.startsWith("today")) (t * 4f).coerceAtMost(1f) else 1f
+        // Die große Karte trägt ihren Titel im Bild. Das Foto liegt am Ende deckungsgleich darüber, also blendet nur er ein.
+        alpha = if (!matched()) appear.value.coerceIn(0f, 1f) else if (banner) (t * 10f).coerceAtMost(1f) else 1f
         if (b.width <= 0f || (t == 1f && stretch.pull <= 0f)) return
         val k = b.width / size.width
-        val y = stretch.pull * FOLLOW
+        val y = lowered()
         val round = (cardCorner + (28.dp - cardCorner) * t) * maxOf((1f - t) * 12f, loose() * 4f).coerceAtMost(1f)
         clip = true
         shape = Frame(Rect(b.left, b.top + y, b.right, b.bottom + y + (size.height - heroPx - overlap) * k * t), round.toPx())
@@ -242,7 +245,7 @@ fun DishScreen(route: Route.Dish) = DishTheme(Seeds[route.id]) {
         val sink = (1f - t) * (heroPx + overlap - (heroPx - scrolled()).coerceAtLeast(0f))
         scaleX = k; scaleY = k; transformOrigin = TransformOrigin(0f, 0f)
         translationX = b.left
-        translationY = (if (b.width > 0f) b.bottom - (heroPx + overlap - sink) * k else 0f) + stretch.pull * FOLLOW
+        translationY = (if (b.width > 0f) b.bottom - (heroPx + overlap - sink) * k else 0f) + lowered()
     }
 
     // Über dem Foto und auf der abgedunkelten Kopfleiste helle Symbole in der Statusleiste.
@@ -256,13 +259,17 @@ fun DishScreen(route: Route.Dish) = DishTheme(Seeds[route.id]) {
         // Die Liste dahinter bleibt stehen, wo sie ist, und wird nur etwas dunkler.
         Box(Modifier.fillMaxSize().drawBehind { drawRect(Color.Black, alpha = 0.26f * (if (matched()) open() else appear.value.coerceIn(0f, 1f))) })
         Box(Modifier.fillMaxSize().graphicsLayer { card() }.background(c.background)) {
-        Box(Modifier.sharedHero(shared) { photo = it }.graphicsLayer { translationY = stretch.pull * FOLLOW }.fillMaxWidth().height(hero + 36.dp)) {
+        Box(Modifier.sharedHero(shared) { photo = it }.graphicsLayer { translationY = lowered() }.fillMaxWidth().height(hero + 36.dp)) {
             Box(Modifier.fillMaxSize().graphicsLayer {
                 translationY = -scrolled() * 0.42f * open()
                 val z = 1f + stretch.value / size.height * 1.15f
                 scaleX = z; scaleY = z; transformOrigin = TransformOrigin(0.5f, 0f)
             }) {
-                DishImage(route.id, r?.image ?: route.image, Modifier.fillMaxSize(), MealieApi.ImageSize.Full, route.name)
+                DishImage(
+                    route.id, r?.image ?: route.image,
+                    Modifier.fillMaxSize().graphicsLayer { if (banner) { val z = 1f + (BANNER_ZOOM - 1f) * (1f - open()); scaleX = z; scaleY = z } },
+                    MealieApi.ImageSize.Full, route.name,
+                )
                 Box(Modifier.fillMaxWidth().height(130.dp).graphicsLayer { alpha = (rise.value * appear.value).coerceIn(0f, 1f) }.background(remember { Brush.verticalGradient(listOf(Color(0x73000000), Color.Transparent)) }))
             }
         }
@@ -271,8 +278,11 @@ fun DishScreen(route: Route.Dish) = DishTheme(Seeds[route.id]) {
             item("gap") { Spacer(Modifier.fillMaxWidth().height(hero)) }
             item("head") {
                 Column(
-                    Modifier.fillMaxWidth().graphicsLayer { translationY = (1f - rise.value) * 90.dp.toPx() + stretch.value * 0.9f; clip = true; (28.dp * open()).let { shape = RoundedCornerShape(topStart = it, topEnd = it) } }
-                        .background(c.background).background(remember(c) { Brush.verticalGradient(listOf(c.primary.copy(alpha = 0.10f), Color.Transparent)) }).graphicsLayer { alpha = (rise.value * 1.4f).coerceIn(0f, 1f) }.padding(start = 20.dp, end = 20.dp, top = 24.dp, bottom = 6.dp),
+                    Modifier.fillMaxWidth().graphicsLayer { translationY = stretch.value * 0.9f; clip = true; (28.dp * open()).let { shape = RoundedCornerShape(topStart = it, topEnd = it) } }
+                        .background(c.background).background(remember(c) { Brush.verticalGradient(listOf(c.primary.copy(alpha = 0.10f), Color.Transparent)) }).graphicsLayer {
+                            translationY = (1f - rise.value) * 60.dp.toPx()
+                            alpha = (rise.value * 1.4f).coerceIn(0f, 1f) * (if (banner) ((open() - 0.12f) * 5f).coerceIn(0f, 1f) else 1f)
+                        }.padding(start = 20.dp, end = 20.dp, top = 24.dp, bottom = 6.dp),
                     Arrangement.spacedBy(12.dp),
                 ) {
                     Text(r?.name ?: route.name, style = MaterialTheme.typography.displaySmall)

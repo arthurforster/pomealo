@@ -66,8 +66,15 @@ class Stretch(private val extent: Float, private val atTop: () -> Boolean, priva
         if (closing) {
             closing = false
             val v = available.y
-            if ((pull > extent * THRESHOLD && v > -500f) || (v > 1800f && pull > 0f)) back.backCompleted() else back.backCancelled()
-            spring(pull, v.coerceIn(-4000f, 2500f)) { x, _ -> pull = x; true }
+            if ((pull > extent * THRESHOLD && v > -500f) || (v > 1800f && pull > 0f)) {
+                back.backCompleted()
+                // Nicht zurückfedern: Von hier aus fliegt die Seite auf ihre Karte, der Schwung läuft nur noch aus.
+                val push = v.coerceIn(0f, 2500f)
+                spring(pull, push, pull + push * 0.06f) { x, _ -> pull = x; true }
+            } else {
+                back.backCancelled()
+                spring(pull, v.coerceIn(-4000f, 2500f)) { x, _ -> pull = x; true }
+            }
             return available
         }
         return if (value > 0f) Velocity(0f, available.y - release(available.y)) else Velocity.Zero
@@ -87,11 +94,11 @@ class Stretch(private val extent: Float, private val atTop: () -> Boolean, priva
         return rest
     }
 
-    private suspend fun spring(from: Float, velocity: Float, step: (Float, Float) -> Boolean) {
+    private suspend fun spring(from: Float, velocity: Float, to: Float = 0f, step: (Float, Float) -> Boolean) {
         try {
             coroutineScope {
                 settle = coroutineContext[Job]
-                AnimationState(from, velocity).animateTo(0f, spring(1f, STIFFNESS, 0.4f)) {
+                AnimationState(from, velocity).animateTo(to, spring(1f, STIFFNESS, 0.4f)) {
                     if (!step(value.coerceAtLeast(0f), this.velocity)) cancelAnimation()
                 }
             }

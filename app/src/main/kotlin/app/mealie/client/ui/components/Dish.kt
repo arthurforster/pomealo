@@ -102,9 +102,17 @@ fun DishImage(
     }
     val req = remember(url) {
         ImageRequest.Builder(ctx).data(url).memoryCacheKey(url).apply {
-            // Beim Öffnen steht sofort das Kartenbild; das scharfe Original blendet darüber ein.
             if (size == MealieApi.ImageSize.Full) placeholderMemoryCacheKey(api.image(id, version, MealieApi.ImageSize.Card))
         }.build()
+    }
+    if (size == MealieApi.ImageSize.Full) {
+        // Das Kartenbild steht sofort und bleibt darunter, auch wenn das scharfe Original fehlt oder noch lädt.
+        val card = remember(id, version) { api.image(id, version, MealieApi.ImageSize.Card) }
+        Box(modifier.background(back)) {
+            AsyncImage(remember(card) { ImageRequest.Builder(ctx).data(card).memoryCacheKey(card).build() }, null, Modifier.fillMaxSize(), contentScale = scale)
+            AsyncImage(req, description, Modifier.fillMaxSize(), contentScale = scale)
+        }
+        return
     }
     AsyncImage(req, description, modifier.background(back), contentScale = scale)
 }
