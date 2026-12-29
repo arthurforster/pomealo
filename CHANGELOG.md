@@ -2,6 +2,23 @@
 
 What changed in each version of Pomealo, newest first. Version numbers follow the pattern major.minor.patch: large rebuilds, new features, improvements.
 
+## 1.1.0 – unreleased
+
+Everything you do in Mealie's web interface as a signed-in user moves into the app.
+
+### Added
+- Recipes: edit everything, including nutrition, notes, tools, sections, attachments and settings, and link ingredients to steps
+- Recipes: "cooked it" with note and photo, timeline, share links, export, print and PDF
+- Recipes: import from an archive, page source or many links at once
+- Cookbooks, categories, tags, tools, foods and units: create, edit, merge and tidy up; change several recipes at once
+- Planner: rules for the dice, entries for the whole week, first day of the week, calendar subscription
+- Shopping: all item fields and your own order of categories
+- Profile, password, photo and API keys; household members, permissions, invitations and preferences
+- Sign up with an invitation and reset a forgotten password
+- Notifications, webhooks, recipe actions and moving in from other apps
+- For admins: users, households, groups, backups, maintenance and AI prompts
+- Edit and delete comments; check and edit AI providers
+
 ## 1.0.3 – unreleased
 
 The app is now called **Pomealo** and has a new app ID. It therefore installs next to the old one: sign in once, then remove the old "Mealie" app.
