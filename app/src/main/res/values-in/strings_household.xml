@@ -62,14 +62,14 @@
     <string name="invite_ready">Undanganmu</string>
     <string name="invite_text">Siapa pun yang membuka link ini bisa membuat akun dan langsung masak bareng kamu. Di Pomealo, link ini juga bisa ditempel di kolom alamat.</string>
     <string name="invite_mail_hint">Atau lewat email ke…</string>
-    <string name="house_week">Pekan</string>
+    <string name="house_week">Awal minggu</string>
     <string name="house_week_start">Dimulai hari</string>
-    <string name="house_week_start_title">Pekan dimulai hari</string>
+    <string name="house_week_start_title">Hari pertama dalam seminggu</string>
     <string name="house_visibility">Visibilitas</string>
     <string name="house_private">Rumah tangga pribadi</string>
     <string name="house_private_sub">Tidak ada yang terlihat tanpa login. Link yang dibagikan tetap berfungsi.</string>
     <string name="house_lock">Lindungi resep dari orang lain</string>
-    <string name="house_lock_sub">Rumah tangga lain bisa melihat resep kalian, tapi tidak bisa mengubahnya</string>
+    <string name="house_lock_sub">Rumah tangga lain bisa melihat resepmu, tapi tidak bisa mengubahnya</string>
     <string name="house_new_recipes">Resep baru otomatis</string>
     <string name="house_new_public">Publik</string>
     <string name="house_new_nutrition">Dengan nilai gizi</string>
@@ -117,7 +117,7 @@
     <string name="groups_not_empty">Grup baru bisa dihapus kalau sudah tidak ada orang di dalamnya.</string>
     <string name="users_title">Pengguna</string>
     <string name="users_invite">Undang dengan link</string>
-    <string name="users_invitations">Undangan terbuka</string>
+    <string name="users_invitations">Undangan aktif</string>
     <string name="users_unlock">Buka kunci akun</string>
     <string name="users_unlock_sub">Akun terkunci sementara kalau kata sandi terlalu sering salah</string>
     <string name="users_unlocked_none">Tidak ada akun yang terkunci</string>
@@ -126,7 +126,7 @@
     </plurals>
     <string name="users_new">Pengguna baru</string>
     <string name="users_admin">Admin</string>
-    <string name="users_no_invitations">Saat ini tidak ada undangan terbuka.</string>
+    <string name="users_no_invitations">Saat ini tidak ada undangan aktif.</string>
     <string name="users_invitation">Undangan</string>
     <plurals name="users_invitation_left">
         <item quantity="other">Untuk %1$d orang lagi</item>

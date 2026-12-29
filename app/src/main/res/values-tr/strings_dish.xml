@@ -77,7 +77,7 @@
     <string name="share_create">Bağlantı oluştur</string>
     <string name="share_active">Etkin bağlantılar</string>
     <string name="share_expired">Süresi doldu</string>
-    <string name="share_until">Son gün: %1$s</string>
+    <string name="share_until">%1$s tarihine kadar geçerli</string>
     <string name="share_created">Oluşturulma: %1$s</string>
     <string name="share_delete">Bağlantıyı sil</string>
     <string name="export_title">Dışa aktar</string>
@@ -89,7 +89,7 @@
     <string name="export_save">Kaydet</string>
     <string name="made_today">Bugün yapıldı</string>
     <string name="made_yesterday">Dün yapıldı</string>
-    <string name="made_on">Yapıldı: %1$s</string>
+    <string name="made_on">%1$s günü yapıldı</string>
     <string name="made_note">Nasıldı? (isteğe bağlı)</string>
     <string name="made_also">“%1$s” tarifini de kaydet</string>
     <string name="made_save">Kaydet</string>

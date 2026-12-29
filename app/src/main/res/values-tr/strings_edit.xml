@@ -28,7 +28,7 @@
     <string name="edit_cook_time">Pişirme süresi</string>
     <string name="edit_cook_time_hint">30 dk</string>
     <string name="edit_yield_amount">Verim (miktar)</string>
-    <string name="edit_yield_what">Verim (ne)</string>
+    <string name="edit_yield_what">Verim (ürün)</string>
     <string name="edit_yield_what_hint">Somun ekmek</string>
     <string name="edit_organize">Kategoriler, etiketler, araçlar</string>
     <string name="edit_ingredients">Malzemeler</string>
@@ -124,6 +124,6 @@
     <string name="step_notes">Notlar</string>
     <string name="step_duration_example">10 dk</string>
     <string name="step_duration_hint">Pişirme modu bunun için bir zamanlayıcı sunar. Boş bırakırsan sabit bir süre olmaz.</string>
-    <string name="organize_title">Düzenle</string>
+    <string name="organize_title">Sınıflandır</string>
     <string name="organize_tools">Mutfak araçları</string>
 </resources>

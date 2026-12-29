@@ -65,7 +65,7 @@
     <string name="create_button_ai">Buat resep</string>
     <string name="create_needs_provider">Mealie-mu perlu penyedia AI untuk ini. Siapkan sekarang.</string>
     <string name="create_wait">Kamu bisa lanjut melihat-lihat. Nanti dikabari begitu selesai.</string>
-    <string name="create_background">Lanjutkan di latar</string>
+    <string name="create_background">Lanjutkan di latar belakang</string>
     <string name="create_done_counts">%1$s, %2$s</string>
     <plurals name="create_done_ingredients">
         <item quantity="other">%1$d bahan</item>
@@ -120,7 +120,7 @@
     <string name="report_line">%1$s · %2$s</string>
     <string name="report_delete">Hapus laporan</string>
     <string name="report_delete_title">Hapus laporan?</string>
-    <string name="report_delete_text">Hanya laporan ini yang dihapus (%1$s). Semua yang sudah diimpor tetap ada.</string>
+    <string name="report_delete_text">Hanya laporan tanggal %1$s yang dihapus. Semua yang sudah diimpor tetap ada.</string>
     <plurals name="report_done">
         <item quantity="other">%1$d berhasil</item>
     </plurals>

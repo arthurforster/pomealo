@@ -172,7 +172,7 @@
     <string name="backup_download">Simpan ke HP</string>
     <string name="backup_restore_row">Pulihkan cadangan ini</string>
     <string name="backup_restore">Pulihkan</string>
-    <string name="backup_restore_title">Seluruh server akan kembali ke kondisi pada waktu ini: %1$s.</string>
+    <string name="backup_restore_title">Seluruh server akan kembali ke kondisi per %1$s.</string>
     <string name="backup_restore_text">Semua yang ditambahkan setelah itu akan hilang bagi semua orang: resep, gambar, rencana makan, daftar belanja, dan pengguna. Tindakan ini tidak bisa dibatalkan. Setelahnya, kamu mungkin harus login lagi.</string>
     <string name="backup_restore_ok">Ya, data saat ini boleh ditimpa</string>
     <string name="backup_restore_tip">Tips: buat cadangan baru dulu.</string>

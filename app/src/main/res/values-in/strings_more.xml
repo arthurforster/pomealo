@@ -60,7 +60,7 @@
     <string name="hub_calendar_sub">Rencana makan di kalendermu</string>
     <string name="hub_settings">Pengaturan</string>
     <string name="hub_household_settings">Rumah tangga</string>
-    <string name="hub_household_settings_sub">Hari pertama pekan, visibilitas, resep baru</string>
+    <string name="hub_household_settings_sub">Hari pertama dalam seminggu, visibilitas, resep baru</string>
     <string name="hub_group">Grup</string>
     <string name="hub_automation">Otomatisasi</string>
     <string name="hub_automation_text">Mealie memberi tahu program lain begitu ada sesuatu yang terjadi.</string>

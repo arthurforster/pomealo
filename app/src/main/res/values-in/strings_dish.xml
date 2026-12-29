@@ -10,7 +10,7 @@
     <string name="dish_cook">Masak sekarang</string>
     <string name="dish_time_prep">%1$s persiapan</string>
     <string name="dish_time_cook">%1$s memasak</string>
-    <string name="dish_time_total">%1$s total</string>
+    <string name="dish_time_total">total %1$s</string>
     <string name="dish_you_need">Kamu perlu</string>
     <string name="dish_ingredients">Bahan</string>
     <string name="dish_fewer">Kurangi</string>
@@ -36,9 +36,9 @@
     <string name="cook_ingredients">Bahan</string>
     <string name="cook_timer_label">Timer</string>
     <string name="cook_timer_start">Mulai timer</string>
-    <string name="cook_timer_stop">Ketuk untuk stop</string>
+    <string name="cook_timer_stop">Ketuk untuk berhenti</string>
     <string name="cook_timer_paused">Dijeda</string>
-    <string name="cook_timer_pause">Ketuk untuk jeda</string>
+    <string name="cook_timer_pause">Ketuk untuk menjeda</string>
     <string name="timer_add_minute">+1 mnt</string>
     <string name="cook_enjoy">Selamat makan!</string>
     <string name="cook_all_done">Sudah selesai?</string>
@@ -89,7 +89,7 @@
     <string name="export_save">Simpan</string>
     <string name="made_today">Dimasak hari ini</string>
     <string name="made_yesterday">Dimasak kemarin</string>
-    <string name="made_on">Dimasak: %1$s</string>
+    <string name="made_on">Dimasak pada %1$s</string>
     <string name="made_note">Bagaimana hasilnya? (opsional)</string>
     <string name="made_also">Catat juga “%1$s”</string>
     <string name="made_save">Catat</string>

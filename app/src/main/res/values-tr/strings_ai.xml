@@ -3,7 +3,7 @@
     <string name="prompt_build">Tarif oluştur</string>
     <string name="prompt_build_sub">Web sitesini, fotoğrafı veya metni tarife dönüştürür</string>
     <string name="prompt_enrich">Adımları zenginleştir</string>
-    <string name="prompt_enrich_sub">Adımlara malzeme, süre ve başlık ekler</string>
+    <string name="prompt_enrich_sub">Adımları malzemelere bağlar, süre ve başlık ekler</string>
     <string name="prompt_parse">Malzemeleri ayrıştır</string>
     <string name="prompt_parse_sub">Miktarı, birimi, gıdayı ve notu ayırır</string>
     <string name="prompt_video">Videodan tarif</string>
@@ -22,7 +22,7 @@
     <string name="prompts_own_hint">Örneğin: Her zaman gram ve mililitre kullan.</string>
     <string name="prompts_own_text">Mealie bunu tarif oluşturan her göreve ekler.</string>
     <string name="prompts_tasks">Tek tek görevler</string>
-    <string name="prompts_extended">Eklemeli</string>
+    <string name="prompts_extended">Genişletildi</string>
     <string name="prompts_replaced">Özel</string>
     <string name="prompts_system">Bu görev yalnızca kaynakta yazanı aktarır. Değişiklikler içe aktarmayı daha az güvenilir yapabilir.</string>
     <string name="prompts_changed">Sen değiştirdikten sonra Mealie kendi şablonunu güncelledi. İkisini karşılaştır veya varsayılana dön.</string>
@@ -65,7 +65,7 @@
     <string name="provider_pair_value">Değer</string>
     <string name="provider_pair_add">Ekle</string>
     <string name="provider_key_show">Anahtarı göster</string>
-    <string name="ai_other">Başka</string>
+    <string name="ai_other">Diğer</string>
     <string name="ai_title">Yapay zekâ mutfağı</string>
     <string name="ai_text">Mealie sunucun sağlayıcıyla doğrudan konuşur. Anahtar yalnızca orada saklanır, uygulamada değil.</string>
     <string name="ai_need_group">Sağlayıcıları yalnızca grubu yönetebilenler yönetebilir.</string>

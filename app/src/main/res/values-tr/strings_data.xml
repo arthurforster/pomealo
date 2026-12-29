@@ -144,5 +144,5 @@
     <string name="unit_ounce">ons</string>
     <string name="unit_pound">libre</string>
     <string name="unit_fluid_ounce">sıvı ons</string>
-    <string name="unit_cup">su bardağı</string>
+    <string name="unit_cup">cup (ABD)</string>
 </resources>

@@ -35,7 +35,7 @@
     <string name="filter_op_unset">belirtilmemiş</string>
     <string name="filter_op_set">belirtilmiş</string>
     <string name="filter_line_any_of">şunlardan biri: %1$s</string>
-    <string name="filter_line_none_of">şunların hiçbiri: %1$s</string>
+    <string name="filter_line_none_of">şunlardan hiçbiri değil: %1$s</string>
     <string name="filter_line_all_of">şunların hepsi: %1$s</string>
     <plurals name="filter_line_longer_ago">
         <item quantity="one">%1$d günden daha önce</item>

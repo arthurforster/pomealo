@@ -29,8 +29,8 @@
     <string name="tokens_hint">Anahtara sahip olan, senin adına her şeyi yapabilir. Artık ihtiyacın olmayanları sil.</string>
     <string name="tokens_delete_title">“%1$s” silinsin mi?</string>
     <string name="tokens_delete_text">Bu anahtarı kullanan cihaz veya program erişimini hemen kaybeder.</string>
-    <string name="tokens_since_here">Bu telefon, eklenme: %1$s</string>
-    <string name="tokens_since">Eklenme: %1$s</string>
+    <string name="tokens_since_here">Bu telefon, %1$s tarihinden beri</string>
+    <string name="tokens_since">%1$s tarihinden beri</string>
     <string name="tokens_name_hint">Ne için? Örneğin Home Assistant</string>
     <string name="tokens_create">Oluştur</string>
     <string name="tokens_copy_now">Şimdi kopyala</string>
@@ -69,7 +69,7 @@
     <string name="house_private">Özel hane</string>
     <string name="house_private_sub">Giriş yapmadan hiçbir şey görünmez. Paylaşılan bağlantılar yine de çalışır.</string>
     <string name="house_lock">Tarifleri başkalarından koru</string>
-    <string name="house_lock_sub">Diğer haneler tariflerinizi görebilir ama değiştiremez</string>
+    <string name="house_lock_sub">Diğer haneler bu hanenin tariflerini görebilir ama değiştiremez</string>
     <string name="house_new_recipes">Yeni tarifler şöyle başlar</string>
     <string name="house_new_public">Herkese açık</string>
     <string name="house_new_nutrition">Besin değerleriyle</string>
@@ -120,7 +120,7 @@
     <string name="groups_not_empty">Bir grubu ancak içinde kimse kalmayınca silebilirsin.</string>
     <string name="users_title">Kullanıcılar</string>
     <string name="users_invite">Bağlantıyla davet et</string>
-    <string name="users_invitations">Açık davetler</string>
+    <string name="users_invitations">Bekleyen davetler</string>
     <string name="users_unlock">Hesapların kilidini aç</string>
     <string name="users_unlock_sub">Şifre çok sık yanlış girilirse hesap bir süre kilitlenir</string>
     <string name="users_unlocked_none">Kilitli hesap yoktu</string>
@@ -130,7 +130,7 @@
     </plurals>
     <string name="users_new">Yeni kullanıcı</string>
     <string name="users_admin">Yönetici</string>
-    <string name="users_no_invitations">Şu anda açık davet yok.</string>
+    <string name="users_no_invitations">Şu anda bekleyen davet yok.</string>
     <string name="users_invitation">Davet</string>
     <plurals name="users_invitation_left">
         <item quantity="one">%1$d kişi daha kullanabilir</item>

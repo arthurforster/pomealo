@@ -56,8 +56,8 @@
     <string name="rule_delete">Kuralı sil</string>
     <string name="rule_delete_title">Kural silinsin mi?</string>
     <string name="rule_delete_text">“%1$s” kuralı silinir. Tariflerin kalır.</string>
-    <string name="discard_title">Değişikliklerden vazgeçilsin mi?</string>
-    <string name="discard_action">Vazgeç</string>
+    <string name="discard_title">Değişiklikler silinsin mi?</string>
+    <string name="discard_action">Kaydetmeden çık</string>
     <string name="ical_title">Takvim aboneliği</string>
     <string name="ical_off">Öğün planın takviminde</string>
     <string name="ical_off_text">Mealie gizli bir bağlantı oluşturur. Takvim uygulamanda ona abone ol, plan randevularının yanında hep güncel dursun.</string>

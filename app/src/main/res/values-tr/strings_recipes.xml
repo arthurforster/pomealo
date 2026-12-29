@@ -89,7 +89,7 @@
     <string name="exports_empty_text">Yanına almak istediklerini “Tarifleri yönet” altında seç.</string>
     <string name="exports_text">Mealie dosyaları yalnızca kısa bir süre saklar. Kaydetmek için birine dokun.</string>
     <string name="exports_row">Tarifler · %1$s</string>
-    <string name="exports_until">Son gün: %1$s</string>
+    <string name="exports_until">%1$s tarihine kadar kullanılabilir</string>
     <string name="exports_file">tarifler-%1$s.zip</string>
     <string name="finder_title">Elinde ne var?</string>
     <string name="finder_add">Malzeme ekle</string>

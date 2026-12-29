@@ -124,7 +124,7 @@
     <string name="report_line">%1$s · %2$s</string>
     <string name="report_delete">Raporu sil</string>
     <string name="report_delete_title">Rapor silinsin mi?</string>
-    <string name="report_delete_text">Yalnızca bu rapor silinir (%1$s). İçe aktarılan her şey kalır.</string>
+    <string name="report_delete_text">Yalnızca %1$s tarihli rapor silinir. İçe aktarılan her şey kalır.</string>
     <plurals name="report_done">
         <item quantity="one">%1$d tamam</item>
         <item quantity="other">%1$d tamam</item>
