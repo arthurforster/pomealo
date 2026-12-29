@@ -36,9 +36,9 @@ Die APK liegt danach in `app/build/outputs/apk/release/`. Der Signaturschlüssel
 
 Wie sich alles bewegt und warum, mit allen Werten: [ANIMATIONEN.md](ANIMATIONEN.md).
 
-## Autor und Lizenz
+## Autoren und Lizenz
 
-Entwickelt von **Arthur Forster** ([@arthurforster](https://github.com/arthurforster)), mit Unterstützung von Claude Code.
+Entwickelt von **Arthur Forster** ([@arthurforster](https://github.com/arthurforster)) und **Claude**.
 
 © 2026 Arthur Forster. Veröffentlicht unter der [GNU General Public License v3.0](LICENSE): Du darfst die App nutzen, weitergeben und verändern. Veröffentlichst du eine veränderte Fassung, muss ihr Quellcode ebenfalls offen sein.
 
