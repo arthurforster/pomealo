@@ -8,6 +8,8 @@
     <string name="action_back">Tillbaka</string>
     <string name="action_retry">Försök igen</string>
     <string name="action_apply">Använd</string>
+    <string name="action_continue">Fortsätt</string>
+    <string name="join_sentences">%1$s %2$s</string>
     <string name="action_share">Dela</string>
     <string name="action_clear_input">Rensa</string>
     <string name="action_more">Mer</string>

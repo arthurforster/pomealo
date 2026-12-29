@@ -8,6 +8,8 @@
     <string name="action_back">Wstecz</string>
     <string name="action_retry">Spróbuj ponownie</string>
     <string name="action_apply">Zastosuj</string>
+    <string name="action_continue">Dalej</string>
+    <string name="join_sentences">%1$s %2$s</string>
     <string name="action_share">Udostępnij</string>
     <string name="action_clear_input">Wyczyść</string>
     <string name="action_more">Więcej</string>

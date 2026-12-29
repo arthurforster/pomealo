@@ -8,6 +8,8 @@
     <string name="action_back">Zpět</string>
     <string name="action_retry">Zkusit znovu</string>
     <string name="action_apply">Použít</string>
+    <string name="action_continue">Pokračovat</string>
+    <string name="join_sentences">%1$s %2$s</string>
     <string name="action_share">Sdílet</string>
     <string name="action_clear_input">Vymazat</string>
     <string name="action_more">Více</string>

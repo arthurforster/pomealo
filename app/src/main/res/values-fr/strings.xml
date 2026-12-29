@@ -9,6 +9,8 @@
     <string name="action_back">Retour</string>
     <string name="action_retry">Réessayer</string>
     <string name="action_apply">Appliquer</string>
+    <string name="action_continue">Continuer</string>
+    <string name="join_sentences">%1$s %2$s</string>
     <string name="action_share">Partager</string>
     <string name="action_clear_input">Effacer</string>
     <string name="action_more">Plus</string>

@@ -9,6 +9,8 @@
     <string name="action_back">Indietro</string>
     <string name="action_retry">Riprova</string>
     <string name="action_apply">Applica</string>
+    <string name="action_continue">Continua</string>
+    <string name="join_sentences">%1$s %2$s</string>
     <string name="action_share">Condividi</string>
     <string name="action_clear_input">Cancella</string>
     <string name="action_more">Altro</string>

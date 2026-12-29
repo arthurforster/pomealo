@@ -9,6 +9,8 @@
     <string name="action_back">返回</string>
     <string name="action_retry">重试</string>
     <string name="action_apply">应用</string>
+    <string name="action_continue">继续</string>
+    <string name="join_sentences">%1$s%2$s</string>
     <string name="action_share">分享</string>
     <string name="action_clear_input">清空</string>
     <string name="action_more">更多</string>

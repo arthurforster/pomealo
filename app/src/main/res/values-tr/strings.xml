@@ -8,6 +8,8 @@
     <string name="action_back">Geri</string>
     <string name="action_retry">Tekrar dene</string>
     <string name="action_apply">Uygula</string>
+    <string name="action_continue">Devam et</string>
+    <string name="join_sentences">%1$s %2$s</string>
     <string name="action_share">Paylaş</string>
     <string name="action_clear_input">Temizle</string>
     <string name="action_more">Diğer seçenekler</string>

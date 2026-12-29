@@ -8,6 +8,8 @@
     <string name="action_back">Tilbake</string>
     <string name="action_retry">Prøv igjen</string>
     <string name="action_apply">Bruk</string>
+    <string name="action_continue">Fortsett</string>
+    <string name="join_sentences">%1$s %2$s</string>
     <string name="action_share">Del</string>
     <string name="action_clear_input">Tøm</string>
     <string name="action_more">Mer</string>
