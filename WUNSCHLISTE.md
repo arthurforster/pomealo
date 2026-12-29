@@ -41,6 +41,6 @@ Stand: `[ ]` offen, `[~]` gebaut, noch nicht geprüft, `[x]` gebaut und im Emula
 - [~] Anmeldebildschirm: Kern der Avocado sitzt mittig, Pomelo und Zitrone ohne Blatt
 - [~] Anmeldebildschirm: Obst bewegt sich von allein, lässt sich schieben und werfen und reagiert aufs Antippen
 - [~] Anmeldebildschirm: aufgeschnittene Pomelo groß statt der Tomate, Tomate statt der Aubergine
-- [~] Name: Pomealo, im Store „Pomealo for Mealie“, Kennung app.pomealo
+- [x] Name: Pomealo, im Store „Pomealo for Mealie“, Kennung app.pomealo
 - [x] Symbol: dampfende Schale aus einer halben Pomelo, auf gemeinsamem Raster, geprüft in allen Formen, einfarbig und klein
 - [ ] Nie wieder die Weboberfläche: alles, was Mealie im Web kann, auch in der App
