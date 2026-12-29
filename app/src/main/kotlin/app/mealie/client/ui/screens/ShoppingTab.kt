@@ -1,5 +1,30 @@
 package app.mealie.client.ui.screens
 
+import kotlinx.serialization.json.JsonObject
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.platform.LocalContext
+import app.mealie.client.ui.components.confirm
+import app.mealie.client.ui.components.TrayPages
+import app.mealie.client.ui.components.TextRow
+import app.mealie.client.ui.components.SwitchRow
+import app.mealie.client.ui.components.RoundButton
+import app.mealie.client.ui.components.Hint
+import app.mealie.client.ui.components.Group
+import app.mealie.client.ui.components.Choose
+import app.mealie.client.ui.components.BackTitle
+import app.mealie.client.ui.route
+import app.mealie.client.ui.Route
+import app.mealie.client.ui.LocalNav
+import app.mealie.client.data.shareText
+import app.mealie.client.data.name
+import app.mealie.client.data.id
+import app.mealie.client.data.with
+import app.mealie.client.data.json
+import app.mealie.client.data.Quantities
+import app.mealie.client.data.Food
+import app.mealie.client.data.MUnit
+import app.mealie.client.data.ListRecipe
 import app.mealie.client.ui.components.Pinned
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -123,6 +148,9 @@ class ShoppingVm(val store: Store, private val session: SessionStore) : ViewMode
     var error by mutableStateOf<Throwable?>(null); private set
     var party by mutableIntStateOf(0); private set
     var labels by mutableStateOf<List<MLabel>?>(null); private set
+    /** Platz jeder Kategorie auf dieser Liste. */
+    var order by mutableStateOf<Map<String, Int>>(emptyMap()); private set
+    var recipes by mutableStateOf<List<ListRecipe>>(emptyList()); private set
     private val write = Mutex()
     private var pending = 0
     /** Zählt eigene Änderungen, damit eine ältere Serverantwort sie nicht wieder verschwinden lässt. */
@@ -138,25 +166,27 @@ class ShoppingVm(val store: Store, private val session: SessionStore) : ViewMode
 
     init { viewModelScope.launch { store.shoppingChanged.drop(1).collect { current = session.lastShoppingList ?: current; load() } } }
 
+    private fun around(l: ShoppingList) { order = l.labelSettings.associate { it.labelId to it.position }; recipes = l.recipeReferences.filter { it.recipe != null } }
+
     suspend fun load() {
         val before = edits
         try {
             // Nur beim ersten Öffnen einer Liste: Eine gerade geleerte Liste ist wirklich leer und darf nicht aus dem Speicher zurückkommen.
-            current?.takeIf { it != opened }?.let { id -> opened = id; store.read("list-$id", ShoppingList.serializer())?.let { if (before == edits && current == id) items = it.listItems } }
+            current?.takeIf { it != opened }?.let { id -> opened = id; store.read("list-$id", ShoppingList.serializer())?.let { if (before == edits && current == id) { items = it.listItems; around(it) } } }
             lists = store.api.shoppingLists()
             val id = lists.firstOrNull { it.id == current }?.id ?: lists.firstOrNull()?.id
             current = id; opened = id
             if (id == null) items = emptyList() else {
                 val l = store.api.shoppingList(id)
                 // Eigene, noch laufende Änderungen haben Vorrang vor dem Serverstand.
-                if (pending == 0 && before == edits && current == id) { items = l.listItems; store.write("list-$id", ShoppingList.serializer(), l) }
+                if (pending == 0 && before == edits && current == id) { items = l.listItems; around(l); store.write("list-$id", ShoppingList.serializer(), l) }
             }
             error = null
         } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) { error = e }
         loading = false
     }
 
-    fun select(id: String) { current = id; opened = null; session.lastShoppingList = id; items = emptyList(); viewModelScope.launch { load() } }
+    fun select(id: String) { current = id; opened = null; session.lastShoppingList = id; items = emptyList(); recipes = emptyList(); viewModelScope.launch { load() } }
 
     private fun change(f: suspend () -> Unit) {
         pending++; edits++
@@ -172,6 +202,25 @@ class ShoppingVm(val store: Store, private val session: SessionStore) : ViewMode
         items = items.map { if (it.id == i.id) it.copy(checked = !i.checked) else it }
         if (!i.checked && items.size > 2 && items.all { it.checked }) party++
         change { store.api.setShoppingChecked(listOf(saved[i.id] ?: i), !i.checked) }
+    }
+    fun checkAll(on: Boolean) {
+        val l = items.filter { it.checked != on }
+        items = items.map { it.copy(checked = on) }
+        change { store.api.setShoppingChecked(l.map { saved[it.id] ?: it }, on) }
+    }
+    fun edit(i: ShoppingItem, new: ShoppingItem) {
+        items = items.map { if (it.id == i.id) new else it }
+        change { store.api.saveShoppingItem(new.copy(id = saved[i.id]?.id ?: i.id)) }
+    }
+    /** Ein Rezept noch einmal auf die Liste oder wieder herunter. */
+    fun recipe(r: ListRecipe, more: Boolean) {
+        val id = current ?: return
+        recipes = recipes.map { if (it.recipeId == r.recipeId) it.copy(recipeQuantity = it.recipeQuantity + if (more) 1 else -1) else it }.filter { it.recipeQuantity > 0 }
+        change { if (more) store.api.addRecipesToShopping(id, listOf(r.recipeId to 1.0)) else store.api.call("POST", "households/shopping/lists/$id/recipe/${r.recipeId}/delete", json("recipeDecrementQuantity" to 1)) }
+    }
+    fun rename(id: String, name: String) {
+        lists = lists.map { if (it.id == id) it.copy(name = name) else it }
+        change { store.api.call("PUT", "households/shopping/lists/$id", store.api.one("households/shopping/lists/$id").with("name" to name)) }
     }
     fun remove(l: List<ShoppingItem>) {
         val ids = l.mapTo(HashSet()) { it.id }; items = items.filterNot { it.id in ids }
@@ -237,7 +286,7 @@ fun ShoppingTab() {
     val open = vm.items.filterNot { it.checked }
     val done = vm.items.filter { it.checked }
     val fresh = open.filter { it.id.startsWith(DRAFT) }
-    val groups = remember(vm.items) { open.filterNot { it.id.startsWith(DRAFT) }.groupBy { it.label?.takeIf { l -> l.name.isNotBlank() } }.toList().sortedBy { (l, _) -> l?.name ?: "\uFFFF" } }
+    val groups = remember(vm.items, vm.order) { open.filterNot { it.id.startsWith(DRAFT) }.groupBy { it.label?.takeIf { l -> l.name.isNotBlank() } }.toList().sortedWith(compareBy({ (l, _) -> if (l == null) Int.MAX_VALUE else vm.order[l.id] ?: 10_000 }, { (l, _) -> l?.name.orEmpty() })) }
     val list = rememberLazyListState()
     fun add() { if (text.isNotBlank()) { vm.add(text); text = "" } }
 
@@ -298,6 +347,7 @@ fun ShoppingTab() {
                 }
                 itemsIndexed(done, { _, i -> vm.key(i) }, { _, _ -> "i" }) { n, i -> ItemRow(i, vm, n == 0, n == done.lastIndex, Modifier.animateItem(Springs.fade(), Springs.offset, Springs.fade())) }
             }
+            if (vm.items.isNotEmpty()) item("tip") { Hint("Halte einen Eintrag gedrückt, um ihn zu ändern.", Modifier.animateItem(Springs.fade(), Springs.offset, Springs.fade()).fillMaxWidth().padding(top = 18.dp, start = 12.dp)) }
         }
     }
 }
@@ -328,6 +378,8 @@ private fun ItemRow(i: ShoppingItem, vm: ShoppingVm, first: Boolean, last: Boole
     var armed by remember { mutableStateOf(false) }
     val pop by animateFloatAsState(if (armed) 1.25f else 1f, Springs.bouncy(), label = "arm")
     val shape = groupShape(first, last)
+    val tray = LocalTray.current
+    val a = remember { Anchor() }
     Box(modifier) {
         Box(Modifier.matchParentSize().graphicsLayer {
             // Nach dem Loslassen verschwindet das Rot zusammen mit der Zeile.
@@ -337,7 +389,7 @@ private fun ItemRow(i: ShoppingItem, vm: ShoppingVm, first: Boolean, last: Boole
             Icon(Ic.Trash, null, Modifier.size(22.dp).graphicsLayer { scaleX = pop; scaleY = pop }, c.onError)
         }
         Row(
-            Modifier.fillMaxWidth().onSizeChanged { width = it.width }.graphicsLayer { translationX = x.value }
+            Modifier.fillMaxWidth().anchor(a).onSizeChanged { width = it.width }.graphicsLayer { translationX = x.value }
                 .draggable(rememberDraggableState { d ->
                     x.to((x.value + d).coerceAtMost(0f))
                     val now = x.value < -width * 0.24f
@@ -348,7 +400,7 @@ private fun ItemRow(i: ShoppingItem, vm: ShoppingVm, first: Boolean, last: Boole
                     else x.settle(scope, 0f, Springs.bouncy(), v)
                 })
                 .background(c.surfaceContainerLowest, shape).divider(!last, 53.dp)
-                .pressable(scale = 0.985f, haptic = HapticFeedbackType.Confirm) { vm.toggle(i) }
+                .pressable(scale = 0.985f, haptic = HapticFeedbackType.Confirm, onLongClick = { if (!i.id.startsWith(DRAFT)) tray.open(a.rect) { ItemTray(i, vm) } }) { vm.toggle(i) }
                 .padding(horizontal = 16.dp, vertical = 14.dp),
             Arrangement.spacedBy(14.dp), Alignment.CenterVertically,
         ) {
@@ -385,15 +437,110 @@ private fun NewListTray(vm: ShoppingVm) {
     }
 }
 
+private enum class ListPage { Main, Name, Recipes }
+
 @Composable
 private fun ListTray(l: ShoppingListSummary, vm: ShoppingVm, done: List<ShoppingItem>) {
     val tray = LocalTray.current
-    var sure by remember { mutableStateOf(false) }
-    Column(Modifier.padding(24.dp)) {
-        TrayTitle(l.name ?: "Liste")
-        if (done.isNotEmpty()) MenuRow(Ic.ListChecks, "Erledigtes entfernen") { vm.remove(done); tray.close() }
-        MenuRow(Ic.Tags, "Kategorien", chevron = true) { tray.open { LabelsTray(vm) } }
-        MenuRow(Ic.Trash, if (sure) "Liste wirklich löschen?" else "Liste löschen", MaterialTheme.colorScheme.error) { if (sure) { vm.deleteList(l.id); tray.close() } else sure = true }
+    val nav = LocalNav.current
+    val ctx = LocalContext.current
+    val c = MaterialTheme.colorScheme
+    var page by remember { mutableStateOf(ListPage.Main) }
+    var name by remember { mutableStateOf(l.name.orEmpty()) }
+    val open = vm.items.filterNot { it.checked }
+    fun rename() { if (name.isNotBlank()) { vm.rename(l.id, name.trim()); tray.close() } }
+    TrayPages(page, { it.ordinal }) { p ->
+        when (p) {
+            ListPage.Main -> Column(Modifier.padding(24.dp)) {
+                TrayTitle(l.name ?: "Liste")
+                if (done.isNotEmpty()) MenuRow(Ic.ListChecks, "Erledigtes entfernen") { vm.remove(done); tray.close() }
+                if (open.isNotEmpty()) MenuRow(Ic.SquareCheck, "Alles abhaken") { vm.checkAll(true); tray.close() }
+                if (done.isNotEmpty()) MenuRow(Ic.RotateCw, "Alles wieder auf die Liste") { vm.checkAll(false); tray.close() }
+                if (vm.recipes.isNotEmpty()) MenuRow(Ic.BookOpen, "Rezepte dieser Liste", value = "${vm.recipes.size}", chevron = true) { page = ListPage.Recipes }
+                if (open.isNotEmpty()) MenuRow(Ic.Share, "Als Text teilen") {
+                    shareText(ctx, (listOf(l.name ?: "Einkauf") + open.map { i -> "☐ " + listOf(i.detail, i.title).filter { it.isNotBlank() }.joinToString(" ") }).joinToString("\n")); tray.close()
+                }
+                MenuRow(Ic.Pencil, "Umbenennen", chevron = true) { page = ListPage.Name }
+                MenuRow(Ic.ListOrdered, "Reihenfolge der Kategorien", chevron = true) { tray.close(); nav.go(Route.Panel(Route.Sub.Order, l.id)) }
+                MenuRow(Ic.Tags, "Kategorien", chevron = true) { tray.open { LabelsTray(vm) } }
+                MenuRow(Ic.Trash, "Liste löschen", c.error) { tray.confirm(null, "„${l.name ?: "Liste"}“ löschen?", if (open.isEmpty()) null else if (open.size == 1) "Darauf steht noch 1 Ding." else "Darauf stehen noch ${open.size} Dinge.", "Löschen") { vm.deleteList(l.id) } }
+            }
+            ListPage.Name -> Column(Modifier.padding(24.dp), Arrangement.spacedBy(14.dp)) {
+                BackTitle("Umbenennen") { page = ListPage.Main }
+                Field(name, { name = it }, "Wochenmarkt, Drogerie …", actions = KeyboardActions(onDone = { rename() }), keyboard = KeyboardOptions(KeyboardCapitalization.Sentences, imeAction = ImeAction.Done))
+                PillButton("Sichern", Modifier.fillMaxWidth(), enabled = name.isNotBlank()) { rename() }
+            }
+            ListPage.Recipes -> Column(Modifier.padding(24.dp).verticalScroll(rememberScrollState())) {
+                BackTitle("Rezepte dieser Liste") { page = ListPage.Main }
+                if (vm.recipes.isEmpty()) Hint("Keine Rezepte mehr auf der Liste.")
+                vm.recipes.forEach { r ->
+                    Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+                        Text(r.recipe?.name.orEmpty(), Modifier.weight(1f).pressable { r.recipe?.let { tray.close(); nav.go(it.route("list")) } }, style = MaterialTheme.typography.titleMedium, maxLines = 2)
+                        RoundButton(if (r.recipeQuantity <= 1.0) Ic.Trash else Ic.Minus, "Einmal weniger", size = 36.dp) { vm.recipe(r, false) }
+                        MorphText("${Quantities.format(r.recipeQuantity, false)}×", style = NumberStyle.copy(fontSize = MaterialTheme.typography.titleMedium.fontSize))
+                        RoundButton(Ic.Plus, "Einmal mehr", size = 36.dp) { vm.recipe(r, true) }
+                    }
+                }
+            }
+        }
+    }
+}
+
+private enum class ItemPage { Main, Unit, Food, Label }
+
+/** Ein Eintrag mit allen Angaben. */
+@Composable
+private fun ItemTray(i: ShoppingItem, vm: ShoppingVm) {
+    val app = LocalApp.current
+    val tray = LocalTray.current
+    val c = MaterialTheme.colorScheme
+    val user by app.store.user.collectAsStateWithLifecycle()
+    var page by remember { mutableStateOf(ItemPage.Main) }
+    var amount by remember { mutableStateOf(if (i.quantity == 0.0) "" else Quantities.format(i.quantity, false)) }
+    var unit by remember { mutableStateOf(i.unit) }
+    var food by remember { mutableStateOf(i.food) }
+    var label by remember { mutableStateOf(i.label) }
+    var note by remember { mutableStateOf(i.note.orEmpty()) }
+    var always by remember { mutableStateOf(false) }
+    var units by remember { mutableStateOf<List<JsonObject>?>(null) }
+    var foods by remember { mutableStateOf<List<JsonObject>?>(null) }
+    LaunchedEffect(Unit) {
+        vm.loadLabels()
+        runCatching { app.api.all("units") }.onSuccess { units = it.sortedBy { u -> u.name.lowercase() } }.onFailure(app.store::fail)
+        runCatching { app.api.all("foods") }.onSuccess { foods = it.sortedBy { f -> f.name.lowercase() } }.onFailure(app.store::fail)
+    }
+    fun save() {
+        val q = amount.replace(',', '.').toDoubleOrNull() ?: if (amount.isBlank()) 0.0 else i.quantity
+        val f = food
+        vm.edit(i, i.copy(quantity = q, unit = unit, unitId = unit?.id, food = f, foodId = f?.id, label = label, labelId = label?.id, note = note.trim(), display = note.trim()))
+        if (always && f?.id != null) app.scope.launch { runCatching { app.api.call("PUT", "foods/${f.id}", app.api.one("foods/${f.id}").with("labelId" to label?.id)) }.onFailure(app.store::fail) }
+        tray.close()
+    }
+    TrayPages(page, { if (it == ItemPage.Main) 0 else 1 }) { p ->
+        when (p) {
+            ItemPage.Main -> Column(Modifier.padding(24.dp).verticalScroll(rememberScrollState()), Arrangement.spacedBy(14.dp)) {
+                Text(i.title.replaceFirstChar { it.uppercase() }, style = MaterialTheme.typography.headlineMedium)
+                Group {
+                    TextRow("Menge", amount, { amount = it }, hint = "1", divider = true, keyboard = KeyboardOptions(keyboardType = KeyboardType.Decimal))
+                    MenuRow(null, "Einheit", value = unit?.name?.takeIf { it.isNotBlank() } ?: "Keine", chevron = true, divider = true) { page = ItemPage.Unit }
+                    MenuRow(null, "Lebensmittel", value = food?.name ?: "Keins", chevron = true, divider = true) { page = ItemPage.Food }
+                    TextRow(if (food == null) "Text" else "Notiz", note, { note = it }, singleLine = false, divider = true, keyboard = KeyboardOptions(KeyboardCapitalization.Sentences))
+                    MenuRow(null, "Kategorie", value = label?.name ?: "Sonstiges", chevron = true, divider = food != null && user?.canOrganize == true) { page = ItemPage.Label }
+                    if (food != null && user?.canOrganize == true) SwitchRow("Für ${food?.name} merken", always, sub = "Steht künftig immer in dieser Kategorie") { always = it }
+                }
+                PillButton("Sichern", Modifier.fillMaxWidth(), enabled = food != null || note.isNotBlank()) { save() }
+                MenuRow(Ic.Trash, "Von der Liste nehmen", c.error) { vm.remove(listOf(i)); tray.close() }
+            }
+            ItemPage.Unit -> Choose("Einheit", units, { it.id == unit?.id }, { it.name }, none = "Keine Einheit", matches = ::partMatches, onBack = { page = ItemPage.Main }) { o -> unit = o?.let { MealieJson.decodeFromJsonElement(MUnit.serializer(), it) }; page = ItemPage.Main }
+            ItemPage.Food -> Choose("Lebensmittel", foods, { it.id == food?.id }, { it.name }, none = "Keins", matches = ::partMatches, onBack = { page = ItemPage.Main }) { o ->
+                val f = o?.let { MealieJson.decodeFromJsonElement(Food.serializer(), it) }
+                // Der getippte Name braucht nicht doppelt dazustehen.
+                if (f != null && food == null && note.trim().equals(f.name, true)) note = ""
+                if (f?.label != null) label = f.label
+                food = f; page = ItemPage.Main
+            }
+            ItemPage.Label -> Choose("Kategorie", vm.labels, { it.id == label?.id }, { it.name }, none = "Sonstiges", onBack = { page = ItemPage.Main }) { label = it; page = ItemPage.Main }
+        }
     }
 }
 

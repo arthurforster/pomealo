@@ -1,5 +1,8 @@
 package app.mealie.client.data
 
+import kotlinx.serialization.json.JsonObject
+import java.time.LocalDate
+
 /** Womit Kochbücher und Würfelregeln Rezepte auswählen können. */
 enum class RuleField(val key: String, val label: String, val kind: Kind, val source: String = "") {
     Category("recipe_category.id", "Kategorie", Kind.Pick, "organizers/categories"),
@@ -82,3 +85,9 @@ object Rules {
         return out
     }
 }
+
+/** Alle Regeln, die an diesem Tag für diese Mahlzeit gelten, zu einem Filter verbunden. Ohne [day] geht es um die ganze Woche. */
+fun ruleFilter(rules: List<JsonObject>, day: LocalDate?, type: MealType): String? = rules.filter { r ->
+    val d = r.str("day"); val t = r.str("entryType")
+    (d.isEmpty() || d == "unset" || day != null && d.equals(day.dayOfWeek.name, true)) && (t.isEmpty() || t == "unset" || t.equals(type.name, true))
+}.map { it.str("queryFilterString") }.filter { it.isNotBlank() }.joinToString(" AND ") { "($it)" }.ifEmpty { null }

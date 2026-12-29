@@ -376,17 +376,18 @@ class MealieApi(private val session: SessionStore) {
 
     // ---- Essensplan ---------------------------------------------------------------------------
 
-    suspend fun plan(start: String, end: String): List<PlanEntry> =
-        get<Page<PlanEntry>>("households/mealplans", "start_date" to start, "end_date" to end, "perPage" to "-1").items
-    suspend fun addPlan(date: String, type: MealType, recipeId: String?, title: String): PlanEntry =
+    /** [weeks] holt auch, was für eine ganze Woche geplant ist. */
+    suspend fun plan(start: String, end: String, weeks: Boolean = false): List<PlanEntry> =
+        get<Page<PlanEntry>>("households/mealplans", "start_date" to start, "end_date" to end, "include_week_entries" to "$weeks", "perPage" to "-1").items
+    suspend fun addPlan(date: String, type: MealType, recipeId: String?, title: String, end: String? = null, scale: Double = 1.0): PlanEntry =
         parse(send("POST", "households/mealplans", buildJsonObject {
-            put("date", date); put("entryType", type.name.lowercase()); put("title", title); put("recipeId", recipeId)
+            put("date", date); put("entryType", type.name.lowercase()); put("title", title); put("recipeId", recipeId); put("endDate", end); put("recipeScale", scale)
         }))
-    suspend fun randomPlan(date: String, type: MealType): PlanEntry =
-        parse(send("POST", "households/mealplans/random", buildJsonObject { put("date", date); put("entryType", type.name.lowercase()) }))
+    suspend fun randomPlan(date: String, type: MealType, end: String? = null): PlanEntry =
+        parse(send("POST", "households/mealplans/random", buildJsonObject { put("date", date); put("entryType", type.name.lowercase()); put("endDate", end) }))
     suspend fun updatePlan(e: PlanEntry): PlanEntry =
         parse(send("PUT", "households/mealplans/${e.id}", buildJsonObject {
-            put("id", e.id); put("date", e.date); put("entryType", e.entryType.name.lowercase()); put("title", e.title); put("text", e.text)
+            put("id", e.id); put("date", e.date); put("endDate", e.endDate); put("entryType", e.entryType.name.lowercase()); put("title", e.title); put("text", e.text)
             put("recipeId", e.recipeId); put("recipeScale", e.recipeScale); put("groupId", e.groupId); put("userId", e.userId)
         }))
     suspend fun deletePlan(id: Int) { send("DELETE", "households/mealplans/$id") }
@@ -435,14 +436,21 @@ class MealieApi(private val session: SessionStore) {
         })
     }
 
+    suspend fun saveShoppingItem(i: ShoppingItem) {
+        send("PUT", "households/shopping/items/${i.id}", buildJsonObject {
+            put("shoppingListId", i.shoppingListId); put("quantity", i.quantity); put("note", i.note.orEmpty())
+            put("foodId", i.foodId); put("unitId", i.unitId); put("labelId", i.labelId); put("position", i.position); put("checked", i.checked)
+        })
+    }
     suspend fun deleteShoppingItems(ids: List<String>) {
         if (ids.isEmpty()) return
         ids.chunked(40).forEach { chunk -> send("DELETE", "households/shopping/items", null, *chunk.map { "ids" to it }.toTypedArray()) }
     }
 
-    suspend fun addRecipesToShopping(listId: String, recipes: List<Pair<String, Double>>) {
+    /** [only] nennt je Rezept die gewünschten Zutaten; ohne Angabe kommen alle, die nicht im Haus sind. */
+    suspend fun addRecipesToShopping(listId: String, recipes: List<Pair<String, Double>>, only: Map<String, List<JsonObject>>? = null) {
         send("POST", "households/shopping/lists/$listId/recipe", buildJsonArray {
-            recipes.forEach { (id, scale) -> add(buildJsonObject { put("recipeId", id); put("recipeIncrementQuantity", scale) }) }
+            recipes.forEach { (id, scale) -> add(buildJsonObject { put("recipeId", id); put("recipeIncrementQuantity", scale); only?.get(id)?.let { put("recipeIngredients", JsonArray(it)) } }) }
         })
     }
 

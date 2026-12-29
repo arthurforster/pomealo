@@ -1,5 +1,14 @@
 package app.mealie.client.ui.screens
 
+import kotlinx.serialization.json.JsonObject
+import androidx.compose.foundation.lazy.LazyColumn
+import app.mealie.client.ui.components.Waiting
+import app.mealie.client.ui.components.TrayPages
+import app.mealie.client.ui.components.BackTitle
+import app.mealie.client.data.strings
+import app.mealie.client.data.str
+import app.mealie.client.data.obj
+import app.mealie.client.data.list
 import android.Manifest
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -71,6 +80,9 @@ fun rememberNotificationAsk(): () -> Unit {
     }
 }
 
+/** Eine Zutat, die auf die Liste kommt oder nicht. Was immer im Haus ist, ist von Anfang an abgewählt. */
+private class Part(val recipe: String, val o: JsonObject, on: Boolean) { var on by mutableStateOf(on) }
+
 @Composable
 fun ToShoppingTray(recipes: List<Pair<String, Double>>) {
     val app = LocalApp.current
@@ -79,21 +91,41 @@ fun ToShoppingTray(recipes: List<Pair<String, Double>>) {
     var lists by remember { mutableStateOf<List<ShoppingListSummary>?>(null) }
     var busy by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(Unit) { runCatching { app.api.shoppingLists() }.onSuccess { lists = it }.onFailure { app.store.fail(it); tray.close() } }
+    var choosing by remember { mutableStateOf(false) }
+    var parts by remember { mutableStateOf<List<Part>?>(null) }
     fun add(id: String) {
         if (busy != null) return
         busy = id
         scope.launch {
-            runCatching { app.api.addRecipesToShopping(id, recipes) }.onSuccess {
+            runCatching { app.api.addRecipesToShopping(id, recipes, parts?.groupBy({ it.recipe }, { it.o to it.on })?.mapValues { (_, l) -> l.filter { it.second }.map { it.first } }) }.onSuccess {
                 app.session.lastShoppingList = id; app.store.touchShopping()
                 app.store.say(if (recipes.size == 1) "Zutaten stehen auf der Liste" else "Zutaten aus ${recipes.size} Rezepten hinzugefügt"); tray.close()
             }.onFailure { app.store.fail(it); busy = null }
         }
     }
-    Column(Modifier.padding(24.dp)) {
-        TrayTitle("Auf welche Liste?")
-        lists?.forEach { l -> MenuRow(Ic.ListChecks, l.name ?: "Liste", sub = if (busy == l.id) "Wird hinzugefügt" else null) { add(l.id) } }
-        if (lists?.isEmpty() == true) PillButton("Neue Liste anlegen", Modifier.fillMaxWidth(), Ic.Plus) {
-            scope.launch { runCatching { app.api.createShoppingList("Einkauf") }.onSuccess { add(it.id) }.onFailure(app.store::fail) }
+    TrayPages(choosing, { if (it) 1 else 0 }) { p ->
+        val l = parts
+        if (!p) Column(Modifier.padding(24.dp)) {
+            TrayTitle("Auf welche Liste?")
+            lists?.forEach { x -> MenuRow(Ic.ListChecks, x.name ?: "Liste", sub = if (busy == x.id) "Wird hinzugefügt" else null) { add(x.id) } }
+            if (lists?.isEmpty() == true) PillButton("Neue Liste anlegen", Modifier.fillMaxWidth(), Ic.Plus) {
+                scope.launch { runCatching { app.api.createShoppingList("Einkauf") }.onSuccess { add(it.id) }.onFailure(app.store::fail) }
+            }
+            MenuRow(Ic.SlidersHorizontal, if (l == null) "Zutaten auswählen" else "${l.count { it.on }} von ${l.size} Zutaten", MaterialTheme.colorScheme.primary, chevron = true) { choosing = true }
+        } else Column(Modifier.padding(24.dp)) {
+            BackTitle("Was brauchst du?") { choosing = false }
+            LaunchedEffect(Unit) {
+                if (parts == null) runCatching {
+                    val mine = app.store.user.value?.householdSlug
+                    recipes.distinctBy { it.first }.flatMap { (id, _) ->
+                        app.api.one("recipes/$id").list("recipeIngredient").map { o -> Part(id, o, mine == null || mine !in o.obj("food")?.strings("householdsWithIngredientFood").orEmpty()) }
+                    }
+                }.onSuccess { parts = it }.onFailure { app.store.fail(it); choosing = false }
+            }
+            if (l == null) Waiting() else {
+                LazyColumn(Modifier.heightIn(max = 380.dp)) { items(l) { x -> TickRow(x.o.str("display").ifBlank { x.o.str("note") }.ifBlank { "Zutat" }, x.on) { x.on = !x.on } } }
+                PillButton("Weiter", Modifier.fillMaxWidth().padding(top = 12.dp), enabled = l.any { it.on }) { choosing = false }
+            }
         }
     }
 }

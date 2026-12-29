@@ -48,6 +48,15 @@ class SessionStore(context: Context) {
         get() = prefs.getString("list", null)
         set(v) = prefs.edit { putString("list", v) }
 
+    /** Erster Tag der Woche, 0 ist Sonntag. */
+    var weekStart: Int
+        get() = prefs.getInt("week", 1).coerceIn(0, 6)
+        set(v) = prefs.edit { putInt("week", v) }
+    /** Mealie liefert ab Werk Sonntag. Der gilt erst, wenn ihn jemand hier ausdrücklich gewählt hat. */
+    var weekChosen: Boolean
+        get() = prefs.getBoolean("weekChosen", false)
+        set(v) = prefs.edit { putBoolean("weekChosen", v) }
+
     // OIDC läuft über den Browser – dazwischen kann der Prozess sterben, deshalb wird der Zustand abgelegt.
     var pendingOidc: String?
         get() = prefs.getString("oidc", null)

@@ -73,10 +73,10 @@ class FilterState(start: String) {
     fun asRules(): Boolean { val p = Rules.parse(text) ?: return false; rules.clear(); rules += p; raw = false; return true }
 }
 
-private val JsonObject.title get() = str("fullName").ifBlank { name.ifBlank { str("username") } }
+internal val JsonObject.title get() = str("fullName").ifBlank { name.ifBlank { str("username") } }
 private val GermanDate = DateTimeFormatter.ofPattern("d.M.uuuu")
 
-private fun Rule.words(names: Map<String, String>): String {
+internal fun Rule.words(names: Map<String, String>): String {
     val f = field ?: return "$attr $op ${values.joinToString()}"
     if (empty) return f.op(op)
     val v = values.firstOrNull().orEmpty()

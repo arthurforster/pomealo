@@ -1,5 +1,18 @@
 package app.mealie.client.ui.screens
 
+import kotlinx.serialization.json.JsonObject
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.expandVertically
+import app.mealie.client.ui.components.Fold
+import app.mealie.client.ui.components.TextRow
+import app.mealie.client.ui.components.Group
+import app.mealie.client.ui.Route
+import app.mealie.client.data.ruleFilter
+import app.mealie.client.data.Quantities
+import app.mealie.client.data.int
 import app.mealie.client.ui.theme.floating
 import app.mealie.client.ui.components.Pinned
 import androidx.compose.runtime.CompositionLocalProvider
@@ -118,21 +131,33 @@ import java.util.Locale
 import kotlin.math.roundToInt
 
 class PlanVm(val store: Store) : ViewModel() {
-    var monday by mutableStateOf(LocalDate.now().with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))); private set
+    /** Der Tag, mit dem die Woche beginnt; meist ein Montag. */
+    var monday by mutableStateOf(weekOf(LocalDate.now())); private set
     /** Alle geladenen Wochen; der Wechsel zeigt so sofort Inhalt. */
     val entries = mutableStateMapOf<Int, PlanEntry>()
     private var job: Job? = null
 
-    init { load(); viewModelScope.launch { store.planChanged.drop(1).collect { load() } } }
+    init {
+        load(); viewModelScope.launch { store.planChanged.drop(1).collect { weekOf(monday.plusDays(3)).let { if (it != monday) monday = it }; load() } }
+        viewModelScope.launch {
+            val s = store.session
+            val d = runCatching { store.api.one("households/preferences").int("firstDayOfWeek") }.getOrNull() ?: return@launch
+            if (d != s.weekStart && (d != 0 || s.weekChosen)) { s.weekStart = d; monday = weekOf(LocalDate.now()); load() }
+        }
+    }
+
+    fun weekOf(d: LocalDate): LocalDate = d.with(TemporalAdjusters.previousOrSame(DayOfWeek.of(store.session.weekStart.let { if (it == 0) 7 else it })))
 
     fun week(d: LocalDate) { monday = d; load() }
-    fun of(day: LocalDate): List<PlanEntry> { val s = day.toString(); return entries.values.filter { it.date == s }.sortedWith(compareBy({ it.entryType.ordinal }, { it.id })) }
+    fun of(day: LocalDate): List<PlanEntry> { val s = day.toString(); return entries.values.filter { it.date == s && it.endDate == null }.sortedWith(compareBy({ it.entryType.ordinal }, { it.id })) }
+    /** Für die ganze Woche geplant, ohne festen Tag. */
+    fun whole(m: LocalDate): List<PlanEntry> { val a = m.toString(); val b = m.plusDays(6).toString(); return entries.values.filter { it.endDate != null && it.date <= b && it.endDate >= a }.sortedWith(compareBy({ it.entryType.ordinal }, { it.id })) }
 
     fun load() {
         job?.cancel()
         val from = monday; val to = monday.plusDays(6)
         job = viewModelScope.launch {
-            runCatching { store.api.plan(from.minusDays(7).toString(), to.plusDays(7).toString()) }.onSuccess { l ->
+            runCatching { store.api.plan(from.minusDays(7).toString(), to.plusDays(7).toString(), true) }.onSuccess { l ->
                 val range = from.minusDays(7).toString()..to.plusDays(7).toString()
                 val ids = l.mapTo(HashSet()) { it.id }
                 entries.keys.filter { entries[it]!!.date in range && it !in ids }.forEach { entries.remove(it) }
@@ -141,8 +166,8 @@ class PlanVm(val store: Store) : ViewModel() {
         }
     }
 
-    fun move(e: PlanEntry, day: LocalDate) {
-        val new = e.copy(date = day.toString())
+    fun move(e: PlanEntry, day: LocalDate) = update(e, e.copy(date = day.toString(), endDate = null))
+    fun update(e: PlanEntry, new: PlanEntry) {
         entries[e.id] = new
         viewModelScope.launch { runCatching { store.api.updatePlan(new) }.onSuccess { store.touchPlan() }.onFailure { entries[e.id] = e; store.fail(it) } }
     }
@@ -151,13 +176,13 @@ class PlanVm(val store: Store) : ViewModel() {
         viewModelScope.launch { runCatching { store.api.deletePlan(e.id) }.onSuccess { store.touchPlan() }.onFailure { entries[e.id] = e; store.fail(it) } }
     }
     /** Mealie würfelt ohne Gedächtnis. Was an dem Tag schon steht, wird deshalb ein paar Mal neu gezogen. */
-    private suspend fun roll(date: String, type: MealType): PlanEntry {
+    private suspend fun roll(date: String, type: MealType, end: String? = null): PlanEntry {
         val there = entries.values.filter { it.date == date }.mapNotNullTo(HashSet()) { it.recipeId }
-        var e = store.api.randomPlan(date, type)
+        var e = store.api.randomPlan(date, type, end)
         repeat(4) {
             if (e.recipeId !in there) return e
             val old = e
-            e = store.api.randomPlan(date, type)
+            e = store.api.randomPlan(date, type, end)
             runCatching { store.api.deletePlan(old.id) }
         }
         return e
@@ -168,7 +193,7 @@ class PlanVm(val store: Store) : ViewModel() {
     /** Neu würfeln: altes Gericht raus, neues rein. */
     fun reroll(e: PlanEntry) {
         viewModelScope.launch {
-            runCatching { roll(e.date, e.entryType) }.onSuccess { entries[it.id] = it; entries.remove(e.id); runCatching { store.api.deletePlan(e.id) }; store.touchPlan() }.onFailure(store::fail)
+            runCatching { roll(e.date, e.entryType, e.endDate) }.onSuccess { entries[it.id] = it; entries.remove(e.id); runCatching { store.api.deletePlan(e.id) }; store.touchPlan() }.onFailure(store::fail)
         }
     }
 }
@@ -218,11 +243,34 @@ fun PlanTab() {
         }
     }
 
+    @Composable fun Line(e: PlanEntry, here: Boolean, day: LocalDate?) {
+        PlanRow(
+            e, if (drag?.entry?.id == e.id) (if (here) 0.12f else 0f) else if (!here && vm.entries[e.id] != null) 0f else 1f, vm,
+            onLift = { r -> finger[0] = r.topLeft; drag = Drag(e, r); over = day; haptics.performHapticFeedback(HapticFeedbackType.LongPress); scope.launch { pos.snapTo(r.topLeft); lift.animateTo(1f, Springs.bouncy()) } },
+            onDrag = { d ->
+                finger[0] += d
+                scope.launch { pos.snapTo(finger[0]) }
+                aim()
+            },
+            onDrop = {
+                val g = drag; val target = over
+                if (g != null) scope.launch {
+                    val move = target != null && (target.toString() != g.entry.date || g.entry.endDate != null)
+                    val to = if (move) days[ChronoUnit.DAYS.between(vm.monday, target).toInt().coerceIn(0, 6)]?.let { Offset(it.left + inset, it.bottom) } ?: g.from.topLeft else g.from.topLeft
+                    launch { lift.animateTo(0f, Springs.smooth()) }
+                    if (move) { vm.move(g.entry, target); haptics.performHapticFeedback(HapticFeedbackType.Confirm) }
+                    over = null
+                    pos.animateTo(to, Springs.snappy()); drag = null
+                }
+            },
+        )
+    }
+
     Pinned(
-        "Woche ${vm.monday.get(IsoFields.WEEK_OF_WEEK_BASED_YEAR)}", scroll, Modifier.onGloballyPositioned { root = it.boundsInRoot() },
+        "Woche ${vm.monday.plusDays(3).get(IsoFields.WEEK_OF_WEEK_BASED_YEAR)}", scroll, Modifier.onGloballyPositioned { root = it.boundsInRoot() },
         actions = {
             // Nur in anderen Wochen: zurück zu heute.
-            val now = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
+            val now = vm.weekOf(today)
             AnimatedVisibility(
                 vm.monday != now,
                 enter = fadeIn(Springs.fade()) + scaleIn(Springs.bouncy(), 0.6f, TransformOrigin(1f, 0.5f)),
@@ -247,6 +295,15 @@ fun PlanTab() {
                     val d = if (targetState > initialState) 1 else -1
                     (slideInHorizontally(Springs.offset) { d * it } + fadeIn(Springs.fade())) togetherWith (slideOutHorizontally(Springs.offset) { -d * it } + fadeOut(Springs.fade()))
                 }) { m -> WeekStrip(m, today, spot?.first, vm) { i -> spot = m.plusDays(i.toLong()) to System.nanoTime(); scope.launch { scroll.animateScrollTo(tops[i].toInt().coerceAtLeast(0), Springs.smooth()) } } }
+            val whole = vm.whole(vm.monday)
+            AnimatedVisibility(whole.isNotEmpty(), enter = expandVertically(Springs.size) + fadeIn(Springs.fade()), exit = shrinkVertically(Springs.size) + fadeOut(Springs.fade())) {
+                Column(Modifier.fillMaxWidth().background(c.surfaceContainerLowest, CardShape).padding(16.dp)) {
+                    CompositionLocalProvider(LocalOnCard provides true) {
+                        Text("Irgendwann diese Woche", style = MaterialTheme.typography.titleLarge)
+                        key(vm.monday) { CollapsingColumn(whole, { it.id }) { e, here -> Line(e, here, null) } }
+                    }
+                }
+            }
             repeat(7) { i ->
                 val day = vm.monday.plusDays(i.toLong())
                 val entries = vm.of(day)
@@ -268,32 +325,11 @@ fun PlanTab() {
                         RoundButton(Ic.Plus, "Gericht einplanen", Modifier.anchor(a), size = 36.dp) { tray.open(a.rect) { PickTray(day, vm) } }
                     }
                     key(day) {
-                        CollapsingColumn(entries, { it.id }) { e, here ->
-                            PlanRow(
-                                e, if (drag?.entry?.id == e.id) (if (here) 0.12f else 0f) else if (!here && vm.entries[e.id] != null) 0f else 1f, vm,
-                                onLift = { r -> finger[0] = r.topLeft; drag = Drag(e, r); over = day; haptics.performHapticFeedback(HapticFeedbackType.LongPress); scope.launch { pos.snapTo(r.topLeft); lift.animateTo(1f, Springs.bouncy()) } },
-                                onDrag = { d ->
-                                    finger[0] += d
-                                    scope.launch { pos.snapTo(finger[0]) }
-                                    aim()
-                                },
-                                onDrop = {
-                                    val g = drag; val target = over
-                                    if (g != null) scope.launch {
-                                        val move = target != null && target.toString() != g.entry.date
-                                        val to = if (move) days[ChronoUnit.DAYS.between(vm.monday, target).toInt().coerceIn(0, 6)]?.let { Offset(it.left + inset, it.bottom) } ?: g.from.topLeft else g.from.topLeft
-                                        launch { lift.animateTo(0f, Springs.smooth()) }
-                                        if (move) { vm.move(g.entry, target); haptics.performHapticFeedback(HapticFeedbackType.Confirm) }
-                                        over = null
-                                        pos.animateTo(to, Springs.snappy()); drag = null
-                                    }
-                                },
-                            )
-                        }
+                        CollapsingColumn(entries, { it.id }) { e, here -> Line(e, here, day) }
                     }
                 } }
             }
-                val ids = (0L..6L).flatMap { vm.of(vm.monday.plusDays(it)) }.mapNotNull { e -> e.recipeId?.let { it to e.recipeScale } }
+                val ids = ((0L..6L).flatMap { vm.of(vm.monday.plusDays(it)) } + whole).mapNotNull { e -> e.recipeId?.let { it to e.recipeScale } }
                 val a = remember { Anchor() }
                 if (ids.isNotEmpty()) PillButton("Woche auf die Einkaufsliste", Modifier.anchor(a).fillMaxWidth(), Ic.ShoppingBasket) { tray.open(a.rect) { ToShoppingTray(ids) } }
         }
@@ -371,26 +407,57 @@ private fun PlanCard(e: PlanEntry, menu: Modifier?) {
         Column(Modifier.weight(1f)) {
             Text(e.entryType.label, style = MaterialTheme.typography.labelMedium, color = c.onSurfaceVariant)
             Text(r?.name ?: e.title.ifBlank { e.text }, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            val more = listOfNotNull(e.recipeScale.takeIf { r != null && it != 1.0 }?.let { "${Quantities.format(it)}-fache Menge" }, e.text.takeIf { r == null && e.title.isNotBlank() && it.isNotBlank() })
+            if (more.isNotEmpty()) Text(more.joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant, maxLines = 3, overflow = TextOverflow.Ellipsis)
         }
         if (menu != null) Box(menu.size(40.dp), Alignment.Center) { Icon(Ic.Ellipsis, "Optionen", Modifier.size(20.dp), c.onSurfaceVariant) }
     }
 }
 
 @Composable
-private fun EntryTray(e: PlanEntry, vm: PlanVm) {
+private fun EntryTray(start: PlanEntry, vm: PlanVm) {
     val tray = LocalTray.current
-    Column(Modifier.padding(24.dp), Arrangement.spacedBy(6.dp)) {
-        TrayTitle(e.recipe?.name ?: e.title)
-        DayPicker(LocalDate.parse(e.date)) { vm.move(e, it); tray.close() }
-        MenuRow(Ic.Dices, "Neu würfeln", modifier = Modifier.padding(top = 8.dp)) { vm.reroll(e); tray.close() }
-        if (e.recipeId != null) MenuRow(Ic.ShoppingBasket, "Auf die Einkaufsliste") { tray.open { ToShoppingTray(listOf(e.recipeId to e.recipeScale)) } }
-        MenuRow(Ic.Trash, "Aus dem Plan nehmen", MaterialTheme.colorScheme.error) { vm.remove(e); tray.close() }
+    val c = MaterialTheme.colorScheme
+    var e by remember { mutableStateOf(start) }
+    var title by remember { mutableStateOf(e.title) }
+    var text by remember { mutableStateOf(e.text) }
+    fun set(n: PlanEntry) { val old = e; e = n; vm.update(old, n) }
+    Column(Modifier.padding(24.dp).verticalScroll(rememberScrollState()), Arrangement.spacedBy(6.dp)) {
+        TrayTitle(e.recipe?.name ?: e.title.ifBlank { "Notiz" })
+        DayPicker(LocalDate.parse(e.date).let { if (e.endDate == null) it else LocalDate.MIN }) { vm.move(e, it); tray.close() }
+        FlowRow(Modifier.padding(vertical = 8.dp), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(8.dp)) {
+            MealType.entries.forEach { t -> Chip(t.label, t == e.entryType) { if (t != e.entryType) set(e.copy(entryType = t)) } }
+            Chip("Ganze Woche", e.endDate != null, icon = Ic.CalendarDays) {
+                if (e.endDate == null) { val m = vm.weekOf(LocalDate.parse(e.date)); set(e.copy(date = m.toString(), endDate = m.plusDays(6).toString())) } else set(e.copy(endDate = null))
+            }
+        }
+        if (e.recipeId != null) Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text("Menge", style = MaterialTheme.typography.titleMedium)
+                Text("Gilt auch für die Einkaufsliste", style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant)
+            }
+            RoundButton(Ic.Minus, "Weniger", size = 38.dp) { if (e.recipeScale > 0.5) set(e.copy(recipeScale = e.recipeScale - 0.5)) }
+            MorphText("${Quantities.format(e.recipeScale, false)}×", Modifier.widthIn(min = 40.dp), style = NumberStyle.copy(fontSize = MaterialTheme.typography.titleLarge.fontSize))
+            RoundButton(Ic.Plus, "Mehr", size = 38.dp) { set(e.copy(recipeScale = e.recipeScale + 0.5)) }
+        } else {
+            Group {
+                TextRow("Titel", title, { title = it }, hint = "Essen gehen", divider = true, keyboard = KeyboardOptions(KeyboardCapitalization.Sentences))
+                TextRow("Notiz", text, { text = it }, hint = "Tisch um sieben", singleLine = false, keyboard = KeyboardOptions(KeyboardCapitalization.Sentences))
+            }
+            Fold(title != e.title || text != e.text) {
+                PillButton("Sichern", Modifier.fillMaxWidth().padding(top = 10.dp), enabled = title.isNotBlank() || text.isNotBlank()) { set(e.copy(title = title.trim(), text = text.trim())); tray.close() }
+            }
+        }
+        MenuRow(Ic.Dices, if (e.recipeId != null) "Neu würfeln" else "Rezept würfeln", modifier = Modifier.padding(top = 4.dp)) { vm.reroll(e); tray.close() }
+        if (e.recipeId != null) MenuRow(Ic.ShoppingBasket, "Auf die Einkaufsliste") { tray.open { ToShoppingTray(listOf(e.recipeId!! to e.recipeScale)) } }
+        MenuRow(Ic.Trash, "Aus dem Plan nehmen", c.error) { vm.remove(e); tray.close() }
     }
 }
 
 /** Ein Tipp auf die Mahlzeit würfelt sofort. */
 @Composable
 private fun DiceTray(day: LocalDate, vm: PlanVm) {
+    val nav = LocalNav.current
     val tray = LocalTray.current
     Column(Modifier.padding(24.dp), Arrangement.spacedBy(6.dp)) {
         Text("Was wird gewürfelt?", style = MaterialTheme.typography.headlineMedium)
@@ -398,6 +465,7 @@ private fun DiceTray(day: LocalDate, vm: PlanVm) {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             MealType.entries.forEach { t -> Chip(t.label, false) { vm.dice(day, t); tray.close() } }
         }
+        MenuRow(Ic.SlidersHorizontal, "Regeln für den Würfel", modifier = Modifier.padding(top = 8.dp), chevron = true) { tray.close(); nav.go(Route.Panel(Route.Sub.Rules)) }
     }
 }
 
@@ -410,13 +478,23 @@ private fun PickTray(day: LocalDate, vm: PlanVm) {
     val pager = remember { RecipePager(store, scope) }
     var text by remember { mutableStateOf("") }
     var type by remember { mutableStateOf(MealType.Dinner) }
-    LaunchedEffect(text) { if (text.isNotEmpty()) delay(200); pager.load(RecipeQuery(search = text)) }
+    var whole by remember { mutableStateOf(false) }
+    // Regeln für den Würfel gelten auf Wunsch auch hier.
+    var rules by remember { mutableStateOf<List<JsonObject>>(emptyList()) }
+    var strict by remember { mutableStateOf(true) }
+    LaunchedEffect(Unit) { runCatching { store.api.all("households/mealplans/rules") }.onSuccess { rules = it } }
+    val where = remember(rules, type, whole) { ruleFilter(rules, day.takeIf { !whole }, type) }
+    LaunchedEffect(text, where, strict) { if (text.isNotEmpty()) delay(200); pager.load(RecipeQuery(search = text, where = where.takeIf { strict })) }
     fun add(id: String?, title: String) {
-        scope.launch { runCatching { store.api.addPlan(day.toString(), type, id, title) }.onSuccess { vm.entries[it.id] = it; store.touchPlan(); tray.close() }.onFailure(store::fail) }
+        scope.launch { runCatching { (if (whole) vm.weekOf(day) else day).let { d -> store.api.addPlan(d.toString(), type, id, title, if (whole) d.plusDays(6).toString() else null) } }.onSuccess { vm.entries[it.id] = it; store.touchPlan(); tray.close() }.onFailure(store::fail) }
     }
     Column(Modifier.padding(24.dp), Arrangement.spacedBy(14.dp)) {
-        MorphText("${type.label}, ${day.dayName()}", style = MaterialTheme.typography.headlineMedium)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { MealType.entries.forEach { t -> Chip(t.label, t == type) { type = t } } }
+        MorphText("${type.label}, ${if (whole) "diese Woche" else day.dayName()}", style = MaterialTheme.typography.headlineMedium)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            MealType.entries.forEach { t -> Chip(t.label, t == type) { type = t } }
+            Chip("Ganze Woche", whole, icon = Ic.CalendarDays) { whole = !whole }
+            if (where != null) Chip("Nach deinen Regeln", strict, icon = Ic.SlidersHorizontal) { strict = !strict }
+        }
         Field(text, { text = it }, "Rezept oder Notiz", icon = Ic.Search)
         LazyColumn(Modifier.heightIn(max = 330.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             if (text.isNotBlank()) item("note") { MenuRow(Ic.Pencil, "„${text.trim()}“ notieren", modifier = Modifier.animateItem()) { add(null, text.trim()) } }

@@ -305,7 +305,16 @@ data class ShoppingList(
     val id: String,
     val name: String? = null,
     val listItems: List<ShoppingItem> = emptyList(),
+    /** Reihenfolge der Kategorien, für jede Liste eigen. */
+    val labelSettings: List<LabelPlace> = emptyList(),
+    val recipeReferences: List<ListRecipe> = emptyList(),
 )
+
+@Serializable
+data class LabelPlace(val id: String, val shoppingListId: String, val labelId: String, val position: Int = 0, val label: MLabel? = null)
+
+@Serializable
+data class ListRecipe(val recipeId: String, val recipeQuantity: Double = 0.0, val recipe: RecipeSummary? = null)
 
 @Serializable
 data class ShoppingItem(
