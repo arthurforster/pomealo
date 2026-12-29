@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Main screen “Recipes”. Subtitle below the app name. -->
+    <string name="home_greeting">What’s cooking today?</string>
+    <!-- The placeholder is the first name, for example Anna. -->
+    <string name="home_greeting_named">What’s cooking today, %1$s?</string>
+    <!-- Follows the greeting as its own sentence. -->
+    <plurals name="home_recipes_waiting">
+        <item quantity="one">%1$d recipe is waiting.</item>
+        <item quantity="other">%1$d recipes are waiting.</item>
+    </plurals>
+    <!-- Noun. Spoken label of the button that opens the filters. -->
+    <string name="home_filter">Filter</string>
+    <!-- Chip that shows only favorites. Space is tight. -->
+    <string name="home_favorites">Favorites</string>
+    <!-- Heading above the list. -->
+    <string name="home_your_favorites">Your favorites</string>
+    <!-- Heading above the list when a filter is active whose name is not known yet. Noun. -->
+    <string name="home_selection">Selection</string>
+    <string name="home_filter_empty">No recipe matches these filters.</string>
+    <!-- Button below the sentence above. -->
+    <string name="home_filter_clear">Clear filters</string>
+    <!-- Title of the empty page. -->
+    <string name="home_empty">No recipes yet</string>
+    <string name="home_empty_text">Tap the plus and get your first dish, for example from a photo or a link.</string>
+    <!-- Heading above what the meal plan has for today. -->
+    <string name="home_today">Today</string>
+    <!-- Heading. -->
+    <string name="home_cookbooks">Cookbooks</string>
+    <!-- Number below a cookbook or as the title of a sheet. -->
+    <plurals name="recipes_count">
+        <item quantity="one">%1$d recipe</item>
+        <item quantity="other">%1$d recipes</item>
+    </plurals>
+
+    <!-- Order of the recipe list. Chips in the filter sheet, the current one is also the heading of the list. -->
+    <string name="sort_newest">Newest first</string>
+    <!-- Sorted by name. -->
+    <string name="sort_name">A to Z</string>
+    <string name="sort_rating">Top rated</string>
+    <!-- Sorted by when the dish was cooked last. -->
+    <string name="sort_last_made">Last made</string>
+    <!-- Random order. -->
+    <string name="sort_random">Surprise me</string>
+
+    <!-- Search page. -->
+    <!-- Page title, noun. -->
+    <string name="search_title">Search</string>
+    <!-- Placeholder in the search field: what can be typed. Space is tight. -->
+    <string name="search_hint">Dish, ingredient, tag</string>
+    <!-- Line above the list while nothing has been typed. -->
+    <string name="search_latest">Latest recipes</string>
+    <!-- Line above the list: how many recipes were found. -->
+    <plurals name="search_hits">
+        <item quantity="one">%1$d result</item>
+        <item quantity="other">%1$d results</item>
+    </plurals>
+    <!-- Title. -->
+    <string name="search_none">No results</string>
+    <string name="search_none_text">Try an ingredient or a shorter word.</string>
+    <!-- Title on the page of a cookbook without recipes. -->
+    <string name="book_empty">Still empty</string>
+    <string name="book_empty_text">No recipe matches the rules of this cookbook right now.</string>
+
+    <!-- Filter sheet: headings with chips below. Chips are narrow. -->
+    <!-- Verb, title of the sheet. -->
+    <string name="filter_title">Filter</string>
+    <!-- Verb, text button at the top right. -->
+    <string name="filter_reset">Reset</string>
+    <!-- Heading above the orders. -->
+    <string name="filter_sort">Sort by</string>
+    <!-- Heading: how long cooking takes. -->
+    <string name="filter_time">Time</string>
+    <!-- Chip, for example “up to 30 min”. -->
+    <string name="filter_up_to_minutes">up to %1$d min</string>
+    <!-- Heading, noun: stars. -->
+    <string name="filter_rating">Rating</string>
+    <!-- Chip next to a star symbol: this many stars or more, for example “4+”. -->
+    <string name="filter_stars_from">%1$d+</string>
+    <!-- Heading. -->
+    <string name="filter_category">Category</string>
+    <!-- Heading. -->
+    <string name="filter_tags">Tags</string>
+    <!-- Button that applies the filter. -->
+    <plurals name="filter_show">
+        <item quantity="one">Show %1$d recipe</item>
+        <item quantity="other">Show %1$d recipes</item>
+    </plurals>
+    <!-- The same button while counting. -->
+    <string name="filter_show_plain">Show recipes</string>
+
+    <!-- Page “Manage recipes”: pick several recipes and change them together. -->
+    <string name="manage_title">Manage recipes</string>
+    <!-- Spoken label of the button that starts picking recipes. Verb. -->
+    <string name="manage_select">Select</string>
+    <!-- Spoken label. -->
+    <string name="manage_select_none">Clear selection</string>
+    <!-- Spoken label. -->
+    <string name="manage_select_all">Select all</string>
+    <!-- Verb. Button that opens the actions for the picked recipes. Space is tight. -->
+    <string name="manage_change">Change</string>
+    <string name="manage_empty_text">There are no recipes for this selection.</string>
+    <!-- Bar at the bottom: number of picked recipes. -->
+    <plurals name="manage_selected">
+        <item quantity="one">%1$d selected</item>
+        <item quantity="other">%1$d selected</item>
+    </plurals>
+
+    <!-- Sheet with the actions for the picked recipes. -->
+    <string name="bulk_sort">Add categories and tags</string>
+    <!-- Row and title: visibility and similar for all picked recipes. -->
+    <string name="bulk_settings">Settings</string>
+    <!-- Verb. -->
+    <string name="bulk_export">Export</string>
+    <string name="bulk_export_sub">Everything together in one zip file</string>
+    <plurals name="bulk_delete_title">
+        <item quantity="one">Delete %1$d recipe?</item>
+        <item quantity="other">Delete %1$d recipes?</item>
+    </plurals>
+    <!-- The placeholder is a list of recipe names, for example “Soup, Bread and 3 more”. -->
+    <string name="bulk_delete_text">%1$s. This can’t be undone.</string>
+    <!-- Verb, title: give recipes categories and tags. -->
+    <string name="bulk_sort_title">Categorize</string>
+    <string name="bulk_sort_text">These get added. What the recipes already have stays.</string>
+    <!-- Button. -->
+    <plurals name="bulk_apply">
+        <item quantity="one">Apply to %1$d recipe</item>
+        <item quantity="other">Apply to %1$d recipes</item>
+    </plurals>
+    <!-- Short message. -->
+    <plurals name="bulk_sorted">
+        <item quantity="one">%1$d recipe categorized</item>
+        <item quantity="other">%1$d recipes categorized</item>
+    </plurals>
+    <string name="bulk_settings_text">Will apply to all selected recipes and replaces their current settings.</string>
+    <!-- Short message. -->
+    <string name="bulk_settings_done">Settings applied</string>
+
+    <!-- Page with finished exports. -->
+    <!-- Noun, page title. -->
+    <string name="exports_title">Exports</string>
+    <!-- Spoken label. -->
+    <string name="exports_delete_all">Delete all</string>
+    <string name="exports_delete_title">Delete all exports?</string>
+    <string name="exports_delete_text">Only the zip files disappear, your recipes stay.</string>
+    <!-- Title. -->
+    <string name="exports_empty">No exports</string>
+    <string name="exports_empty_text">Choose what to take with you under “Manage recipes”.</string>
+    <string name="exports_text">Mealie keeps the files only for a short while. Tap one to save it.</string>
+    <!-- Row for one zip file. The placeholder is its size, for example “2.4 MB”. -->
+    <string name="exports_row">Recipes · %1$s</string>
+    <!-- The placeholder is a date, for example “Tomorrow” or “March 4”. -->
+    <string name="exports_until">Available until %1$s</string>
+    <!-- File name. Letters, digits and hyphens only. -->
+    <string name="exports_file">recipes-%1$s.zip</string>
+
+    <!-- Page “What do you have?”: finds recipes for the ingredients at home. -->
+    <!-- Page title: which ingredients are in your kitchen. -->
+    <string name="finder_title">What do you have?</string>
+    <!-- Placeholder of the search field. -->
+    <string name="finder_add">Add an ingredient</string>
+    <!-- Heading above the recipes found. -->
+    <plurals name="finder_results">
+        <item quantity="one">%1$d idea</item>
+        <item quantity="other">%1$d ideas</item>
+    </plurals>
+    <!-- Heading while the server is looking. -->
+    <string name="finder_searching">Searching</string>
+    <!-- Spoken label of the minus: allow fewer missing ingredients. -->
+    <string name="finder_less">Fewer</string>
+    <!-- Spoken label of the plus: allow more missing ingredients. -->
+    <string name="finder_more">More</string>
+    <!-- Between minus and plus: no ingredient may be missing. Very little space, lower case. -->
+    <string name="finder_missing_none">nothing missing</string>
+    <!-- Between minus and plus: this many ingredients may be missing. Very little space. -->
+    <plurals name="finder_missing">
+        <item quantity="one">%1$d missing</item>
+        <item quantity="other">%1$d missing</item>
+    </plurals>
+    <!-- Title of the empty page. -->
+    <string name="finder_start">Leftovers become recipes</string>
+    <string name="finder_start_text">Pick what’s in your fridge. Mealie sorts your recipes by how little is still missing.</string>
+    <!-- Title: no recipe fits. -->
+    <string name="finder_none">Nothing yet</string>
+    <string name="finder_none_text">Allow a few more missing ingredients or add others.</string>
+    <!-- Green line on a recipe: no ingredient is missing. -->
+    <string name="finder_have_all">You have everything</string>
+    <!-- Line on a recipe. The placeholder is a list of foods, for example “milk, eggs and 2 more”. -->
+    <string name="finder_lacks">Missing: %1$s</string>
+    <!-- Last item of that list. -->
+    <plurals name="finder_lacks_more">
+        <item quantity="one">%1$d more</item>
+        <item quantity="other">%1$d more</item>
+    </plurals>
+
+    <!-- Categories and tags as chips while adding or changing recipes. -->
+    <!-- Placeholder of the field that searches categories and tags. Verb. -->
+    <string name="sorting_hint">Categorize (optional)</string>
+
+    <!-- Page “Timeline”: what was cooked and changed. -->
+    <!-- Page title. -->
+    <string name="timeline_title">Timeline</string>
+    <!-- Spoken label of the plus: note that this dish was cooked. -->
+    <string name="timeline_add">Log as made</string>
+    <!-- Chip: show everything. -->
+    <string name="timeline_all">All</string>
+    <!-- Chip: show only dishes that were cooked. Participle. -->
+    <string name="timeline_made">Made</string>
+    <!-- Chip: show only changes to recipes. Noun, plural. -->
+    <string name="timeline_changes">Changes</string>
+    <!-- Title. -->
+    <string name="timeline_empty">Nothing has happened yet</string>
+    <string name="timeline_empty_text">After cooking, note how it went. With a note and a photo.</string>
+    <string name="timeline_delete_title">Delete entry?</string>
+    <!-- 1: what the entry says, for example “Anna made this”. 2: day and time, for example “Yesterday, 6:30 PM”. -->
+    <string name="timeline_delete_text">“%1$s” (%2$s) disappears from the timeline.</string>
+    <!-- Title of the sheet. -->
+    <string name="timeline_edit">Edit entry</string>
+    <!-- Row. -->
+    <string name="timeline_delete">Delete entry</string>
+    <!-- Written to the timeline when someone cooked a dish. The placeholder is a person’s name. Mealie says “… made this”. -->
+    <string name="timeline_cooked">%1$s made this</string>
+    <!-- The same when the name is not known. -->
+    <string name="timeline_cooked_someone">Someone made this</string>
+</resources>

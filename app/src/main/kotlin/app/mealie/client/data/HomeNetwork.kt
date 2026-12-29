@@ -3,11 +3,11 @@ package app.mealie.client.data
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
+import app.mealie.client.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
-import java.io.IOException
 import java.net.Inet6Address
 import java.net.InetAddress
 
@@ -45,4 +45,4 @@ object HomeNetwork {
     }
 }
 
-class HomeNetworkDenied : IOException("Dein Mealie steht im Heimnetz. Erlaube „Geräte in der Nähe“, damit die App es erreicht.")
+class HomeNetworkDenied : TellingException(txt(R.string.error_home_network))

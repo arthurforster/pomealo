@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Conditions for cookbooks and meal plan rules. This is the name of the property that is compared: title of the condition and rows in the list to choose from. -->
+    <string name="filter_field_category">Category</string>
+    <!-- A recipe tag, not a day. -->
+    <string name="filter_field_tag">Tag</string>
+    <string name="filter_field_food">Ingredient</string>
+    <!-- Label of an ingredient, such as Produce. -->
+    <string name="filter_field_food_label">Food label</string>
+    <string name="filter_field_tool">Tool</string>
+    <string name="filter_field_household">Household</string>
+    <!-- Followed by a person: the recipe belongs to them. -->
+    <string name="filter_field_owner">Belongs to</string>
+    <!-- Followed by a person. -->
+    <string name="filter_field_favorite">Favorite of</string>
+    <!-- Noun: stars. -->
+    <string name="filter_field_rating">Rating</string>
+    <string name="filter_field_time">Total time</string>
+    <string name="filter_field_last_made">Last made</string>
+    <!-- When the recipe was added. -->
+    <string name="filter_field_created">Created</string>
+    <!-- When the recipe was last edited. -->
+    <string name="filter_field_updated">Changed</string>
+
+    <!-- How it is compared. Chips to choose from, short and without the value. -->
+    <string name="filter_op_any_of">any of them</string>
+    <string name="filter_op_none_of">none of them</string>
+    <string name="filter_op_all_of">all of them</string>
+    <string name="filter_op_longer_ago">longer ago than</string>
+    <!-- Followed by a number of days. -->
+    <string name="filter_op_in_last">in the last</string>
+    <!-- Never cooked so far. -->
+    <string name="filter_op_never">never</string>
+    <!-- Cooked at least once. -->
+    <string name="filter_op_ever">ever</string>
+    <!-- From this date on, including it. -->
+    <string name="filter_op_from">from</string>
+    <!-- Up to and including this date. -->
+    <string name="filter_op_until">until</string>
+    <!-- Exactly on this date. -->
+    <string name="filter_op_on">on</string>
+    <string name="filter_op_not_on">not on</string>
+    <string name="filter_op_after">after</string>
+    <string name="filter_op_before">before</string>
+    <string name="filter_op_at_least">at least</string>
+    <string name="filter_op_at_most">at most</string>
+    <string name="filter_op_exactly">exactly</string>
+    <string name="filter_op_not">not</string>
+    <string name="filter_op_more">more than</string>
+    <string name="filter_op_less">less than</string>
+    <string name="filter_op_unset">not set</string>
+    <!-- Adjective: a value has been entered. -->
+    <string name="filter_op_set">set</string>
+
+    <!-- The same comparisons with their value, as the small line below the name of the property. Lists hold names (“Dessert, Baking”), dates look like “March 4”, amounts like “4 stars” or “30 min”. -->
+    <string name="filter_line_any_of">any of %1$s</string>
+    <string name="filter_line_none_of">none of %1$s</string>
+    <string name="filter_line_all_of">all of %1$s</string>
+    <plurals name="filter_line_longer_ago">
+        <item quantity="one">longer ago than %1$d day</item>
+        <item quantity="other">longer ago than %1$d days</item>
+    </plurals>
+    <plurals name="filter_line_in_last">
+        <item quantity="one">in the last %1$d day</item>
+        <item quantity="other">in the last %1$d days</item>
+    </plurals>
+    <string name="filter_line_from">from %1$s</string>
+    <string name="filter_line_until">until %1$s</string>
+    <string name="filter_line_on">on %1$s</string>
+    <string name="filter_line_not_on">not on %1$s</string>
+    <string name="filter_line_after">after %1$s</string>
+    <string name="filter_line_before">before %1$s</string>
+    <string name="filter_line_at_least">at least %1$s</string>
+    <string name="filter_line_at_most">at most %1$s</string>
+    <string name="filter_line_exactly">exactly %1$s</string>
+    <string name="filter_line_not">not %1$s</string>
+    <string name="filter_line_more">more than %1$s</string>
+    <string name="filter_line_less">less than %1$s</string>
+    <!-- Goes into the lines above, for example “at least 4 stars”. The number can have a decimal: 4.5 -->
+    <plurals name="filter_stars">
+        <item quantity="one">%1$s star</item>
+        <item quantity="other">%1$s stars</item>
+    </plurals>
+
+    <!-- Editor for these conditions. -->
+    <!-- Small chip between two conditions; tapping switches between “or” and “and”. -->
+    <string name="filter_or">or</string>
+    <string name="filter_and">and</string>
+    <!-- Name of a condition the app does not know. -->
+    <string name="filter_custom">Custom condition</string>
+    <!-- Spoken label of the x. -->
+    <string name="filter_remove">Remove condition</string>
+    <!-- Row with a plus: add a condition. Also the title of the sheet. -->
+    <string name="filter_add">Condition</string>
+    <string name="filter_bad">Mealie doesn’t understand this filter.</string>
+    <plurals name="filter_matches_all">
+        <item quantity="one">Without a condition, the one recipe matches.</item>
+        <item quantity="other">Without a condition, all %1$d recipes match.</item>
+    </plurals>
+    <plurals name="filter_matches">
+        <item quantity="one">%1$d recipe matches.</item>
+        <item quantity="other">%1$d recipes match.</item>
+    </plurals>
+    <!-- Text button: show the conditions one by one instead of as a line of text. Space is tight. -->
+    <string name="filter_as_rules">One by one</string>
+    <!-- Text button: show all conditions as one line of text. Space is tight. -->
+    <string name="filter_as_text">As text</string>
+    <string name="filter_not_splittable">This text can’t be split into conditions</string>
+    <string name="filter_hint_stars">Stars from 0 to 5</string>
+    <!-- Use the abbreviations of your language, they must be readable by the app. -->
+    <string name="filter_hint_time">For example 30 min or 1 hr 15 min</string>
+    <string name="filter_hint_days">Number of days</string>
+    <!-- Name the parts in the order your language writes them. The placeholder is an example such as 12/24/2026. -->
+    <string name="filter_hint_date">Month, day and year, for example %1$s</string>
+</resources>

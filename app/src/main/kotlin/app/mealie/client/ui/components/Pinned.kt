@@ -1,5 +1,7 @@
 package app.mealie.client.ui.components
 
+import androidx.compose.ui.res.stringResource
+import app.mealie.client.R
 import kotlin.math.pow
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -118,7 +120,7 @@ fun Pinned(
         EdgeBlur(state, Modifier.graphicsLayer { alpha = night.value })
         CompositionLocalProvider(LocalGlass provides state) {
             Row(Modifier.fillMaxWidth().statusBarsPadding().padding(start = if (onBack == null) 20.dp else 16.dp, end = 16.dp, top = 4.dp).height(row), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
-                if (onBack != null) RoundButton(Ic.ArrowLeft, "Zurück", onClick = onBack)
+                if (onBack != null) RoundButton(Ic.ArrowLeft, stringResource(R.string.action_back), onClick = onBack)
                 if (bar != null) bar() else MorphText(title, Modifier.weight(1f), color = lerp(c.onSurface, Color.White, night.value), style = if (onBack == null) MaterialTheme.typography.displayMedium else MaterialTheme.typography.headlineSmall)
                 actions()
             }

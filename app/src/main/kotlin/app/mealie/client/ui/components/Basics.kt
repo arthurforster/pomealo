@@ -1,5 +1,7 @@
 package app.mealie.client.ui.components
 
+import androidx.compose.ui.res.stringResource
+import app.mealie.client.R
 import app.mealie.client.ui.theme.glass
 import androidx.compose.ui.graphics.drawOutline
 import app.mealie.client.ui.theme.luminous
@@ -191,9 +193,10 @@ fun HeartButton(on: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier,
         } else { pop.snapTo(0.7f); pop.animateTo(1f, Springs.smooth()) }
     }
     val col by animateColorAsState(if (on) c.primary else tint, Springs.fade(), label = "heart")
+    val words = stringResource(if (on) R.string.favorite_remove else R.string.favorite_add)
     Box(
         modifier.pressable(scale = 0.84f, haptic = null, onClick = onClick)
-            .semantics { contentDescription = if (on) "Aus Favoriten entfernen" else "Zu Favoriten" }
+            .semantics { contentDescription = words }
             .size(size).glass(CircleShape).drawBehind { drawBurst(burst.value, listOf(c.primary, c.tertiary, c.secondary), this.size.width * 0.78f) },
         Alignment.Center,
     ) {
@@ -221,7 +224,8 @@ fun Stars(value: Double, onRate: ((Int) -> Unit)?, modifier: Modifier = Modifier
                 if (n != preview) { preview = n; haptics.performHapticFeedback(HapticFeedbackType.SegmentTick) }
             }
         }
-    Row(modifier.then(gesture).semantics { contentDescription = "${value.roundToInt()} von 5 Sternen" }) {
+    val words = stringResource(R.string.rating_stars, value.roundToInt())
+    Row(modifier.then(gesture).semantics { contentDescription = words }) {
         repeat(5) { i ->
             val on = shown >= i + 0.5
             val s by animateFloatAsState(if (on) 1f else 0.82f, Springs.bouncy(), label = "star")

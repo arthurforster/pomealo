@@ -1,5 +1,7 @@
 package app.mealie.client.data
 
+import androidx.annotation.StringRes
+import app.mealie.client.R
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -87,7 +89,7 @@ data class RecipeSummary(
     val rating: Double? = null,
     val orgURL: String? = null,
 ) {
-    val timeLabel: String? get() = Durations.label(totalTimeSeconds, totalTime)
+    val timeLabel: Txt? get() = Durations.label(totalTimeSeconds, totalTime)
         ?: Durations.label(performTimeSeconds, performTime)
 }
 
@@ -123,7 +125,7 @@ data class Recipe(
     val comments: List<Comment> = emptyList(),
 ) {
     val servings: Double get() = recipeServings.takeIf { it > 0 } ?: recipeYieldQuantity.takeIf { it > 0 } ?: 1.0
-    val yieldLabel: String get() = if (recipeServings > 0) "Portionen" else recipeYield?.takeIf { it.isNotBlank() } ?: "Portionen"
+    val yieldLabel: Txt get() = recipeYield?.takeIf { recipeServings <= 0 && it.isNotBlank() }?.let(::plain) ?: txt(R.string.servings)
 
     fun summary() = RecipeSummary(
         id, name, slug, image, recipeServings, recipeYieldQuantity, recipeYield, totalTime, prepTime, performTime,
@@ -272,14 +274,14 @@ data class Cookbook(
 )
 
 @Serializable
-enum class MealType(val label: String) {
-    @SerialName("breakfast") Breakfast("Frühstück"),
-    @SerialName("lunch") Lunch("Mittagessen"),
-    @SerialName("dinner") Dinner("Abendessen"),
-    @SerialName("side") Side("Beilage"),
-    @SerialName("snack") Snack("Snack"),
-    @SerialName("drink") Drink("Getränk"),
-    @SerialName("dessert") Dessert("Nachtisch"),
+enum class MealType(@param:StringRes val label: Int) {
+    @SerialName("breakfast") Breakfast(R.string.meal_breakfast),
+    @SerialName("lunch") Lunch(R.string.meal_lunch),
+    @SerialName("dinner") Dinner(R.string.meal_dinner),
+    @SerialName("side") Side(R.string.meal_side),
+    @SerialName("snack") Snack(R.string.meal_snack),
+    @SerialName("drink") Drink(R.string.meal_drink),
+    @SerialName("dessert") Dessert(R.string.meal_dessert),
 }
 
 @Serializable

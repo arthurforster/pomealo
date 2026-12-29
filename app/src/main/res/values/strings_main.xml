@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Bar at the bottom of the main screen. Very little space: one short word each, at most about 9 letters. -->
+    <string name="tab_recipes">Recipes</string>
+    <!-- The meal planner. If your word for meal plan is long, use one short word such as “Plan”. -->
+    <string name="tab_plan">Meal Plan</string>
+    <!-- The shopping list. -->
+    <string name="tab_shopping">Shopping</string>
+    <!-- Everything else: profile, settings, administration. -->
+    <string name="tab_more">More</string>
+    <!-- Spoken label of the round plus button next to the bar. -->
+    <string name="dock_create">Add recipe</string>
+
+    <!-- Small black capsule above the bar. It shows running imports and timers, so keep it to a few words. -->
+    <string name="island_import_done">Recipe is ready</string>
+    <string name="island_import_failed">Import didn’t work</string>
+    <!-- Adjective, replaces the countdown once a timer has run out. Short. -->
+    <string name="timer_finished">Done</string>
+
+    <!-- Timers in Android notifications. -->
+    <!-- Name of the notification category in the Android settings. -->
+    <string name="timer_channel_running">Running timers</string>
+    <!-- Name of the notification category in the Android settings. -->
+    <string name="timer_channel_done">Timer finished</string>
+    <!-- Title of the notification when a timer rings. The placeholder is the name of the timer, for example “Step 3” or “Pasta”. -->
+    <string name="timer_done_named">%1$s is done</string>
+
+    <!-- Name of the app’s entry in Android’s share sheet, for example when sharing a web page from the browser. -->
+    <string name="share_label">Save to Pomealo</string>
+
+    <!-- Recipe cards. -->
+    <!-- Spoken label of the filled heart. -->
+    <string name="favorite_remove">Remove from favorites</string>
+    <!-- Spoken label of the empty heart. -->
+    <string name="favorite_add">Add to favorites</string>
+    <!-- Spoken label of the star rating. -->
+    <string name="rating_stars">%1$d of 5 stars</string>
+</resources>

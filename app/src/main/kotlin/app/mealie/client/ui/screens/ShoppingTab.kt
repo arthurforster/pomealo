@@ -1,5 +1,12 @@
 package app.mealie.client.ui.screens
 
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import app.mealie.client.R
+import app.mealie.client.data.plural
+import app.mealie.client.data.shoppingLines
+import app.mealie.client.data.txt
+import app.mealie.client.ui.components.text
 import kotlinx.serialization.json.JsonObject
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.text.input.KeyboardType
@@ -230,7 +237,7 @@ class ShoppingVm(val store: Store, private val session: SessionStore) : ViewMode
     /** Steht sofort oben in der Liste. Sobald Mealie den Artikel erkannt hat, übernimmt die Zeile seine Daten und wandert in ihre Kategorie. */
     fun add(text: String) {
         val id = current ?: return
-        val lines = text.split('\n', ',').map { it.trim() }.filter { it.isNotEmpty() }
+        val lines = shoppingLines(text)
         val drafts = lines.map { ShoppingItem("$DRAFT${java.util.UUID.randomUUID()}", id, if (it.any(Char::isDigit)) 0.0 else 1.0, note = it) }
         items = items + drafts
         change {
@@ -291,7 +298,7 @@ fun ShoppingTab() {
     fun add() { if (text.isNotBlank()) { vm.add(text); text = "" } }
 
     Pinned(
-        if (open.isEmpty() && done.isNotEmpty()) "Alles im Korb" else if (open.size == 1) "Noch 1 Ding" else if (open.isEmpty()) "Einkauf" else "Noch ${open.size} Dinge", list,
+        if (open.isNotEmpty()) pluralStringResource(R.plurals.shopping_left, open.size, open.size) else if (done.isNotEmpty()) stringResource(R.string.shopping_all_done) else stringResource(R.string.shopping_title), list,
         overlay = { Confetti(vm.party, listOf(c.primary, c.secondary, c.tertiary, c.tertiaryContainer, c.primaryContainer)) },
     ) { top ->
         LazyColumn(Modifier.fillMaxSize(), list, contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = top, bottom = 170.dp)) {
@@ -301,26 +308,26 @@ fun ShoppingTab() {
                     LazyRow(Modifier.bleed(16), horizontalArrangement = Arrangement.spacedBy(8.dp), contentPadding = PaddingValues(horizontal = 16.dp)) {
                         items(vm.lists, key = { it.id }) { l ->
                             val a = remember { Anchor() }
-                            Chip(l.name ?: "Liste", l.id == vm.current, Modifier.anchor(a)) { if (l.id != vm.current) vm.select(l.id) else tray.open(a.rect) { ListTray(l, vm, done) } }
+                            Chip(l.name ?: stringResource(R.string.shopping_unnamed), l.id == vm.current, Modifier.anchor(a)) { if (l.id != vm.current) vm.select(l.id) else tray.open(a.rect) { ListTray(l, vm, done) } }
                         }
-                        item("new") { val a = remember { Anchor() }; Chip("Neue Liste", false, Modifier.anchor(a), Ic.Plus) { tray.open(a.rect) { NewListTray(vm) } } }
+                        item("new") { val a = remember { Anchor() }; Chip(stringResource(R.string.shopping_new_list), false, Modifier.anchor(a), Ic.Plus) { tray.open(a.rect) { NewListTray(vm) } } }
                     }
                     if (vm.current != null) Field(
-                        text, { text = it }, "Zum Beispiel: 500 g Mehl, 2 Zitronen", icon = Ic.CirclePlus, container = c.surfaceContainerLowest,
+                        text, { text = it }, stringResource(R.string.shopping_hint), icon = Ic.CirclePlus, container = c.surfaceContainerLowest,
                         keyboard = KeyboardOptions(KeyboardCapitalization.Sentences, imeAction = ImeAction.Done), actions = KeyboardActions(onDone = { add() }),
-                        trailing = { AnimatedContent(text.isNotBlank(), label = "send", transitionSpec = { (fadeIn() + scaleIn(Springs.bouncy(), 0.3f)) togetherWith (fadeOut() + scaleOut()) }) { if (it) Icon(Ic.Send, "Hinzufügen", pressIcon { add() }, c.primary) } },
+                        trailing = { AnimatedContent(text.isNotBlank(), label = "send", transitionSpec = { (fadeIn() + scaleIn(Springs.bouncy(), 0.3f)) togetherWith (fadeOut() + scaleOut()) }) { if (it) Icon(Ic.Send, stringResource(R.string.shopping_add), pressIcon { add() }, c.primary) } },
                     )
                 }
             }
             if (vm.items.isEmpty() && !vm.loading) item("empty") {
                 val e = vm.error
                 val gentle = Modifier.animateItem(null, Springs.offset, Springs.fade())
-                if (e != null) Empty(Ic.CloudOff, "Keine Verbindung", e.readable(), gentle)
-                else if (vm.current == null) Empty(Ic.ShoppingBasket, "Noch keine Liste", "Leg eine Liste an, dann kannst du Zutaten direkt aus Rezepten übernehmen.", gentle)
-                else Empty(Ic.ShoppingBasket, "Nichts zu kaufen", "Tippe oben etwas ein oder übernimm Zutaten aus einem Rezept.", gentle, wait = 160)
+                if (e != null) Empty(Ic.CloudOff, stringResource(R.string.state_offline), e.readable().text(), gentle)
+                else if (vm.current == null) Empty(Ic.ShoppingBasket, stringResource(R.string.shopping_no_list), stringResource(R.string.shopping_no_list_text), gentle)
+                else Empty(Ic.ShoppingBasket, stringResource(R.string.shopping_empty), stringResource(R.string.shopping_empty_text), gentle, wait = 160)
             }
             if (fresh.isNotEmpty()) item("fresh", "g") {
-                Text("Gerade hinzugefügt", Modifier.animateItem(Springs.fade(), Springs.offset, Springs.fade()).padding(start = 16.dp, top = 22.dp, bottom = 8.dp), c.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
+                Text(stringResource(R.string.shopping_just_added), Modifier.animateItem(Springs.fade(), Springs.offset, Springs.fade()).padding(start = 16.dp, top = 22.dp, bottom = 8.dp), c.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
             }
             itemsIndexed(fresh, { _, i -> vm.key(i) }, { _, _ -> "i" }) { n, i -> ItemRow(i, vm, n == 0, n == fresh.lastIndex, Modifier.animateItem(Springs.fade(), Springs.offset, Springs.fade())) }
             groups.forEach { (label, l) ->
@@ -333,7 +340,7 @@ fun ShoppingTab() {
                         Arrangement.spacedBy(8.dp), Alignment.CenterVertically,
                     ) {
                         Box(Modifier.size(8.dp).clip(CircleShape).background(label.tint()))
-                        Text(label?.name ?: "Sonstiges", style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
+                        Text(label?.name ?: stringResource(R.string.shopping_other), style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
                     }
                 }
                 itemsIndexed(l, { _, i -> vm.key(i) }, { _, _ -> "i" }) { n, i -> ItemRow(i, vm, n == 0, n == l.lastIndex, Modifier.animateItem(Springs.fade(), Springs.offset, Springs.fade())) }
@@ -341,13 +348,13 @@ fun ShoppingTab() {
             if (done.isNotEmpty()) {
                 item("done", "g") {
                     Row(Modifier.animateItem(Springs.fade(), Springs.offset, Springs.fade()).fillMaxWidth().padding(start = 16.dp, top = 22.dp, bottom = 8.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-                        MorphText("Im Korb (${done.size})", style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
-                        Text("Aufräumen", pressIcon { vm.remove(done) }.padding(6.dp), c.primary, style = MaterialTheme.typography.labelLarge)
+                        MorphText(stringResource(R.string.shopping_in_cart, done.size), style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
+                        Text(stringResource(R.string.shopping_tidy), pressIcon { vm.remove(done) }.padding(6.dp), c.primary, style = MaterialTheme.typography.labelLarge)
                     }
                 }
                 itemsIndexed(done, { _, i -> vm.key(i) }, { _, _ -> "i" }) { n, i -> ItemRow(i, vm, n == 0, n == done.lastIndex, Modifier.animateItem(Springs.fade(), Springs.offset, Springs.fade())) }
             }
-            if (vm.items.isNotEmpty()) item("tip") { Hint("Halte einen Eintrag gedrückt, um ihn zu ändern.", Modifier.animateItem(Springs.fade(), Springs.offset, Springs.fade()).fillMaxWidth().padding(top = 18.dp, start = 12.dp)) }
+            if (vm.items.isNotEmpty()) item("tip") { Hint(stringResource(R.string.shopping_tip), Modifier.animateItem(Springs.fade(), Springs.offset, Springs.fade()).fillMaxWidth().padding(top = 18.dp, start = 12.dp)) }
         }
     }
 }
@@ -431,9 +438,9 @@ private fun NewListTray(vm: ShoppingVm) {
     var name by remember { mutableStateOf("") }
     fun go() { if (name.isNotBlank()) { vm.createList(name.trim()); tray.close() } }
     Column(Modifier.padding(24.dp), Arrangement.spacedBy(14.dp)) {
-        Text("Neue Liste", style = MaterialTheme.typography.headlineMedium)
-        Field(name, { name = it }, "Wochenmarkt, Drogerie …", actions = KeyboardActions(onDone = { go() }), keyboard = KeyboardOptions(KeyboardCapitalization.Sentences, imeAction = ImeAction.Done))
-        PillButton("Anlegen", Modifier.fillMaxWidth(), enabled = name.isNotBlank()) { go() }
+        Text(stringResource(R.string.shopping_new_list), style = MaterialTheme.typography.headlineMedium)
+        Field(name, { name = it }, stringResource(R.string.shopping_name_hint), actions = KeyboardActions(onDone = { go() }), keyboard = KeyboardOptions(KeyboardCapitalization.Sentences, imeAction = ImeAction.Done))
+        PillButton(stringResource(R.string.shopping_create), Modifier.fillMaxWidth(), enabled = name.isNotBlank()) { go() }
     }
 }
 
@@ -452,33 +459,33 @@ private fun ListTray(l: ShoppingListSummary, vm: ShoppingVm, done: List<Shopping
     TrayPages(page, { it.ordinal }) { p ->
         when (p) {
             ListPage.Main -> Column(Modifier.padding(24.dp)) {
-                TrayTitle(l.name ?: "Liste")
-                if (done.isNotEmpty()) MenuRow(Ic.ListChecks, "Erledigtes entfernen") { vm.remove(done); tray.close() }
-                if (open.isNotEmpty()) MenuRow(Ic.SquareCheck, "Alles abhaken") { vm.checkAll(true); tray.close() }
-                if (done.isNotEmpty()) MenuRow(Ic.RotateCw, "Alles wieder auf die Liste") { vm.checkAll(false); tray.close() }
-                if (vm.recipes.isNotEmpty()) MenuRow(Ic.BookOpen, "Rezepte dieser Liste", value = "${vm.recipes.size}", chevron = true) { page = ListPage.Recipes }
-                if (open.isNotEmpty()) MenuRow(Ic.Share, "Als Text teilen") {
-                    shareText(ctx, (listOf(l.name ?: "Einkauf") + open.map { i -> "☐ " + listOf(i.detail, i.title).filter { it.isNotBlank() }.joinToString(" ") }).joinToString("\n")); tray.close()
+                TrayTitle(l.name ?: stringResource(R.string.shopping_unnamed))
+                if (done.isNotEmpty()) MenuRow(Ic.ListChecks, stringResource(R.string.list_remove_done)) { vm.remove(done); tray.close() }
+                if (open.isNotEmpty()) MenuRow(Ic.SquareCheck, stringResource(R.string.list_check_all)) { vm.checkAll(true); tray.close() }
+                if (done.isNotEmpty()) MenuRow(Ic.RotateCw, stringResource(R.string.list_uncheck_all)) { vm.checkAll(false); tray.close() }
+                if (vm.recipes.isNotEmpty()) MenuRow(Ic.BookOpen, stringResource(R.string.list_recipes), value = Quantities.number(vm.recipes.size.toDouble(), 0), chevron = true) { page = ListPage.Recipes }
+                if (open.isNotEmpty()) MenuRow(Ic.Share, stringResource(R.string.list_share)) {
+                    shareText(ctx, (listOf(l.name ?: ctx.getString(R.string.shopping_title)) + open.map { i -> "☐ " + listOf(i.detail, i.title).filter { it.isNotBlank() }.joinToString(" ") }).joinToString("\n")); tray.close()
                 }
-                MenuRow(Ic.Pencil, "Umbenennen", chevron = true) { page = ListPage.Name }
-                MenuRow(Ic.ListOrdered, "Reihenfolge der Kategorien", chevron = true) { tray.close(); nav.go(Route.Panel(Route.Sub.Order, l.id)) }
-                MenuRow(Ic.Tags, "Kategorien", chevron = true) { tray.open { LabelsTray(vm) } }
-                MenuRow(Ic.Trash, "Liste löschen", c.error) { tray.confirm(null, "„${l.name ?: "Liste"}“ löschen?", if (open.isEmpty()) null else if (open.size == 1) "Darauf steht noch 1 Ding." else "Darauf stehen noch ${open.size} Dinge.", "Löschen") { vm.deleteList(l.id) } }
+                MenuRow(Ic.Pencil, stringResource(R.string.list_rename), chevron = true) { page = ListPage.Name }
+                MenuRow(Ic.ListOrdered, stringResource(R.string.list_order), chevron = true) { tray.close(); nav.go(Route.Panel(Route.Sub.Order, l.id)) }
+                MenuRow(Ic.Tags, stringResource(R.string.list_labels), chevron = true) { tray.open { LabelsTray(vm) } }
+                MenuRow(Ic.Trash, stringResource(R.string.list_delete), c.error) { tray.confirm(null, txt(R.string.list_delete_title, l.name ?: txt(R.string.shopping_unnamed)), if (open.isEmpty()) null else plural(R.plurals.list_delete_left, open.size), txt(R.string.action_delete)) { vm.deleteList(l.id) } }
             }
             ListPage.Name -> Column(Modifier.padding(24.dp), Arrangement.spacedBy(14.dp)) {
-                BackTitle("Umbenennen") { page = ListPage.Main }
-                Field(name, { name = it }, "Wochenmarkt, Drogerie …", actions = KeyboardActions(onDone = { rename() }), keyboard = KeyboardOptions(KeyboardCapitalization.Sentences, imeAction = ImeAction.Done))
-                PillButton("Sichern", Modifier.fillMaxWidth(), enabled = name.isNotBlank()) { rename() }
+                BackTitle(stringResource(R.string.list_rename)) { page = ListPage.Main }
+                Field(name, { name = it }, stringResource(R.string.shopping_name_hint), actions = KeyboardActions(onDone = { rename() }), keyboard = KeyboardOptions(KeyboardCapitalization.Sentences, imeAction = ImeAction.Done))
+                PillButton(stringResource(R.string.action_save), Modifier.fillMaxWidth(), enabled = name.isNotBlank()) { rename() }
             }
             ListPage.Recipes -> Column(Modifier.padding(24.dp).verticalScroll(rememberScrollState())) {
-                BackTitle("Rezepte dieser Liste") { page = ListPage.Main }
-                if (vm.recipes.isEmpty()) Hint("Keine Rezepte mehr auf der Liste.")
+                BackTitle(stringResource(R.string.list_recipes)) { page = ListPage.Main }
+                if (vm.recipes.isEmpty()) Hint(stringResource(R.string.list_recipes_empty))
                 vm.recipes.forEach { r ->
                     Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
                         Text(r.recipe?.name.orEmpty(), Modifier.weight(1f).pressable { r.recipe?.let { tray.close(); nav.go(it.route("list")) } }, style = MaterialTheme.typography.titleMedium, maxLines = 2)
-                        RoundButton(if (r.recipeQuantity <= 1.0) Ic.Trash else Ic.Minus, "Einmal weniger", size = 36.dp) { vm.recipe(r, false) }
+                        RoundButton(if (r.recipeQuantity <= 1.0) Ic.Trash else Ic.Minus, stringResource(R.string.list_recipe_less), size = 36.dp) { vm.recipe(r, false) }
                         MorphText("${Quantities.format(r.recipeQuantity, false)}×", style = NumberStyle.copy(fontSize = MaterialTheme.typography.titleMedium.fontSize))
-                        RoundButton(Ic.Plus, "Einmal mehr", size = 36.dp) { vm.recipe(r, true) }
+                        RoundButton(Ic.Plus, stringResource(R.string.list_recipe_more), size = 36.dp) { vm.recipe(r, true) }
                     }
                 }
             }
@@ -510,7 +517,7 @@ private fun ItemTray(i: ShoppingItem, vm: ShoppingVm) {
         runCatching { app.api.all("foods") }.onSuccess { foods = it.sortedBy { f -> f.name.lowercase() } }.onFailure(app.store::fail)
     }
     fun save() {
-        val q = amount.replace(',', '.').toDoubleOrNull() ?: if (amount.isBlank()) 0.0 else i.quantity
+        val q = Quantities.parse(amount) ?: if (amount.isBlank()) 0.0 else i.quantity
         val f = food
         vm.edit(i, i.copy(quantity = q, unit = unit, unitId = unit?.id, food = f, foodId = f?.id, label = label, labelId = label?.id, note = note.trim(), display = note.trim()))
         if (always && f?.id != null) app.scope.launch { runCatching { app.api.call("PUT", "foods/${f.id}", app.api.one("foods/${f.id}").with("labelId" to label?.id)) }.onFailure(app.store::fail) }
@@ -521,25 +528,25 @@ private fun ItemTray(i: ShoppingItem, vm: ShoppingVm) {
             ItemPage.Main -> Column(Modifier.padding(24.dp).verticalScroll(rememberScrollState()), Arrangement.spacedBy(14.dp)) {
                 Text(i.title.replaceFirstChar { it.uppercase() }, style = MaterialTheme.typography.headlineMedium)
                 Group {
-                    TextRow("Menge", amount, { amount = it }, hint = "1", divider = true, keyboard = KeyboardOptions(keyboardType = KeyboardType.Decimal))
-                    MenuRow(null, "Einheit", value = unit?.name?.takeIf { it.isNotBlank() } ?: "Keine", chevron = true, divider = true) { page = ItemPage.Unit }
-                    MenuRow(null, "Lebensmittel", value = food?.name ?: "Keins", chevron = true, divider = true) { page = ItemPage.Food }
-                    TextRow(if (food == null) "Text" else "Notiz", note, { note = it }, singleLine = false, divider = true, keyboard = KeyboardOptions(KeyboardCapitalization.Sentences))
-                    MenuRow(null, "Kategorie", value = label?.name ?: "Sonstiges", chevron = true, divider = food != null && user?.canOrganize == true) { page = ItemPage.Label }
-                    if (food != null && user?.canOrganize == true) SwitchRow("Für ${food?.name} merken", always, sub = "Steht künftig immer in dieser Kategorie") { always = it }
+                    TextRow(stringResource(R.string.item_amount), amount, { amount = it }, hint = Quantities.number(1.0, 0), divider = true, keyboard = KeyboardOptions(keyboardType = KeyboardType.Decimal))
+                    MenuRow(null, stringResource(R.string.item_unit), value = unit?.name?.takeIf { it.isNotBlank() } ?: stringResource(R.string.item_unit_none), chevron = true, divider = true) { page = ItemPage.Unit }
+                    MenuRow(null, stringResource(R.string.item_food), value = food?.name ?: stringResource(R.string.item_food_none), chevron = true, divider = true) { page = ItemPage.Food }
+                    TextRow(if (food == null) stringResource(R.string.item_text) else stringResource(R.string.item_note), note, { note = it }, singleLine = false, divider = true, keyboard = KeyboardOptions(KeyboardCapitalization.Sentences))
+                    MenuRow(null, stringResource(R.string.item_label), value = label?.name ?: stringResource(R.string.shopping_other), chevron = true, divider = food != null && user?.canOrganize == true) { page = ItemPage.Label }
+                    if (food != null && user?.canOrganize == true) SwitchRow(stringResource(R.string.item_remember, food?.name.orEmpty()), always, sub = stringResource(R.string.item_remember_sub)) { always = it }
                 }
-                PillButton("Sichern", Modifier.fillMaxWidth(), enabled = food != null || note.isNotBlank()) { save() }
-                MenuRow(Ic.Trash, "Von der Liste nehmen", c.error) { vm.remove(listOf(i)); tray.close() }
+                PillButton(stringResource(R.string.action_save), Modifier.fillMaxWidth(), enabled = food != null || note.isNotBlank()) { save() }
+                MenuRow(Ic.Trash, stringResource(R.string.item_remove), c.error) { vm.remove(listOf(i)); tray.close() }
             }
-            ItemPage.Unit -> Choose("Einheit", units, { it.id == unit?.id }, { it.name }, none = "Keine Einheit", matches = ::partMatches, onBack = { page = ItemPage.Main }) { o -> unit = o?.let { MealieJson.decodeFromJsonElement(MUnit.serializer(), it) }; page = ItemPage.Main }
-            ItemPage.Food -> Choose("Lebensmittel", foods, { it.id == food?.id }, { it.name }, none = "Keins", matches = ::partMatches, onBack = { page = ItemPage.Main }) { o ->
+            ItemPage.Unit -> Choose(stringResource(R.string.item_unit), units, { it.id == unit?.id }, { it.name }, none = stringResource(R.string.item_unit_clear), matches = ::partMatches, onBack = { page = ItemPage.Main }) { o -> unit = o?.let { MealieJson.decodeFromJsonElement(MUnit.serializer(), it) }; page = ItemPage.Main }
+            ItemPage.Food -> Choose(stringResource(R.string.item_food), foods, { it.id == food?.id }, { it.name }, none = stringResource(R.string.item_food_none), matches = ::partMatches, onBack = { page = ItemPage.Main }) { o ->
                 val f = o?.let { MealieJson.decodeFromJsonElement(Food.serializer(), it) }
                 // Der getippte Name braucht nicht doppelt dazustehen.
                 if (f != null && food == null && note.trim().equals(f.name, true)) note = ""
                 if (f?.label != null) label = f.label
                 food = f; page = ItemPage.Main
             }
-            ItemPage.Label -> Choose("Kategorie", vm.labels, { it.id == label?.id }, { it.name }, none = "Sonstiges", onBack = { page = ItemPage.Main }) { label = it; page = ItemPage.Main }
+            ItemPage.Label -> Choose(stringResource(R.string.item_label), vm.labels, { it.id == label?.id }, { it.name }, none = stringResource(R.string.shopping_other), onBack = { page = ItemPage.Main }) { label = it; page = ItemPage.Main }
         }
     }
 }
@@ -554,11 +561,11 @@ private fun LabelsTray(vm: ShoppingVm) {
     LaunchedEffect(Unit) { vm.loadLabels() }
     fun edit(l: MLabel) = tray.open { LabelTray(l, vm) { tray.open { LabelsTray(vm) } } }
     Column(Modifier.padding(24.dp)) {
-        TrayTitle("Kategorien")
+        TrayTitle(stringResource(R.string.list_labels))
         Column(Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState())) {
             vm.labels?.forEach { l -> MenuRow(Ic.Tag, l.name, trailing = { Box(Modifier.size(12.dp).clip(CircleShape).background(l.tint())) }, chevron = true) { edit(l) } }
         }
-        MenuRow(Ic.Plus, "Neue Kategorie", MaterialTheme.colorScheme.primary) { edit(MLabel(color = LabelColors.first())) }
+        MenuRow(Ic.Plus, stringResource(R.string.label_new), MaterialTheme.colorScheme.primary) { edit(MLabel(color = LabelColors.first())) }
     }
 }
 
@@ -593,11 +600,11 @@ private fun LabelTray(l: MLabel, vm: ShoppingVm, back: (() -> Unit)? = null) {
     fun leave() { if (back != null) back() else tray.close() }
     fun save() { if (ok) { vm.saveLabel(l.copy(name = name.trim(), color = color)); leave() } }
     Column(Modifier.padding(24.dp), Arrangement.spacedBy(16.dp)) {
-        Text(if (new) "Neue Kategorie" else "Kategorie", style = MaterialTheme.typography.headlineMedium)
-        Field(name, { name = it }, "Backen, Getränke …", actions = KeyboardActions(onDone = { save() }), keyboard = KeyboardOptions(KeyboardCapitalization.Sentences, imeAction = ImeAction.Done))
-        if (taken) Text("Diese Kategorie gibt es schon.", style = MaterialTheme.typography.bodySmall, color = c.error)
+        Text(if (new) stringResource(R.string.label_new) else stringResource(R.string.item_label), style = MaterialTheme.typography.headlineMedium)
+        Field(name, { name = it }, stringResource(R.string.label_hint), actions = KeyboardActions(onDone = { save() }), keyboard = KeyboardOptions(KeyboardCapitalization.Sentences, imeAction = ImeAction.Done))
+        if (taken) Text(stringResource(R.string.label_taken), style = MaterialTheme.typography.bodySmall, color = c.error)
         ColorDots(l.color, color) { color = it }
-        PillButton(if (new) "Anlegen" else "Speichern", Modifier.fillMaxWidth(), enabled = ok) { save() }
-        if (!new) MenuRow(Ic.Trash, if (sure) "Wirklich löschen?" else "Kategorie löschen", c.error, sub = if (sure) "Die Lebensmittel bleiben und stehen dann unter Sonstiges." else null) { if (sure) { vm.deleteLabel(l); leave() } else sure = true }
+        PillButton(if (new) stringResource(R.string.shopping_create) else stringResource(R.string.label_save), Modifier.fillMaxWidth(), enabled = ok) { save() }
+        if (!new) MenuRow(Ic.Trash, if (sure) stringResource(R.string.label_delete_sure) else stringResource(R.string.label_delete), c.error, sub = if (sure) stringResource(R.string.label_delete_text) else null) { if (sure) { vm.deleteLabel(l); leave() } else sure = true }
     }
 }

@@ -1,5 +1,6 @@
 package app.mealie.client.ui
 
+import app.mealie.client.data.Txt
 import app.mealie.client.ui.components.EdgeVeil
 import android.graphics.Bitmap
 import android.os.Handler
@@ -191,7 +192,7 @@ private fun Main(app: MealieApp, sharedInput: SharedInput?, onSharedUsed: () -> 
     val top = stack.lastOrNull()
     val timers by app.timers.timers.collectAsStateWithLifecycle()
     val import by app.imports.state.collectAsStateWithLifecycle()
-    var message by remember { mutableStateOf<String?>(null) }
+    var message by remember { mutableStateOf<Txt?>(null) }
 
     LaunchedEffect(Unit) { app.store.refreshProfile() }
     // Unterwegs angemeldet, jetzt im Heimnetz: spätestens hier braucht die App die Erlaubnis.
@@ -202,7 +203,7 @@ private fun Main(app: MealieApp, sharedInput: SharedInput?, onSharedUsed: () -> 
             val base = app.session.baseUrl ?: return@launch
             if (asked || !HomeNetwork.blocks(app, base)) return@launch
             asked = true
-            if (homeAccess()) app.store.reloadAll() else app.store.say(HomeNetworkDenied().message!!)
+            if (homeAccess()) app.store.reloadAll() else app.store.fail(HomeNetworkDenied())
         }
         onPauseOrDispose { if (!asked) j.cancel() }
     }

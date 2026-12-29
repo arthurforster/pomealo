@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Events that can trigger a notification: heading of each group, then its switches. -->
+    <string name="event_recipes">Recipes</string>
+    <string name="event_recipe_created">New recipe</string>
+    <string name="event_recipe_updated">Recipe changed</string>
+    <string name="event_recipe_deleted">Recipe deleted</string>
+    <string name="event_plan">Meal plan</string>
+    <string name="event_plan_created">Something planned</string>
+    <string name="event_plan_updated">Plan changed</string>
+    <string name="event_plan_deleted">Removed from plan</string>
+    <string name="event_shopping">Shopping</string>
+    <string name="event_list_created">New list</string>
+    <string name="event_list_updated">List changed</string>
+    <string name="event_list_deleted">List deleted</string>
+    <string name="event_people">People</string>
+    <string name="event_user_signup">Someone joined</string>
+    <string name="event_cookbooks">Cookbooks</string>
+    <string name="event_cookbook_created">New cookbook</string>
+    <string name="event_cookbook_updated">Cookbook changed</string>
+    <string name="event_cookbook_deleted">Cookbook deleted</string>
+    <string name="event_tags">Tags</string>
+    <string name="event_tag_created">New tag</string>
+    <string name="event_tag_updated">Tag changed</string>
+    <string name="event_tag_deleted">Tag deleted</string>
+    <string name="event_categories">Categories</string>
+    <string name="event_category_created">New category</string>
+    <string name="event_category_updated">Category changed</string>
+    <string name="event_category_deleted">Category deleted</string>
+    <!-- Labels of the shopping list. -->
+    <string name="event_labels">Labels</string>
+    <string name="event_label_created">New label</string>
+    <string name="event_label_updated">Label changed</string>
+    <string name="event_label_deleted">Label deleted</string>
+
+    <!-- Page “Notifications”: Mealie tells other services when something happens. -->
+    <!-- Page title. -->
+    <string name="notify_title">Notifications</string>
+    <!-- Spoken label of the plus and title. -->
+    <string name="notify_new">New notification</string>
+    <!-- Title. -->
+    <string name="notify_empty">No notifications yet</string>
+    <string name="notify_empty_text">Mealie can let you know when something happens: through ntfy, Telegram, Discord, Home Assistant and many other services.</string>
+    <!-- Below the name. -->
+    <string name="notify_none">No events chosen yet</string>
+    <!-- Below the name: how many events trigger it. -->
+    <plurals name="notify_events">
+        <item quantity="one">%1$d event</item>
+        <item quantity="other">%1$d events</item>
+    </plurals>
+    <!-- The placeholder is the name of the notification. -->
+    <string name="notify_delete_title">Delete “%1$s”?</string>
+    <string name="notify_delete_text">Mealie will no longer send anything there.</string>
+    <!-- Example in the empty name field. -->
+    <string name="notify_name_hint">My phone</string>
+    <!-- Example in the address field. Only translate “my-topic”, without spaces or special letters. -->
+    <string name="notify_url_hint">ntfy://ntfy.sh/my-topic</string>
+    <!-- Placeholder: the address is kept secret. -->
+    <string name="notify_url_stored">Stored. Enter a new one here</string>
+    <string name="notify_url_text">The address follows the Apprise pattern, for example tgram:// for Telegram, discord:// for Discord or hassio:// for Home Assistant.</string>
+
+    <!-- Shared by notifications, webhooks and recipe actions. -->
+    <!-- Below the name: switched off. -->
+    <string name="hook_paused">Paused</string>
+    <!-- Text field: a web address. -->
+    <string name="hook_address">Address</string>
+    <!-- Switch. -->
+    <string name="hook_enabled">Turned on</string>
+    <!-- Short message. -->
+    <string name="hook_try_sent">Test is on its way</string>
+    <!-- Row. -->
+    <string name="hook_try">Send a test</string>
+
+    <!-- Page “Webhooks”: Mealie calls an address every day. -->
+    <!-- Page title. -->
+    <string name="webhook_title">Webhooks</string>
+    <!-- Spoken label of a button. -->
+    <string name="webhook_rerun">Send again today</string>
+    <!-- Short message. -->
+    <string name="webhook_rerun_done">All of today’s webhooks are running again</string>
+    <!-- Spoken label of the plus and title. -->
+    <string name="webhook_new">New webhook</string>
+    <!-- Title. -->
+    <string name="webhook_empty">No webhooks yet</string>
+    <string name="webhook_empty_text">Every day at the chosen time, Mealie calls an address and passes along what is on the plan today.</string>
+    <!-- Name of a webhook without a name. -->
+    <string name="webhook_unnamed">Webhook</string>
+    <!-- The placeholder is a time, for example “4:00 PM”. -->
+    <string name="webhook_daily">Daily at %1$s</string>
+    <!-- Example in the empty name field. -->
+    <string name="webhook_name_hint">Kitchen display</string>
+    <!-- Row and title: time of day. -->
+    <string name="webhook_time">Time</string>
+    <string name="webhook_hint">Only runs on days with something planned, and up to five minutes earlier or later.</string>
+    <!-- Row. -->
+    <string name="webhook_try">Try it now</string>
+    <!-- The placeholder is the name of the webhook. -->
+    <string name="webhook_delete_title">Delete “%1$s”?</string>
+    <string name="webhook_delete_text">Mealie will no longer call the address.</string>
+
+    <!-- Parts of a recipe that can be inserted into the address of a recipe action. Shown as chips. -->
+    <string name="field_url">Link to recipe</string>
+    <!-- Internal number of the recipe. -->
+    <string name="field_id">ID</string>
+    <!-- Short name of the recipe in web addresses. -->
+    <string name="field_slug">Slug</string>
+    <string name="field_servings">Servings</string>
+    <!-- The number: how much the recipe makes. -->
+    <string name="field_yield">Yield</string>
+    <!-- The thing: what the recipe makes, such as “loaves”. -->
+    <string name="field_yield_text">Yield as text</string>
+
+    <!-- Page “Recipe actions”: own entries in the menu of every recipe. -->
+    <!-- Page title. -->
+    <string name="actions_title">Recipe actions</string>
+    <!-- Spoken label of the plus and title. -->
+    <string name="actions_new">New action</string>
+    <!-- Title. -->
+    <string name="actions_empty">No actions yet</string>
+    <string name="actions_empty_text">An action appears in the menu of every recipe. It opens a link or sends the recipe to another program.</string>
+    <!-- The placeholder is the name of the action. -->
+    <string name="actions_delete_title">Delete “%1$s”?</string>
+    <string name="actions_delete_text">The action disappears from the menu of all recipes.</string>
+    <!-- Chip: what the action does. -->
+    <string name="actions_type_link">Open link</string>
+    <!-- Chip: what the action does. -->
+    <string name="actions_type_post">Send recipe</string>
+    <!-- Text field. -->
+    <string name="actions_name">Name in the menu</string>
+    <!-- Example in that field: send the recipe to a kitchen machine. -->
+    <string name="actions_name_hint">To the Thermomix</string>
+    <!-- Chips follow below. -->
+    <string name="actions_fields">The app fills in these details for each recipe:</string>
+    <string name="actions_post_text">Mealie sends the whole recipe as JSON to this address.</string>
+    <!-- Short message. The placeholder is the name of the action. -->
+    <string name="actions_sent">“%1$s” is on its way</string>
+    <!-- Short message. -->
+    <string name="actions_no_app">No app can open this link.</string>
+
+    <!-- Admin page “Maintenance”. The first rows show how much storage something takes. -->
+    <!-- Page title. -->
+    <string name="clean_title">Maintenance</string>
+    <!-- Heading. -->
+    <string name="clean_storage">Storage</string>
+    <string name="clean_recipes">Recipes and images</string>
+    <string name="clean_backups">Backups</string>
+    <!-- Also used where the page counts groups. -->
+    <string name="clean_groups">Groups</string>
+    <string name="clean_avatars">Profile pictures</string>
+    <string name="clean_temp">Temporary files</string>
+    <string name="clean_total">Total</string>
+    <!-- Heading and button. Verb. -->
+    <string name="clean_heading">Clean up</string>
+    <!-- Short message. -->
+    <string name="clean_done">Cleaned up</string>
+    <!-- Row. -->
+    <string name="clean_temp_action">Clear temporary files</string>
+    <string name="clean_temp_title">Clear temporary files?</string>
+    <string name="clean_temp_text">Mealie deletes files left over from imports and exports. Recipes are not affected.</string>
+    <!-- Row. -->
+    <string name="clean_images_action">Delete old images</string>
+    <string name="clean_images_title">Delete old images?</string>
+    <string name="clean_images_text">Mealie deletes images in old formats. The photos you see on recipes stay.</string>
+    <!-- Below that row. -->
+    <plurals name="clean_images_count">
+        <item quantity="one">%1$d image</item>
+        <item quantity="other">%1$d images</item>
+    </plurals>
+    <!-- Row. -->
+    <string name="clean_folders_action">Delete orphaned folders</string>
+    <string name="clean_folders_title">Delete orphaned folders?</string>
+    <string name="clean_folders_text">Mealie deletes folders that no longer belong to a recipe.</string>
+    <!-- Below that row. -->
+    <plurals name="clean_folders_count">
+        <item quantity="one">%1$d folder</item>
+        <item quantity="other">%1$d folders</item>
+    </plurals>
+    <!-- Below a row: nothing to delete. -->
+    <string name="clean_nothing">Nothing to do</string>
+
+    <!-- Admin page “Status” with checks of the server. -->
+    <!-- Page title. -->
+    <string name="server_title">Status</string>
+    <!-- Spoken label of a button. -->
+    <string name="server_copy">Copy details</string>
+    <!-- Copied text for bug reports: version, build, kind of database, version of the scraper. -->
+    <string name="server_details">Mealie %1$s (%2$s), database %3$s, scraper %4$s</string>
+    <!-- Short message. -->
+    <string name="server_copied">Details copied</string>
+    <!-- Heading. -->
+    <string name="server_check">Checks</string>
+    <string name="server_up_to_date">Mealie is up to date</string>
+    <string name="server_update">There is a new version</string>
+    <!-- Both placeholders are version numbers. -->
+    <string name="server_update_text">You have %1$s, the latest is %2$s. Updating only works on the server itself.</string>
+    <string name="server_https">The connection is encrypted</string>
+    <string name="server_no_https">The connection is not encrypted</string>
+    <string name="server_no_https_text">That’s fine in your home network. Away from home, better only use https.</string>
+    <string name="server_base_url">The address is set</string>
+    <string name="server_no_base_url">The address is missing</string>
+    <string name="server_no_base_url_text">Set BASE_URL in the server settings, otherwise links in emails and notifications lead nowhere.</string>
+    <string name="server_mail">Email is set up</string>
+    <string name="server_no_mail">Email is not set up</string>
+    <string name="server_no_mail_text">Without the SMTP settings on the server, Mealie can’t send invitations and password links.</string>
+    <string name="server_ldap_ready">LDAP is ready</string>
+    <string name="server_ldap_missing">LDAP is incomplete</string>
+    <!-- The placeholder is the name of a sign-in service. -->
+    <string name="server_oidc_ready">Sign-in with %1$s is ready</string>
+    <!-- The placeholder is the name of a sign-in service. -->
+    <string name="server_oidc_missing">Sign-in with %1$s is incomplete</string>
+    <string name="server_proxy_ready">Sign-in via proxy is ready</string>
+    <string name="server_proxy_missing">Sign-in via proxy is incomplete</string>
+    <string name="server_check_settings">Check the settings on the server.</string>
+    <!-- Heading. -->
+    <string name="server_test_mail">Test email</string>
+    <!-- Label of the text field for the address the test email goes to. -->
+    <string name="server_mail_to">To</string>
+    <!-- Short message. -->
+    <string name="server_mail_arrived">It arrived, check your inbox</string>
+    <!-- Short message. -->
+    <string name="server_mail_failed">That didn’t work. Check the SMTP settings on the server.</string>
+    <!-- Heading. The rows below each end with a number. -->
+    <string name="server_numbers">In numbers</string>
+    <string name="server_recipes">Recipes</string>
+    <string name="server_uncategorized">Without category</string>
+    <string name="server_untagged">Without tags</string>
+    <string name="server_users">Users</string>
+    <string name="server_households">Households</string>
+    <!-- Heading. -->
+    <string name="server_heading">Server</string>
+    <string name="server_version">Version</string>
+    <!-- The exact build of Mealie, a technical term. -->
+    <string name="server_build">Build</string>
+    <string name="server_database">Database</string>
+    <!-- The part of Mealie that reads recipes from websites. -->
+    <string name="server_scraper">Recipe scraper</string>
+    <string name="server_signup">Registration</string>
+    <!-- Value of that row. -->
+    <string name="server_signup_open">Open to everyone</string>
+    <!-- Value of that row. -->
+    <string name="server_signup_invite">By invitation only</string>
+    <!-- The next text follows at the end of the row. -->
+    <string name="server_token_time">Sign-in lasts</string>
+    <plurals name="server_token_hours">
+        <item quantity="one">%1$d hour</item>
+        <item quantity="other">%1$d hours</item>
+    </plurals>
+    <string name="server_default_group">Default group</string>
+    <string name="server_default_household">Default household</string>
+
+    <!-- Admin page “Backups”. A backup holds the whole server. -->
+    <!-- Short message: the file is on the phone. -->
+    <string name="backup_saved">Backup saved</string>
+    <!-- Short message. -->
+    <string name="backup_no_zip">This isn’t a backup. Mealie packs them as zip files.</string>
+    <!-- Short message. -->
+    <string name="backup_uploaded">Backup uploaded</string>
+    <!-- Page title. -->
+    <string name="backup_title">Backups</string>
+    <!-- Spoken label of a button. -->
+    <string name="backup_upload">Upload backup</string>
+    <string name="backup_text">A backup contains everything on the server: recipes, images, meal plans and users. Download it so there is a copy elsewhere.</string>
+    <!-- Button while it is working. -->
+    <string name="backup_busy">Backing up</string>
+    <!-- Button. -->
+    <string name="backup_now">Back up now</string>
+    <!-- Short message. -->
+    <string name="backup_created">Backup created</string>
+    <!-- Title. -->
+    <string name="backup_empty">No backup yet</string>
+    <string name="backup_empty_text">Create one before you change something big or update Mealie.</string>
+    <!-- 1 is the file name, 2 its size. -->
+    <string name="backup_file">%1$s, %2$s</string>
+    <!-- Row. -->
+    <string name="backup_download">Save to phone</string>
+    <!-- Row. -->
+    <string name="backup_restore_row">Restore this backup</string>
+    <!-- Title. Verb. -->
+    <string name="backup_restore">Restore</string>
+    <!-- The placeholder is a point in time, for example “Yesterday, 2:15 AM”. -->
+    <string name="backup_restore_title">The whole server goes back to the state of %1$s.</string>
+    <!-- A serious warning, be precise. -->
+    <string name="backup_restore_text">Everything added since then is gone: recipes, images, meal plans, shopping lists and users, for everyone. This can’t be undone. You may have to sign in again afterwards.</string>
+    <!-- Switch that has to be turned on first. -->
+    <string name="backup_restore_ok">Yes, the current state may be overwritten</string>
+    <string name="backup_restore_tip">Tip: create a fresh backup first.</string>
+    <!-- Button while it is working. -->
+    <string name="backup_restore_busy">Please wait, keep the app open</string>
+    <!-- Red button. -->
+    <string name="backup_restore_go">Overwrite everything</string>
+    <!-- Short message. -->
+    <string name="backup_restored">Backup restored</string>
+    <string name="backup_delete_title">Delete backup?</string>
+    <!-- 1 is a point in time, for example “Yesterday, 2:15 AM”, 2 the file name. -->
+    <string name="backup_delete_text">%1$s (%2$s) will be deleted from the server.</string>
+</resources>

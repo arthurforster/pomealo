@@ -1,5 +1,11 @@
 package app.mealie.client.ui.screens
 
+import androidx.annotation.StringRes
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import app.mealie.client.R
+import app.mealie.client.data.txt
+import app.mealie.client.ui.components.text
 import app.mealie.client.ui.theme.LocalDark
 import app.mealie.client.ui.theme.StatusBar
 import app.mealie.client.ui.components.travelled
@@ -152,10 +158,16 @@ class EditExtra(key: String, value: String) { var key by mutableStateOf(key); va
 /** Was mit dem Foto passieren soll, sobald gesichert wird. */
 sealed interface PhotoWish { data class New(val uri: Uri) : PhotoWish; data class FromLink(val url: String) : PhotoWish; data object Remove : PhotoWish }
 
+/** Ein Nährwert: Name des Felds bei Mealie, Beschriftung und Einheit. */
+class Nutrient(val key: String, @param:StringRes val label: Int, @param:StringRes val unit: Int)
+
 val NutrientFields = listOf(
-    Triple("calories", "Kalorien", "kcal"), Triple("carbohydrateContent", "Kohlenhydrate", "g"), Triple("sugarContent", "davon Zucker", "g"), Triple("proteinContent", "Eiweiß", "g"),
-    Triple("fatContent", "Fett", "g"), Triple("saturatedFatContent", "davon gesättigt", "g"), Triple("unsaturatedFatContent", "davon ungesättigt", "g"), Triple("transFatContent", "davon Transfett", "g"),
-    Triple("fiberContent", "Ballaststoffe", "g"), Triple("cholesterolContent", "Cholesterin", "mg"), Triple("sodiumContent", "Natrium", "mg"),
+    Nutrient("calories", R.string.nutrient_calories, R.string.nutrient_kcal), Nutrient("carbohydrateContent", R.string.nutrient_carbohydrates, R.string.nutrient_gram),
+    Nutrient("sugarContent", R.string.nutrient_sugar, R.string.nutrient_gram), Nutrient("proteinContent", R.string.nutrient_protein, R.string.nutrient_gram),
+    Nutrient("fatContent", R.string.nutrient_fat, R.string.nutrient_gram), Nutrient("saturatedFatContent", R.string.nutrient_saturated_fat, R.string.nutrient_gram),
+    Nutrient("unsaturatedFatContent", R.string.nutrient_unsaturated_fat, R.string.nutrient_gram), Nutrient("transFatContent", R.string.nutrient_trans_fat, R.string.nutrient_gram),
+    Nutrient("fiberContent", R.string.nutrient_fiber, R.string.nutrient_gram), Nutrient("cholesterolContent", R.string.nutrient_cholesterol, R.string.nutrient_milligram),
+    Nutrient("sodiumContent", R.string.nutrient_sodium, R.string.nutrient_milligram),
 )
 
 /** Bilder am Ende eines Schritts, wie sie die Weboberfläche anhängt. Mitten im Text bleiben sie stehen, wo sie sind. */
@@ -244,7 +256,7 @@ class EditVm(private val store: Store, private val slug: String) : ViewModel() {
                 }
                 r.notes.forEach { notes += EditNote(it.title, it.text, it.referenceId ?: UUID.randomUUID().toString()) }
                 raw.obj("extras")?.forEach { (k, v) -> extras += EditExtra(k, (v as? JsonPrimitive)?.contentOrNull ?: v.toString()) }
-                raw.obj("nutrition")?.let { n -> NutrientFields.forEach { (k) -> nutrition[k] = n.str(k) } }
+                raw.obj("nutrition")?.let { n -> NutrientFields.forEach { nutrition[it.key] = n.str(it.key) } }
                 raw.obj("settings")?.forEach { (k, _) -> settings[k] = raw.obj("settings")!!.flag(k) }
                 assets += raw.list("assets")
                 categories += raw.list("recipeCategory"); tags += raw.list("tags"); tools += raw.list("tools")
@@ -286,7 +298,7 @@ class EditVm(private val store: Store, private val slug: String) : ViewModel() {
         viewModelScope.launch {
             runCatching {
                 val icon = when { file.mime.startsWith("image/") -> "mdi-file-image"; file.extension == "pdf" -> "mdi-file-pdf-box"; else -> "mdi-file" }
-                store.api.upload("POST", "recipes/$slug/assets", "file", file.name, file.body(), "name" to file.base.ifBlank { "Anhang" }, "icon" to icon, "extension" to file.extension) as JsonObject
+                store.api.upload("POST", "recipes/$slug/assets", "file", file.name, file.body(), "name" to file.base.ifBlank { file.name }, "icon" to icon, "extension" to file.extension) as JsonObject
             }.onSuccess { assets += it; done(it) }.onFailure(store::fail)
             attaching = false
         }
@@ -325,7 +337,7 @@ class EditVm(private val store: Store, private val slug: String) : ViewModel() {
                         PhotoWish.Remove -> store.api.call("DELETE", "recipes/${saved.slug}/image")
                         null -> {}
                     }
-                }.onFailure { store.say(if (photo is PhotoWish.FromLink) "Gesichert, aber unter dem Link war kein Foto zu holen" else "Gesichert, nur das Foto nicht: ${it.readable()}") }
+                }.onFailure { store.say(if (photo is PhotoWish.FromLink) txt(R.string.edit_no_photo_at_link) else txt(R.string.edit_photo_failed, it.readable())) }
                 store.recipe(saved.slug)
             }.onSuccess { r -> if (r.slug != slug) store.forget(slug); before = state(); store.touchRecipes(); done(r) }.onFailure(store::fail)
             saving = false
@@ -348,7 +360,7 @@ class EditVm(private val store: Store, private val slug: String) : ViewModel() {
                 "ingredientReferences" to s.links.filter { it in refs }.map { json("referenceId" to it) }, "noteReferences" to s.noteLinks.filter { it in noteRefs }.map { json("referenceId" to it) },
             )
         }
-        fun num(s: String) = s.replace(',', '.').toDoubleOrNull() ?: 0.0
+        fun num(s: String) = Quantities.parse(s) ?: 0.0
         val patch = json(
             "name" to name.trim(), "description" to description.trim(), "recipeServings" to num(servings), "recipeYieldQuantity" to num(yieldAmount), "recipeYield" to yieldText.trim(),
             "orgURL" to link.trim().ifEmpty { null }, "recipeIngredient" to ing, "recipeInstructions" to ins, "recipeCategory" to categories.toList(), "tags" to tags.toList(), "tools" to tools.toList(),
@@ -380,7 +392,7 @@ class EditVm(private val store: Store, private val slug: String) : ViewModel() {
     /** Die Zeile mit festen Feldern, wie sie der Zutaten-Tray liefert. */
     fun settle(l: EditLine, amount: String, unit: JsonObject?, food: JsonObject?, sub: JsonObject?, note: String, others: List<JsonObject>) {
         val o = (l.raw ?: json()).with(
-            "quantity" to (amount.replace(',', '.').toDoubleOrNull() ?: 0.0), "unit" to unit, "food" to food, "referencedRecipe" to sub, "note" to note.trim(), "substitutions" to others, "display" to "", "referenceId" to l.ref,
+            "quantity" to (Quantities.parse(amount) ?: 0.0), "unit" to unit, "food" to food, "referencedRecipe" to sub, "note" to note.trim(), "substitutions" to others, "display" to "", "referenceId" to l.ref,
         )
         l.settle(o, MealieJson.decodeFromJsonElement<Ingredient>(o).line())
     }
@@ -425,11 +437,11 @@ fun EditScreen(route: Route.Edit) {
     Box(Modifier.fillMaxSize().background(c.background)) {
         Box(Modifier.fillMaxSize().hazeSource(state).background(c.background)) {
         val r = vm.recipe
-        if (r == null) { vm.error?.let { Empty(Ic.CloudOff, "Rezept nicht geladen", it.readable(), Modifier.statusBarsPadding().padding(top = 60.dp), "Erneut versuchen") { vm.load() } } }
+        if (r == null) { vm.error?.let { Empty(Ic.CloudOff, stringResource(R.string.edit_not_loaded), it.readable().text(), Modifier.statusBarsPadding().padding(top = 60.dp), stringResource(R.string.action_retry)) { vm.load() } } }
         else LazyColumn(Modifier.fillMaxSize().imePadding(), list, PaddingValues(start = 16.dp, end = 16.dp, top = statusBarHeight + 70.dp, bottom = 130.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             item("photo") {
                 val a = remember { Anchor() }
-                Box(Modifier.anchor(a).fillMaxWidth().aspectRatio(1.7f).pressable(scale = 0.98f, label = "Foto ändern") { tray.open(a.rect) { PhotoTray(vm, pick) } }.clip(CardShape).background(c.surfaceContainerHigh)) {
+                Box(Modifier.anchor(a).fillMaxWidth().aspectRatio(1.7f).pressable(scale = 0.98f, label = stringResource(R.string.edit_change_photo)) { tray.open(a.rect) { PhotoTray(vm, pick) } }.clip(CardShape).background(c.surfaceContainerHigh)) {
                     when (val p = vm.photo) {
                         is PhotoWish.New -> AsyncImage(p.uri, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
                         is PhotoWish.FromLink -> AsyncImage(p.url, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
@@ -437,26 +449,26 @@ fun EditScreen(route: Route.Edit) {
                         null -> DishImage(r.id, r.image, Modifier.fillMaxSize(), MealieApi.ImageSize.Full, r.name)
                     }
                     Row(Modifier.align(Alignment.BottomEnd).padding(12.dp).background(Color.Black.copy(alpha = 0.55f), CircleShape).padding(horizontal = 14.dp, vertical = 9.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
-                        Icon(Ic.Camera, null, Modifier.size(16.dp), Color.White); Text("Foto ändern", style = MaterialTheme.typography.titleSmall, color = Color.White)
+                        Icon(Ic.Camera, null, Modifier.size(16.dp), Color.White); Text(stringResource(R.string.edit_change_photo), style = MaterialTheme.typography.titleSmall, color = Color.White)
                     }
                 }
             }
-            item("name") { Field(vm.name, { vm.name = it }, "Name", style = MaterialTheme.typography.headlineSmall, container = c.surfaceContainerLowest, singleLine = false, maxLines = 3) }
-            item("desc") { Field(vm.description, { vm.description = it }, "Beschreibung", container = c.surfaceContainerLowest, singleLine = false) }
+            item("name") { Field(vm.name, { vm.name = it }, stringResource(R.string.edit_name), style = MaterialTheme.typography.headlineSmall, container = c.surfaceContainerLowest, singleLine = false, maxLines = 3) }
+            item("desc") { Field(vm.description, { vm.description = it }, stringResource(R.string.word_description), container = c.surfaceContainerLowest, singleLine = false) }
             item("nums") {
                 val number = KeyboardOptions(keyboardType = KeyboardType.Decimal)
                 Group {
                     Row(Modifier.divider(true, 0.dp, 0.dp), Arrangement.spacedBy(16.dp)) {
-                        TextRow("Portionen", vm.servings, { vm.servings = it }, Modifier.weight(1f), "4", keyboard = number)
-                        TextRow("Gesamtzeit", vm.total, { vm.total = it }, Modifier.weight(1f), "45 Min")
+                        TextRow(stringResource(R.string.edit_servings), vm.servings, { vm.servings = it }, Modifier.weight(1f), "4", keyboard = number)
+                        TextRow(stringResource(R.string.edit_total_time), vm.total, { vm.total = it }, Modifier.weight(1f), stringResource(R.string.edit_total_time_hint))
                     }
                     Row(Modifier.divider(true, 0.dp, 0.dp), Arrangement.spacedBy(16.dp)) {
-                        TextRow("Vorbereitung", vm.prep, { vm.prep = it }, Modifier.weight(1f), "15 Min")
-                        TextRow("Kochzeit", vm.perform, { vm.perform = it }, Modifier.weight(1f), "30 Min")
+                        TextRow(stringResource(R.string.edit_prep_time), vm.prep, { vm.prep = it }, Modifier.weight(1f), stringResource(R.string.edit_prep_time_hint))
+                        TextRow(stringResource(R.string.edit_cook_time), vm.perform, { vm.perform = it }, Modifier.weight(1f), stringResource(R.string.edit_cook_time_hint))
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                        TextRow("Ergibt (Menge)", vm.yieldAmount, { vm.yieldAmount = it }, Modifier.weight(1f), "2", keyboard = number)
-                        TextRow("Ergibt (was)", vm.yieldText, { vm.yieldText = it }, Modifier.weight(1f), "Brote")
+                        TextRow(stringResource(R.string.edit_yield_amount), vm.yieldAmount, { vm.yieldAmount = it }, Modifier.weight(1f), "2", keyboard = number)
+                        TextRow(stringResource(R.string.edit_yield_what), vm.yieldText, { vm.yieldText = it }, Modifier.weight(1f), stringResource(R.string.edit_yield_what_hint))
                     }
                 }
             }
@@ -466,92 +478,92 @@ fun EditScreen(route: Route.Edit) {
                     vm.categories.forEach { o -> androidx.compose.runtime.key(o.id) { Chip(o.name, true, icon = Ic.X) { vm.categories.removeAll { it.id == o.id } } } }
                     vm.tags.forEach { o -> androidx.compose.runtime.key(o.id) { Chip(o.name, false, icon = Ic.X) { vm.tags.removeAll { it.id == o.id } } } }
                     vm.tools.forEach { o -> androidx.compose.runtime.key(o.id) { Chip(o.name, false, icon = Ic.CookingPot) { vm.tools.removeAll { it.id == o.id } } } }
-                    Chip("Kategorien, Tags, Geräte", false, Modifier.anchor(a), Ic.Plus) { tray.open(a.rect) { OrganizerTray(vm) } }
+                    Chip(stringResource(R.string.edit_organize), false, Modifier.anchor(a), Ic.Plus) { tray.open(a.rect) { OrganizerTray(vm) } }
                 }
             }
-            item("ti") { SectionTitle("Zutaten", Modifier.padding(top = 18.dp)) }
+            item("ti") { SectionTitle(stringResource(R.string.edit_ingredients), Modifier.padding(top = 18.dp)) }
             itemsIndexed(vm.ingredients, { _, l -> l.key }, { _, _ -> "l" }) { _, l ->
                 ReorderableItem(reorder, l.key) { dragging ->
                     Column {
                         SectionField(l)
                         LineRow(dragging, Modifier.draggableHandle(onDragStarted = { haptics.performHapticFeedback(HapticFeedbackType.LongPress) }), { a -> tray.open(a) { IngredientTray(vm, l) } }) {
                             Focus(vm, l)
-                            Field(l.text, { vm.typed(l, it) }, "250 g Mehl", Modifier.focusRequester(l.focus), keyboard = KeyboardOptions(KeyboardCapitalization.Sentences, imeAction = ImeAction.Next), actions = KeyboardActions(onNext = { vm.addLine(vm.ingredients, l) }), container = c.surfaceContainerLowest, singleLine = false)
+                            Field(l.text, { vm.typed(l, it) }, stringResource(R.string.edit_ingredient_hint), Modifier.focusRequester(l.focus), keyboard = KeyboardOptions(KeyboardCapitalization.Sentences, imeAction = ImeAction.Next), actions = KeyboardActions(onNext = { vm.addLine(vm.ingredients, l) }), container = c.surfaceContainerLowest, singleLine = false)
                         }
                     }
                 }
             }
-            item("ai") { AddRow("Zutat") { vm.addLine(vm.ingredients) } }
-            item("ts") { SectionTitle("Zubereitung", Modifier.padding(top = 18.dp)) }
+            item("ai") { AddRow(stringResource(R.string.edit_add_ingredient)) { vm.addLine(vm.ingredients) } }
+            item("ts") { SectionTitle(stringResource(R.string.edit_steps), Modifier.padding(top = 18.dp)) }
             itemsIndexed(vm.steps, { _, l -> l.key }, { _, _ -> "s" }) { i, l ->
                 ReorderableItem(reorder, l.key) { dragging ->
                     Column {
                         SectionField(l)
                         LineRow(dragging, Modifier.draggableHandle(onDragStarted = { haptics.performHapticFeedback(HapticFeedbackType.LongPress) }), { a -> tray.open(a) { StepTray(vm, l) { target = l; if (it) stepPhoto.camera() else stepPhoto.gallery() } } }) {
                             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                if (l.headed) Field(l.head, { l.head = it }, "Kurztitel", container = c.surfaceContainerLowest, style = MaterialTheme.typography.titleMedium)
+                                if (l.headed) Field(l.head, { l.head = it }, stringResource(R.string.edit_step_title), container = c.surfaceContainerLowest, style = MaterialTheme.typography.titleMedium)
                                 Focus(vm, l)
-                                Field(l.text, { vm.typedStep(l, it) }, "Schritt ${i + 1}", Modifier.focusRequester(l.focus), keyboard = KeyboardOptions(KeyboardCapitalization.Sentences), container = c.surfaceContainerLowest, singleLine = false, minLines = 2, maxLines = 14)
+                                Field(l.text, { vm.typedStep(l, it) }, stringResource(R.string.edit_step, i + 1), Modifier.focusRequester(l.focus), keyboard = KeyboardOptions(KeyboardCapitalization.Sentences), container = c.surfaceContainerLowest, singleLine = false, minLines = 2, maxLines = 14)
                                 StepExtras(vm, l)
                             }
                         }
                     }
                 }
             }
-            item("as") { AddRow("Schritt") { vm.addLine(vm.steps) } }
+            item("as") { AddRow(stringResource(R.string.edit_add_step)) { vm.addLine(vm.steps) } }
 
-            item("tn") { SectionTitle("Notizen", Modifier.padding(top = 18.dp)) }
+            item("tn") { SectionTitle(stringResource(R.string.edit_notes), Modifier.padding(top = 18.dp)) }
             items(vm.notes, key = { it.key }) { n ->
                 Row(Modifier.animateItem(Springs.fade(), Springs.offset, Springs.fade()).fillMaxWidth().background(c.surfaceContainerLowest, CardShape)) {
                     Column(Modifier.weight(1f)) {
-                        Field(n.title, { n.title = it }, "Titel", container = Color.Transparent, style = MaterialTheme.typography.titleMedium, keyboard = KeyboardOptions(KeyboardCapitalization.Sentences))
-                        Field(n.text, { n.text = it }, "Tipp, Variante, Lagerung …", Modifier.padding(bottom = 4.dp), container = Color.Transparent, singleLine = false, maxLines = 14, keyboard = KeyboardOptions(KeyboardCapitalization.Sentences))
+                        Field(n.title, { n.title = it }, stringResource(R.string.word_title), container = Color.Transparent, style = MaterialTheme.typography.titleMedium, keyboard = KeyboardOptions(KeyboardCapitalization.Sentences))
+                        Field(n.text, { n.text = it }, stringResource(R.string.edit_note_hint), Modifier.padding(bottom = 4.dp), container = Color.Transparent, singleLine = false, maxLines = 14, keyboard = KeyboardOptions(KeyboardCapitalization.Sentences))
                     }
-                    Box(pressIcon { vm.notes.remove(n) }.size(44.dp, 52.dp), Alignment.Center) { Icon(Ic.X, "Notiz entfernen", Modifier.size(18.dp), c.onSurfaceVariant) }
+                    Box(pressIcon { vm.notes.remove(n) }.size(44.dp, 52.dp), Alignment.Center) { Icon(Ic.X, stringResource(R.string.edit_note_remove), Modifier.size(18.dp), c.onSurfaceVariant) }
                 }
             }
-            item("an") { AddRow("Notiz") { vm.notes += EditNote("", "", UUID.randomUUID().toString()) } }
+            item("an") { AddRow(stringResource(R.string.edit_add_note)) { vm.notes += EditNote("", "", UUID.randomUUID().toString()) } }
 
-            item("tf") { SectionTitle("Anhänge", Modifier.padding(top = 18.dp)) }
+            item("tf") { SectionTitle(stringResource(R.string.edit_assets), Modifier.padding(top = 18.dp)) }
             if (vm.assets.isNotEmpty()) item("files") {
                 Group {
                     vm.assets.forEachIndexed { i, f ->
                         val a = remember(f) { Anchor() }
-                        MenuRow(if (f.str("icon") == "mdi-file-image") Ic.Image else Ic.FileText, f.name, modifier = Modifier.anchor(a), divider = i < vm.assets.lastIndex, trailing = { Icon(Ic.X, "Entfernen", pressIcon { vm.assets.remove(f) }.size(18.dp), c.onSurfaceVariant) }) { openAsset(app, ctx, r.id, f.str("fileName")) }
+                        MenuRow(if (f.str("icon") == "mdi-file-image") Ic.Image else Ic.FileText, f.name, modifier = Modifier.anchor(a), divider = i < vm.assets.lastIndex, trailing = { Icon(Ic.X, stringResource(R.string.action_remove), pressIcon { vm.assets.remove(f) }.size(18.dp), c.onSurfaceVariant) }) { openAsset(app, ctx, r.id, f.str("fileName")) }
                     }
                 }
             }
-            item("af") { PillButton(if (vm.attaching) "Wird hochgeladen" else "Datei", Modifier.fillMaxWidth(), Ic.Plus, loading = vm.attaching, container = c.surfaceContainerHigh, content = c.onSurface, height = 50.dp) { file(arrayOf("*/*")) } }
+            item("af") { PillButton(if (vm.attaching) stringResource(R.string.edit_uploading) else stringResource(R.string.edit_add_file), Modifier.fillMaxWidth(), Ic.Plus, loading = vm.attaching, container = c.surfaceContainerHigh, content = c.onSurface, height = 50.dp) { file(arrayOf("*/*")) } }
 
             item("more") {
                 Column(Modifier.padding(top = 18.dp), Arrangement.spacedBy(10.dp)) {
-                    SectionTitle("Weitere Angaben")
+                    SectionTitle(stringResource(R.string.edit_more_details))
                     Group {
-                        TextRow("Original-Link", vm.link, { vm.link = it }, hint = "https://…", divider = true, keyboard = KeyboardOptions(keyboardType = KeyboardType.Uri))
-                        FoldRow("Nährwerte pro Portion", vm.nutrition.values.count { it.isNotBlank() }.let { if (it == 0) null else "$it Werte" }, showNutrition, true) { showNutrition = !showNutrition }
+                        TextRow(stringResource(R.string.edit_link), vm.link, { vm.link = it }, hint = "https://…", divider = true, keyboard = KeyboardOptions(keyboardType = KeyboardType.Uri))
+                        FoldRow(stringResource(R.string.edit_nutrition), vm.nutrition.values.count { it.isNotBlank() }.let { if (it == 0) null else pluralStringResource(R.plurals.edit_nutrition_count, it, it) }, showNutrition, true) { showNutrition = !showNutrition }
                         Fold(showNutrition) {
-                            NutrientFields.forEachIndexed { i, (k, l, u) -> TextRow("$l ($u)", vm.nutrition[k].orEmpty(), { vm.nutrition[k] = it }, divider = true, hint = if (i == 0) "350" else "", keyboard = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Next)) }
-                            Hint("Zeigt das Rezept erst, wenn unter Einstellungen „Nährwerte zeigen“ an ist.", Modifier.padding(vertical = 10.dp))
+                            NutrientFields.forEachIndexed { i, f -> TextRow(stringResource(R.string.nutrient_field, stringResource(f.label), stringResource(f.unit)), vm.nutrition[f.key].orEmpty(), { vm.nutrition[f.key] = it }, divider = true, hint = if (i == 0) "350" else "", keyboard = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Next)) }
+                            Hint(stringResource(R.string.edit_nutrition_hint), Modifier.padding(vertical = 10.dp))
                         }
-                        FoldRow("Einstellungen", null, showSettings, vm.members.size > 1 || user?.advanced == true) { showSettings = !showSettings }
+                        FoldRow(stringResource(R.string.edit_settings), null, showSettings, vm.members.size > 1 || user?.advanced == true) { showSettings = !showSettings }
                         Fold(showSettings) {
                             val mine = user?.id == r.userId
                             RecipeSwitches(vm.settings, mine) { k, on -> vm.settings[k] = on }
                         }
                         if (vm.members.size > 1 && (user?.admin == true || user?.id == r.userId)) {
                             val a = remember { Anchor() }
-                            MenuRow(null, "Gehört", value = vm.members.firstOrNull { it.id == vm.owner }?.str("fullName"), modifier = Modifier.anchor(a), chevron = true, divider = user?.advanced == true) {
-                                tray.open(a.rect) { Choose("Wem gehört das Rezept?", vm.members, { it.id == vm.owner }, { it.str("fullName").ifBlank { it.str("username") } }) { if (it != null) vm.owner = it.id; tray.close() } }
+                            MenuRow(null, stringResource(R.string.edit_owner), value = vm.members.firstOrNull { it.id == vm.owner }?.str("fullName"), modifier = Modifier.anchor(a), chevron = true, divider = user?.advanced == true) {
+                                tray.open(a.rect) { Choose(stringResource(R.string.edit_owner_title), vm.members, { it.id == vm.owner }, { it.str("fullName").ifBlank { it.str("username") } }) { if (it != null) vm.owner = it.id; tray.close() } }
                             }
                         }
                         if (user?.advanced == true || vm.extras.isNotEmpty()) {
                             vm.extras.forEach { e -> androidx.compose.runtime.key(e.id) {
                                 Row(Modifier.divider(true, 0.dp, 0.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
-                                    TextRow("Feld", e.key, { e.key = it }, Modifier.weight(1f)); TextRow("Wert", e.value, { e.value = it }, Modifier.weight(1.4f))
-                                    Icon(Ic.X, "Feld entfernen", pressIcon { vm.extras.remove(e) }.size(18.dp), c.onSurfaceVariant)
+                                    TextRow(stringResource(R.string.edit_extra_key), e.key, { e.key = it }, Modifier.weight(1f)); TextRow(stringResource(R.string.edit_extra_value), e.value, { e.value = it }, Modifier.weight(1.4f))
+                                    Icon(Ic.X, stringResource(R.string.edit_extra_remove), pressIcon { vm.extras.remove(e) }.size(18.dp), c.onSurfaceVariant)
                                 }
                             } }
-                            MenuRow(Ic.Plus, "Zusatzfeld für die API", c.primary) { vm.extras += EditExtra("", "") }
+                            MenuRow(Ic.Plus, stringResource(R.string.edit_extra_add), c.primary) { vm.extras += EditExtra("", "") }
                         }
                     }
                 }
@@ -565,8 +577,8 @@ fun EditScreen(route: Route.Edit) {
         EdgeBlur(state, Modifier.graphicsLayer { alpha = night.value })
         CompositionLocalProvider(LocalGlass provides state) {
         Row(Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-            RoundButton(Ic.X, "Schließen") { leave() }
-            PillButton("Sichern", height = 44.dp, enabled = vm.name.isNotBlank() && vm.dirty && !vm.attaching, loading = vm.saving) {
+            RoundButton(Ic.X, stringResource(R.string.edit_close)) { leave() }
+            PillButton(stringResource(R.string.action_save), height = 44.dp, enabled = vm.name.isNotBlank() && vm.dirty && !vm.attaching, loading = vm.saving) {
                 vm.save({ u -> withContext(Dispatchers.IO) { photoUpload(ctx, u) } }) { saved ->
                     nav.back()
                     val top = nav.top
@@ -591,10 +603,10 @@ private fun LineRow(dragging: Boolean, handle: Modifier, onMenu: (androidx.compo
         Modifier.fillMaxWidth().graphicsLayer { val s = 1f + 0.03f * lift; scaleX = s; scaleY = s }.shadow((14 * lift.coerceIn(0f, 1f)).dp, RoundedCornerShape(16.dp)).clip(RoundedCornerShape(16.dp)).background(c.surfaceContainerLowest),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(handle.padding(start = 6.dp).size(36.dp, 48.dp), Alignment.Center) { Icon(Ic.GripVertical, "Verschieben", Modifier.size(20.dp), c.outline) }
+        Box(handle.padding(start = 6.dp).size(36.dp, 48.dp), Alignment.Center) { Icon(Ic.GripVertical, stringResource(R.string.edit_move), Modifier.size(20.dp), c.outline) }
         Box(Modifier.weight(1f)) { content() }
         val a = remember { Anchor() }
-        Box(Modifier.anchor(a).then(pressIcon { onMenu(a.rect) }).size(44.dp, 48.dp), Alignment.Center) { Icon(Ic.Ellipsis, "Mehr zu dieser Zeile", Modifier.size(20.dp), c.onSurfaceVariant) }
+        Box(Modifier.anchor(a).then(pressIcon { onMenu(a.rect) }).size(44.dp, 48.dp), Alignment.Center) { Icon(Ic.Ellipsis, stringResource(R.string.edit_line_more), Modifier.size(20.dp), c.onSurfaceVariant) }
     }
 }
 
@@ -609,9 +621,9 @@ private fun Discard(onDiscard: () -> Unit) {
     val tray = LocalTray.current
     val c = MaterialTheme.colorScheme
     Column(Modifier.padding(24.dp), Arrangement.spacedBy(12.dp)) {
-        Text("Änderungen verwerfen?", style = MaterialTheme.typography.headlineMedium)
-        PillButton("Verwerfen", Modifier.fillMaxWidth(), container = c.error, content = c.onError) { tray.close(); onDiscard() }
-        PillButton("Weiter bearbeiten", Modifier.fillMaxWidth(), container = c.surfaceContainerHigh, content = c.onSurface) { tray.close() }
+        Text(stringResource(R.string.discard_title), style = MaterialTheme.typography.headlineMedium)
+        PillButton(stringResource(R.string.discard_action), Modifier.fillMaxWidth(), container = c.error, content = c.onError) { tray.close(); onDiscard() }
+        PillButton(stringResource(R.string.edit_keep_editing), Modifier.fillMaxWidth(), container = c.surfaceContainerHigh, content = c.onSurface) { tray.close() }
     }
 }
 

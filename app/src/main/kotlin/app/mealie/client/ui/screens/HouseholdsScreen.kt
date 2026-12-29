@@ -18,9 +18,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.mealie.client.R
 import app.mealie.client.data.flag
 import app.mealie.client.data.id
 import app.mealie.client.data.json
@@ -28,6 +31,7 @@ import app.mealie.client.data.list
 import app.mealie.client.data.name
 import app.mealie.client.data.obj
 import app.mealie.client.data.str
+import app.mealie.client.data.txt
 import app.mealie.client.data.with
 import app.mealie.client.ui.LocalApp
 import app.mealie.client.ui.LocalNav
@@ -63,11 +67,11 @@ fun HouseholdsScreen() {
     val c = MaterialTheme.colorScheme
     val load = rememberLoad("households") { all("admin/households") }
     val plus = remember { Anchor() }
-    LoadPage("Haushalte", load, actions = { RoundButton(Ic.Plus, "Neuer Haushalt", Modifier.anchor(plus)) { tray.open(plus.rect) { NewHouseholdTray { load.reload() } } } }) { l ->
+    LoadPage(stringResource(R.string.households_title), load, actions = { RoundButton(Ic.Plus, stringResource(R.string.households_new), Modifier.anchor(plus)) { tray.open(plus.rect) { NewHouseholdTray { load.reload() } } } }) { l ->
         itemsIndexed(l, key = { _, h -> h.id }) { i, h ->
             GroupLine(i == 0, i == l.lastIndex, Modifier, { nav.go(Route.Panel(Sub.HouseholdEdit, h.id)) }) {
                 val n = h.list("users").size
-                Lines(h.name, h.str("group") + " · " + if (n == 1) "1 Person" else "$n Personen")
+                Lines(h.name, stringResource(R.string.two_facts, h.str("group"), pluralStringResource(R.plurals.people_count, n, n)))
                 Icon(Ic.ChevronRight, null, Modifier.size(17.dp), c.outline)
             }
         }
@@ -86,15 +90,15 @@ private fun NewHouseholdTray(done: () -> Unit) {
     var busy by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { runCatching { app.api.all("admin/groups") }.onSuccess { groups = it; group = it.firstOrNull { g -> g.name == me?.group } ?: it.firstOrNull() }.onFailure(app.store::fail) }
     TrayPages(page, { it }) { p ->
-        if (p == 1) Choose("Gruppe", groups, { it.id == group?.id }, { it.name }, onBack = { page = 0 }) { group = it ?: group; page = 0 }
+        if (p == 1) Choose(stringResource(R.string.households_group), groups, { it.id == group?.id }, { it.name }, onBack = { page = 0 }) { group = it ?: group; page = 0 }
         else Column(Modifier.padding(24.dp), Arrangement.spacedBy(12.dp)) {
-            Text("Neuer Haushalt", style = MaterialTheme.typography.headlineMedium)
+            Text(stringResource(R.string.households_new), style = MaterialTheme.typography.headlineMedium)
             Group {
-                TextRow("Name", name, { name = it }, divider = (groups?.size ?: 0) > 1, keyboard = KeyboardOptions(KeyboardCapitalization.Words))
-                if ((groups?.size ?: 0) > 1) MenuRow(null, "Gruppe", value = group?.name, chevron = true) { page = 1 }
+                TextRow(stringResource(R.string.households_name), name, { name = it }, divider = (groups?.size ?: 0) > 1, keyboard = KeyboardOptions(KeyboardCapitalization.Words))
+                if ((groups?.size ?: 0) > 1) MenuRow(null, stringResource(R.string.households_group), value = group?.name, chevron = true) { page = 1 }
             }
-            Hint("Haushalte in derselben Gruppe teilen sich Rezepte. Planer und Einkaufslisten bleiben getrennt.")
-            PillButton("Anlegen", Modifier.fillMaxWidth(), enabled = name.isNotBlank() && group != null, loading = busy) {
+            Hint(stringResource(R.string.households_hint))
+            PillButton(stringResource(R.string.action_create), Modifier.fillMaxWidth(), enabled = name.isNotBlank() && group != null, loading = busy) {
                 busy = true
                 app.scope.launch { runCatching { app.api.call("POST", "admin/households", json("name" to name.trim(), "groupId" to group!!.id)) }.onSuccess { tray.close(); done() }.onFailure(app.store::fail); busy = false }
             }
@@ -115,14 +119,14 @@ fun HouseholdEditScreen(id: String) {
     var busy by remember { mutableStateOf(false) }
     if (name == null && h != null) name = h.name
     fun body(x: JsonObject) = json("id" to x.id, "groupId" to x.str("groupId"), "name" to x.name, "preferences" to x.obj("preferences"))
-    LoadPage(h?.name ?: "Haushalt", load, actions = {
+    LoadPage(h?.name ?: stringResource(R.string.households_one), load, actions = {
         SaveButton(h != null && !name.isNullOrBlank() && name != h.name, busy) {
             busy = true
             val n = h!!.with("name" to name!!.trim())
-            app.scope.launch { runCatching { app.api.call("PUT", "admin/households/$id", body(n)) }.onSuccess { load.show(n); app.store.refreshProfile(); app.store.say("Gesichert") }.onFailure(app.store::fail); busy = false }
+            app.scope.launch { runCatching { app.api.call("PUT", "admin/households/$id", body(n)) }.onSuccess { load.show(n); app.store.refreshProfile(); app.store.say(R.string.message_saved) }.onFailure(app.store::fail); busy = false }
         }
     }) { v ->
-        item("n") { Group { TextRow("Name", name.orEmpty(), { name = it }, keyboard = KeyboardOptions(KeyboardCapitalization.Words)) } }
+        item("n") { Group { TextRow(stringResource(R.string.households_name), name.orEmpty(), { name = it }, keyboard = KeyboardOptions(KeyboardCapitalization.Words)) } }
         // Frisch angelegte Haushalte haben noch keine Einstellungen; dann gilt, was Mealie sonst vorgibt.
         (v.obj("preferences") ?: json("privateHousehold" to true, "showAnnouncements" to true, "lockRecipeEditsFromOtherHouseholds" to true, "firstDayOfWeek" to 1)).let { p ->
             item("p") {
@@ -140,10 +144,10 @@ fun HouseholdEditScreen(id: String) {
         item("d") {
             val n = v.list("users").size
             Column(Modifier.padding(top = 14.dp), Arrangement.spacedBy(8.dp)) {
-                if (n > 0) Hint(if (n == 1) "Hier wohnt noch jemand. Löschen geht erst, wenn der Haushalt leer ist." else "Hier wohnen noch $n Personen. Löschen geht erst, wenn der Haushalt leer ist.")
+                if (n > 0) Hint(pluralStringResource(R.plurals.households_not_empty, n, n))
                 else Group {
                     val a = remember { Anchor() }
-                    MenuRow(Ic.Trash, "Haushalt löschen", c.error, modifier = Modifier.anchor(a)) { tray.confirm(a.rect, "„${v.name}“ löschen?", "Planer, Einkaufslisten und Kochbücher dieses Haushalts gehen mit verloren.", "Löschen") { app.api.call("DELETE", "admin/households/$id"); tray.close(); nav.back() } }
+                    MenuRow(Ic.Trash, stringResource(R.string.households_delete), c.error, modifier = Modifier.anchor(a)) { tray.confirm(a.rect, txt(R.string.households_delete_title, v.name), txt(R.string.households_delete_text), txt(R.string.action_delete)) { app.api.call("DELETE", "admin/households/$id"); tray.close(); nav.back() } }
                 }
             }
         }
@@ -157,13 +161,13 @@ fun GroupsScreen() {
     val c = MaterialTheme.colorScheme
     val load = rememberLoad("groups") { all("admin/groups") }
     val plus = remember { Anchor() }
-    LoadPage("Gruppen", load, actions = { RoundButton(Ic.Plus, "Neue Gruppe", Modifier.anchor(plus)) { tray.open(plus.rect) { GroupTray(null) { load.reload() } } } }) { l ->
-        item("h") { Hint("Eine Gruppe ist eine eigene Welt: Rezepte, Kategorien und Lebensmittel sehen nur ihre Haushalte.", Modifier.padding(bottom = 14.dp)) }
+    LoadPage(stringResource(R.string.groups_title), load, actions = { RoundButton(Ic.Plus, stringResource(R.string.groups_new), Modifier.anchor(plus)) { tray.open(plus.rect) { GroupTray(null) { load.reload() } } } }) { l ->
+        item("h") { Hint(stringResource(R.string.groups_hint), Modifier.padding(bottom = 14.dp)) }
         itemsIndexed(l, key = { _, g -> g.id }) { i, g ->
             val a = remember { Anchor() }
             GroupLine(i == 0, i == l.lastIndex, Modifier.anchor(a), { tray.open(a.rect) { GroupTray(g) { load.reload() } } }) {
                 val h = g.list("households").size; val u = g.list("users").size
-                Lines(g.name, (if (h == 1) "1 Haushalt" else "$h Haushalte") + " · " + if (u == 1) "1 Person" else "$u Personen")
+                Lines(g.name, stringResource(R.string.two_facts, pluralStringResource(R.plurals.households_count, h, h), pluralStringResource(R.plurals.people_count, u, u)))
                 Icon(Ic.ChevronRight, null, Modifier.size(17.dp), c.outline)
             }
         }
@@ -191,18 +195,18 @@ private fun GroupTray(g: JsonObject?, done: () -> Unit) {
         }
     }
     TrayPages(sure, { if (it) 1 else 0 }) { s ->
-        if (s && g != null) Confirm("„${g.name}“ löschen?", "Alle Rezepte, Haushalte, Kategorien und Lebensmittel dieser Gruppe gehen verloren.", "Löschen", back = { sure = false }) { app.api.call("DELETE", "admin/groups/${g.id}"); tray.close(); done() }
+        if (s && g != null) Confirm(stringResource(R.string.households_delete_title, g.name), stringResource(R.string.groups_delete_text), stringResource(R.string.action_delete), back = { sure = false }) { app.api.call("DELETE", "admin/groups/${g.id}"); tray.close(); done() }
         else Column(Modifier.padding(24.dp), Arrangement.spacedBy(12.dp)) {
-            Text(if (g == null) "Neue Gruppe" else g.name, style = MaterialTheme.typography.headlineMedium)
+            Text(if (g == null) stringResource(R.string.groups_new) else g.name, style = MaterialTheme.typography.headlineMedium)
             Group {
-                TextRow("Name", name, { name = it }, divider = prefs != null, keyboard = KeyboardOptions(KeyboardCapitalization.Words))
+                TextRow(stringResource(R.string.households_name), name, { name = it }, divider = prefs != null, keyboard = KeyboardOptions(KeyboardCapitalization.Words))
                 prefs?.let { p ->
-                    SwitchRow("Private Gruppe", p.flag("privateGroup"), sub = "Nichts ist ohne Anmeldung zu sehen", divider = true) { prefs = p.with("privateGroup" to it) }
-                    if ("showAnnouncements" in p) SwitchRow("Neuigkeiten von Mealie", p.flag("showAnnouncements"), sub = "Hinweise zu neuen Versionen im Browser") { prefs = p.with("showAnnouncements" to it) }
+                    SwitchRow(stringResource(R.string.group_private), p.flag("privateGroup"), sub = stringResource(R.string.groups_private_sub), divider = true) { prefs = p.with("privateGroup" to it) }
+                    if ("showAnnouncements" in p) SwitchRow(stringResource(R.string.mealie_news), p.flag("showAnnouncements"), sub = stringResource(R.string.mealie_news_sub)) { prefs = p.with("showAnnouncements" to it) }
                 }
             }
-            PillButton(if (g == null) "Anlegen" else "Sichern", Modifier.fillMaxWidth(), enabled = name.isNotBlank(), loading = busy) { save() }
-            if (g != null) if (g.list("users").isEmpty()) MenuRow(Ic.Trash, "Gruppe löschen", c.error) { sure = true } else Hint("Löschen geht erst, wenn niemand mehr in der Gruppe ist.")
+            PillButton(if (g == null) stringResource(R.string.action_create) else stringResource(R.string.action_save), Modifier.fillMaxWidth(), enabled = name.isNotBlank(), loading = busy) { save() }
+            if (g != null) if (g.list("users").isEmpty()) MenuRow(Ic.Trash, stringResource(R.string.groups_delete), c.error) { sure = true } else Hint(stringResource(R.string.groups_not_empty))
         }
     }
 }

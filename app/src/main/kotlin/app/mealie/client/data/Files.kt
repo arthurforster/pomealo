@@ -11,6 +11,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.FileProvider
+import app.mealie.client.R
 import app.mealie.client.ui.LocalApp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -34,7 +35,7 @@ class PickedFile(private val ctx: Context, val uri: Uri) {
                 if (it.moveToFirst()) { n = it.getString(0); if (!it.isNull(1)) s = it.getLong(1) }
             }
         }
-        name = n ?: uri.lastPathSegment?.substringAfterLast('/') ?: "datei"; size = s
+        name = n ?: uri.lastPathSegment?.substringAfterLast('/') ?: "file"; size = s
         mime = ctx.contentResolver.getType(uri) ?: mimeOf(name)
     }
 
@@ -85,15 +86,15 @@ fun rememberSaveAs(mime: String, onDone: () -> Unit = {}): (String, suspend (jav
     val l = rememberLauncherForActivityResult(androidx.compose.runtime.remember(mime) { ActivityResultContracts.CreateDocument(mime) }) { to ->
         val write = job[0]
         if (to != null && write != null) {
-            app.store.say("Wird gespeichert"); onDone()
+            app.store.say(R.string.file_saving); onDone()
             app.scope.launch {
                 runCatching { withContext(Dispatchers.IO) { ctx.contentResolver.openOutputStream(to, "wt")!!.use { write(it) } } }
-                    .onSuccess { app.store.say("Gespeichert") }
+                    .onSuccess { app.store.say(R.string.file_saved) }
                     .onFailure { e -> runCatching { android.provider.DocumentsContract.deleteDocument(ctx.contentResolver, to) }; app.store.fail(e) }
             }
         }
     }
-    return { name, write -> job[0] = write; runCatching { l.launch(name) }.onFailure { app.store.say("Auf diesem Handy fehlt eine Dateien-App") } }
+    return { name, write -> job[0] = write; runCatching { l.launch(name) }.onFailure { app.store.say(R.string.file_no_app) } }
 }
 
 /** Dateiauswahl für Archive und Anhänge. */
@@ -102,7 +103,7 @@ fun rememberPickFile(onPick: (PickedFile) -> Unit): (Array<String>) -> Unit {
     val app = LocalApp.current
     val ctx = LocalContext.current
     val l = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { if (it != null) onPick(PickedFile(ctx.applicationContext, it)) }
-    return { types -> runCatching { l.launch(types) }.onFailure { app.store.say("Auf diesem Handy fehlt eine Dateien-App") } }
+    return { types -> runCatching { l.launch(types) }.onFailure { app.store.say(R.string.file_no_app) } }
 }
 
 class PhotoPicker(val gallery: () -> Unit, val camera: () -> Unit)
@@ -120,7 +121,7 @@ fun rememberPhotoPicker(onPick: (Uri) -> Unit): PhotoPicker {
         camera = {
             val f = File(ctx.cacheDir, "shots").apply { mkdirs() }.resolve("${java.util.UUID.randomUUID()}.jpg")
             val u = FileProvider.getUriForFile(ctx, "${ctx.packageName}.files", f); shot.value = u
-            runCatching { camera.launch(u) }.onFailure { app.store.say("Keine Kamera-App gefunden") }
+            runCatching { camera.launch(u) }.onFailure { app.store.say(R.string.file_no_camera) }
         },
     )
 }

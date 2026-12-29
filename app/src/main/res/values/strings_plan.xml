@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tab “Meal Plan”: one week with a card per day. -->
+    <!-- Page title with the number of the calendar week. -->
+    <string name="plan_week_title">Week %1$d</string>
+    <!-- Button in the header that jumps back to this week. Space is tight. -->
+    <string name="plan_today">Today</string>
+    <!-- Spoken label of the same button. -->
+    <string name="plan_to_current">Go to the current week</string>
+    <!-- Spoken label of an arrow. -->
+    <string name="plan_previous">Previous week</string>
+    <!-- Spoken label of an arrow. -->
+    <string name="plan_next">Next week</string>
+    <!-- Heading above dishes planned for the week without a fixed day. -->
+    <string name="plan_whole_week_card">Sometime this week</string>
+    <!-- Spoken label of the dice. -->
+    <string name="plan_roll">Random dish</string>
+    <!-- Spoken label of the plus on a day. -->
+    <string name="plan_add">Add a dish</string>
+    <!-- Button: puts the ingredients of all dishes of the week on the list. -->
+    <string name="plan_to_shopping">Add week to shopping list</string>
+    <!-- Small line below a dish. The placeholder is a number other than 1, for example 2 or 1½. -->
+    <string name="plan_scaled">%1$s times the amount</string>
+    <!-- Spoken label of the three dots. -->
+    <string name="plan_options">Options</string>
+
+    <!-- Sheet for one entry of the plan. -->
+    <!-- Title when the entry is a free text instead of a recipe. Noun. -->
+    <string name="plan_entry_note">Note</string>
+    <!-- Chip: the dish is for the week, not for one day. Space is tight. -->
+    <string name="plan_whole_week">Whole week</string>
+    <!-- How many times the recipe is cooked, between minus and plus. Noun. -->
+    <string name="plan_amount">Amount</string>
+    <string name="plan_amount_sub">Also applies to the shopping list</string>
+    <!-- Spoken label of the minus. -->
+    <string name="plan_less">Less</string>
+    <!-- Spoken label of the plus: a larger amount. -->
+    <string name="plan_more">More</string>
+    <!-- Example in the empty title field of a note. -->
+    <string name="plan_note_title_hint">Eating out</string>
+    <!-- Example in the empty text field of the same note. -->
+    <string name="plan_note_text_hint">Table at seven</string>
+    <!-- Row: change the order within the day. -->
+    <string name="plan_move_up">Move up</string>
+    <string name="plan_move_down">Move down</string>
+    <!-- Row: replace the dish with another random one. -->
+    <string name="plan_reroll">Roll again</string>
+    <!-- Row: replace the note with a random recipe. -->
+    <string name="plan_roll_recipe">Roll a recipe</string>
+    <!-- Row. -->
+    <string name="plan_entry_to_shopping">Add to shopping list</string>
+    <!-- Row. The recipe itself stays. -->
+    <string name="plan_remove">Remove from meal plan</string>
+
+    <!-- Sheet behind the dice. A tap on a meal picks a random recipe at once. -->
+    <!-- Title. Below are meals such as Breakfast and Dinner. -->
+    <string name="plan_roll_title">What should the dice pick?</string>
+    <string name="plan_roll_today">A random recipe for today</string>
+    <string name="plan_roll_tomorrow">A random recipe for tomorrow</string>
+    <!-- The placeholder is a weekday, for example “Monday”. -->
+    <string name="plan_roll_on">A random recipe for %1$s</string>
+    <!-- Row that leads to the meal plan rules. -->
+    <string name="plan_roll_rules">Rules for the dice</string>
+
+    <!-- Sheet behind the plus: choose a recipe or type a note. -->
+    <!-- Title. 1 is the meal (“Dinner”), 2 the day (“Today”, “Monday”). -->
+    <string name="plan_pick_title">%1$s, %2$s</string>
+    <!-- Title for the whole week. The placeholder is the meal, for example “Dinner”. -->
+    <string name="plan_pick_title_week">%1$s, this week</string>
+    <!-- Chip: only show recipes the meal plan rules allow. -->
+    <string name="plan_by_rules">By your rules</string>
+    <!-- Placeholder of the search field. -->
+    <string name="plan_pick_hint">Recipe or note</string>
+    <!-- Row: add the typed text as a note. The placeholder is that text, for example “Eating out”. “Note” is a verb here. -->
+    <string name="plan_pick_note">Note “%1$s”</string>
+
+    <!-- Page “Meal plan rules”: what the dice of the meal planner may pick. -->
+    <!-- Page title. -->
+    <string name="rules_title">Meal plan rules</string>
+    <!-- Spoken label of the plus and title of the page for a new rule. -->
+    <string name="rules_new">New rule</string>
+    <!-- Title. -->
+    <string name="rules_empty">No rules yet</string>
+    <string name="rules_empty_text">For example: on Monday evenings only recipes under 30 minutes. The dice in the meal planner will stick to it.</string>
+    <!-- Button. -->
+    <string name="rules_create">Create rule</string>
+    <string name="rules_hint">If several rules match, they all apply.</string>
+    <!-- Line below a rule without conditions. -->
+    <string name="rules_all_recipes">All recipes</string>
+    <!-- Title of a rule. 1 is the day (“Every day”, “Monday”), 2 the meal (“any meal”, “Dinner”). -->
+    <string name="rules_when">%1$s, %2$s</string>
+    <!-- Second part of the line above, after a comma. -->
+    <string name="rules_any_meal_inline">any meal</string>
+    <!-- Joins two conditions, for example “Total time at most 30 min and Rating at least 4 stars”. -->
+    <string name="rules_and">%1$s and %2$s</string>
+    <!-- The same with “or”. -->
+    <string name="rules_or">%1$s or %2$s</string>
+    <!-- One condition: 1 is the property (“Total time”), 2 the comparison (“at most 30 min”). -->
+    <string name="rules_condition">%1$s %2$s</string>
+    <!-- Page title. -->
+    <string name="rule_title">Rule</string>
+    <!-- Heading: day of the week. Not a recipe tag. -->
+    <string name="rule_day">Day</string>
+    <!-- Chip. -->
+    <string name="rule_every_day">Every day</string>
+    <!-- Heading: breakfast, lunch, dinner. -->
+    <string name="rule_meal">Meal</string>
+    <!-- Chip. -->
+    <string name="rule_any_meal">Any meal</string>
+    <!-- Heading above the conditions. -->
+    <string name="rule_recipes">These recipes qualify</string>
+    <!-- Row. -->
+    <string name="rule_delete">Delete rule</string>
+    <string name="rule_delete_title">Delete rule?</string>
+    <!-- The placeholder looks like “Monday, Dinner”. -->
+    <string name="rule_delete_text">The rule “%1$s”. Your recipes stay.</string>
+    <!-- Asked when leaving a page with unsaved changes. -->
+    <string name="discard_title">Discard changes?</string>
+    <!-- Verb, button. -->
+    <string name="discard_action">Discard</string>
+
+    <!-- Page “Calendar subscription”: a link that shows the meal plan in calendar apps. -->
+    <!-- Page title. -->
+    <string name="ical_title">Calendar subscription</string>
+    <!-- Title while the subscription is off. -->
+    <string name="ical_off">Your meal plan in the calendar</string>
+    <string name="ical_off_text">Mealie creates a secret link. Subscribe to it in your calendar app, and the plan is always up to date next to your appointments.</string>
+    <string name="ical_off_ask">Ask someone who manages your household to turn on the subscription.</string>
+    <!-- Button. -->
+    <string name="ical_turn_on">Turn on</string>
+    <!-- Heading above meals to choose from. -->
+    <string name="ical_what">What goes into the calendar</string>
+    <!-- Switch: also show notes, not only recipes. -->
+    <string name="ical_notes">Notes on the plan</string>
+    <!-- Heading: at what time each meal appears. Times of day. -->
+    <string name="ical_times">Times</string>
+    <!-- Value: the entry has no time. -->
+    <string name="ical_all_day">All day</string>
+    <!-- Text field: how long an entry is. -->
+    <string name="ical_duration">Length in minutes</string>
+    <!-- Text field. -->
+    <string name="ical_name">Title in the calendar</string>
+    <!-- ${type} and ${title} are typed exactly like this by the user, never translate them. -->
+    <string name="ical_name_hint">${type} is the meal, ${title} the dish.</string>
+    <!-- Button. -->
+    <string name="ical_subscribe">Subscribe in calendar</string>
+    <!-- Short message. -->
+    <string name="ical_no_app">No app found for this. The link has been copied.</string>
+    <!-- Row. -->
+    <string name="ical_copy">Copy link</string>
+    <!-- Short message. -->
+    <string name="ical_copied">Link copied</string>
+    <!-- Row, verb. -->
+    <string name="ical_share">Share link</string>
+    <!-- The quoted words are menu items in Google Calendar. Use its wording in your language. -->
+    <string name="ical_google">Google Calendar only accepts new subscriptions on a computer, under “Other calendars” and “From URL”. After changing something here, subscribe to the link again.</string>
+    <!-- Row. -->
+    <string name="ical_new_link">Create a new link</string>
+    <string name="ical_new_link_title">Create a new link?</string>
+    <string name="ical_new_link_text">The current link stops working. Everyone has to subscribe to the new one.</string>
+    <!-- Button that confirms the question above. -->
+    <string name="ical_new_link_action">Create</string>
+    <!-- Row. -->
+    <string name="ical_turn_off">Turn off subscription</string>
+    <string name="ical_turn_off_title">Turn off subscription?</string>
+    <string name="ical_turn_off_text">Calendars that use the link will no longer receive anything.</string>
+    <!-- Button that confirms the question above. -->
+    <string name="ical_turn_off_action">Turn off</string>
+
+    <!-- Page with the order of the shopping labels for one list. -->
+    <!-- Page title, noun: the sequence of labels. Not a purchase. -->
+    <string name="order_title">Order</string>
+    <!-- Title. -->
+    <string name="order_empty">No labels yet</string>
+    <string name="order_empty_text">Create labels first, then you can arrange them here like the aisles in your store.</string>
+    <string name="order_text">Drag the labels into the order in which you walk through the store. It only applies to this list.</string>
+    <!-- Spoken label of the handle for dragging a row. Verb. -->
+    <string name="order_move">Move</string>
+</resources>

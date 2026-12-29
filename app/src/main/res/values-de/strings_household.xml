@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="person_name">Name</string>
+    <string name="person_username">Benutzername</string>
+    <string name="person_email">E-Mail</string>
+    <string name="password_at_least">Mindestens 8 Zeichen.</string>
+
+    <string name="profile_title">Profil</string>
+    <string name="profile_photo">Dein Foto</string>
+    <string name="profile_photo_gallery">Aus der Galerie</string>
+    <string name="profile_photo_camera">Foto machen</string>
+    <string name="profile_change_photo">Foto ändern</string>
+    <string name="profile_recipes">Deine Rezepte</string>
+    <string name="profile_favorites">Lieblingsrezepte</string>
+    <string name="profile_created">Von dir angelegt</string>
+    <string name="profile_security">Sicherheit</string>
+    <string name="profile_password">Passwort ändern</string>
+    <string name="profile_tokens">Geräte und API-Schlüssel</string>
+    <string name="password_new">Neues Passwort</string>
+    <string name="password_again">Noch einmal</string>
+    <string name="password_mismatch">Die beiden stimmen noch nicht überein.</string>
+    <string name="password_changed">Passwort geändert</string>
+    <string name="password_current">Aktuelles Passwort</string>
+    <string name="password_change">Ändern</string>
+    <string name="password_after">Im Browser musst du dich danach neu anmelden. Hier in der App bleibst du angemeldet.</string>
+
+    <string name="tokens_title">Geräte und Schlüssel</string>
+    <string name="tokens_new">Neuer Schlüssel</string>
+    <string name="tokens_empty">Keine Schlüssel</string>
+    <string name="tokens_empty_text">Mit einem Schlüssel greifen andere Programme auf Mealie zu, etwa Home Assistant.</string>
+    <string name="tokens_hint">Wer einen Schlüssel hat, kann in deinem Namen alles tun. Lösche, was du nicht mehr brauchst.</string>
+    <string name="tokens_delete_title">„%1$s“ löschen?</string>
+    <string name="tokens_delete_text">Das Gerät oder Programm mit diesem Schlüssel verliert sofort den Zugriff.</string>
+    <string name="tokens_since_here">Dieses Handy, seit %1$s</string>
+    <string name="tokens_since">Seit %1$s</string>
+    <string name="tokens_name_hint">Wofür? Zum Beispiel Home Assistant</string>
+    <string name="tokens_create">Erstellen</string>
+    <string name="tokens_copy_now">Jetzt kopieren</string>
+    <string name="tokens_copy_text">Mealie zeigt den Schlüssel nur dieses eine Mal.</string>
+    <string name="tokens_copy">Kopieren</string>
+    <string name="tokens_copied">Schlüssel kopiert</string>
+
+    <string name="right_organize">Ordnen</string>
+    <string name="right_organize_sub">Kategorien, Tags, Lebensmittel und Einheiten ändern</string>
+    <string name="right_invite">Einladen</string>
+    <string name="right_invite_sub">Neue Leute in den Haushalt holen</string>
+    <string name="right_household">Haushalt verwalten</string>
+    <string name="right_household_sub">Einstellungen, Benachrichtigungen und Webhooks</string>
+    <string name="right_group">Gruppe verwalten</string>
+    <string name="right_group_sub">Rechte der Mitglieder und KI-Anbieter</string>
+
+    <string name="members_title">Mitglieder</string>
+    <string name="members_all_rights">Darf alles</string>
+    <string name="members_no_rights">Kocht mit</string>
+    <string name="members_self">Deine eigenen Rechte kann nur jemand anderes ändern.</string>
+    <string name="members_admin">Admins dürfen immer alles.</string>
+    <string name="members_need_group">Rechte ändern darf, wer die Gruppe verwaltet.</string>
+
+    <string name="invite_title">Einladen</string>
+    <string name="invite_sent">Einladung verschickt</string>
+    <string name="invite_no_mail">Mealie kann keine E-Mails verschicken. Teile den Link selbst.</string>
+    <string name="invite_household">Haushalt</string>
+    <string name="invite_valid_for">Gilt für</string>
+    <string name="invite_less">Weniger</string>
+    <string name="invite_more">Mehr</string>
+    <string name="invite_create_link">Link erstellen</string>
+    <string name="invite_ready">Deine Einladung</string>
+    <string name="invite_text">Wer den Link öffnet, legt sich ein Konto an und kocht gleich mit. In Pomealo kann man ihn auch bei der Adresse einfügen.</string>
+    <string name="invite_mail_hint">Oder per E-Mail an …</string>
+
+    <string name="house_title">Haushalt</string>
+    <string name="house_week">Woche</string>
+    <string name="house_week_start">Beginnt am</string>
+    <string name="house_week_start_title">Die Woche beginnt am</string>
+    <string name="house_visibility">Sichtbarkeit</string>
+    <string name="house_private">Privater Haushalt</string>
+    <string name="house_private_sub">Ohne Anmeldung ist nichts zu sehen. Links zum Teilen gehen trotzdem.</string>
+    <string name="house_lock">Rezepte vor anderen schützen</string>
+    <string name="house_lock_sub">Andere Haushalte können eure Rezepte ansehen, aber nicht ändern</string>
+    <string name="house_new_recipes">Neue Rezepte sind von Anfang an</string>
+    <string name="house_new_public">Öffentlich</string>
+    <string name="house_new_nutrition">Mit Nährwerten</string>
+    <string name="house_new_assets">Mit Anhängen</string>
+    <string name="house_new_landscape">Im Querformat</string>
+    <string name="house_new_landscape_sub">Nur für die Ansicht im Browser</string>
+    <string name="house_new_comments">Ohne Kommentare</string>
+
+    <string name="group_page_title">Gruppe</string>
+    <string name="group_page_text">Eine Gruppe verbindet mehrere Haushalte. Sie teilen sich Rezepte, Kategorien und Lebensmittel.</string>
+    <string name="group_page_private_sub">Nichts ist ohne Anmeldung zu sehen, auch keine öffentlichen Rezepte</string>
+    <string name="group_page_storage">Speicher und KI</string>
+    <string name="group_page_used">Belegter Speicher</string>
+    <string name="group_page_ai">KI-Anbieter</string>
+    <string name="group_page_prompts">KI-Anweisungen</string>
+    <string name="group_page_prompts_sub">Was Mealie der KI bei jeder Aufgabe sagt</string>
+    <string name="group_private">Private Gruppe</string>
+    <string name="mealie_news">Neuigkeiten von Mealie</string>
+    <string name="mealie_news_sub">Hinweise zu neuen Versionen im Browser</string>
+    <plurals name="people_count">
+        <item quantity="one">%1$d Person</item>
+        <item quantity="other">%1$d Personen</item>
+    </plurals>
+    <plurals name="households_count">
+        <item quantity="one">%1$d Haushalt</item>
+        <item quantity="other">%1$d Haushalte</item>
+    </plurals>
+    <string name="person_is_you">%1$s (du)</string>
+    <string name="two_facts">%1$s · %2$s</string>
+
+    <string name="households_title">Haushalte</string>
+    <string name="households_new">Neuer Haushalt</string>
+    <string name="households_name">Name</string>
+    <string name="households_group">Gruppe</string>
+    <string name="households_hint">Haushalte in derselben Gruppe teilen sich Rezepte. Planer und Einkaufslisten bleiben getrennt.</string>
+    <string name="households_one">Haushalt</string>
+    <string name="households_delete">Haushalt löschen</string>
+    <string name="households_delete_title">„%1$s“ löschen?</string>
+    <string name="households_delete_text">Planer, Einkaufslisten und Kochbücher dieses Haushalts gehen mit verloren.</string>
+    <plurals name="households_not_empty">
+        <item quantity="one">Hier wohnt noch jemand. Löschen geht erst, wenn der Haushalt leer ist.</item>
+        <item quantity="other">Hier wohnen noch %1$d Personen. Löschen geht erst, wenn der Haushalt leer ist.</item>
+    </plurals>
+    <string name="groups_title">Gruppen</string>
+    <string name="groups_new">Neue Gruppe</string>
+    <string name="groups_hint">Eine Gruppe ist eine eigene Welt: Rezepte, Kategorien und Lebensmittel sehen nur ihre Haushalte.</string>
+    <string name="groups_delete_text">Alle Rezepte, Haushalte, Kategorien und Lebensmittel dieser Gruppe gehen verloren.</string>
+    <string name="groups_private_sub">Nichts ist ohne Anmeldung zu sehen</string>
+    <string name="groups_delete">Gruppe löschen</string>
+    <string name="groups_not_empty">Löschen geht erst, wenn niemand mehr in der Gruppe ist.</string>
+
+    <string name="users_title">Nutzer</string>
+    <string name="users_invite">Mit Link einladen</string>
+    <string name="users_invitations">Offene Einladungen</string>
+    <string name="users_unlock">Gesperrte freigeben</string>
+    <string name="users_unlock_sub">Wer sein Passwort zu oft falsch eingibt, wird eine Zeit lang gesperrt</string>
+    <string name="users_unlocked_none">Niemand war gesperrt</string>
+    <plurals name="users_unlocked">
+        <item quantity="one">%1$d Konto freigegeben</item>
+        <item quantity="other">%1$d Konten freigegeben</item>
+    </plurals>
+    <string name="users_new">Neuer Nutzer</string>
+    <string name="users_admin">Admin</string>
+    <string name="users_no_invitations">Gerade ist keine Einladung offen.</string>
+    <string name="users_invitation">Einladung</string>
+    <plurals name="users_invitation_left">
+        <item quantity="one">Noch für %1$d Person</item>
+        <item quantity="other">Noch für %1$d Personen</item>
+    </plurals>
+    <string name="users_one">Nutzer</string>
+    <string name="users_created">Nutzer angelegt</string>
+    <string name="users_password">Passwort</string>
+    <string name="users_password_hint">Mindestens 8 Zeichen</string>
+    <string name="users_household">Haushalt</string>
+    <string name="users_choose">Wählen</string>
+    <string name="users_sign_in_by">Anmeldung über</string>
+    <string name="users_rights">Rechte</string>
+    <string name="users_admin_self">Dir selbst kannst du das nicht nehmen</string>
+    <string name="users_admin_sub">Darf alles, auch Nutzer und Sicherungen verwalten</string>
+    <string name="users_account">Konto</string>
+    <string name="users_reset">Passwort zurücksetzen</string>
+    <string name="users_reset_sub">Erstellt einen Link, mit dem ein neues Passwort gewählt wird</string>
+    <string name="users_reset_title">Link zum Zurücksetzen</string>
+    <string name="users_reset_text">Schicke ihn nur an %1$s. Wer ihn hat, kann ein neues Passwort wählen, im Browser oder in Pomealo.</string>
+    <string name="users_delete">Konto löschen</string>
+    <string name="users_delete_title">Konto von %1$s löschen?</string>
+    <string name="users_delete_text">Die Rezepte gehen an jemand anderen in der Gruppe über. Einkaufslisten, Planeinträge und Kommentare dieser Person werden mit gelöscht.</string>
+</resources>

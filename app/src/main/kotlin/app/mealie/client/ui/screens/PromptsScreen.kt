@@ -19,8 +19,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
+import app.mealie.client.R
 import app.mealie.client.data.flag
 import app.mealie.client.data.json
 import app.mealie.client.data.list
@@ -49,14 +51,14 @@ import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonObject
 
 private val PromptNames = mapOf(
-    "recipes.build-recipe" to ("Rezept erstellen" to "Macht aus einer Website, einem Foto oder Text ein Rezept"),
-    "recipes.enrich-instructions" to ("Schritte ergänzen" to "Verknüpft Schritte mit Zutaten, Dauer und Überschrift"),
-    "recipes.parse-recipe-ingredients" to ("Zutaten zerlegen" to "Trennt Menge, Einheit, Lebensmittel und Notiz"),
-    "recipes.parse-recipe-video" to ("Rezept aus Video" to "Liest das Gesprochene und die Beschreibung"),
-    "recipes.resolve-organizers" to ("Kategorien und Tags zuordnen" to "Wählt Tags, Kategorien und Küchengeräte"),
-    "recipes.translate-recipe" to ("Rezept übersetzen" to "Übersetzt importierte Rezepte"),
-    "system.compile-source" to ("Quelle lesen" to "Überträgt Webseiten, Fotos und Texte in reinen Text"),
-    "system.transcribe-audio" to ("Ton abschreiben" to "Für Anbieter ohne eigene Spracherkennung"),
+    "recipes.build-recipe" to (R.string.prompt_build to R.string.prompt_build_sub),
+    "recipes.enrich-instructions" to (R.string.prompt_enrich to R.string.prompt_enrich_sub),
+    "recipes.parse-recipe-ingredients" to (R.string.prompt_parse to R.string.prompt_parse_sub),
+    "recipes.parse-recipe-video" to (R.string.prompt_video to R.string.prompt_video_sub),
+    "recipes.resolve-organizers" to (R.string.prompt_organize to R.string.prompt_organize_sub),
+    "recipes.translate-recipe" to (R.string.prompt_translate to R.string.prompt_translate_sub),
+    "system.compile-source" to (R.string.prompt_source to R.string.prompt_source_sub),
+    "system.transcribe-audio" to (R.string.prompt_audio to R.string.prompt_audio_sub),
 )
 private fun promptTitle(name: String) = PromptNames[name.replaceFirst("recipes-", "recipes.").replaceFirst("system-", "system.")]
 
@@ -70,30 +72,31 @@ fun PromptsScreen() {
     var busy by remember { mutableStateOf(false) }
     val old = load.value?.str("globalInstructions").orEmpty()
     if (text == null && load.value != null) text = old
-    LoadPage("KI-Anweisungen", load, actions = {
+    LoadPage(stringResource(R.string.prompts_title), load, actions = {
         SaveButton(text != null && text!!.trim() != old.trim(), busy) {
             busy = true
             val t = text!!.trim()
             app.scope.launch {
                 runCatching { (if (t.isEmpty()) app.api.call("DELETE", "groups/ai-providers/prompts/global") else app.api.call("PUT", "groups/ai-providers/prompts/global", json("mode" to "append", "content" to t))) as JsonObject }
-                    .onSuccess { load.show(it); app.store.say("Gesichert") }.onFailure(app.store::fail)
+                    .onSuccess { load.show(it); app.store.say(R.string.message_saved) }.onFailure(app.store::fail)
                 busy = false
             }
         }
     }) { v ->
         item("g") {
-            Caption("Gilt immer")
-            Group { TextRow("Deine Anweisung an die KI", text.orEmpty(), { text = it }, hint = "Zum Beispiel: Verwende immer Gramm und Milliliter.", singleLine = false, minLines = 3, keyboard = KeyboardOptions(KeyboardCapitalization.Sentences)) }
-            Hint("Mealie hängt das an jede Aufgabe an, bei der Rezepte entstehen.", Modifier.padding(top = 8.dp))
+            Caption(stringResource(R.string.prompts_always))
+            Group { TextRow(stringResource(R.string.prompts_own), text.orEmpty(), { text = it }, hint = stringResource(R.string.prompts_own_hint), singleLine = false, minLines = 3, keyboard = KeyboardOptions(KeyboardCapitalization.Sentences)) }
+            Hint(stringResource(R.string.prompts_own_text), Modifier.padding(top = 8.dp))
         }
         val l = v.list("prompts")
-        item("c") { Caption("Einzelne Aufgaben", Modifier.padding(top = 14.dp)) }
+        item("c") { Caption(stringResource(R.string.prompts_tasks), Modifier.padding(top = 14.dp)) }
         itemsIndexed(l, key = { _, p -> p.name }) { i, p ->
             val a = remember { Anchor() }
-            val (t, s) = promptTitle(p.name) ?: (p.name to "")
+            val known = promptTitle(p.name)
+            val t = known?.let { stringResource(it.first) } ?: p.name
             GroupLine(i == 0, i == l.lastIndex, Modifier.anchor(a), { tray.open(a.rect) { PromptTray(p, t) { load.show(it) } } }) {
-                Lines(t, s)
-                when { p.flag("defaultChanged") -> Dot(c.error); p.strOrNull("mode") != null -> Text(if (p.str("mode") == "append") "Ergänzt" else "Eigene", style = MaterialTheme.typography.labelMedium, color = c.primary) }
+                Lines(t, known?.let { stringResource(it.second) })
+                when { p.flag("defaultChanged") -> Dot(c.error); p.strOrNull("mode") != null -> Text(if (p.str("mode") == "append") stringResource(R.string.prompts_extended) else stringResource(R.string.prompts_replaced), style = MaterialTheme.typography.labelMedium, color = c.primary) }
                 Icon(Ic.ChevronRight, null, Modifier.size(17.dp), c.outline)
             }
         }
@@ -113,27 +116,27 @@ private fun PromptTray(p: JsonObject, title: String, done: (JsonObject) -> Unit)
     fun save() {
         busy = true
         app.scope.launch {
-            runCatching { (if (mode == null) app.api.call("DELETE", path) else app.api.call("PUT", path, json("mode" to mode, "content" to text.trim()))) as JsonObject }.onSuccess { done(it); tray.close(); app.store.say("Gesichert") }.onFailure(app.store::fail)
+            runCatching { (if (mode == null) app.api.call("DELETE", path) else app.api.call("PUT", path, json("mode" to mode, "content" to text.trim()))) as JsonObject }.onSuccess { done(it); tray.close(); app.store.say(R.string.message_saved) }.onFailure(app.store::fail)
             busy = false
         }
     }
     Column(Modifier.padding(24.dp).verticalScroll(rememberScrollState()), Arrangement.spacedBy(12.dp)) {
         Text(title, style = MaterialTheme.typography.headlineMedium)
-        if (p.flag("isSystem")) Hint("Diese Aufgabe überträgt nur, was in der Quelle steht. Änderungen können Importe unzuverlässiger machen.")
-        if (p.flag("defaultChanged")) Hint("Mealie hat seine Vorlage geändert, seit du sie ersetzt hast. Vergleiche beide oder geh zurück auf Standard.", color = c.error)
+        if (p.flag("isSystem")) Hint(stringResource(R.string.prompts_system))
+        if (p.flag("defaultChanged")) Hint(stringResource(R.string.prompts_changed), color = c.error)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Chip("Standard", mode == null) { mode = null }
-            Chip("Ergänzen", mode == "append") { mode = "append" }
-            Chip("Ersetzen", mode == "override") { if (text.isBlank()) text = p.str("defaultContent"); mode = "override" }
+            Chip(stringResource(R.string.prompts_mode_default), mode == null) { mode = null }
+            Chip(stringResource(R.string.prompts_mode_append), mode == "append") { mode = "append" }
+            Chip(stringResource(R.string.prompts_mode_override), mode == "override") { if (text.isBlank()) text = p.str("defaultContent"); mode = "override" }
         }
         Fold(mode != null) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Group { TextRow(if (mode == "override") "Deine Vorlage" else "Zusätzliche Anweisung", text, { text = it }, singleLine = false, minLines = 4, keyboard = KeyboardOptions(KeyboardCapitalization.Sentences)) }
-                Hint(if (mode == "override") "Ersetzt Mealies Vorlage ganz. Verbesserungen aus neuen Versionen kommen dann nicht mehr an." else "Kommt zu Mealies Vorlage dazu und geht vor, wenn sich beide widersprechen.")
+                Group { TextRow(if (mode == "override") stringResource(R.string.prompts_template) else stringResource(R.string.prompts_extra), text, { text = it }, singleLine = false, minLines = 4, keyboard = KeyboardOptions(KeyboardCapitalization.Sentences)) }
+                Hint(if (mode == "override") stringResource(R.string.prompts_override_text) else stringResource(R.string.prompts_append_text))
             }
         }
-        PillButton("Sichern", Modifier.fillMaxWidth(), enabled = mode != p.strOrNull("mode") && (mode == null || text.isNotBlank()) || mode != null && text.isNotBlank() && text != p.str("content"), loading = busy) { save() }
-        MenuRow(if (show) Ic.EyeOff else Ic.Eye, if (show) "Mealies Vorlage ausblenden" else "Mealies Vorlage ansehen") { show = !show }
+        PillButton(stringResource(R.string.action_save), Modifier.fillMaxWidth(), enabled = mode != p.strOrNull("mode") && (mode == null || text.isNotBlank()) || mode != null && text.isNotBlank() && text != p.str("content"), loading = busy) { save() }
+        MenuRow(if (show) Ic.EyeOff else Ic.Eye, if (show) stringResource(R.string.prompts_hide) else stringResource(R.string.prompts_show)) { show = !show }
         Fold(show) { Group { Text(p.str("defaultContent"), Modifier.padding(vertical = 14.dp), style = MaterialTheme.typography.bodySmall) } }
     }
 }

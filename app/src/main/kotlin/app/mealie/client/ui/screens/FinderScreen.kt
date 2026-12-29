@@ -1,7 +1,12 @@
 package app.mealie.client.ui.screens
 
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import app.mealie.client.R
+import app.mealie.client.data.listed
 import app.mealie.client.ui.components.Pinned
 import androidx.compose.runtime.CompositionLocalProvider
+import app.mealie.client.ui.components.text
 import app.mealie.client.ui.theme.LocalOnCard
 import app.mealie.client.ui.theme.CardShape
 import androidx.compose.animation.AnimatedVisibility
@@ -87,10 +92,10 @@ fun FinderScreen() {
     val c = MaterialTheme.colorScheme
     val vm = viewModel { FinderVm(app.store) }
     val list = rememberLazyListState()
-    Pinned("Was hast du da?", list, onBack = { nav.back() }) { top -> LazyColumn(Modifier.fillMaxSize(), list, contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = top, bottom = 80.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Pinned(stringResource(R.string.finder_title), list, onBack = { nav.back() }) { top -> LazyColumn(Modifier.fillMaxSize(), list, contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = top, bottom = 80.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         item("head") {
             Column(Modifier.padding(top = 2.dp), Arrangement.spacedBy(14.dp)) {
-                Field(vm.search, { vm.search = it }, "Zutat hinzufügen", icon = Ic.Salad, container = c.surfaceContainerLowest)
+                Field(vm.search, { vm.search = it }, stringResource(R.string.finder_add), icon = Ic.Salad, container = c.surfaceContainerLowest)
                 FlowRow(Modifier.fillMaxWidth().animateContentSize(Springs.size), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(8.dp)) {
                     vm.have.forEach { f -> androidx.compose.runtime.key(f.id) { Chip(f.name, true, icon = Ic.X) { vm.toggle(f) } } }
                     val ids = vm.have.mapTo(HashSet()) { it.id }
@@ -99,25 +104,25 @@ fun FinderScreen() {
                 }
                 AnimatedVisibility(vm.have.isNotEmpty()) {
                     Row(Modifier.fillMaxWidth().padding(top = 6.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-                        MorphText(vm.results?.let { if (it.size == 1) "1 Vorschlag" else "${it.size} Vorschläge" } ?: "Suche", style = MaterialTheme.typography.headlineSmall)
+                        MorphText(vm.results?.let { pluralStringResource(R.plurals.finder_results, it.size, it.size) } ?: stringResource(R.string.finder_searching), style = MaterialTheme.typography.headlineSmall)
                         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                            RoundButton(Ic.Minus, "Weniger", size = 36.dp) { if (vm.missing > 0) vm.missing-- }
-                            MorphText(if (vm.missing == 0) "alles da" else "${vm.missing} fehlen", style = MaterialTheme.typography.titleSmall)
-                            RoundButton(Ic.Plus, "Mehr", size = 36.dp) { if (vm.missing < 15) vm.missing++ }
+                            RoundButton(Ic.Minus, stringResource(R.string.finder_less), size = 36.dp) { if (vm.missing > 0) vm.missing-- }
+                            MorphText(if (vm.missing == 0) stringResource(R.string.finder_missing_none) else pluralStringResource(R.plurals.finder_missing, vm.missing, vm.missing), style = MaterialTheme.typography.titleSmall)
+                            RoundButton(Ic.Plus, stringResource(R.string.finder_more), size = 36.dp) { if (vm.missing < 15) vm.missing++ }
                         }
                     }
                 }
             }
         }
         val res = vm.results
-        if (vm.have.isEmpty()) item("start") { Empty(Ic.Utensils, "Reste werden Rezepte", "Wähle aus, was im Kühlschrank liegt. Mealie sortiert deine Rezepte danach, wie wenig noch fehlt.") }
-        else if (res != null && res.isEmpty()) item("none") { Empty(Ic.Search, "Noch nichts dabei", "Erlaube ein paar fehlende Zutaten mehr oder füge weitere hinzu.") }
+        if (vm.have.isEmpty()) item("start") { Empty(Ic.Utensils, stringResource(R.string.finder_start), stringResource(R.string.finder_start_text)) }
+        else if (res != null && res.isEmpty()) item("none") { Empty(Ic.Search, stringResource(R.string.finder_none), stringResource(R.string.finder_none_text)) }
         itemsIndexed(res.orEmpty(), key = { _, s -> s.recipe.id }) { i, s ->
             Column(Modifier.animateItem(Springs.fade(), Springs.offset, Springs.fade()).enter(vm.entrance, s.recipe.id, i, 24.dp).background(c.surfaceContainerLowest, CardShape).padding(horizontal = 14.dp, vertical = 6.dp)) {
                 CompositionLocalProvider(LocalOnCard provides true) { DishRow(s.recipe, source = "finder") }
                 Box(Modifier.padding(bottom = 8.dp)) {
-                    if (s.missingFoods.isEmpty()) Text("Alles da", color = c.secondary, style = MaterialTheme.typography.titleSmall)
-                    else Text("Fehlt: " + s.missingFoods.take(5).joinToString(", ") { it.name } + if (s.missingFoods.size > 5) " und ${s.missingFoods.size - 5} mehr" else "", color = c.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+                    if (s.missingFoods.isEmpty()) Text(stringResource(R.string.finder_have_all), color = c.secondary, style = MaterialTheme.typography.titleSmall)
+                    else Text(stringResource(R.string.finder_lacks, s.missingFoods.map { it.name }.listed(5, R.plurals.finder_lacks_more).text()), color = c.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
                 }
             }
         }

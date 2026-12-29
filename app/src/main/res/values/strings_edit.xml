@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Nutrition values, in the editor and on the recipe page. The unit is kept separately. -->
+    <string name="nutrient_calories">Calories</string>
+    <string name="nutrient_carbohydrates">Carbohydrates</string>
+    <string name="nutrient_sugar">of which sugar</string>
+    <string name="nutrient_protein">Protein</string>
+    <string name="nutrient_fat">Fat</string>
+    <!-- Saturated fat, listed below Fat. -->
+    <string name="nutrient_saturated_fat">of which saturated</string>
+    <!-- Unsaturated fat, listed below Fat. -->
+    <string name="nutrient_unsaturated_fat">of which unsaturated</string>
+    <string name="nutrient_trans_fat">of which trans fat</string>
+    <string name="nutrient_fiber">Fiber</string>
+    <string name="nutrient_cholesterol">Cholesterol</string>
+    <string name="nutrient_sodium">Sodium</string>
+    <!-- Unit of energy, stands after a number. -->
+    <string name="nutrient_kcal">kcal</string>
+    <!-- Unit gram, stands after a number. -->
+    <string name="nutrient_gram">g</string>
+    <!-- Unit milligram, stands after a number. -->
+    <string name="nutrient_milligram">mg</string>
+    <!-- Label of a text field in the editor. 1 is one of the values above (“Protein”), 2 its unit (“g”). -->
+    <string name="nutrient_field">%1$s (%2$s)</string>
+
+    <!-- Recipe editor. First the short messages after saving. -->
+    <!-- Short message. -->
+    <string name="edit_no_photo_at_link">Saved, but there was no photo to get from that link</string>
+    <!-- Short message. The placeholder is the reason as a full sentence. -->
+    <string name="edit_photo_failed">Saved, except for the photo: %1$s</string>
+    <!-- Title. The reason follows below. -->
+    <string name="edit_not_loaded">Couldn’t load recipe</string>
+    <!-- Button on the photo. -->
+    <string name="edit_change_photo">Change photo</string>
+
+    <!-- Text fields of the editor, from top to bottom. -->
+    <!-- Text field: the name of the recipe. -->
+    <string name="edit_name">Name</string>
+    <!-- Text field: how many portions. Half the width of the screen. -->
+    <string name="edit_servings">Servings</string>
+    <!-- Text field. Half the width of the screen. -->
+    <string name="edit_total_time">Total time</string>
+    <!-- Example in that field. -->
+    <string name="edit_total_time_hint">45 min</string>
+    <!-- Text field: duration of the preparation. Half the width of the screen. -->
+    <string name="edit_prep_time">Prep time</string>
+    <!-- Example in that field. -->
+    <string name="edit_prep_time_hint">15 min</string>
+    <!-- Text field. Half the width of the screen. -->
+    <string name="edit_cook_time">Cook time</string>
+    <!-- Example in that field. -->
+    <string name="edit_cook_time_hint">30 min</string>
+    <!-- Text field: what the recipe makes, here the number, as in “2 loaves”. Half the width of the screen. -->
+    <string name="edit_yield_amount">Yield (amount)</string>
+    <!-- Text field: what the recipe makes, here the thing, as in “2 loaves”. Half the width of the screen. -->
+    <string name="edit_yield_what">Yield (what)</string>
+    <!-- Example in that field: loaves of bread. -->
+    <string name="edit_yield_what_hint">Loaves</string>
+    <!-- Chip that opens the sheet for all three. -->
+    <string name="edit_organize">Categories, tags, tools</string>
+    <!-- Heading. -->
+    <string name="edit_ingredients">Ingredients</string>
+    <!-- Example in an empty ingredient line. -->
+    <string name="edit_ingredient_hint">2 cups flour</string>
+    <!-- Button with a plus: adds one more line. -->
+    <string name="edit_add_ingredient">Ingredient</string>
+    <!-- Heading above the steps. -->
+    <string name="edit_steps">Instructions</string>
+    <!-- Text field: a few words that name the step. -->
+    <string name="edit_step_title">Short title</string>
+    <!-- Placeholder in an empty step. -->
+    <string name="edit_step">Step %1$d</string>
+    <!-- Button with a plus: adds one more step. -->
+    <string name="edit_add_step">Step</string>
+    <!-- Heading. -->
+    <string name="edit_notes">Notes</string>
+    <!-- Examples in the empty text field of a note. -->
+    <string name="edit_note_hint">Tip, variation, storage …</string>
+    <!-- Spoken label of the x. -->
+    <string name="edit_note_remove">Remove note</string>
+    <!-- Button with a plus: adds one more note. -->
+    <string name="edit_add_note">Note</string>
+    <!-- Heading: files attached to the recipe. Mealie’s term. -->
+    <string name="edit_assets">Assets</string>
+    <!-- Button while a file is being uploaded. -->
+    <string name="edit_uploading">Uploading</string>
+    <!-- Button with a plus: attach a file. -->
+    <string name="edit_add_file">File</string>
+    <!-- Heading. -->
+    <string name="edit_more_details">More details</string>
+    <!-- Text field: the web page the recipe comes from. -->
+    <string name="edit_link">Original link</string>
+    <!-- Row that unfolds the fields. -->
+    <string name="edit_nutrition">Nutrition per serving</string>
+    <!-- Second line of that row: how many are filled in. -->
+    <plurals name="edit_nutrition_count">
+        <item quantity="one">%1$d value</item>
+        <item quantity="other">%1$d values</item>
+    </plurals>
+    <!-- The quoted words are the switch setting_nutrition. -->
+    <string name="edit_nutrition_hint">The recipe only shows these when “Show nutrition” is on under Settings.</string>
+    <!-- Row that unfolds the switches of this recipe. -->
+    <string name="edit_settings">Settings</string>
+    <!-- Row: the person the recipe belongs to is shown at the end. -->
+    <string name="edit_owner">Owner</string>
+    <!-- Title of a list of people. -->
+    <string name="edit_owner_title">Who owns this recipe?</string>
+    <!-- Text field: the name of an extra value for the API. -->
+    <string name="edit_extra_key">Field</string>
+    <!-- Text field: the content of that extra value. -->
+    <string name="edit_extra_value">Value</string>
+    <!-- Spoken label of the x. -->
+    <string name="edit_extra_remove">Remove field</string>
+    <!-- Row with a plus. -->
+    <string name="edit_extra_add">Extra field for the API</string>
+    <!-- Verb. Spoken label of the x in the header. -->
+    <string name="edit_close">Close</string>
+    <!-- Verb. Spoken label of the handle for dragging a line. -->
+    <string name="edit_move">Move</string>
+    <!-- Spoken label of the three dots. -->
+    <string name="edit_line_more">More for this line</string>
+    <!-- Button next to “Discard”. -->
+    <string name="edit_keep_editing">Keep editing</string>
+
+    <!-- Sheets of the recipe editor. A section groups ingredients or steps under a heading, such as “For the dough”. -->
+    <!-- Text field. -->
+    <string name="section_name">Section name</string>
+    <!-- Spoken label of the x. -->
+    <string name="section_remove">Remove section</string>
+    <!-- Row. -->
+    <string name="section_before">Start section above</string>
+    <!-- Spoken label of the x on a picture. -->
+    <string name="step_image_remove">Remove picture</string>
+
+    <!-- Switches of a recipe. -->
+    <string name="setting_public">Public</string>
+    <string name="setting_public_sub">Visible without signing in if group and household are public</string>
+    <string name="setting_nutrition">Show nutrition</string>
+    <string name="setting_assets">Show assets</string>
+    <string name="setting_landscape">Landscape view</string>
+    <string name="setting_landscape_sub">Wide layout in the browser</string>
+    <string name="setting_comments_off">Disable comments</string>
+    <string name="setting_locked">Locked</string>
+    <string name="setting_locked_sub">Only you and admins can change the recipe</string>
+
+    <!-- Sheet for the photo of the recipe. -->
+    <string name="edit_photo_title">Photo</string>
+    <!-- Row, also in the sheet for a picture of a step. -->
+    <string name="edit_photo_gallery">From gallery</string>
+    <!-- Row, also in the sheet for a picture of a step. -->
+    <string name="edit_photo_camera">Camera</string>
+    <!-- Row. -->
+    <string name="edit_photo_from_link">Get from a link</string>
+    <!-- Row: undo the change. -->
+    <string name="edit_photo_keep">Keep current photo</string>
+    <!-- Row. -->
+    <string name="edit_photo_remove">Remove photo</string>
+    <string name="edit_photo_remove_sub">Will be deleted when you save</string>
+    <!-- Title. -->
+    <string name="edit_photo_link_title">Photo from link</string>
+    <string name="edit_photo_link_hint">The link has to lead straight to an image.</string>
+
+    <!-- Sheet for one ingredient. -->
+    <string name="ingredient_title">Ingredient</string>
+    <!-- Text field with a number. -->
+    <string name="ingredient_amount">Amount</string>
+    <!-- Row and title: gram, cup and so on. -->
+    <string name="ingredient_unit">Unit</string>
+    <!-- Value of that row, about the unit. -->
+    <string name="ingredient_unit_none">None</string>
+    <!-- First choice in the list. -->
+    <string name="ingredient_unit_clear">No unit</string>
+    <!-- Row and title, singular. Mealie’s term for what is used, such as flour. -->
+    <string name="ingredient_food">Food</string>
+    <!-- Value of that row and first choice in the list, about the food. -->
+    <string name="ingredient_food_none">None</string>
+    <!-- Row and title: the ingredient is itself a recipe. -->
+    <string name="ingredient_recipe">Another recipe</string>
+    <string name="ingredient_recipe_sub">Such as a basic dough</string>
+    <!-- First choice in the list. -->
+    <string name="ingredient_recipe_none">No recipe</string>
+    <!-- Label of a text field for a note about an alternative. The placeholder is a food, for example “Margarine”. -->
+    <string name="ingredient_or">Or %1$s</string>
+    <!-- Used in the line above when the food is unknown: “Or something else”. -->
+    <string name="ingredient_or_other">something else</string>
+    <!-- Placeholder of that field. -->
+    <string name="ingredient_or_note">Note about it</string>
+    <!-- Spoken label of the x. -->
+    <string name="ingredient_or_remove">Remove alternative</string>
+    <!-- Row with a plus and title of the list: a food that works instead. Noun. -->
+    <string name="ingredient_alternative">Alternative</string>
+    <!-- Example in the note field. -->
+    <string name="ingredient_note_hint">finely chopped</string>
+    <!-- Small line: the text as it was imported. -->
+    <string name="ingredient_original">Originally: %1$s</string>
+    <!-- Row: insert an empty line below. -->
+    <string name="ingredient_below">Ingredient below</string>
+    <!-- Row. -->
+    <string name="ingredient_remove">Remove ingredient</string>
+    <!-- Placeholder of a search field. -->
+    <string name="pick_recipe_hint">Search recipes</string>
+    <string name="pick_recipe_failed">The recipes didn’t come through. Check your connection.</string>
+
+    <!-- Sheet for one step. -->
+    <!-- Title. -->
+    <string name="step_title">Step %1$d</string>
+    <!-- Row: choose which ingredients the step uses. Verb. -->
+    <string name="step_link_ingredients">Link ingredients</string>
+    <!-- Row. Verb. -->
+    <string name="step_link_notes">Link notes</string>
+    <!-- Row and title: how long the step takes. -->
+    <string name="step_duration">Duration</string>
+    <!-- Row and title. -->
+    <string name="step_add_image">Attach picture</string>
+    <!-- Row. -->
+    <string name="step_title_remove">Remove short title</string>
+    <!-- Row: give the step a short title. -->
+    <string name="step_title_add">Short title</string>
+    <!-- Row: insert an empty step below. -->
+    <string name="step_below">Step below</string>
+    <!-- Row: joins the text of both steps. -->
+    <string name="step_merge">Merge with step %1$d</string>
+    <!-- Row. -->
+    <string name="step_to_top">Move to top</string>
+    <!-- Row. -->
+    <string name="step_to_bottom">Move to bottom</string>
+    <!-- Row. -->
+    <string name="step_remove">Remove step</string>
+    <!-- Title of the list to choose from. -->
+    <string name="step_ingredients">Ingredients</string>
+    <!-- Row: find the ingredients mentioned in the step. -->
+    <string name="step_from_text">Detect from text</string>
+    <!-- Title of the list to choose from. -->
+    <string name="step_notes">Notes</string>
+    <!-- Example in the empty duration field. -->
+    <string name="step_duration_example">10 min</string>
+    <string name="step_duration_hint">Cook mode offers a timer for it. Empty means: no fixed duration.</string>
+
+    <!-- Sheet for categories, tags and tools of the recipe. -->
+    <!-- Verb. -->
+    <string name="organize_title">Organize</string>
+    <!-- Heading. -->
+    <string name="organize_tools">Tools</string>
+</resources>

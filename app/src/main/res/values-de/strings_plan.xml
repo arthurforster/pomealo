@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="plan_week_title">Woche %1$d</string>
+    <string name="plan_today">Heute</string>
+    <string name="plan_to_current">Zur aktuellen Woche</string>
+    <string name="plan_previous">Vorige Woche</string>
+    <string name="plan_next">Nächste Woche</string>
+    <string name="plan_whole_week_card">Irgendwann diese Woche</string>
+    <string name="plan_roll">Zufälliges Gericht</string>
+    <string name="plan_add">Gericht einplanen</string>
+    <string name="plan_to_shopping">Woche auf die Einkaufsliste</string>
+    <string name="plan_scaled">%1$s-fache Menge</string>
+    <string name="plan_options">Optionen</string>
+
+    <string name="plan_entry_note">Notiz</string>
+    <string name="plan_whole_week">Ganze Woche</string>
+    <string name="plan_amount">Menge</string>
+    <string name="plan_amount_sub">Gilt auch für die Einkaufsliste</string>
+    <string name="plan_less">Weniger</string>
+    <string name="plan_more">Mehr</string>
+    <string name="plan_note_title_hint">Essen gehen</string>
+    <string name="plan_note_text_hint">Tisch um sieben</string>
+    <string name="plan_move_up">Nach oben</string>
+    <string name="plan_move_down">Nach unten</string>
+    <string name="plan_reroll">Neu würfeln</string>
+    <string name="plan_roll_recipe">Rezept würfeln</string>
+    <string name="plan_entry_to_shopping">Auf die Einkaufsliste</string>
+    <string name="plan_remove">Aus dem Plan nehmen</string>
+
+    <string name="plan_roll_title">Was wird gewürfelt?</string>
+    <string name="plan_roll_today">Ein zufälliges Rezept für heute</string>
+    <string name="plan_roll_tomorrow">Ein zufälliges Rezept für morgen</string>
+    <string name="plan_roll_on">Ein zufälliges Rezept für %1$s</string>
+    <string name="plan_roll_rules">Regeln für den Würfel</string>
+
+    <string name="plan_pick_title">%1$s, %2$s</string>
+    <string name="plan_pick_title_week">%1$s, diese Woche</string>
+    <string name="plan_by_rules">Nach deinen Regeln</string>
+    <string name="plan_pick_hint">Rezept oder Notiz</string>
+    <string name="plan_pick_note">„%1$s“ notieren</string>
+
+    <string name="rules_title">Würfelregeln</string>
+    <string name="rules_new">Neue Regel</string>
+    <string name="rules_empty">Noch keine Regeln</string>
+    <string name="rules_empty_text">Zum Beispiel: montags abends nur Rezepte unter 30 Minuten. Der Würfel im Planer hält sich dann daran.</string>
+    <string name="rules_create">Regel anlegen</string>
+    <string name="rules_hint">Passen mehrere Regeln, gelten sie zusammen.</string>
+    <string name="rules_all_recipes">Alle Rezepte</string>
+    <string name="rules_when">%1$s, %2$s</string>
+    <string name="rules_any_meal_inline">jede Mahlzeit</string>
+    <string name="rules_and">%1$s und %2$s</string>
+    <string name="rules_or">%1$s oder %2$s</string>
+    <string name="rules_condition">%1$s %2$s</string>
+    <string name="rule_title">Regel</string>
+    <string name="rule_day">Tag</string>
+    <string name="rule_every_day">Jeden Tag</string>
+    <string name="rule_meal">Mahlzeit</string>
+    <string name="rule_any_meal">Jede Mahlzeit</string>
+    <string name="rule_recipes">Diese Rezepte kommen in Frage</string>
+    <string name="rule_delete">Regel löschen</string>
+    <string name="rule_delete_title">Regel löschen?</string>
+    <string name="rule_delete_text">Die Regel „%1$s“. Deine Rezepte bleiben.</string>
+    <string name="discard_title">Änderungen verwerfen?</string>
+    <string name="discard_action">Verwerfen</string>
+
+    <string name="ical_title">Kalender-Abo</string>
+    <string name="ical_off">Dein Essensplan im Kalender</string>
+    <string name="ical_off_text">Mealie erstellt einen geheimen Link. Den abonnierst du in deiner Kalender-App, und der Plan steht immer aktuell neben deinen Terminen.</string>
+    <string name="ical_off_ask">Bitte jemanden, der euren Haushalt verwaltet, das Abo einzuschalten.</string>
+    <string name="ical_turn_on">Einschalten</string>
+    <string name="ical_what">Was in den Kalender soll</string>
+    <string name="ical_notes">Notizen zum Plan</string>
+    <string name="ical_times">Uhrzeiten</string>
+    <string name="ical_all_day">Ganztägig</string>
+    <string name="ical_duration">Dauer in Minuten</string>
+    <string name="ical_name">Titel im Kalender</string>
+    <string name="ical_name_hint">${type} ist die Mahlzeit, ${title} das Gericht.</string>
+    <string name="ical_subscribe">Im Kalender abonnieren</string>
+    <string name="ical_no_app">Keine App dafür gefunden. Der Link ist kopiert.</string>
+    <string name="ical_copy">Link kopieren</string>
+    <string name="ical_copied">Link kopiert</string>
+    <string name="ical_share">Link teilen</string>
+    <string name="ical_google">Google Kalender nimmt neue Abos nur am Computer an, unter „Weitere Kalender“ und „Per URL“. Nach einer Änderung hier abonnierst du den Link neu.</string>
+    <string name="ical_new_link">Neuen Link erzeugen</string>
+    <string name="ical_new_link_title">Neuen Link erzeugen?</string>
+    <string name="ical_new_link_text">Der bisherige Link hört auf zu funktionieren. Alle müssen den neuen abonnieren.</string>
+    <string name="ical_new_link_action">Erzeugen</string>
+    <string name="ical_turn_off">Abo ausschalten</string>
+    <string name="ical_turn_off_title">Abo ausschalten?</string>
+    <string name="ical_turn_off_text">In allen Kalendern, die den Link nutzen, kommt nichts mehr an.</string>
+    <string name="ical_turn_off_action">Ausschalten</string>
+
+    <string name="order_title">Reihenfolge</string>
+    <string name="order_empty">Noch keine Kategorien</string>
+    <string name="order_empty_text">Lege zuerst Kategorien an, dann kannst du sie hier so ordnen wie die Gänge in deinem Laden.</string>
+    <string name="order_text">Ziehe die Kategorien in die Reihenfolge, in der du durch den Laden gehst. Sie gilt nur für diese Liste.</string>
+    <string name="order_move">Verschieben</string>
+</resources>

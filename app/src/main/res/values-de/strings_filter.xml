@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="filter_field_category">Kategorie</string>
+    <string name="filter_field_tag">Tag</string>
+    <string name="filter_field_food">Zutat</string>
+    <string name="filter_field_food_label">Zutaten-Kategorie</string>
+    <string name="filter_field_tool">Küchengerät</string>
+    <string name="filter_field_household">Haushalt</string>
+    <string name="filter_field_owner">Gehört</string>
+    <string name="filter_field_favorite">Lieblingsrezept von</string>
+    <string name="filter_field_rating">Bewertung</string>
+    <string name="filter_field_time">Gesamtzeit</string>
+    <string name="filter_field_last_made">Zuletzt gekocht</string>
+    <string name="filter_field_created">Angelegt</string>
+    <string name="filter_field_updated">Geändert</string>
+
+    <string name="filter_op_any_of">eins davon</string>
+    <string name="filter_op_none_of">keins davon</string>
+    <string name="filter_op_all_of">alle davon</string>
+    <string name="filter_op_longer_ago">länger her als</string>
+    <string name="filter_op_in_last">in den letzten</string>
+    <string name="filter_op_never">noch nie</string>
+    <string name="filter_op_ever">schon mal</string>
+    <string name="filter_op_from">ab dem</string>
+    <string name="filter_op_until">bis zum</string>
+    <string name="filter_op_on">am</string>
+    <string name="filter_op_not_on">nicht am</string>
+    <string name="filter_op_after">nach dem</string>
+    <string name="filter_op_before">vor dem</string>
+    <string name="filter_op_at_least">mindestens</string>
+    <string name="filter_op_at_most">höchstens</string>
+    <string name="filter_op_exactly">genau</string>
+    <string name="filter_op_not">nicht</string>
+    <string name="filter_op_more">mehr als</string>
+    <string name="filter_op_less">weniger als</string>
+    <string name="filter_op_unset">nicht angegeben</string>
+    <string name="filter_op_set">angegeben</string>
+
+    <string name="filter_line_any_of">eins davon %1$s</string>
+    <string name="filter_line_none_of">keins davon %1$s</string>
+    <string name="filter_line_all_of">alle davon %1$s</string>
+    <plurals name="filter_line_longer_ago">
+        <item quantity="one">länger her als %1$d Tag</item>
+        <item quantity="other">länger her als %1$d Tage</item>
+    </plurals>
+    <plurals name="filter_line_in_last">
+        <item quantity="one">in den letzten %1$d Tag</item>
+        <item quantity="other">in den letzten %1$d Tagen</item>
+    </plurals>
+    <string name="filter_line_from">ab dem %1$s</string>
+    <string name="filter_line_until">bis zum %1$s</string>
+    <string name="filter_line_on">am %1$s</string>
+    <string name="filter_line_not_on">nicht am %1$s</string>
+    <string name="filter_line_after">nach dem %1$s</string>
+    <string name="filter_line_before">vor dem %1$s</string>
+    <string name="filter_line_at_least">mindestens %1$s</string>
+    <string name="filter_line_at_most">höchstens %1$s</string>
+    <string name="filter_line_exactly">genau %1$s</string>
+    <string name="filter_line_not">nicht %1$s</string>
+    <string name="filter_line_more">mehr als %1$s</string>
+    <string name="filter_line_less">weniger als %1$s</string>
+    <plurals name="filter_stars">
+        <item quantity="one">%1$s Stern</item>
+        <item quantity="other">%1$s Sterne</item>
+    </plurals>
+
+    <string name="filter_or">oder</string>
+    <string name="filter_and">und</string>
+    <string name="filter_custom">Eigene Bedingung</string>
+    <string name="filter_remove">Bedingung entfernen</string>
+    <string name="filter_add">Bedingung</string>
+    <string name="filter_bad">So versteht Mealie den Filter nicht.</string>
+    <plurals name="filter_matches_all">
+        <item quantity="one">Ohne Bedingung passt das eine Rezept.</item>
+        <item quantity="other">Ohne Bedingung passen alle %1$d Rezepte.</item>
+    </plurals>
+    <plurals name="filter_matches">
+        <item quantity="one">%1$d Rezept passt.</item>
+        <item quantity="other">%1$d Rezepte passen.</item>
+    </plurals>
+    <string name="filter_as_rules">Einzeln</string>
+    <string name="filter_as_text">Als Text</string>
+    <string name="filter_not_splittable">Der Text lässt sich nicht in Bedingungen zerlegen</string>
+    <string name="filter_hint_stars">Sterne von 0 bis 5</string>
+    <string name="filter_hint_time">Zum Beispiel 30 Min oder 1 Std 15 Min</string>
+    <string name="filter_hint_days">Anzahl der Tage</string>
+    <string name="filter_hint_date">Tag, Monat und Jahr, zum Beispiel %1$s</string>
+</resources>

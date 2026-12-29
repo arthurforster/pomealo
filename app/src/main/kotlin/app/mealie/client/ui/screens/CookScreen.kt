@@ -1,5 +1,7 @@
 package app.mealie.client.ui.screens
 
+import androidx.compose.ui.res.stringResource
+import app.mealie.client.R
 import app.mealie.client.ui.theme.aura
 import android.view.WindowManager
 import androidx.activity.compose.LocalActivity
@@ -135,7 +137,7 @@ private fun Cooking(r: Recipe, scale: Double) {
 
     Column(Modifier.fillMaxSize().aura(c.primary, 0.20f, 0.5f).statusBarsPadding().navigationBarsPadding()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
-            RoundButton(Ic.X, "Kochmodus beenden") { nav.back() }
+            RoundButton(Ic.X, stringResource(R.string.cook_close)) { nav.back() }
             // Fortschritt: jedes Segment füllt sich stufenlos mit der Wischbewegung.
             Row(Modifier.weight(1f), Arrangement.spacedBy(5.dp)) {
                 steps.indices.forEach { i ->
@@ -147,7 +149,7 @@ private fun Cooking(r: Recipe, scale: Double) {
                 }
             }
             val a = remember { Anchor() }
-            RoundButton(Ic.ListChecks, "Alle Zutaten", Modifier.anchor(a)) { tray.open(a.rect) { AllIngredients(r, scale) } }
+            RoundButton(Ic.ListChecks, stringResource(R.string.cook_all_ingredients), Modifier.anchor(a)) { tray.open(a.rect) { AllIngredients(r, scale) } }
         }
 
         HorizontalPager(pager, Modifier.weight(1f), contentPadding = PaddingValues(horizontal = 16.dp), pageSpacing = 12.dp, beyondViewportPageCount = 1) { page ->
@@ -179,7 +181,7 @@ private fun Cooking(r: Recipe, scale: Double) {
                             if (i != null && i != pager.currentPage) scope.launch { pager.animateScrollToPage(i, animationSpec = Springs.smooth()) } else tray.open(a.rect) { TimersTray() }
                         }.clip(CircleShape).background(bg).padding(horizontal = 16.dp, vertical = 10.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
                             Icon(Ic.Timer, null, Modifier.size(16.dp), c.primary)
-                            MorphText(if (done) "Fertig" else Durations.clock((t.leftMillis(now) + 999) / 1000), style = NumberStyle.copy(fontSize = 15.sp), mode = MorphMode.Digits)
+                            MorphText(if (done) stringResource(R.string.timer_finished) else Durations.clock((t.leftMillis(now) + 999) / 1000), style = NumberStyle.copy(fontSize = 15.sp), mode = MorphMode.Digits)
                         }
                     }
                 }
@@ -188,11 +190,11 @@ private fun Cooking(r: Recipe, scale: Double) {
 
         Row(Modifier.fillMaxWidth().padding(16.dp), Arrangement.spacedBy(10.dp)) {
             AnimatedVisibility(pager.targetPage > 0) {
-                RoundButton(Ic.ArrowLeft, "Schritt zurück", size = 56.dp) { scope.launch { pager.animateScrollToPage(pager.currentPage - 1, animationSpec = Springs.smooth()) } }
+                RoundButton(Ic.ArrowLeft, stringResource(R.string.cook_previous), size = 56.dp) { scope.launch { pager.animateScrollToPage(pager.currentPage - 1, animationSpec = Springs.smooth()) } }
             }
             val last = pager.targetPage >= steps.size
             PillButton(
-                if (last) "Zurück zum Rezept" else if (pager.targetPage == steps.size - 1) "Fast geschafft" else "Nächster Schritt",
+                if (last) stringResource(R.string.cook_to_recipe) else if (pager.targetPage == steps.size - 1) stringResource(R.string.cook_almost) else stringResource(R.string.cook_next),
                 Modifier.weight(1f), height = 56.dp, container = if (last) c.surfaceContainerHighest else c.primary, content = if (last) c.onSurface else c.onPrimary,
             ) { if (last) nav.back() else scope.launch { pager.animateScrollToPage(pager.currentPage + 1, animationSpec = Springs.smooth()) } }
         }
@@ -207,7 +209,7 @@ private fun CookStep(i: Int, s: Step, r: Recipe, scale: Double, slosh: SloshStat
     val ask = rememberNotificationAsk()
     val timers by app.timers.timers.collectAsStateWithLifecycle()
     val prefix = "${r.slug}-$i-"
-    val label = s.summary?.takeIf { it.isNotBlank() } ?: "Schritt ${i + 1}"
+    val label = s.summary?.takeIf { it.isNotBlank() } ?: stringResource(R.string.cook_step, i + 1)
     val seconds = remember(s) { s.durationSeconds ?: Durations.findIn(s.text).firstOrNull()?.second }
     val timer = timers.firstOrNull { it.key.startsWith(prefix) }
     fun start(sec: Long) { ask(); app.timers.start("$prefix$sec", label, r.name, sec); slosh.kick(5f) }
@@ -244,7 +246,7 @@ private fun CookStep(i: Int, s: Step, r: Recipe, scale: Double, slosh: SloshStat
             val done = timer?.done(now) == true
             Column(Modifier.fillMaxWidth().padding(top = 8.dp), Arrangement.spacedBy(14.dp), Alignment.CenterHorizontally) {
                 Box(
-                    Modifier.pressable(scale = 0.95f, haptic = HapticFeedbackType.Confirm, label = "Timer") {
+                    Modifier.pressable(scale = 0.95f, haptic = HapticFeedbackType.Confirm, label = stringResource(R.string.cook_timer_label)) {
                         when { timer == null -> start(seconds!!); done -> app.timers.remove(timer.id); else -> { app.timers.toggle(timer.id); slosh.kick(3.5f) } }
                     }, Alignment.Center,
                 ) {
@@ -254,16 +256,16 @@ private fun CookStep(i: Int, s: Step, r: Recipe, scale: Double, slosh: SloshStat
                     )
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         MorphText(
-                            if (done) "Fertig" else Durations.clock(timer?.let { (it.leftMillis(now) + 999) / 1000 } ?: seconds!!),
+                            if (done) stringResource(R.string.timer_finished) else Durations.clock(timer?.let { (it.leftMillis(now) + 999) / 1000 } ?: seconds!!),
                             style = NumberStyle.copy(fontSize = if ((timer?.total ?: (seconds!! * 1000)) >= 3_600_000) 38.sp else 50.sp), mode = MorphMode.Digits,
                         )
-                        MorphText(when { timer == null -> "Timer starten"; done -> "Tippen zum Beenden"; timer.paused -> "Pausiert"; else -> "Tippen für Pause" }, style = MaterialTheme.typography.labelLarge, color = c.onSurfaceVariant)
+                        MorphText(when { timer == null -> stringResource(R.string.cook_timer_start); done -> stringResource(R.string.cook_timer_stop); timer.paused -> stringResource(R.string.cook_timer_paused); else -> stringResource(R.string.cook_timer_pause) }, style = MaterialTheme.typography.labelLarge, color = c.onSurfaceVariant)
                     }
                 }
                 AnimatedVisibility(timer != null && !done, enter = fadeIn() + scaleIn(Springs.bouncy())) {
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        PillButton("+1 Min", height = 46.dp, container = c.surfaceContainerHigh, content = c.onSurface) { timer?.let { app.timers.addMinute(it.id) }; slosh.kick(-5f) }
-                        PillButton("Abbrechen", height = 46.dp, container = c.surfaceContainerHigh, content = c.onSurface) { timer?.let { app.timers.remove(it.id) } }
+                        PillButton(stringResource(R.string.timer_add_minute), height = 46.dp, container = c.surfaceContainerHigh, content = c.onSurface) { timer?.let { app.timers.addMinute(it.id) }; slosh.kick(-5f) }
+                        PillButton(stringResource(R.string.action_cancel), height = 46.dp, container = c.surfaceContainerHigh, content = c.onSurface) { timer?.let { app.timers.remove(it.id) } }
                     }
                 }
             }
@@ -282,15 +284,16 @@ private fun Finish(r: Recipe, done: Boolean, onDone: () -> Unit) {
     val scope = rememberCoroutineScope()
     val finish by rememberUpdatedState(onDone)
     Column(Modifier.fillMaxSize().padding(30.dp), Arrangement.spacedBy(20.dp, Alignment.CenterVertically), Alignment.CenterHorizontally) {
-        MorphText(if (done) "Guten Appetit!" else "Alles fertig?", style = MaterialTheme.typography.displaySmall, color = c.onPrimaryContainer)
-        Text(if (done) "Wie hat es geschmeckt?" else "Halte den Knopf gedrückt, um das Gericht abzuschließen.", style = MaterialTheme.typography.bodyLarge, color = c.onPrimaryContainer.copy(alpha = 0.8f), textAlign = TextAlign.Center)
+        MorphText(if (done) stringResource(R.string.cook_enjoy) else stringResource(R.string.cook_all_done), style = MaterialTheme.typography.displaySmall, color = c.onPrimaryContainer)
+        Text(if (done) stringResource(R.string.cook_how_was_it) else stringResource(R.string.cook_hold), style = MaterialTheme.typography.bodyLarge, color = c.onPrimaryContainer.copy(alpha = 0.8f), textAlign = TextAlign.Center)
         if (done) {
             val pop = remember { Animatable(0.4f) }
             LaunchedEffect(Unit) { pop.animateTo(1f, Springs.bouncy()) }
             Stars(ratings[r.id] ?: 0.0, { app.store.rate(r.id, r.slug, it.toDouble()) }, Modifier.graphicsLayer { scaleX = pop.value; scaleY = pop.value }, 50.dp, c.primary)
         } else {
+            val words = stringResource(R.string.cook_finish)
             Box(
-                Modifier.semantics { onClick("Gericht abschließen") { finish(); true } }
+                Modifier.semantics { onClick(words) { finish(); true } }
                     .pointerInput(Unit) {
                         awaitEachGesture {
                             awaitFirstDown()
@@ -320,7 +323,7 @@ private fun Finish(r: Recipe, done: Boolean, onDone: () -> Unit) {
 @Composable
 private fun AllIngredients(r: Recipe, scale: Double) {
     Column(Modifier.padding(24.dp)) {
-        TrayTitle("Zutaten")
+        TrayTitle(stringResource(R.string.cook_ingredients))
         Column(Modifier.weight(1f, false).verticalScroll(rememberScrollState())) {
             r.recipeIngredient.forEach { i ->
                 Row(Modifier.fillMaxWidth().padding(vertical = 9.dp), Arrangement.SpaceBetween) {

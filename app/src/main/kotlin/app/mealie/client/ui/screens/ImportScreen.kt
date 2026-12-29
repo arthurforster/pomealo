@@ -1,5 +1,6 @@
 package app.mealie.client.ui.screens
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -13,7 +14,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import app.mealie.client.R
 import app.mealie.client.data.Feature
 import app.mealie.client.data.PickedFile
 import app.mealie.client.data.Recipe
@@ -38,19 +41,19 @@ import app.mealie.client.ui.theme.Tile
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonObject
 
-private class Source(val key: String, val title: String, val how: String, val types: String = "Zip-Datei", val since: Feature? = null)
+private class Source(val key: String, @param:StringRes val title: Int, @param:StringRes val how: Int, @param:StringRes val choose: Int = R.string.migrate_choose_zip, val since: Feature? = null)
 
 private val Sources = listOf(
-    Source("paprika", "Paprika", "Exportiere deine Rezepte in Paprika und ändere die Endung der Datei in .zip."),
-    Source("tandoor", "Tandoor", "Exportiere deine Rezepte in Tandoor im Format „Default“."),
-    Source("copymethat", "Copy Me That", "Exportiere deine Rezepte dort als HTML. Du bekommst eine Zip-Datei."),
-    Source("plantoeat", "Plan to Eat", "Exportiere deine Rezepte dort.", "Zip-, CSV- oder Textdatei"),
-    Source("recipekeeper", "Recipe Keeper", "Exportiere deine Rezepte dort als Zip."),
-    Source("myrecipebox", "My Recipe Box", "Exportiere deine Rezepte dort als CSV.", "CSV-Datei"),
-    Source("nextcloud", "Nextcloud Kochbuch", "Lade den Rezepte-Ordner aus Nextcloud als Zip herunter."),
-    Source("cookn", "Cook'n", "Exportiere ein Kochbuch oder Menü im Format „Cook'n“ und ändere die Endung der Datei in .zip.", since = Feature.ImportCookn),
-    Source("chowdown", "Chowdown", "Lade das Repository als Zip herunter."),
-    Source("mealie_alpha", "Mealie vor Version 1", "Exportiere die Rezepte aus der alten Installation als Zip."),
+    Source("paprika", R.string.migrate_name_paprika, R.string.migrate_paprika),
+    Source("tandoor", R.string.migrate_name_tandoor, R.string.migrate_tandoor),
+    Source("copymethat", R.string.migrate_name_copymethat, R.string.migrate_copymethat),
+    Source("plantoeat", R.string.migrate_name_plantoeat, R.string.migrate_plantoeat, R.string.migrate_choose_any),
+    Source("recipekeeper", R.string.migrate_name_recipekeeper, R.string.migrate_recipekeeper),
+    Source("myrecipebox", R.string.migrate_name_myrecipebox, R.string.migrate_myrecipebox, R.string.migrate_choose_csv),
+    Source("nextcloud", R.string.migrate_name_nextcloud, R.string.migrate_nextcloud),
+    Source("cookn", R.string.migrate_name_cookn, R.string.migrate_cookn, since = Feature.ImportCookn),
+    Source("chowdown", R.string.migrate_name_chowdown, R.string.migrate_chowdown),
+    Source("mealie_alpha", R.string.migrate_name_mealie_alpha, R.string.migrate_mealie_alpha),
 )
 
 @Composable
@@ -58,19 +61,19 @@ fun ImportScreen() {
     val app = LocalApp.current
     val nav = LocalNav.current
     val tray = LocalTray.current
-    Hub("Rezepte umziehen") {
-        Hint("Hol deine Sammlung aus einem anderen Programm. Was du schon in Mealie hast, bleibt unverändert.", Modifier.padding(bottom = 14.dp))
+    Hub(stringResource(R.string.migrate_title)) {
+        Hint(stringResource(R.string.migrate_text), Modifier.padding(bottom = 14.dp))
         Group {
             val sources = Sources.filter { it.since == null || app.session.server supports it.since }
             sources.forEachIndexed { i, s ->
                 val a = remember { Anchor() }
-                MenuRow(null, s.title, modifier = Modifier.anchor(a), divider = i < sources.lastIndex, chevron = true) { tray.open(a.rect) { SourceTray(s) } }
+                MenuRow(null, stringResource(s.title), modifier = Modifier.anchor(a), divider = i < sources.lastIndex, chevron = true) { tray.open(a.rect) { SourceTray(s) } }
             }
         }
-        Caption("Danach", Modifier.padding(top = 8.dp))
+        Caption(stringResource(R.string.migrate_afterwards), Modifier.padding(top = 8.dp))
         Group {
-            MenuRow(Ic.ClipboardList, "Berichte", duo = Tile.Blue, sub = "Was geklappt hat und was nicht", divider = app.session.server supports Feature.BulkExport, chevron = true) { nav.go(Route.Panel(Sub.Reports)) }
-            if (app.session.server supports Feature.BulkExport) MenuRow(Ic.FileArchive, "Exporte", duo = Tile.Sand, sub = "Zip-Dateien aus „Rezepte verwalten“", chevron = true) { nav.go(Route.Panel(Sub.Exports)) }
+            MenuRow(Ic.ClipboardList, stringResource(R.string.migrate_reports), duo = Tile.Blue, sub = stringResource(R.string.migrate_reports_sub), divider = app.session.server supports Feature.BulkExport, chevron = true) { nav.go(Route.Panel(Sub.Reports)) }
+            if (app.session.server supports Feature.BulkExport) MenuRow(Ic.FileArchive, stringResource(R.string.migrate_exports), duo = Tile.Sand, sub = stringResource(R.string.migrate_exports_sub), chevron = true) { nav.go(Route.Panel(Sub.Exports)) }
         }
     }
 }
@@ -96,12 +99,12 @@ private fun SourceTray(s: Source) {
         }
     }
     Column(Modifier.padding(24.dp), Arrangement.spacedBy(12.dp)) {
-        Text("Aus ${s.title}", style = MaterialTheme.typography.headlineMedium)
-        Text(s.how, style = MaterialTheme.typography.bodyLarge, color = c.onSurfaceVariant)
+        Text(stringResource(R.string.migrate_from, stringResource(s.title)), style = MaterialTheme.typography.headlineMedium)
+        Text(stringResource(s.how), style = MaterialTheme.typography.bodyLarge, color = c.onSurfaceVariant)
         Group {
-            MenuRow(Ic.FileArchive, file?.name ?: "${s.types} auswählen", divider = true, chevron = true) { pick(arrayOf("*/*")) }
-            SwitchRow("Neue Rezepte markieren", tag, sub = "Alle bekommen einen eigenen Tag, so findest du sie wieder") { tag = it }
+            MenuRow(Ic.FileArchive, file?.name ?: stringResource(s.choose), divider = true, chevron = true) { pick(arrayOf("*/*")) }
+            SwitchRow(stringResource(R.string.migrate_tag), tag, sub = stringResource(R.string.migrate_tag_sub)) { tag = it }
         }
-        PillButton(if (busy) "Zieht um, das kann dauern" else "Umziehen", Modifier.fillMaxWidth(), Ic.Upload, enabled = file != null, loading = busy) { go() }
+        PillButton(if (busy) stringResource(R.string.migrate_busy) else stringResource(R.string.migrate_start), Modifier.fillMaxWidth(), Ic.Upload, enabled = file != null, loading = busy) { go() }
     }
 }

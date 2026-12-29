@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- “More” tab: a list of rows that lead to everything besides recipes, plan and shopping. -->
+    <!-- Page title, same word as in the bar at the bottom. -->
+    <string name="more_title">More</string>
+    <!-- Spoken label of the card with name and photo at the top. -->
+    <string name="more_profile">Profile</string>
+
+    <!-- Three tiles with a big number below the word. Space is tight. -->
+    <string name="more_stat_recipes">Recipes</string>
+    <string name="more_stat_tags">Tags</string>
+    <!-- Number of people using this Mealie, called cooks in a friendly way. Noun. -->
+    <string name="more_stat_users">Cooks</string>
+
+    <!-- Section headings and rows. The line below a row says in a few words what is inside. -->
+    <!-- Section heading. -->
+    <string name="more_kitchen">Kitchen</string>
+    <!-- Row: finds recipes for the ingredients at home. -->
+    <string name="more_finder">Cook what you have</string>
+    <string name="more_finder_sub">Ideas from what’s in your kitchen</string>
+    <!-- Row and page: who cooked and changed what and when. Mealie calls it Timeline. -->
+    <string name="more_timeline">Timeline</string>
+    <string name="more_timeline_sub">What was cooked and changed lately</string>
+    <!-- Row: services such as OpenAI that read recipes from photos and text. -->
+    <string name="more_ai">AI providers</string>
+    <!-- Row that opens the web page of the user’s server. -->
+    <string name="more_browser">Mealie in the browser</string>
+    <!-- Section heading: tidying up recipes, cookbooks and categories. -->
+    <string name="more_organize">Organize</string>
+    <!-- Row and page title. -->
+    <string name="more_manage_recipes">Manage recipes</string>
+    <string name="more_manage_recipes_sub">Change several at once</string>
+    <!-- Row. -->
+    <string name="more_cookbooks">Cookbooks</string>
+    <!-- Row and page title. -->
+    <string name="more_sorting">Categories and ingredients</string>
+    <!-- Section heading: everything about the people one lives with. -->
+    <string name="more_home">Home</string>
+    <!-- Row. Household is a fixed term in Mealie. -->
+    <string name="more_household">Household</string>
+    <string name="more_household_sub">People, meal plan rules and calendar</string>
+    <!-- Row and page title. -->
+    <string name="more_automation">Automation</string>
+    <string name="more_automation_sub">Notifications and other programs</string>
+    <!-- Row: bring recipes over from another recipe app. -->
+    <string name="more_import">Move recipes here</string>
+    <!-- Paprika and Tandoor are names of recipe apps. -->
+    <string name="more_import_sub">From Paprika, Tandoor and others</string>
+    <!-- Row and page title, only for administrators. -->
+    <string name="more_admin">Administration</string>
+    <string name="more_admin_sub">Users, backups and server</string>
+    <!-- Section heading: light or dark look and language. -->
+    <string name="more_appearance">Appearance</string>
+    <!-- Row that opens Android’s page for the language of this app. The value next to it is the current language, for example “English”. -->
+    <string name="more_language">Language</string>
+    <!-- Section heading. -->
+    <string name="more_thanks">Say thanks</string>
+    <!-- Row that opens a donation page. -->
+    <string name="more_support">Support Pomealo</string>
+    <!-- Arthur is the developer. -->
+    <string name="more_support_sub">Buy Arthur a coffee</string>
+    <!-- Button. -->
+    <string name="more_sign_out">Sign out</string>
+    <string name="more_sign_out_title">Really sign out?</string>
+    <string name="more_sign_out_text">Your recipes stay on the server.</string>
+    <!-- Small line at the bottom. The placeholder is the app version, for example 1.1.0. -->
+    <string name="more_version">Pomealo %1$s</string>
+    <!-- Same line with the version of the Mealie server, for example 3.33.0. -->
+    <string name="more_version_server">Pomealo %1$s · Server %2$s</string>
+    <string name="more_developer">Developed by Arthur Forster</string>
+
+    <!-- Look of the app, three segments in one narrow row. One short word each. -->
+    <!-- Follow the setting of the phone. -->
+    <string name="theme_system">System</string>
+    <!-- Bright look, the opposite of dark. Not about weight. -->
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+
+    <!-- Page “Categories and ingredients”: rows that lead to the lists Mealie keeps. -->
+    <!-- Page title. -->
+    <string name="hub_sorting">Categories and ingredients</string>
+    <!-- Section heading. -->
+    <string name="hub_recipes">Recipes</string>
+    <string name="hub_categories">Categories</string>
+    <string name="hub_tags">Tags</string>
+    <!-- Kitchen tools such as an oven or blender. -->
+    <string name="hub_tools">Tools</string>
+    <!-- Section heading. -->
+    <string name="hub_ingredients">Ingredients</string>
+    <!-- Mealie’s list of foods, such as flour or milk. -->
+    <string name="hub_foods">Foods</string>
+    <!-- Units of measurement such as gram or cup. -->
+    <string name="hub_units">Units</string>
+    <!-- Mealie’s labels: they group foods on the shopping list, such as Produce or Dairy. -->
+    <string name="hub_labels">Labels</string>
+
+    <!-- Page of the household. The title is the name of the household, or this word if it has none. -->
+    <string name="hub_household">Household</string>
+    <!-- Section heading. -->
+    <string name="hub_people">People</string>
+    <!-- Row: people of the household. -->
+    <string name="hub_members">Members</string>
+    <string name="hub_members_sub">Who may do what</string>
+    <!-- Row. -->
+    <string name="hub_invite">Invite someone</string>
+    <!-- Section heading. -->
+    <string name="hub_planner">Meal planner</string>
+    <!-- Row: which recipes the dice may pick when it fills the meal plan at random. -->
+    <string name="hub_rules">Meal plan rules</string>
+    <!-- Row: a link that shows the meal plan in a calendar app. -->
+    <string name="hub_calendar">Calendar subscription</string>
+    <string name="hub_calendar_sub">The meal plan in your calendar</string>
+    <!-- Section heading. -->
+    <string name="hub_settings">Settings</string>
+    <!-- Row: settings of the household. -->
+    <string name="hub_household_settings">Household</string>
+    <string name="hub_household_settings_sub">First day of the week, visibility, new recipes</string>
+    <!-- Row: settings of the group. A group in Mealie contains several households. -->
+    <string name="hub_group">Group</string>
+
+    <!-- Page “Automation”. -->
+    <!-- Page title. -->
+    <string name="hub_automation">Automation</string>
+    <string name="hub_automation_text">Mealie lets other programs know as soon as something happens.</string>
+    <string name="hub_notifiers">Notifications</string>
+    <string name="hub_notifiers_sub">To your phone, a chat or by email</string>
+    <string name="hub_webhooks">Webhooks</string>
+    <string name="hub_webhooks_sub">Sends the meal plan on every day</string>
+    <string name="hub_actions">Recipe actions</string>
+    <string name="hub_actions_sub">Your own entries in every recipe’s menu</string>
+
+    <!-- Page “Administration”. -->
+    <!-- Page title. -->
+    <string name="hub_admin">Administration</string>
+    <string name="hub_users">Users</string>
+    <string name="hub_households">Households</string>
+    <string name="hub_groups">Groups</string>
+    <!-- Section heading. -->
+    <string name="hub_server">Server</string>
+    <string name="hub_backups">Backups</string>
+    <!-- Row: clean up files and similar on the server. -->
+    <string name="hub_maintenance">Maintenance</string>
+    <!-- Row: whether the server is healthy and set up correctly. -->
+    <string name="hub_status">Status</string>
+    <string name="hub_status_sub">Version, checks and email</string>
+</resources>

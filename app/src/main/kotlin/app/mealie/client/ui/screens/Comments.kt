@@ -27,12 +27,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.mealie.client.R
 import app.mealie.client.data.Comment
 import app.mealie.client.data.Recipe
+import app.mealie.client.data.Txt
 import app.mealie.client.data.readable
 import app.mealie.client.ui.LocalApp
 import app.mealie.client.ui.LocalTray
@@ -43,6 +46,7 @@ import app.mealie.client.ui.components.PillButton
 import app.mealie.client.ui.components.SectionTitle
 import app.mealie.client.ui.components.TrayPages
 import app.mealie.client.ui.components.anchor
+import app.mealie.client.ui.components.text
 import app.mealie.client.ui.motion.Springs
 import app.mealie.client.ui.theme.Ic
 import kotlinx.coroutines.CancellationException
@@ -58,7 +62,7 @@ internal fun Comments(r: Recipe, vm: DishVm) {
     var text by remember { mutableStateOf("") }
     fun send() { if (text.isNotBlank()) { vm.comment(text.trim()); text = "" } }
     Column(Modifier.padding(top = 34.dp), Arrangement.spacedBy(10.dp)) {
-        SectionTitle(if (r.comments.isEmpty()) "Kommentare" else "Kommentare (${r.comments.size})")
+        SectionTitle(if (r.comments.isEmpty()) stringResource(R.string.comments_title) else stringResource(R.string.comments_title_count, r.comments.size))
         r.comments.forEach { m ->
             key(m.id) {
                 val pop = remember { Animatable(0.9f) }
@@ -67,14 +71,14 @@ internal fun Comments(r: Recipe, vm: DishVm) {
                 Column(Modifier.graphicsLayer { scaleX = pop.value; scaleY = pop.value; transformOrigin = TransformOrigin(0f, 1f) }.anchor(a).clip(RoundedCornerShape(6.dp, 20.dp, 20.dp, 20.dp)).background(c.surfaceContainerLowest).padding(horizontal = 16.dp, vertical = 12.dp)) {
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text(m.user?.fullName ?: m.user?.username ?: "", style = MaterialTheme.typography.labelMedium, color = c.primary)
-                        if (user != null && (user!!.admin || m.userId == user!!.id)) Icon(Ic.Ellipsis, "Kommentar ändern", pressIcon { tray.open(a.rect) { CommentTray(m, vm) } }.size(18.dp), c.onSurfaceVariant)
+                        if (user != null && (user!!.admin || m.userId == user!!.id)) Icon(Ic.Ellipsis, stringResource(R.string.comments_change), pressIcon { tray.open(a.rect) { CommentTray(m, vm) } }.size(18.dp), c.onSurfaceVariant)
                     }
                     Text(m.text, style = MaterialTheme.typography.bodyMedium)
                 }
             }
         }
-        Field(text, { text = it }, "Tipp oder Erfahrung teilen", keyboard = KeyboardOptions(imeAction = ImeAction.Send), actions = KeyboardActions(onSend = { send() }),
-            trailing = if (text.isBlank()) null else { { Icon(Ic.Send, "Senden", pressIcon { send() }, c.primary) } })
+        Field(text, { text = it }, stringResource(R.string.comments_hint), keyboard = KeyboardOptions(imeAction = ImeAction.Send), actions = KeyboardActions(onSend = { send() }),
+            trailing = if (text.isBlank()) null else { { Icon(Ic.Send, stringResource(R.string.comments_send), pressIcon { send() }, c.primary) } })
     }
 }
 
@@ -86,21 +90,21 @@ private fun CommentTray(m: Comment, vm: DishVm) {
     var sure by remember { mutableStateOf(false) }
     var text by remember { mutableStateOf(m.text) }
     var busy by remember { mutableStateOf(false) }
-    var error by remember { mutableStateOf<String?>(null) }
+    var error by remember { mutableStateOf<Txt?>(null) }
     TrayPages(sure, { if (it) 1 else 0 }) { s ->
-        if (s) Confirm("Kommentar löschen?", "„${m.text.take(120)}“", "Löschen", back = { sure = false }) { vm.deleteComment(m.id); tray.close() }
+        if (s) Confirm(stringResource(R.string.comments_delete_title), stringResource(R.string.comments_quote, m.text.take(120)), stringResource(R.string.action_delete), back = { sure = false }) { vm.deleteComment(m.id); tray.close() }
         else Column(Modifier.padding(24.dp), Arrangement.spacedBy(12.dp)) {
-            TrayTitle("Kommentar")
-            Field(text, { text = it }, "Tipp oder Erfahrung", singleLine = false, minLines = 2, keyboard = KeyboardOptions(KeyboardCapitalization.Sentences))
-            if (error != null) Text(error.orEmpty(), color = c.error, style = MaterialTheme.typography.bodyMedium)
-            PillButton("Sichern", Modifier.fillMaxWidth(), enabled = text.isNotBlank() && text.trim() != m.text, loading = busy) {
+            TrayTitle(stringResource(R.string.comments_edit))
+            Field(text, { text = it }, stringResource(R.string.comments_edit_hint), singleLine = false, minLines = 2, keyboard = KeyboardOptions(KeyboardCapitalization.Sentences))
+            if (error != null) Text(error?.text().orEmpty(), color = c.error, style = MaterialTheme.typography.bodyMedium)
+            PillButton(stringResource(R.string.action_save), Modifier.fillMaxWidth(), enabled = text.isNotBlank() && text.trim() != m.text, loading = busy) {
                 busy = true; error = null
                 scope.launch {
                     try { vm.editComment(m.id, text.trim()); tray.close() } catch (e: CancellationException) { throw e } catch (e: Exception) { error = e.readable() }
                     busy = false
                 }
             }
-            MenuRow(Ic.Trash, "Löschen", c.error) { sure = true }
+            MenuRow(Ic.Trash, stringResource(R.string.action_delete), c.error) { sure = true }
         }
     }
 }

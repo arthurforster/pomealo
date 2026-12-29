@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Page “Cookbooks”. A cookbook collects all recipes that meet its conditions. -->
+    <!-- Page title. -->
+    <string name="books_title">Cookbooks</string>
+    <!-- Spoken label of the plus and title of the page for a new one. -->
+    <string name="books_new">New cookbook</string>
+    <!-- Title. -->
+    <string name="books_empty">No cookbook yet</string>
+    <string name="books_empty_text">A cookbook collects all recipes that meet its conditions, all by itself.</string>
+    <!-- Button. -->
+    <string name="books_create">Create cookbook</string>
+    <!-- Switch and spoken label of the globe: visible without signing in. -->
+    <string name="books_public">Public</string>
+    <string name="books_public_sub">Visible without signing in if group and household are public</string>
+    <!-- Spoken label of the handle for dragging a row. Verb. -->
+    <string name="books_move">Move</string>
+    <!-- Heading. -->
+    <string name="books_others">From other households</string>
+    <!-- Page title. -->
+    <string name="book_title">Cookbook</string>
+    <!-- Example in the empty name field. -->
+    <string name="book_name_hint">Sunday dinners</string>
+    <!-- Heading above the conditions. -->
+    <string name="book_recipes">These recipes belong to it</string>
+    <!-- Row. -->
+    <string name="book_open">View cookbook</string>
+    <!-- Row. -->
+    <string name="book_pdf">As PDF</string>
+    <string name="book_pdf_sub">All recipes in one document</string>
+    <string name="book_pdf_busy">Mealie is laying out the pages, this takes a moment</string>
+    <!-- Spoken label: store the PDF on the phone. -->
+    <string name="book_pdf_save">Save</string>
+    <!-- Row. -->
+    <string name="book_delete">Delete cookbook</string>
+    <!-- The placeholder is the name of the cookbook. -->
+    <string name="book_delete_title">Delete “%1$s”?</string>
+    <string name="book_delete_text">All recipes in it stay.</string>
+
+    <!-- Lists Mealie keeps. For each: page title (plural), one entry (title of its sheet), title for a new entry, examples in the empty name field, and what happens when an entry is deleted. -->
+    <string name="data_categories">Categories</string>
+    <string name="data_category">Category</string>
+    <string name="data_category_new">New category</string>
+    <string name="data_category_hint">Soups, desserts …</string>
+    <string name="data_category_stays">The recipes stay, they just lose this category.</string>
+    <string name="data_tags">Tags</string>
+    <string name="data_tag">Tag</string>
+    <string name="data_tag_new">New tag</string>
+    <string name="data_tag_hint">quick, vegetarian …</string>
+    <string name="data_tag_stays">The recipes stay, they just lose this tag.</string>
+    <string name="data_tools">Tools</string>
+    <string name="data_tool">Tool</string>
+    <string name="data_tool_new">New tool</string>
+    <string name="data_tool_hint">Oven, blender …</string>
+    <string name="data_tool_stays">The recipes stay, they just lose this tool.</string>
+    <string name="data_foods">Foods</string>
+    <!-- Singular: one food such as flour. -->
+    <string name="data_food">Food</string>
+    <string name="data_food_new">New food</string>
+    <string name="data_food_hint">Flour, tomato …</string>
+    <string name="data_food_stays">It will be missing from recipes and shopping lists.</string>
+    <string name="data_units">Units</string>
+    <string name="data_unit">Unit</string>
+    <string name="data_unit_new">New unit</string>
+    <string name="data_unit_hint">Gram, tablespoon …</string>
+    <string name="data_unit_stays">It will be missing from recipes and shopping lists.</string>
+    <!-- Labels group foods on the shopping list. -->
+    <string name="data_labels">Labels</string>
+    <string name="data_label">Label</string>
+    <string name="data_label_new">New label</string>
+    <string name="data_label_hint">Baking, drinks …</string>
+    <string name="data_label_stays">The foods stay and are listed under Other.</string>
+
+    <!-- Mealie’s starter set of foods and units (Mealie calls it seed data). It is loaded in the language of the app, so name your own language here. -->
+    <!-- Line below the row “Load starter set”. -->
+    <string name="seed_foods_sub">Common foods in English</string>
+    <string name="seed_foods_text">Mealie adds many common foods in English. What is already there stays.</string>
+    <!-- Short message. -->
+    <string name="seed_foods_done">Foods loaded</string>
+    <!-- Line below the row “Load starter set”. -->
+    <string name="seed_units_sub">Common units in English</string>
+    <string name="seed_units_text">Mealie adds many common units in English. What is already there stays.</string>
+    <!-- Short message. -->
+    <string name="seed_units_done">Units loaded</string>
+    <string name="seed_title">Load starter set?</string>
+    <!-- Follows one of the sentences above. -->
+    <plurals name="seed_doubles">
+        <item quantity="one">You already have %1$d entry, so there may be duplicates.</item>
+        <item quantity="other">You already have %1$d entries, so there may be duplicates.</item>
+    </plurals>
+    <!-- Verb, button that confirms. -->
+    <string name="seed_action">Load</string>
+    <!-- Row in the menu. -->
+    <string name="seed_row">Load starter set</string>
+
+    <!-- Buttons and menus on these pages. -->
+    <!-- Spoken label of the x. -->
+    <string name="data_select_stop">Stop selecting</string>
+    <!-- Bar at the bottom. -->
+    <plurals name="data_selected">
+        <item quantity="one">%1$d selected</item>
+        <item quantity="other">%1$d selected</item>
+    </plurals>
+    <!-- Spoken label: put the chosen foods under a shopping label. -->
+    <string name="data_assign_label">Assign label</string>
+    <plurals name="data_delete_many">
+        <item quantity="one">Delete %1$d entry?</item>
+        <item quantity="other">Delete %1$d entries?</item>
+    </plurals>
+    <!-- Title. -->
+    <string name="data_empty">Nothing here yet</string>
+    <string name="data_empty_can">Create the first entry with the plus at the top.</string>
+    <string name="data_empty_cannot">Nobody has created anything here yet.</string>
+    <!-- Row. -->
+    <string name="data_select_many">Select several</string>
+    <!-- Row: entries that no recipe uses. -->
+    <string name="data_unused_delete">Delete unused</string>
+    <!-- Short message. -->
+    <string name="data_unused_none">Everything is in use</string>
+    <plurals name="data_unused_title">
+        <item quantity="one">Delete %1$d unused entry?</item>
+        <item quantity="other">Delete %1$d unused entries?</item>
+    </plurals>
+    <!-- 2 is a list of names, for example “Milk, Flour and 3 more”. -->
+    <plurals name="data_unused_text">
+        <item quantity="one">%2$s is not used in any recipe.</item>
+        <item quantity="other">%2$s are not used in any recipe.</item>
+    </plurals>
+    <!-- Short message. -->
+    <plurals name="data_unused_done">
+        <item quantity="one">%1$d removed</item>
+        <item quantity="other">%1$d removed</item>
+    </plurals>
+    <!-- Title of a list to choose from. -->
+    <plurals name="data_label_for">
+        <item quantity="one">Label for %1$d food</item>
+        <item quantity="other">Label for %1$d foods</item>
+    </plurals>
+    <!-- First choice in that list. -->
+    <string name="data_label_clear">No label</string>
+    <!-- Short message. -->
+    <plurals name="data_changed">
+        <item quantity="one">%1$d changed</item>
+        <item quantity="other">%1$d changed</item>
+    </plurals>
+
+    <!-- Sheet for one entry. -->
+    <!-- Text field: the plural of the name, for example “tomatoes”. -->
+    <string name="data_plural">Plural</string>
+    <!-- Text field of a unit. Half the width of the screen, keep it short. -->
+    <string name="data_abbreviation">Abbreviation</string>
+    <!-- Example in that field: the abbreviation of tablespoon. -->
+    <string name="data_abbreviation_hint">tbsp</string>
+    <!-- Text field next to it. Half the width of the screen, keep it short. -->
+    <string name="data_abbreviation_plural">Plural abbreviation</string>
+    <!-- Row of a food. -->
+    <string name="data_shopping_label">Shopping label</string>
+    <!-- Value: the food has no label. -->
+    <string name="data_label_none">None</string>
+    <!-- Switch of a food such as salt. -->
+    <string name="data_on_hand">Always on hand</string>
+    <string name="data_on_hand_sub">Won’t end up on the shopping list</string>
+    <!-- Switch of a unit. -->
+    <string name="data_use_abbreviation">Show abbreviation</string>
+    <!-- Switch of a unit. -->
+    <string name="data_fraction">Show as fraction</string>
+    <!-- Write the decimal the way your language does. -->
+    <string name="data_fraction_sub">½ instead of 0.5</string>
+    <!-- Row and title of a unit: how much it is in a unit Mealie knows, for example 1 tablespoon equals 15 milliliters. Verb. -->
+    <string name="data_standard">Equals</string>
+    <string name="data_standard_sub">So Mealie can convert</string>
+    <!-- Value of that row. -->
+    <string name="data_standard_unset">Not set</string>
+    <!-- Value of that row: amount and unit, for example “15 Milliliters”. -->
+    <string name="data_standard_value">%1$s %2$s</string>
+    <!-- Above the field for the amount. The placeholder is the name of the unit, for example “tablespoon”. -->
+    <string name="data_standard_of">1 %1$s equals …</string>
+    <!-- Placeholder of that field. -->
+    <string name="data_standard_hint">Amount, for example 15</string>
+    <!-- Button: finished entering, go back. Verb or adjective. -->
+    <string name="data_done">Done</string>
+    <string name="data_taken">This already exists.</string>
+    <!-- Switch of a kitchen tool: it is in our household. -->
+    <string name="data_have_tool">We have this</string>
+    <!-- Heading: aliases by which Mealie recognizes a food. -->
+    <string name="data_aliases">Other names</string>
+    <!-- Placeholder of the field that adds one. -->
+    <string name="data_alias_hint">Another name</string>
+    <!-- Verb, spoken label. -->
+    <string name="data_alias_add">Add</string>
+    <!-- Heading above foods that work instead. -->
+    <string name="data_substitutes">Can be replaced with</string>
+    <!-- Placeholder of the field next to such a food. -->
+    <string name="data_substitute_note">Note about it</string>
+    <!-- Row with a plus and title: add a food that works instead. Noun. -->
+    <string name="data_substitute">Substitute</string>
+    <!-- Verb, button. -->
+    <string name="data_create">Create</string>
+    <!-- Row. -->
+    <plurals name="data_see_recipes">
+        <item quantity="one">View %1$d recipe</item>
+        <item quantity="other">View %1$d recipes</item>
+    </plurals>
+    <!-- Row. -->
+    <string name="data_merge_with">Merge with …</string>
+    <!-- Verb, button and title. -->
+    <string name="data_merge">Merge</string>
+    <string name="data_merge_title">Merge?</string>
+    <!-- Both placeholders are names, for example “Tomatos” and “Tomato”. -->
+    <string name="data_merge_text">“%1$s” becomes “%2$s” everywhere. After that, “%1$s” no longer exists.</string>
+    <!-- The placeholder is the name of the entry. -->
+    <string name="data_delete_title">Delete “%1$s”?</string>
+    <!-- Title of a list to choose from: the shopping label of a food. -->
+    <string name="data_assign_title">Label</string>
+
+    <!-- Units Mealie can convert. -->
+    <string name="unit_gram">grams</string>
+    <string name="unit_kilogram">kilograms</string>
+    <string name="unit_milliliter">milliliters</string>
+    <string name="unit_liter">liters</string>
+    <string name="unit_ounce">ounces</string>
+    <string name="unit_pound">pounds</string>
+    <string name="unit_fluid_ounce">fluid ounces</string>
+    <string name="unit_cup">cups</string>
+</resources>

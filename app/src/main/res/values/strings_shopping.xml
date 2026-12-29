@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tab “Shopping”: one shopping list. Labels (Mealie’s term) group the items, such as Produce or Dairy. -->
+    <!-- Page title of an empty list and name of a shared list without a name. -->
+    <string name="shopping_title">Shopping</string>
+    <!-- Page title: everything has been checked off. -->
+    <string name="shopping_all_done">All in the cart</string>
+    <!-- Page title: how much still has to be bought. -->
+    <plurals name="shopping_left">
+        <item quantity="one">%1$d thing left</item>
+        <item quantity="other">%1$d things left</item>
+    </plurals>
+    <!-- Name of a shopping list without a name. -->
+    <string name="shopping_unnamed">List</string>
+    <!-- Chip and title of the sheet. -->
+    <string name="shopping_new_list">New list</string>
+    <!-- Placeholder in the field that adds items. Several items are separated by commas. Use units common in your country. -->
+    <string name="shopping_hint">For example: 1 lb flour, 2 lemons</string>
+    <!-- Verb. Spoken label of the arrow in that field. -->
+    <string name="shopping_add">Add</string>
+    <!-- Title. -->
+    <string name="shopping_no_list">No list yet</string>
+    <string name="shopping_no_list_text">Create a list, then you can add ingredients straight from recipes.</string>
+    <!-- Title. -->
+    <string name="shopping_empty">Nothing to buy</string>
+    <string name="shopping_empty_text">Type something above or add ingredients from a recipe.</string>
+    <!-- Heading above items that were just typed. -->
+    <string name="shopping_just_added">Just added</string>
+    <!-- Heading for items without a label, noun: everything else. -->
+    <string name="shopping_other">Other</string>
+    <!-- Heading above checked items with their number. -->
+    <string name="shopping_in_cart">In the cart (%1$d)</string>
+    <!-- Verb, text button next to that heading: remove all checked items. Space is tight. -->
+    <string name="shopping_tidy">Clear</string>
+    <string name="shopping_tip">Press and hold an item to edit it.</string>
+
+    <!-- Sheet for a new list or a new name. -->
+    <!-- Examples in the empty name field. -->
+    <string name="shopping_name_hint">Farmers market, drugstore …</string>
+    <!-- Verb, button. -->
+    <string name="shopping_create">Create</string>
+
+    <!-- Sheet with everything about one list. -->
+    <!-- Row. -->
+    <string name="list_remove_done">Remove checked items</string>
+    <!-- Row: mark everything as bought. -->
+    <string name="list_check_all">Check all</string>
+    <!-- Row: put everything back on the list. -->
+    <string name="list_uncheck_all">Uncheck all</string>
+    <!-- Row and title. -->
+    <string name="list_recipes">Recipes on this list</string>
+    <!-- Row. -->
+    <string name="list_share">Share as text</string>
+    <!-- Row and title, verb. -->
+    <string name="list_rename">Rename</string>
+    <!-- Row. -->
+    <string name="list_order">Order of labels</string>
+    <!-- Row and title. -->
+    <string name="list_labels">Labels</string>
+    <!-- Row. -->
+    <string name="list_delete">Delete list</string>
+    <!-- The placeholder is the name of the list. -->
+    <string name="list_delete_title">Delete “%1$s”?</string>
+    <plurals name="list_delete_left">
+        <item quantity="one">There is still %1$d item on it.</item>
+        <item quantity="other">There are still %1$d items on it.</item>
+    </plurals>
+    <string name="list_recipes_empty">No more recipes on the list.</string>
+    <!-- Spoken label of the minus: take the ingredients of this recipe off once. -->
+    <string name="list_recipe_less">One less</string>
+    <!-- Spoken label of the plus: add the ingredients of this recipe once more. -->
+    <string name="list_recipe_more">One more</string>
+
+    <!-- Sheet for one item. -->
+    <!-- Text field with a number. -->
+    <string name="item_amount">Quantity</string>
+    <!-- Row and title: gram, cup and so on. -->
+    <string name="item_unit">Unit</string>
+    <!-- Value of that row. In German feminine, about the unit. -->
+    <string name="item_unit_none">None</string>
+    <!-- First choice in the list. -->
+    <string name="item_unit_clear">No unit</string>
+    <!-- Row and title. Mealie’s term for an ingredient such as flour, singular. -->
+    <string name="item_food">Food</string>
+    <!-- Value of that row and first choice in the list, about the food. -->
+    <string name="item_food_none">None</string>
+    <!-- Text field when the item has no food. -->
+    <string name="item_text">Text</string>
+    <!-- Text field next to the food, such as “ripe”. -->
+    <string name="item_note">Note</string>
+    <!-- Row and title: the group on the shopping list. -->
+    <string name="item_label">Label</string>
+    <!-- Switch. The placeholder is the food, for example “Milk”. -->
+    <string name="item_remember">Remember for %1$s</string>
+    <string name="item_remember_sub">Will always be under this label</string>
+    <!-- Row. -->
+    <string name="item_remove">Remove from list</string>
+
+    <!-- Labels of the shopping list. -->
+    <!-- Row and title. -->
+    <string name="label_new">New label</string>
+    <!-- Title. -->
+    <string name="label_title">Label</string>
+    <!-- Examples in the empty name field. -->
+    <string name="label_hint">Baking, drinks …</string>
+    <string name="label_taken">This label already exists.</string>
+    <!-- Button. -->
+    <string name="label_save">Save</string>
+    <!-- Row. -->
+    <string name="label_delete">Delete label</string>
+    <!-- The same row after the first tap. -->
+    <string name="label_delete_sure">Really delete?</string>
+    <!-- “Other” is the heading shopping_other. -->
+    <string name="label_delete_text">The foods stay and are listed under Other.</string>
+</resources>

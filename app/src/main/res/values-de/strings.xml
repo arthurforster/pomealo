@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="language_tag">de</string>
+
+    <string name="action_cancel">Abbrechen</string>
+    <string name="action_delete">Löschen</string>
+    <string name="action_save">Sichern</string>
+    <string name="action_search">Suchen</string>
+    <string name="action_back">Zurück</string>
+    <string name="action_retry">Erneut versuchen</string>
+    <string name="action_apply">Übernehmen</string>
+    <string name="action_share">Teilen</string>
+    <string name="action_clear_input">Leeren</string>
+    <string name="action_more">Mehr</string>
+    <string name="action_edit">Bearbeiten</string>
+    <string name="action_remove">Entfernen</string>
+    <string name="action_continue">Weiter</string>
+    <string name="action_create">Anlegen</string>
+    <string name="action_send">Senden</string>
+    <string name="action_copy_link">Link kopieren</string>
+    <string name="action_share_link">Link teilen</string>
+    <string name="action_open_recipe">Rezept öffnen</string>
+    <string name="action_test">Testen</string>
+    <string name="action_open_browser">Im Browser öffnen</string>
+    <string name="message_saved">Gesichert</string>
+    <string name="message_link_copied">Link kopiert</string>
+
+    <string name="choose_search_or_create">Suchen oder neu anlegen</string>
+    <string name="choose_create">„%1$s“ anlegen</string>
+    <string name="choose_selected">Ausgewählt</string>
+    <string name="choose_nothing_found">Nichts gefunden.</string>
+    <string name="choose_nothing_yet">Hier gibt es noch nichts zur Auswahl.</string>
+
+    <string name="state_not_loaded">Nicht geladen</string>
+    <string name="state_offline">Keine Verbindung</string>
+    <string name="state_nothing_found">Nichts gefunden</string>
+
+    <string name="word_on">An</string>
+    <string name="word_off">Aus</string>
+    <string name="word_none">Keine</string>
+    <string name="word_name">Name</string>
+    <string name="word_note">Notiz</string>
+    <string name="word_title">Titel</string>
+    <string name="word_description">Beschreibung</string>
+    <string name="word_categories">Kategorien</string>
+    <string name="word_tags">Tags</string>
+    <string name="word_recipes">Rezepte</string>
+    <string name="word_everyone">Alle</string>
+    <string name="servings">Portionen</string>
+    <plurals name="recipe_list_and_more">
+        <item quantity="one">%1$d weiteres</item>
+        <item quantity="other">%1$d weitere</item>
+    </plurals>
+
+    <string name="duration_days">%1$d Tg</string>
+    <string name="duration_hours">%1$d Std</string>
+    <string name="duration_minutes">%1$d Min</string>
+    <string name="duration_seconds">%1$d Sek</string>
+
+    <string name="date_today">Heute</string>
+    <string name="date_yesterday">Gestern</string>
+    <string name="date_tomorrow">Morgen</string>
+
+    <string name="file_saving">Wird gespeichert</string>
+    <string name="file_saved">Gespeichert</string>
+    <string name="file_no_app">Auf diesem Handy fehlt eine Dateien-App</string>
+    <string name="file_no_camera">Keine Kamera-App gefunden</string>
+</resources>

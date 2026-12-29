@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Page of a recipe. -->
+    <!-- Title when the page stays empty. -->
+    <string name="dish_not_loaded">Couldn’t load recipe</string>
+    <!-- Button below the ingredients. -->
+    <string name="dish_to_shopping">Add to shopping list</string>
+    <!-- Heading above the steps. -->
+    <string name="dish_steps">Instructions</string>
+    <!-- Row that opens the history of this recipe. -->
+    <string name="dish_timeline">Timeline</string>
+    <!-- The placeholder is a date, for example “Yesterday” or “March 4”. -->
+    <string name="dish_last_made">Last made: %1$s</string>
+    <string name="dish_never_made">Not made yet</string>
+    <!-- Spoken label of the round calendar button. -->
+    <string name="dish_plan">Add to meal plan</string>
+    <!-- Big button that starts the cooking mode. -->
+    <string name="dish_cook">Cook now</string>
+
+    <!-- Times below the title. The placeholder is a time span such as “30 min”. -->
+    <string name="dish_time_prep">%1$s prep</string>
+    <string name="dish_time_cook">%1$s cooking</string>
+    <string name="dish_time_total">%1$s total</string>
+
+    <!-- Card with the ingredients. -->
+    <!-- Small line above the heading “Ingredients”. -->
+    <string name="dish_you_need">You need</string>
+    <!-- Heading. -->
+    <string name="dish_ingredients">Ingredients</string>
+    <!-- Spoken label of the minus: fewer servings. -->
+    <string name="dish_fewer">Fewer</string>
+    <!-- Spoken label of the plus: more servings. -->
+    <string name="dish_more_servings">More</string>
+    <!-- Below an ingredient: what can be used instead, for example “or margarine, oil”. -->
+    <string name="dish_substitute">or %1$s</string>
+    <!-- Heading: files that belong to the recipe. Mealie calls them assets. -->
+    <string name="dish_assets">Assets</string>
+    <!-- Name of a timer when the step has no title. -->
+    <string name="dish_step">Step %1$d</string>
+
+    <!-- Nutrition card. -->
+    <!-- Heading. -->
+    <string name="nutrition_per_serving">Per serving</string>
+    <!-- Little space, about 14 letters. -->
+    <string name="nutrition_carbs_short">Carbs</string>
+    <!-- Little space, about 14 letters. -->
+    <string name="nutrition_protein_short">Protein</string>
+    <!-- Noun. Little space, about 14 letters. -->
+    <string name="nutrition_fat_short">Fat</string>
+    <!-- Unit, in the middle of the ring. -->
+    <string name="nutrition_kcal">kcal</string>
+    <!-- Amount in grams. -->
+    <string name="nutrition_grams">%1$s g</string>
+    <!-- Link to the page the recipe came from. The placeholder is a web address such as example.com. -->
+    <string name="dish_source">Original on %1$s</string>
+    <!-- The same when the address can’t be read. -->
+    <string name="dish_source_site">Original on the website</string>
+
+    <!-- Cooking mode: one step per page in large type. -->
+    <!-- Spoken label of the x. -->
+    <string name="cook_close">Leave cooking mode</string>
+    <!-- Spoken label of the button that opens the list. -->
+    <string name="cook_all_ingredients">All ingredients</string>
+    <!-- Spoken label of the arrow. -->
+    <string name="cook_previous">Previous step</string>
+    <!-- Button. -->
+    <string name="cook_next">Next step</string>
+    <!-- The same button on the last step. -->
+    <string name="cook_almost">Almost done</string>
+    <!-- The same button on the final page. -->
+    <string name="cook_to_recipe">Back to the recipe</string>
+    <!-- Name of a timer when the step has no title. -->
+    <string name="cook_step">Step %1$d</string>
+    <!-- Title of the sheet. -->
+    <string name="cook_ingredients">Ingredients</string>
+
+    <!-- Round timer. The line below the time says what a tap does. Space is tight. -->
+    <!-- Spoken label. -->
+    <string name="cook_timer_label">Timer</string>
+    <string name="cook_timer_start">Start timer</string>
+    <!-- The timer is ringing. -->
+    <string name="cook_timer_stop">Tap to stop</string>
+    <string name="cook_timer_paused">Paused</string>
+    <string name="cook_timer_pause">Tap to pause</string>
+    <!-- Button that adds a minute. Very little space. -->
+    <string name="timer_add_minute">+1 min</string>
+
+    <!-- Final page: hold a button to finish the dish. -->
+    <string name="cook_enjoy">Enjoy your meal!</string>
+    <string name="cook_all_done">All done?</string>
+    <!-- Above five stars. -->
+    <string name="cook_how_was_it">How did it taste?</string>
+    <string name="cook_hold">Press and hold the button to finish the dish.</string>
+    <!-- Spoken label of that button. -->
+    <string name="cook_finish">Finish the dish</string>
+
+    <!-- Comments below a recipe. -->
+    <!-- Heading. -->
+    <string name="comments_title">Comments</string>
+    <!-- Heading with the number of comments. -->
+    <string name="comments_title_count">Comments (%1$d)</string>
+    <!-- Spoken label of the three dots. -->
+    <string name="comments_change">Edit comment</string>
+    <!-- Placeholder of the field for a new comment. -->
+    <string name="comments_hint">Share a tip or how it went</string>
+    <!-- Spoken label of the arrow: post the comment. -->
+    <string name="comments_send">Send</string>
+    <string name="comments_delete_title">Delete comment?</string>
+    <!-- The comment in quotation marks. -->
+    <string name="comments_quote">“%1$s”</string>
+    <!-- Title of the sheet. Noun. -->
+    <string name="comments_edit">Comment</string>
+    <!-- Placeholder of the field with the comment. -->
+    <string name="comments_edit_hint">Tip or experience</string>
+
+    <!-- Menu behind the three dots of a recipe. -->
+    <!-- Row: note that this dish was cooked. -->
+    <string name="menu_made">I made this</string>
+    <string name="menu_made_sub">Log it with a note and a photo</string>
+    <string name="menu_timeline">Timeline</string>
+    <!-- Row and title. Verb. -->
+    <string name="menu_share_link">Share link</string>
+    <string name="menu_export">Print and export</string>
+    <!-- Verb. Row and title. -->
+    <string name="menu_duplicate">Duplicate</string>
+
+    <!-- Duplicate a recipe. -->
+    <!-- Suggested name. The placeholder is the name of the recipe. -->
+    <string name="copy_name">%1$s (copy)</string>
+    <string name="copy_hint">Name of the copy</string>
+    <!-- Button. -->
+    <string name="copy_create">Create copy</string>
+    <!-- Short message. -->
+    <string name="copy_done">Copy created</string>
+
+    <!-- Delete a recipe. -->
+    <string name="dish_delete_title">Delete recipe?</string>
+    <string name="dish_delete_text">“%1$s” disappears for everyone, along with its photo, comments and timeline. This can’t be undone.</string>
+    <!-- Short message. -->
+    <string name="dish_deleted">Recipe deleted</string>
+
+    <!-- Links that show a recipe without signing in. -->
+    <string name="share_delete_title">Delete link?</string>
+    <string name="share_delete_text">People with the link will no longer be able to see “%1$s”.</string>
+    <string name="share_text">Anyone with the link can see the recipe without signing in until it expires.</string>
+    <!-- Chip: how long the link works. -->
+    <string name="share_day">1 day</string>
+    <string name="share_week">1 week</string>
+    <string name="share_month">1 month</string>
+    <string name="share_year">1 year</string>
+    <!-- Button. -->
+    <string name="share_create">Create link</string>
+    <!-- Heading. -->
+    <string name="share_active">Active links</string>
+    <!-- Adjective, about a link. -->
+    <string name="share_expired">Expired</string>
+    <!-- The placeholder is a date, for example “Tomorrow” or “March 4”. -->
+    <string name="share_until">Valid until %1$s</string>
+    <!-- The placeholder is a date. -->
+    <string name="share_created">Created: %1$s</string>
+    <!-- Spoken label. -->
+    <string name="share_delete">Delete link</string>
+
+    <!-- Export a single recipe. PDF, JSON and zip are file types. -->
+    <!-- Verb, title. -->
+    <string name="export_title">Export</string>
+    <!-- Chip: a zip file any Mealie can import. -->
+    <string name="export_archive">Mealie archive</string>
+    <!-- Switch. -->
+    <string name="export_photo">With photo</string>
+    <string name="export_archive_text">With photo and assets. Any Mealie can import it again.</string>
+    <string name="export_json_text">All details as text, for example for your own scripts.</string>
+    <!-- Verb, button. -->
+    <string name="export_print">Print</string>
+    <!-- Verb, button: store the file on the phone. -->
+    <string name="export_save">Save</string>
+
+    <!-- Note that a dish was cooked. -->
+    <!-- Title. -->
+    <string name="made_today">Made today</string>
+    <string name="made_yesterday">Made yesterday</string>
+    <!-- Title for an earlier day. The placeholder is a date, for example “March 4”. -->
+    <string name="made_on">Made on %1$s</string>
+    <!-- Placeholder of the note. -->
+    <string name="made_note">How was it? (optional)</string>
+    <!-- Switch: the dish contains another recipe, which counts as cooked as well. -->
+    <string name="made_also">Log “%1$s” too</string>
+    <!-- Button: write it to the timeline. -->
+    <string name="made_save">Log it</string>
+    <!-- Note written to the timeline of the other recipe. The placeholder is the name of the dish it was used for. -->
+    <string name="made_part_of">For %1$s</string>
+    <!-- Short message. -->
+    <string name="made_done">Logged, enjoy your meal!</string>
+
+    <!-- Choosing a photo. -->
+    <!-- Spoken label of the x. -->
+    <string name="photo_remove">Remove photo</string>
+    <!-- Button. Space is tight. -->
+    <string name="photo_camera">Camera</string>
+    <!-- Button: choose from the photos on the phone. Space is tight. -->
+    <string name="photo_gallery">Gallery</string>
+
+    <!-- Sheet: add the ingredients of a recipe to a shopping list. -->
+    <!-- Short message. -->
+    <string name="to_list_done">Ingredients are on the list</string>
+    <string name="to_list_title">Which list?</string>
+    <!-- Name of a shopping list without a name. -->
+    <string name="to_list_unnamed">List</string>
+    <!-- Below the tapped list while it is saved. -->
+    <string name="to_list_adding">Adding</string>
+    <!-- Button. -->
+    <string name="to_list_new">Create a new list</string>
+    <!-- Name given to the first shopping list. -->
+    <string name="to_list_default_name">Shopping</string>
+    <!-- Row. -->
+    <string name="to_list_choose">Choose ingredients</string>
+    <!-- Title. -->
+    <string name="to_list_need">What do you need?</string>
+    <!-- Stands in for an ingredient without text. -->
+    <string name="to_list_ingredient">Ingredient</string>
+    <!-- Short message. -->
+    <plurals name="to_list_done_many">
+        <item quantity="one">Added ingredients from %1$d recipe</item>
+        <item quantity="other">Added ingredients from %1$d recipes</item>
+    </plurals>
+    <!-- Row: 2 is how many are chosen, 1 is how many there are. -->
+    <plurals name="to_list_picked">
+        <item quantity="one">%2$d of %1$d ingredient</item>
+        <item quantity="other">%2$d of %1$d ingredients</item>
+    </plurals>
+
+    <!-- Sheet: put a recipe on the meal plan. -->
+    <!-- Title. -->
+    <string name="to_plan_today">Cook today</string>
+    <string name="to_plan_tomorrow">Cook tomorrow</string>
+    <!-- Title. The placeholder is a weekday, for example “Monday”. -->
+    <string name="to_plan_on">Cook on %1$s</string>
+    <!-- Button. -->
+    <string name="to_plan_add">Add to meal plan</string>
+    <!-- Short message. 1 is the day (“Today”, “Monday”), 2 the meal (“Dinner”). -->
+    <string name="to_plan_done">Planned: %1$s, %2$s</string>
+
+    <!-- Sheet with running timers. -->
+    <!-- Title. -->
+    <plurals name="timers_title">
+        <item quantity="one">Timer</item>
+        <item quantity="other">%1$d timers</item>
+    </plurals>
+    <!-- Spoken label: let the paused timer go on. -->
+    <string name="timers_resume">Resume</string>
+    <!-- Spoken label, verb: hold the timer. -->
+    <string name="timers_pause">Pause</string>
+    <!-- Spoken label. -->
+    <string name="timers_remove">Remove timer</string>
+
+    <!-- Meals of the day, as in Mealie. Chips and small labels, space is tight. -->
+    <string name="meal_breakfast">Breakfast</string>
+    <string name="meal_lunch">Lunch</string>
+    <string name="meal_dinner">Dinner</string>
+    <!-- Side dish. -->
+    <string name="meal_side">Side</string>
+    <string name="meal_snack">Snack</string>
+    <!-- Noun, a beverage. -->
+    <string name="meal_drink">Drink</string>
+    <string name="meal_dessert">Dessert</string>
+</resources>

@@ -37,6 +37,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.Dp
@@ -46,6 +47,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
+import app.mealie.client.R
 import app.mealie.client.data.MealieApi
 import app.mealie.client.data.Recipe
 import app.mealie.client.data.Store
@@ -74,6 +76,7 @@ import app.mealie.client.ui.components.Pinned
 import app.mealie.client.ui.components.RoundButton
 import app.mealie.client.ui.components.Waiting
 import app.mealie.client.ui.components.anchor
+import app.mealie.client.ui.components.text
 import app.mealie.client.ui.motion.Springs
 import app.mealie.client.ui.motion.pressable
 import app.mealie.client.ui.theme.CardShape
@@ -146,21 +149,21 @@ fun TimelineScreen(route: Route.Panel) {
     val vm = viewModel(key = "timeline-${route.id}") { TimelineVm(app.store, route.id) }
     val list = rememberLazyListState()
     LaunchedEffect(list) { snapshotFlow { (list.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0) >= list.layoutInfo.totalItemsCount - 6 }.collect { if (it && vm.loaded && vm.more) vm.next() } }
-    Pinned("Verlauf", list, onBack = { nav.back() }, actions = {
+    Pinned(stringResource(R.string.timeline_title), list, onBack = { nav.back() }, actions = {
         if (route.id.isNotEmpty()) {
             val a = remember { Anchor() }
-            RoundButton(Ic.Plus, "Gekocht festhalten", Modifier.anchor(a)) { app.scope.launch { runCatching { app.store.recipe(app.api.recipe(route.id).slug) }.onSuccess { r -> tray.open(a.rect) { CookedTray(r) } }.onFailure(app.store::fail) } }
+            RoundButton(Ic.Plus, stringResource(R.string.timeline_add), Modifier.anchor(a)) { app.scope.launch { runCatching { app.store.recipe(app.api.recipe(route.id).slug) }.onSuccess { r -> tray.open(a.rect) { CookedTray(r) } }.onFailure(app.store::fail) } }
         }
     }) { top ->
         LazyColumn(Modifier.fillMaxSize(), list, PaddingValues(start = 16.dp, end = 16.dp, top = top, bottom = 60.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             item("filter") {
                 Column(Modifier.padding(bottom = 6.dp), Arrangement.spacedBy(10.dp)) {
                     if (route.title.isNotEmpty()) Text(route.title, Modifier.padding(horizontal = 4.dp), MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge)
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { listOf(null to "Alles", "comment" to "Gekocht", "system" to "Änderungen").forEach { (t, l) -> Chip(l, vm.type == t) { vm.show(t) } } }
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { listOf(null to stringResource(R.string.timeline_all), "comment" to stringResource(R.string.timeline_made), "system" to stringResource(R.string.timeline_changes)).forEach { (t, l) -> Chip(l, vm.type == t) { vm.show(t) } } }
                 }
             }
-            if (!vm.loaded) item("wait") { if (vm.error != null) Empty(Ic.CloudOff, "Nicht geladen", vm.error!!.readable(), action = "Erneut versuchen") { vm.reload() } else Waiting(Modifier.padding(top = 60.dp)) }
-            else if (vm.events.isEmpty()) item("empty") { Empty(Ic.History, "Noch nichts passiert", "Halte nach dem Kochen fest, wie es war. Mit Notiz und Foto.") }
+            if (!vm.loaded) item("wait") { if (vm.error != null) Empty(Ic.CloudOff, stringResource(R.string.state_not_loaded), vm.error!!.readable().text(), action = stringResource(R.string.action_retry)) { vm.reload() } else Waiting(Modifier.padding(top = 60.dp)) }
+            else if (vm.events.isEmpty()) item("empty") { Empty(Ic.History, stringResource(R.string.timeline_empty), stringResource(R.string.timeline_empty_text)) }
             items(vm.events, key = { it.id }) { e ->
                 EventCard(e, vm.people[e.str("userId")], if (route.id.isEmpty()) vm.recipes[e.str("recipeId")] else null, vm.mine(e), Modifier.animateItem(Springs.fade(), Springs.offset, Springs.fade())) { vm.reload() }
             }
@@ -179,11 +182,11 @@ private fun EventCard(e: JsonObject, who: String?, recipe: JsonObject?, mine: Bo
             Avatar(e.str("userId"), who ?: e.str("subject"), 38.dp)
             Column(Modifier.weight(1f)) {
                 Text(e.str("subject"), style = MaterialTheme.typography.titleMedium)
-                Text(stamp(e.str("timestamp")), style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant)
+                Text(stamp(e.str("timestamp")).text(), style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant)
             }
             if (mine) {
                 val a = remember { Anchor() }
-                Icon(Ic.Ellipsis, "Mehr", Modifier.anchor(a).then(pressIcon { tray.open(a.rect) { EventTray(e, onChange) } }).size(22.dp), c.onSurfaceVariant)
+                Icon(Ic.Ellipsis, stringResource(R.string.action_more), Modifier.anchor(a).then(pressIcon { tray.open(a.rect) { EventTray(e, onChange) } }).size(22.dp), c.onSurfaceVariant)
             }
         }
         e.strOrNull("eventMessage")?.let { Text(it, style = MaterialTheme.typography.bodyLarge) }
@@ -211,14 +214,14 @@ private fun EventTray(e: JsonObject, onChange: () -> Unit) {
     var photo by remember { mutableStateOf<android.net.Uri?>(null) }
     var busy by remember { mutableStateOf(false) }
     var sure by remember { mutableStateOf(false) }
-    if (sure) Confirm("Eintrag löschen?", "„${e.str("subject")}“ vom ${stamp(e.str("timestamp"))} verschwindet aus dem Verlauf.", "Löschen", back = { sure = false }) {
+    if (sure) Confirm(stringResource(R.string.timeline_delete_title), stringResource(R.string.timeline_delete_text, e.str("subject"), stamp(e.str("timestamp")).text()), stringResource(R.string.action_delete), back = { sure = false }) {
         app.api.call("DELETE", "recipes/timeline/events/${e.id}"); tray.close(); onChange()
     } else Column(Modifier.padding(24.dp).verticalScroll(rememberScrollState()), Arrangement.spacedBy(12.dp)) {
-        TrayTitle("Eintrag bearbeiten")
-        Field(subject, { subject = it }, "Titel", keyboard = KeyboardOptions(KeyboardCapitalization.Sentences))
-        Field(text, { text = it }, "Notiz", singleLine = false, minLines = 2, maxLines = 8, keyboard = KeyboardOptions(KeyboardCapitalization.Sentences))
+        TrayTitle(stringResource(R.string.timeline_edit))
+        Field(subject, { subject = it }, stringResource(R.string.word_title), keyboard = KeyboardOptions(KeyboardCapitalization.Sentences))
+        Field(text, { text = it }, stringResource(R.string.word_note), singleLine = false, minLines = 2, maxLines = 8, keyboard = KeyboardOptions(KeyboardCapitalization.Sentences))
         PhotoLine(photo) { photo = it }
-        PillButton("Sichern", Modifier.fillMaxWidth(), enabled = subject.isNotBlank(), loading = busy) {
+        PillButton(stringResource(R.string.action_save), Modifier.fillMaxWidth(), enabled = subject.isNotBlank(), loading = busy) {
             busy = true
             app.scope.launch {
                 runCatching {
@@ -228,6 +231,6 @@ private fun EventTray(e: JsonObject, onChange: () -> Unit) {
                 busy = false
             }
         }
-        MenuRow(Ic.Trash, "Eintrag löschen", c.error) { sure = true }
+        MenuRow(Ic.Trash, stringResource(R.string.timeline_delete), c.error) { sure = true }
     }
 }

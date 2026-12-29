@@ -1,5 +1,12 @@
 package app.mealie.client.ui.screens
 
+import androidx.annotation.StringRes
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import app.mealie.client.R
+import app.mealie.client.data.plural
+import app.mealie.client.data.txt
+import app.mealie.client.ui.components.text
 import app.mealie.client.ui.theme.Tile
 import app.mealie.client.ui.theme.IconTile
 import app.mealie.client.ui.theme.CardShape
@@ -111,10 +118,10 @@ data class SharedInput(val text: String?, val uris: List<Uri>)
 
 private data class Attachment(val uri: Uri, val name: String, val mime: String) { val isImage get() = mime.startsWith("image/") }
 
-private enum class Mode(val title: String, val hint: String) {
-    Link("Link oder Video", "https://…"), Photo("Foto", "Hinweis für die KI (optional)"), Doc("Dokument", "Hinweis für die KI (optional)"),
-    Text("Rezepttext", "Rezept hier einfügen, egal wie unordentlich. Mealie liest Zutaten und Schritte aus."), Blank("Eigenes Rezept", "Wie heißt dein Gericht?"),
-    Links("Viele Links", "Ein Link pro Zeile"), Code("HTML oder JSON", "Quelltext der Seite oder Rezept als JSON"),
+private enum class Mode(@param:StringRes val title: Int, @param:StringRes val hint: Int?) {
+    Link(R.string.create_link, null), Photo(R.string.create_photo, R.string.create_ai_hint), Doc(R.string.create_document, R.string.create_ai_hint),
+    Text(R.string.create_text, R.string.create_text_hint), Blank(R.string.create_blank, R.string.create_blank_hint),
+    Links(R.string.create_links, R.string.create_links_hint), Code(R.string.create_code, R.string.create_code_hint),
 }
 
 private sealed interface Page { data object Menu : Page; data object More : Page; data class Compose(val mode: Mode) : Page; data class Run(val s: ImportState) : Page }
@@ -152,8 +159,6 @@ fun CreateTray(input: SharedInput?) {
     }
 }
 
-private val AI_LATER = "Fotos, Texte und Dokumente liest Mealie ab Version ${Feature.AiImport.since}. Aktualisiere deinen Server, dann geht es auch hier."
-
 @Composable
 private fun canImportWithAi(): Boolean {
     val server by LocalApp.current.session.serverText.collectAsStateWithLifecycle()
@@ -169,37 +174,37 @@ private fun Menu(more: () -> Unit, pick: (Mode, List<Attachment>) -> Unit) {
     val canAi = canImportWithAi()
     val c = MaterialTheme.colorScheme
     Column(Modifier.padding(24.dp)) {
-        TrayTitle("Neues Rezept")
+        TrayTitle(stringResource(R.string.create_title))
         // Ohne KI-Import bleiben Link und Selbstschreiben; die übrigen Kacheln würden nur ins Leere führen.
         if (!canAi) {
-            BigTile(Ic.Link, "Link", "Rezept von einer Webseite", Tile.Blue, Modifier.padding(bottom = 8.dp)) { pick(Mode.Link, emptyList()) }
-            MenuRow(Ic.Pencil, "Selbst schreiben", chevron = true) { pick(Mode.Blank, emptyList()) }
-            Text(AI_LATER, Modifier.padding(top = 10.dp), c.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+            BigTile(Ic.Link, stringResource(R.string.create_tile_link), stringResource(R.string.create_tile_link_sub), Tile.Blue, Modifier.padding(bottom = 8.dp)) { pick(Mode.Link, emptyList()) }
+            MenuRow(Ic.Pencil, stringResource(R.string.create_write), chevron = true) { pick(Mode.Blank, emptyList()) }
+            Text(stringResource(R.string.create_ai_later, Feature.AiImport.since), Modifier.padding(top = 10.dp), c.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
             return@Column
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            BigTile(Ic.Camera, "Foto", "Kochbuch, Zettel", Tile.Orange, Modifier.weight(1f)) { pick(Mode.Photo, emptyList()) }
-            BigTile(Ic.Link, "Link, Video", "Webseite, TikTok", Tile.Blue, Modifier.weight(1f)) { pick(Mode.Link, emptyList()) }
+            BigTile(Ic.Camera, stringResource(R.string.create_tile_photo), stringResource(R.string.create_tile_photo_sub), Tile.Orange, Modifier.weight(1f)) { pick(Mode.Photo, emptyList()) }
+            BigTile(Ic.Link, stringResource(R.string.create_tile_video), stringResource(R.string.create_tile_video_sub), Tile.Blue, Modifier.weight(1f)) { pick(Mode.Link, emptyList()) }
         }
         Row(Modifier.padding(top = 12.dp, bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            BigTile(Ic.WandSparkles, "Text", "Rezept einfügen", Tile.Violet, Modifier.weight(1f)) { pick(Mode.Text, emptyList()) }
-            BigTile(Ic.FileText, "Dokument", "PDF, Word, Text", Tile.Green, Modifier.weight(1f)) { pick(Mode.Doc, emptyList()) }
+            BigTile(Ic.WandSparkles, stringResource(R.string.create_tile_text), stringResource(R.string.create_tile_text_sub), Tile.Violet, Modifier.weight(1f)) { pick(Mode.Text, emptyList()) }
+            BigTile(Ic.FileText, stringResource(R.string.create_tile_document), stringResource(R.string.create_tile_document_sub), Tile.Green, Modifier.weight(1f)) { pick(Mode.Doc, emptyList()) }
         }
-        MenuRow(Ic.Pencil, "Selbst schreiben", chevron = true) { pick(Mode.Blank, emptyList()) }
-        MenuRow(Ic.FolderOpen, "Weitere Wege", sub = "Viele Links, Quelltext, Mealie-Archiv", chevron = true, onClick = more)
-        if (ai?.aiEnabled == false) MenuRow(Ic.Sparkles, "KI einrichten", c.primary, "Für Fotos, Texte und Videos braucht Mealie einen Anbieter") { tray.close(); nav.go(Route.Ai) }
+        MenuRow(Ic.Pencil, stringResource(R.string.create_write), chevron = true) { pick(Mode.Blank, emptyList()) }
+        MenuRow(Ic.FolderOpen, stringResource(R.string.create_more), sub = stringResource(R.string.create_more_sub), chevron = true, onClick = more)
+        if (ai?.aiEnabled == false) MenuRow(Ic.Sparkles, stringResource(R.string.create_ai_setup), c.primary, stringResource(R.string.create_ai_setup_sub)) { tray.close(); nav.go(Route.Ai) }
     }
 }
 
 @Composable
 private fun More(back: () -> Unit, pick: (Mode) -> Unit) {
     val app = LocalApp.current
-    val zip = rememberPickFile { f -> app.imports.start("Archiv wird eingelesen") { app.api.importZip(f) } }
+    val zip = rememberPickFile { f -> app.imports.start(txt(R.string.import_reading_archive)) { app.api.importZip(f) } }
     Column(Modifier.padding(24.dp)) {
-        BackTitle("Weitere Wege", back)
-        MenuRow(Ic.ListPlus, "Viele Links auf einmal", sub = "Mealie holt sie nacheinander im Hintergrund", chevron = true) { pick(Mode.Links) }
-        MenuRow(Ic.Code, "HTML oder JSON", sub = "Wenn eine Seite sich nicht per Link holen lässt", chevron = true) { pick(Mode.Code) }
-        MenuRow(Ic.FileArchive, "Mealie-Archiv", sub = "Ein Rezept als Zip-Datei", chevron = true) { zip(arrayOf("application/zip", "application/x-zip-compressed", "application/octet-stream")) }
+        BackTitle(stringResource(R.string.create_more), back)
+        MenuRow(Ic.ListPlus, stringResource(R.string.create_many_links), sub = stringResource(R.string.create_many_links_sub), chevron = true) { pick(Mode.Links) }
+        MenuRow(Ic.Code, stringResource(R.string.create_code_row), sub = stringResource(R.string.create_code_row_sub), chevron = true) { pick(Mode.Code) }
+        MenuRow(Ic.FileArchive, stringResource(R.string.create_archive), sub = stringResource(R.string.create_archive_sub), chevron = true) { zip(arrayOf("application/zip", "application/x-zip-compressed", "application/octet-stream")) }
     }
 }
 
@@ -236,7 +241,7 @@ private fun Compose(mode: Mode, files: List<Attachment>, setFiles: (List<Attachm
     fun photo() {
         val f = File(ctx.cacheDir, "shots").apply { mkdirs() }.resolve("${UUID.randomUUID()}.jpg")
         val u = FileProvider.getUriForFile(ctx, "${ctx.packageName}.files", f); shot = u
-        runCatching { camera.launch(u) }.onFailure { app.store.say("Keine Kamera-App gefunden") }
+        runCatching { camera.launch(u) }.onFailure { app.store.say(R.string.file_no_camera) }
     }
     LaunchedEffect(Unit) { if (mode != Mode.Photo && mode != Mode.Doc && text.isEmpty()) { delay(260); runCatching { focus.requestFocus() } } }
 
@@ -246,7 +251,8 @@ private fun Compose(mode: Mode, files: List<Attachment>, setFiles: (List<Attachm
     val aiOn = ai?.aiEnabled == true && canAi
     val links = if (mode == Mode.Links) URL.findAll(text).map { it.value.trimEnd(',', ';') }.distinct().toList() else emptyList()
     val sort = remember { Sorting() }
-    val source = rememberPickFile { f -> scope.launch { runCatching { withContext(Dispatchers.IO) { ctx.contentResolver.openInputStream(f.uri)!!.use { it.readBytes().decodeToString() } } }.onSuccess { text = it }.onFailure { app.store.say("Die Datei ließ sich nicht öffnen") } } }
+    val source = rememberPickFile { f -> scope.launch { runCatching { withContext(Dispatchers.IO) { ctx.contentResolver.openInputStream(f.uri)!!.use { it.readBytes().decodeToString() } } }.onSuccess { text = it }.onFailure { app.store.say(R.string.create_file_unreadable) } } }
+    val language = stringResource(R.string.create_translate_to)
     val needsAi = mode == Mode.Photo || mode == Mode.Doc || mode == Mode.Text
     val ready = when (mode) {
         Mode.Link -> url != null; Mode.Photo, Mode.Doc -> files.isNotEmpty(); Mode.Text, Mode.Blank -> text.trim().length > 2; Mode.Links -> links.isNotEmpty(); Mode.Code -> text.trim().length > 20
@@ -263,14 +269,14 @@ private fun Compose(mode: Mode, files: List<Attachment>, setFiles: (List<Attachm
             Mode.Links -> app.scope.launch {
                 runCatching {
                     app.api.call("POST", "recipes/create/url/bulk", json("imports" to links.map { json("url" to it, "categories" to sort.categories.toList(), "tags" to sort.tags.toList()) })) as JsonObject
-                }.onSuccess { r -> tray.close(); app.store.say("Mealie holt ${links.size} ${if (links.size == 1) "Rezept" else "Rezepte"}"); nav.go(Route.Panel(Route.Sub.Report, r.str("reportId"))) }
+                }.onSuccess { r -> tray.close(); app.store.say(plural(R.plurals.create_fetching, links.size)); nav.go(Route.Panel(Route.Sub.Report, r.str("reportId"))) }
                     .onFailure { app.store.fail(it); busy = false }
             }
-            Mode.Code -> app.imports.start("Quelltext wird gelesen") { app.api.importCode(text, null, organize) }
-            Mode.Link -> app.imports.start("Seite wird geöffnet") { app.api.importUrl(url!!, organize) }
+            Mode.Code -> app.imports.start(txt(R.string.import_reading_code)) { app.api.importCode(text, null, organize) }
+            Mode.Link -> app.imports.start(txt(R.string.import_opening_page)) { app.api.importUrl(url!!, organize) }
             else -> {
-                val list = files; val note = text; val lang = if (translate) "Deutsch" else null; val org = organize
-                app.imports.start(if (list.any { it.isImage }) "Fotos werden vorbereitet" else "Rezept wird vorbereitet") {
+                val list = files; val note = text; val lang = if (translate) language else null; val org = organize
+                app.imports.start(txt(if (list.any { it.isImage }) R.string.import_preparing_photos else R.string.import_preparing)) {
                     val up = withContext(Dispatchers.IO) { list.map { it.isImage to load(app, it) } }
                     app.api.importAi(note, null, up.filter { it.first }.map { it.second }, up.filterNot { it.first }.map { it.second }, lang, org)
                 }
@@ -280,15 +286,15 @@ private fun Compose(mode: Mode, files: List<Attachment>, setFiles: (List<Attachm
 
     Column(Modifier.padding(24.dp), Arrangement.spacedBy(14.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-            RoundButton(Ic.ArrowLeft, "Zurück", size = 42.dp, onClick = back)
-            Text(mode.title, style = MaterialTheme.typography.headlineMedium)
+            RoundButton(Ic.ArrowLeft, stringResource(R.string.action_back), size = 42.dp, onClick = back)
+            Text(stringResource(mode.title), style = MaterialTheme.typography.headlineMedium)
         }
         if (mode == Mode.Photo) Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            PillButton("Aufnehmen", Modifier.weight(1f), Ic.Camera, container = c.primaryContainer, content = c.onPrimaryContainer) { photo() }
-            PillButton("Galerie", Modifier.weight(1f), Ic.Image, container = c.surfaceContainerHigh, content = c.onSurface) { gallery.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+            PillButton(stringResource(R.string.create_take_photo), Modifier.weight(1f), Ic.Camera, container = c.primaryContainer, content = c.onPrimaryContainer) { photo() }
+            PillButton(stringResource(R.string.create_gallery), Modifier.weight(1f), Ic.Image, container = c.surfaceContainerHigh, content = c.onSurface) { gallery.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
         }
-        if (mode == Mode.Doc) PillButton("Datei auswählen", Modifier.fillMaxWidth(), Ic.FileText, container = c.primaryContainer, content = c.onPrimaryContainer) { docs.launch(DOC_TYPES) }
-        if (mode == Mode.Code) PillButton("Datei auswählen", Modifier.fillMaxWidth(), Ic.FileText, container = c.primaryContainer, content = c.onPrimaryContainer) { source(arrayOf("text/*", "application/json", "application/xhtml+xml")) }
+        if (mode == Mode.Doc) PillButton(stringResource(R.string.create_choose_file), Modifier.fillMaxWidth(), Ic.FileText, container = c.primaryContainer, content = c.onPrimaryContainer) { docs.launch(DOC_TYPES) }
+        if (mode == Mode.Code) PillButton(stringResource(R.string.create_choose_file), Modifier.fillMaxWidth(), Ic.FileText, container = c.primaryContainer, content = c.onPrimaryContainer) { source(arrayOf("text/*", "application/json", "application/xhtml+xml")) }
         AnimatedVisibility(files.isNotEmpty(), enter = expandVertically(Springs.size) + fadeIn(), exit = shrinkVertically(Springs.size) + fadeOut()) {
             LazyRow(Modifier.bleed(24), contentPadding = PaddingValues(horizontal = 24.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 items(files, key = { it.uri.toString() }) { f ->
@@ -298,32 +304,32 @@ private fun Compose(mode: Mode, files: List<Attachment>, setFiles: (List<Attachm
                             Icon(Ic.FileText, null, Modifier.size(22.dp), c.primary)
                             Text(f.name, style = MaterialTheme.typography.labelSmall, maxLines = 3, overflow = TextOverflow.Ellipsis)
                         }
-                        RoundButton(Ic.X, "Entfernen", Modifier.align(Alignment.TopEnd).padding(6.dp), container = c.inverseSurface, tint = c.inverseOnSurface, size = 26.dp) { setFiles(files - f) }
+                        RoundButton(Ic.X, stringResource(R.string.action_remove), Modifier.align(Alignment.TopEnd).padding(6.dp), container = c.inverseSurface, tint = c.inverseOnSurface, size = 26.dp) { setFiles(files - f) }
                     }
                 }
             }
         }
         Field(
-            text, { text = it }, mode.hint, Modifier.focusRequester(focus), icon = when (mode) { Mode.Link -> Ic.Link; Mode.Blank -> Ic.CookingPot; else -> null },
+            text, { text = it }, mode.hint?.let { stringResource(it) } ?: "https://…", Modifier.focusRequester(focus), icon = when (mode) { Mode.Link -> Ic.Link; Mode.Blank -> Ic.CookingPot; else -> null },
             singleLine = mode == Mode.Link || mode == Mode.Blank, minLines = if (mode == Mode.Text || mode == Mode.Links || mode == Mode.Code) 4 else 1, maxLines = if (mode == Mode.Link || mode == Mode.Blank) 1 else 8,
             trailing = if ((mode == Mode.Link || mode == Mode.Text || mode == Mode.Links || mode == Mode.Code) && text.isEmpty()) { {
-                Text("Einfügen", pressIcon {
+                Text(stringResource(R.string.create_paste), pressIcon {
                     (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).primaryClip?.getItemAt(0)?.coerceToText(ctx)?.toString()?.let { text = if (mode == Mode.Link) URL.find(it)?.value ?: it else it }
                 }, c.primary, style = MaterialTheme.typography.labelLarge)
             } } else null,
         )
         if (mode == Mode.Link) Text(
-            if (ai?.audioProviderEnabled == true || aiOn) "Rezeptseiten, YouTube, TikTok und Instagram. Fehlen strukturierte Daten, liest die KI mit." else "Klappt mit den meisten Rezeptseiten. Für Videos braucht Mealie einen KI-Anbieter.",
+            if (ai?.audioProviderEnabled == true || aiOn) stringResource(R.string.create_link_ai) else stringResource(R.string.create_link_plain),
             style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant,
         )
         if (mode == Mode.Links) SortingChips(sort)
         if (mode != Mode.Blank && mode != Mode.Links && (aiOn || mode == Mode.Link || mode == Mode.Code)) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (mode != Mode.Link && mode != Mode.Code) Chip("Auf Deutsch", translate, icon = Ic.Languages) { translate = !translate }
-            Chip("Tags anlegen", organize, icon = Ic.Tags) { organize = !organize }
+            if (mode != Mode.Link && mode != Mode.Code) Chip(stringResource(R.string.create_translate), translate, icon = Ic.Languages) { translate = !translate }
+            Chip(stringResource(R.string.create_with_tags), organize, icon = Ic.Tags) { organize = !organize }
         }
-        if (needsAi && !canAi) Text(AI_LATER, style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
+        if (needsAi && !canAi) Text(stringResource(R.string.create_ai_later, Feature.AiImport.since), style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
         else if (needsAi && ai != null && !aiOn) AiHint { tray.close(); nav.go(Route.Ai) }
-        PillButton(if (mode == Mode.Blank) "Rezept anlegen" else if (mode == Mode.Links) (if (links.size < 2) "Rezepte holen" else "${links.size} Rezepte holen") else if (mode == Mode.Link || mode == Mode.Code) "Rezept holen" else "Rezept erstellen", Modifier.fillMaxWidth(), if (needsAi) Ic.Sparkles else null, ready, busy) { go() }
+        PillButton(if (mode == Mode.Blank) stringResource(R.string.create_button) else if (mode == Mode.Links) (if (links.size < 2) stringResource(R.string.create_button_fetch_none) else pluralStringResource(R.plurals.create_button_fetch_many, links.size, links.size)) else if (mode == Mode.Link || mode == Mode.Code) stringResource(R.string.create_button_fetch) else stringResource(R.string.create_button_ai), Modifier.fillMaxWidth(), if (needsAi) Ic.Sparkles else null, ready, busy) { go() }
     }
 }
 
@@ -332,7 +338,7 @@ private fun AiHint(onClick: () -> Unit) {
     val c = MaterialTheme.colorScheme
     Row(Modifier.fillMaxWidth().pressable(onClick = onClick).clip(RoundedCornerShape(16.dp)).background(c.tertiaryContainer).padding(18.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
         Icon(Ic.Plug, null, Modifier.size(22.dp), c.onTertiaryContainer)
-        Text("Dafür braucht dein Mealie einen KI-Anbieter. Jetzt einrichten.", Modifier.weight(1f), c.onTertiaryContainer, style = MaterialTheme.typography.bodyMedium)
+        Text(stringResource(R.string.create_needs_provider), Modifier.weight(1f), c.onTertiaryContainer, style = MaterialTheme.typography.bodyMedium)
         Icon(Ic.ChevronRight, null, Modifier.size(20.dp), c.onTertiaryContainer)
     }
 }
@@ -348,9 +354,9 @@ private fun Run(s: ImportState, again: () -> Unit) {
             when (s) {
                 is ImportState.Working -> {
                     LightOrb(Modifier.padding(vertical = 6.dp).size(210.dp))
-                    MorphText(s.message.trimEnd('.', '…'), style = MaterialTheme.typography.titleLarge)
-                    Text("Du kannst weiterstöbern. Sobald es fertig ist, bekommst du Bescheid.", style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant, textAlign = TextAlign.Center)
-                    PillButton("Im Hintergrund lassen", Modifier.fillMaxWidth(), container = c.surfaceContainerHigh, content = c.onSurface) { tray.close() }
+                    MorphText(s.message.text().trimEnd('.', '…'), style = MaterialTheme.typography.titleLarge)
+                    Text(stringResource(R.string.create_wait), style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant, textAlign = TextAlign.Center)
+                    PillButton(stringResource(R.string.create_background), Modifier.fillMaxWidth(), container = c.surfaceContainerHigh, content = c.onSurface) { tray.close() }
                 }
                 is ImportState.Done -> {
                     val r = s.recipe
@@ -360,17 +366,17 @@ private fun Run(s: ImportState, again: () -> Unit) {
                         DishImage(r.id, r.image, Modifier.matchParentSize(), MealieApi.ImageSize.Full, r.name)
                     }
                     Text(r.name, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
-                    Text("${r.recipeIngredient.size} Zutaten, ${r.recipeInstructions.size} Schritte", style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
-                    PillButton("Rezept ansehen", Modifier.fillMaxWidth()) { tray.close(); app.imports.reset(); nav.go(r.route("new")) }
-                    PillButton("Noch eins", Modifier.fillMaxWidth(), container = c.surfaceContainerHigh, content = c.onSurface, onClick = again)
+                    Text(stringResource(R.string.create_done_counts, pluralStringResource(R.plurals.create_done_ingredients, r.recipeIngredient.size, r.recipeIngredient.size), pluralStringResource(R.plurals.create_done_steps, r.recipeInstructions.size, r.recipeInstructions.size)), style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
+                    PillButton(stringResource(R.string.create_view), Modifier.fillMaxWidth()) { tray.close(); app.imports.reset(); nav.go(r.route("new")) }
+                    PillButton(stringResource(R.string.create_another), Modifier.fillMaxWidth(), container = c.surfaceContainerHigh, content = c.onSurface, onClick = again)
                 }
                 is ImportState.Failed -> {
                     val shake = remember { Animatable(0f) }
                     LaunchedEffect(Unit) { shake.animateTo(0f, androidx.compose.animation.core.spring(0.18f, 900f), 900f) }
                     Box(Modifier.padding(top = 10.dp).graphicsLayer { translationX = shake.value }.size(92.dp).clip(CircleShape).background(c.tertiaryContainer), Alignment.Center) { Icon(Ic.TriangleAlert, null, Modifier.size(38.dp), c.onTertiaryContainer) }
-                    Text("Das hat nicht geklappt", style = MaterialTheme.typography.headlineSmall)
-                    Text(s.message, style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant, textAlign = TextAlign.Center)
-                    PillButton("Neuer Versuch", Modifier.fillMaxWidth(), onClick = again)
+                    Text(stringResource(R.string.create_failed), style = MaterialTheme.typography.headlineSmall)
+                    Text(s.message.text(), style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant, textAlign = TextAlign.Center)
+                    PillButton(stringResource(R.string.create_try_again), Modifier.fillMaxWidth(), onClick = again)
                 }
                 ImportState.Idle -> {}
             }
@@ -386,7 +392,7 @@ private val DOC_TYPES = arrayOf(
 
 private fun describe(ctx: Context, u: Uri): Attachment {
     val name = runCatching { ctx.contentResolver.query(u, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { if (it.moveToFirst()) it.getString(0) else null } }.getOrNull()
-    return Attachment(u, name ?: u.lastPathSegment ?: "Datei", ctx.contentResolver.getType(u) ?: if (name?.endsWith(".md") == true) "text/markdown" else "application/octet-stream")
+    return Attachment(u, name ?: u.lastPathSegment ?: ctx.getString(R.string.create_file), ctx.contentResolver.getType(u) ?: if (name?.endsWith(".md") == true) "text/markdown" else "application/octet-stream")
 }
 
 private fun load(app: MealieApp, a: Attachment): Upload =
@@ -411,5 +417,5 @@ fun photoUpload(ctx: Context, u: Uri, limit: Int = 2048): Upload {
     }
     val out = ByteArrayOutputStream()
     bmp.compress(Bitmap.CompressFormat.JPEG, 86, out)
-    return Upload("foto-${UUID.randomUUID().toString().take(8)}.jpg", "image/jpeg", out.toByteArray())
+    return Upload("photo-${UUID.randomUUID().toString().take(8)}.jpg", "image/jpeg", out.toByteArray())
 }

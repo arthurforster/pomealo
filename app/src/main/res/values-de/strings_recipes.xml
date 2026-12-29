@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_greeting">Was kochst du heute?</string>
+    <string name="home_greeting_named">Was kochst du heute, %1$s?</string>
+    <plurals name="home_recipes_waiting">
+        <item quantity="one">%1$d Rezept wartet.</item>
+        <item quantity="other">%1$d Rezepte warten.</item>
+    </plurals>
+    <string name="home_filter">Filter</string>
+    <string name="home_favorites">Favoriten</string>
+    <string name="home_your_favorites">Deine Favoriten</string>
+    <string name="home_selection">Auswahl</string>
+    <string name="home_filter_empty">Mit diesen Filtern gibt es kein Rezept.</string>
+    <string name="home_filter_clear">Filter entfernen</string>
+    <string name="home_empty">Noch keine Rezepte</string>
+    <string name="home_empty_text">Tippe auf das Plus und hol dir dein erstes Gericht, zum Beispiel aus einem Foto oder Link.</string>
+    <string name="home_today">Heute</string>
+    <string name="home_cookbooks">Kochbücher</string>
+    <plurals name="recipes_count">
+        <item quantity="one">%1$d Rezept</item>
+        <item quantity="other">%1$d Rezepte</item>
+    </plurals>
+
+    <string name="sort_newest">Neueste zuerst</string>
+    <string name="sort_name">Alphabetisch</string>
+    <string name="sort_rating">Beste Bewertung</string>
+    <string name="sort_last_made">Zuletzt gekocht</string>
+    <string name="sort_random">Überrasch mich</string>
+
+    <string name="search_title">Suche</string>
+    <string name="search_hint">Gericht, Zutat, Tag</string>
+    <string name="search_latest">Neueste Rezepte</string>
+    <plurals name="search_hits">
+        <item quantity="one">%1$d Treffer</item>
+        <item quantity="other">%1$d Treffer</item>
+    </plurals>
+    <string name="search_none">Kein Treffer</string>
+    <string name="search_none_text">Versuch es mit einer Zutat oder einem kürzeren Wort.</string>
+    <string name="book_empty">Noch leer</string>
+    <string name="book_empty_text">Kein Rezept passt gerade zu den Regeln dieses Kochbuchs.</string>
+
+    <string name="filter_title">Filtern</string>
+    <string name="filter_reset">Zurücksetzen</string>
+    <string name="filter_sort">Sortieren</string>
+    <string name="filter_time">Dauer</string>
+    <string name="filter_up_to_minutes">bis %1$d Min</string>
+    <string name="filter_rating">Bewertung</string>
+    <string name="filter_stars_from">ab %1$d</string>
+    <string name="filter_category">Kategorie</string>
+    <string name="filter_tags">Tags</string>
+    <plurals name="filter_show">
+        <item quantity="one">%1$d Rezept zeigen</item>
+        <item quantity="other">%1$d Rezepte zeigen</item>
+    </plurals>
+    <string name="filter_show_plain">Rezepte zeigen</string>
+
+    <string name="manage_title">Rezepte verwalten</string>
+    <string name="manage_select">Auswählen</string>
+    <string name="manage_select_none">Auswahl leeren</string>
+    <string name="manage_select_all">Alle auswählen</string>
+    <string name="manage_change">Ändern</string>
+    <string name="manage_empty_text">Zu dieser Auswahl gibt es keine Rezepte.</string>
+    <plurals name="manage_selected">
+        <item quantity="one">%1$d ausgewählt</item>
+        <item quantity="other">%1$d ausgewählt</item>
+    </plurals>
+
+    <string name="bulk_sort">Kategorien und Tags geben</string>
+    <string name="bulk_settings">Einstellungen</string>
+    <string name="bulk_export">Exportieren</string>
+    <string name="bulk_export_sub">Alles zusammen in einer Zip-Datei</string>
+    <plurals name="bulk_delete_title">
+        <item quantity="one">%1$d Rezept löschen?</item>
+        <item quantity="other">%1$d Rezepte löschen?</item>
+    </plurals>
+    <string name="bulk_delete_text">%1$s. Das lässt sich nicht zurückholen.</string>
+    <string name="bulk_sort_title">Einordnen</string>
+    <string name="bulk_sort_text">Kommt dazu. Was die Rezepte schon haben, bleibt.</string>
+    <plurals name="bulk_apply">
+        <item quantity="one">Auf %1$d Rezept anwenden</item>
+        <item quantity="other">Auf %1$d Rezepte anwenden</item>
+    </plurals>
+    <plurals name="bulk_sorted">
+        <item quantity="one">%1$d Rezept eingeordnet</item>
+        <item quantity="other">%1$d Rezepte eingeordnet</item>
+    </plurals>
+    <string name="bulk_settings_text">Gilt danach für alle ausgewählten Rezepte und ersetzt, was dort eingestellt ist.</string>
+    <string name="bulk_settings_done">Einstellungen übernommen</string>
+
+    <string name="exports_title">Exporte</string>
+    <string name="exports_delete_all">Alle löschen</string>
+    <string name="exports_delete_title">Alle Exporte löschen?</string>
+    <string name="exports_delete_text">Nur die Zip-Dateien verschwinden, deine Rezepte bleiben.</string>
+    <string name="exports_empty">Keine Exporte</string>
+    <string name="exports_empty_text">Wähle unter „Rezepte verwalten“ aus, was du mitnehmen willst.</string>
+    <string name="exports_text">Mealie hebt die Dateien nur kurz auf. Tippe auf eine, um sie zu speichern.</string>
+    <string name="exports_row">Rezepte · %1$s</string>
+    <string name="exports_until">Verfügbar bis %1$s</string>
+    <string name="exports_file">rezepte-%1$s.zip</string>
+
+    <string name="finder_title">Was hast du da?</string>
+    <string name="finder_add">Zutat hinzufügen</string>
+    <plurals name="finder_results">
+        <item quantity="one">%1$d Vorschlag</item>
+        <item quantity="other">%1$d Vorschläge</item>
+    </plurals>
+    <string name="finder_searching">Suche</string>
+    <string name="finder_less">Weniger</string>
+    <string name="finder_more">Mehr</string>
+    <string name="finder_missing_none">alles da</string>
+    <plurals name="finder_missing">
+        <item quantity="one">%1$d fehlt</item>
+        <item quantity="other">%1$d fehlen</item>
+    </plurals>
+    <string name="finder_start">Reste werden Rezepte</string>
+    <string name="finder_start_text">Wähle aus, was im Kühlschrank liegt. Mealie sortiert deine Rezepte danach, wie wenig noch fehlt.</string>
+    <string name="finder_none">Noch nichts dabei</string>
+    <string name="finder_none_text">Erlaube ein paar fehlende Zutaten mehr oder füge weitere hinzu.</string>
+    <string name="finder_have_all">Alles da</string>
+    <string name="finder_lacks">Fehlt: %1$s</string>
+    <plurals name="finder_lacks_more">
+        <item quantity="one">%1$d mehr</item>
+        <item quantity="other">%1$d mehr</item>
+    </plurals>
+
+    <string name="sorting_hint">Einordnen (optional)</string>
+
+    <string name="timeline_title">Verlauf</string>
+    <string name="timeline_add">Gekocht festhalten</string>
+    <string name="timeline_all">Alles</string>
+    <string name="timeline_made">Gekocht</string>
+    <string name="timeline_changes">Änderungen</string>
+    <string name="timeline_empty">Noch nichts passiert</string>
+    <string name="timeline_empty_text">Halte nach dem Kochen fest, wie es war. Mit Notiz und Foto.</string>
+    <string name="timeline_delete_title">Eintrag löschen?</string>
+    <string name="timeline_delete_text">„%1$s“ vom %2$s verschwindet aus dem Verlauf.</string>
+    <string name="timeline_edit">Eintrag bearbeiten</string>
+    <string name="timeline_delete">Eintrag löschen</string>
+    <string name="timeline_cooked">%1$s hat gekocht</string>
+    <string name="timeline_cooked_someone">Jemand hat gekocht</string>
+</resources>

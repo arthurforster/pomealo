@@ -33,9 +33,12 @@ import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
+import app.mealie.client.R
 import app.mealie.client.ui.theme.NumberStyle
+import java.util.Locale
 import kotlinx.coroutines.flow.drop
 import kotlin.math.abs
 
@@ -89,7 +92,7 @@ fun TimePage(title: String, start: String?, none: String? = null, onBack: (() ->
                 Wheel(60, m, Modifier.width(90.dp), { "%02d".format(it) }) { m = it }
             }
         }
-        PillButton("Übernehmen", Modifier.fillMaxWidth()) { onPick("%02d:%02d".format(h, m)) }
+        PillButton(stringResource(R.string.action_apply), Modifier.fillMaxWidth()) { onPick("%02d:%02d".format(Locale.ROOT, h, m)) }
         if (none != null) PillButton(none, Modifier.fillMaxWidth(), container = c.surfaceContainer, content = c.onSurface) { onPick(null) }
     }
 }

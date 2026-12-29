@@ -49,6 +49,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -56,9 +58,12 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
+import app.mealie.client.R
 import app.mealie.client.data.MealieApi
 import app.mealie.client.data.Store
+import app.mealie.client.data.Txt
 import app.mealie.client.data.readable
+import app.mealie.client.data.resolve
 import app.mealie.client.ui.LocalApp
 import app.mealie.client.ui.LocalNav
 import app.mealie.client.ui.LocalTray
@@ -78,6 +83,10 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
+
+/** Der Text in der Sprache der App. */
+@Composable
+fun Txt.text(): String = resolve(LocalResources.current)
 
 /** Weiße Karte, in der mehrere Zeilen zusammengehören. */
 @Composable
@@ -140,11 +149,11 @@ fun Confirm(title: String, text: String?, action: String, danger: Boolean = true
     val tray = LocalTray.current
     val c = MaterialTheme.colorScheme
     var busy by remember { mutableStateOf(false) }
-    var error by remember { mutableStateOf<String?>(null) }
+    var error by remember { mutableStateOf<Txt?>(null) }
     Column(Modifier.padding(24.dp), Arrangement.spacedBy(12.dp)) {
         Text(title, style = MaterialTheme.typography.headlineMedium)
         if (text != null) Text(text, style = MaterialTheme.typography.bodyLarge, color = c.onSurfaceVariant)
-        AnimatedVisibility(error != null) { Text(error.orEmpty(), color = c.error, style = MaterialTheme.typography.bodyMedium) }
+        AnimatedVisibility(error != null) { Text(error?.text().orEmpty(), color = c.error, style = MaterialTheme.typography.bodyMedium) }
         PillButton(action, Modifier.fillMaxWidth(), loading = busy, container = if (danger) c.error else c.primary, content = if (danger) c.onError else c.onPrimary) {
             busy = true; error = null
             app.scope.launch {
@@ -152,12 +161,12 @@ fun Confirm(title: String, text: String?, action: String, danger: Boolean = true
                 busy = false
             }
         }
-        PillButton("Abbrechen", Modifier.fillMaxWidth(), container = c.surfaceContainerHigh, content = c.onSurface) { if (back != null) back() else tray.close() }
+        PillButton(stringResource(R.string.action_cancel), Modifier.fillMaxWidth(), container = c.surfaceContainerHigh, content = c.onSurface) { if (back != null) back() else tray.close() }
     }
 }
 
-fun TrayState.confirm(from: Rect?, title: String, text: String?, action: String, danger: Boolean = true, back: (() -> Unit)? = null, run: suspend () -> Unit) =
-    open(from) { Confirm(title, text, action, danger, back, run) }
+fun TrayState.confirm(from: Rect?, title: Txt, text: Txt?, action: Txt, danger: Boolean = true, back: (() -> Unit)? = null, run: suspend () -> Unit) =
+    open(from) { Confirm(title.text(), text?.text(), action.text(), danger, back, run) }
 
 /** Auswahl aus einer Liste. Ab ein paar Einträgen gibt es ein Suchfeld; mit [create] lässt sich Fehlendes direkt anlegen. */
 @Composable
@@ -171,13 +180,13 @@ fun <T> Choose(
     val shown = remember(options, q) { options.orEmpty().filter { q.isEmpty() || matches(it, q) }.sortedBy { if (q.isNotEmpty() && label(it).startsWith(q, true)) 0 else 1 } }
     Column(Modifier.padding(24.dp)) {
         if (onBack != null) BackTitle(title, onBack) else TrayTitle(title)
-        if (search || create != null) Field(text, { text = it }, if (create != null) "Suchen oder neu anlegen" else "Suchen", Modifier.padding(bottom = 6.dp), Ic.Search)
+        if (search || create != null) Field(text, { text = it }, if (create != null) stringResource(R.string.choose_search_or_create) else stringResource(R.string.action_search), Modifier.padding(bottom = 6.dp), Ic.Search)
         if (options == null) Box(Modifier.fillMaxWidth().padding(24.dp), Alignment.Center) { Spinner(Modifier.size(24.dp), c.primary) }
         LazyColumn(Modifier.heightIn(max = 380.dp)) {
             if (none != null && q.isEmpty()) item("none") { MenuRow(null, none, c.onSurfaceVariant, trailing = { if (options.orEmpty().none(selected)) Icon(Ic.Check, null, Modifier.size(20.dp), c.primary) }) { onPick(null) } }
-            if (create != null && q.isNotEmpty() && options.orEmpty().none { label(it).equals(q, true) }) item("new") { MenuRow(Ic.Plus, "„$q“ anlegen", c.primary) { create(q) } }
-            items(shown) { o -> MenuRow(null, label(o), sub = sub(o), trailing = { if (selected(o)) Icon(Ic.Check, "Ausgewählt", Modifier.size(20.dp), c.primary) }) { onPick(o) } }
-            if (options != null && shown.isEmpty() && create == null) item("empty") { Hint("Nichts gefunden.", Modifier.padding(vertical = 14.dp)) }
+            if (create != null && q.isNotEmpty() && options.orEmpty().none { label(it).equals(q, true) }) item("new") { MenuRow(Ic.Plus, stringResource(R.string.choose_create, q), c.primary) { create(q) } }
+            items(shown) { o -> MenuRow(null, label(o), sub = sub(o), trailing = { if (selected(o)) Icon(Ic.Check, stringResource(R.string.choose_selected), Modifier.size(20.dp), c.primary) }) { onPick(o) } }
+            if (options != null && shown.isEmpty() && create == null) item("empty") { Hint(stringResource(R.string.choose_nothing_found), Modifier.padding(vertical = 14.dp)) }
         }
     }
 }
@@ -229,7 +238,7 @@ fun <T : Any> LoadPage(
         AnimatedContent(if (v != null) 2 else if (load.error != null) 1 else 0, Modifier.fillMaxSize(), transitionSpec = { fadeIn(Springs.fade()) togetherWith fadeOut(Springs.fade()) }, label = "load") { s ->
             when {
                 s == 2 && v != null -> LazyColumn(Modifier.fillMaxSize().imePadding().navigationBarsPadding(), list, PaddingValues(start = 16.dp, end = 16.dp, top = top, bottom = bottom), verticalArrangement = Arrangement.spacedBy(space)) { content(v) }
-                s == 1 -> Empty(Ic.CloudOff, "Nicht geladen", load.error?.readable() ?: "", Modifier.padding(top = top + 30.dp), "Erneut versuchen") { load.reload() }
+                s == 1 -> Empty(Ic.CloudOff, stringResource(R.string.state_not_loaded), load.error?.readable()?.text().orEmpty(), Modifier.padding(top = top + 30.dp), stringResource(R.string.action_retry)) { load.reload() }
                 else -> Waiting(Modifier.padding(top = top + 90.dp))
             }
         }
@@ -265,7 +274,7 @@ fun RowScope.Lines(title: String, sub: String? = null, color: Color = MaterialTh
 
 /** Taste im Seitenkopf, die nur da ist, solange es etwas zu sichern gibt. */
 @Composable
-fun SaveButton(show: Boolean, busy: Boolean, text: String = "Sichern", enabled: Boolean = true, onClick: () -> Unit) =
+fun SaveButton(show: Boolean, busy: Boolean, text: String = stringResource(R.string.action_save), enabled: Boolean = true, onClick: () -> Unit) =
     AnimatedVisibility(show, enter = fadeIn(Springs.fade()), exit = fadeOut(Springs.fade())) { PillButton(text, height = 44.dp, loading = busy, enabled = enabled, onClick = onClick) }
 
 /** Klappt Inhalt sanft auf und zu. */
@@ -287,6 +296,6 @@ fun <T> TrayPages(page: T, depth: (T) -> Int, content: @Composable (T) -> Unit) 
 /** Kopf einer tieferen Tray-Seite mit Weg zurück. */
 @Composable
 fun BackTitle(text: String, onBack: () -> Unit) = Row(Modifier.fillMaxWidth().padding(bottom = 14.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
-    RoundButton(Ic.ArrowLeft, "Zurück", size = 42.dp, onClick = onBack)
+    RoundButton(Ic.ArrowLeft, stringResource(R.string.action_back), size = 42.dp, onClick = onBack)
     Text(text, style = MaterialTheme.typography.headlineMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
 }

@@ -13,6 +13,7 @@ import androidx.compose.runtime.setValue
 import androidx.core.content.IntentCompat
 import androidx.core.view.WindowCompat
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import app.mealie.client.data.Language
 import app.mealie.client.ui.Root
 import app.mealie.client.ui.screens.Oidc
 import app.mealie.client.ui.screens.SharedInput
@@ -34,6 +35,7 @@ class MainActivity : ComponentActivity() {
             s.iconView.animate().scaleX(1.5f).scaleY(1.5f).alpha(0f).setDuration(260).start()
         }
         super.onCreate(savedInstanceState)
+        Language.apply(resources)
         enableEdgeToEdge()
         if (Build.VERSION.SDK_INT >= 29) window.isNavigationBarContrastEnforced = false
         useHighestRefreshRate()

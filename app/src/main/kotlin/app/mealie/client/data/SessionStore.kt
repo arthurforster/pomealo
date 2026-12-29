@@ -4,7 +4,9 @@ import android.content.Context
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.Base64
+import androidx.annotation.StringRes
 import androidx.core.content.edit
+import app.mealie.client.R
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import java.security.KeyStore
@@ -13,7 +15,7 @@ import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
-enum class ThemeMode(val label: String) { System("System"), Light("Hell"), Dark("Dunkel") }
+enum class ThemeMode(@param:StringRes val label: Int) { System(R.string.theme_system), Light(R.string.theme_light), Dark(R.string.theme_dark) }
 
 /** Server-Adresse, Token (mit Android-Keystore verschlüsselt) und Einstellungen. */
 class SessionStore(context: Context) {

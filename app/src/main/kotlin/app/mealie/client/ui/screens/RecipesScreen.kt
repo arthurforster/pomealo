@@ -29,11 +29,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
+import app.mealie.client.R
+import app.mealie.client.data.Txt
+import app.mealie.client.data.listed
+import app.mealie.client.data.plural
 import app.mealie.client.data.supports
 import app.mealie.client.data.Feature
 import app.mealie.client.data.Files
@@ -49,6 +55,7 @@ import app.mealie.client.data.moment
 import app.mealie.client.data.readable
 import app.mealie.client.data.rememberSaveAs
 import app.mealie.client.data.str
+import app.mealie.client.data.txt
 import app.mealie.client.ui.LocalApp
 import app.mealie.client.ui.LocalNav
 import app.mealie.client.ui.LocalTray
@@ -73,6 +80,7 @@ import app.mealie.client.ui.components.Waiting
 import app.mealie.client.ui.components.anchor
 import app.mealie.client.ui.components.confirm
 import app.mealie.client.ui.components.rememberLoad
+import app.mealie.client.ui.components.text
 import app.mealie.client.ui.theme.Ic
 import app.mealie.client.ui.theme.groupShape
 import kotlinx.coroutines.delay
@@ -106,22 +114,22 @@ fun RecipesScreen(route: Route.Panel) {
     fun stop() { picked.clear(); if (route.id.isNotEmpty()) vm.selecting = false }
     androidx.activity.compose.BackHandler(picked.isNotEmpty() && !tray.isOpen) { stop() }
     val a = remember { Anchor() }
-    Pinned(route.title.ifEmpty { "Rezepte verwalten" }, list, onBack = { nav.back() }, actions = {
-        if (!vm.selecting) RoundButton(Ic.ListChecks, "Auswählen") { vm.selecting = true }
-        else if (picked.isNotEmpty()) RoundButton(Ic.X, "Auswahl leeren") { stop() }
-        else RoundButton(Ic.SquareCheck, "Alle auswählen") {
+    Pinned(route.title.ifEmpty { stringResource(R.string.manage_title) }, list, onBack = { nav.back() }, actions = {
+        if (!vm.selecting) RoundButton(Ic.ListChecks, stringResource(R.string.manage_select)) { vm.selecting = true }
+        else if (picked.isNotEmpty()) RoundButton(Ic.X, stringResource(R.string.manage_select_none)) { stop() }
+        else RoundButton(Ic.SquareCheck, stringResource(R.string.manage_select_all)) {
             app.scope.launch { runCatching { app.api.recipes(vm.query(), 1, -1).items }.onSuccess { l -> l.forEach { picked[it.slug] = it.name } }.onFailure(app.store::fail) }
         }
     }, overlay = {
-        SelectBar(picked.isNotEmpty(), "${picked.size} ausgewählt") {
-            PillButton("Ändern", Modifier.anchor(a), height = 50.dp) { tray.open(a.rect) { BulkTray(picked.toMap(), user?.canOrganize == true) { stop() } } }
+        SelectBar(picked.isNotEmpty(), pluralStringResource(R.plurals.manage_selected, picked.size, picked.size)) {
+            PillButton(stringResource(R.string.manage_change), Modifier.anchor(a), height = 50.dp) { tray.open(a.rect) { BulkTray(picked.toMap(), user?.canOrganize == true) { stop() } } }
         }
     }) { top ->
         LazyColumn(Modifier.fillMaxSize().imePadding(), list, PaddingValues(start = 16.dp, end = 16.dp, top = top, bottom = 120.dp)) {
-            item("search") { Field(vm.search, { vm.search = it }, "Suchen", Modifier.padding(bottom = 14.dp), Ic.Search, trailing = if (vm.search.isEmpty()) null else { { Icon(Ic.X, "Leeren", pressIcon { vm.search = "" }.size(18.dp), c.onSurfaceVariant) } }) }
+            item("search") { Field(vm.search, { vm.search = it }, stringResource(R.string.action_search), Modifier.padding(bottom = 14.dp), Ic.Search, trailing = if (vm.search.isEmpty()) null else { { Icon(Ic.X, stringResource(R.string.action_clear_input), pressIcon { vm.search = "" }.size(18.dp), c.onSurfaceVariant) } }) }
             if (pager.items.isEmpty()) item("empty") {
-                if (pager.error != null) Empty(Ic.CloudOff, "Nicht geladen", pager.error!!.readable(), action = "Erneut versuchen") { pager.load(vm.query()) }
-                else if (pager.loading) Waiting(Modifier.padding(top = 60.dp)) else Empty(Ic.Search, "Nichts gefunden", "Zu dieser Auswahl gibt es keine Rezepte.")
+                if (pager.error != null) Empty(Ic.CloudOff, stringResource(R.string.state_not_loaded), pager.error!!.readable().text(), action = stringResource(R.string.action_retry)) { pager.load(vm.query()) }
+                else if (pager.loading) Waiting(Modifier.padding(top = 60.dp)) else Empty(Ic.Search, stringResource(R.string.state_nothing_found), stringResource(R.string.manage_empty_text))
             }
             itemsIndexed(pager.items, key = { _, r -> r.id }) { i, r ->
                 if (i == pager.items.lastIndex) LaunchedEffect(r.id, pager.items.size) { pager.more() }
@@ -141,10 +149,10 @@ private fun BulkTray(recipes: Map<String, String>, organize: Boolean, done: () -
     val tray = LocalTray.current
     val c = MaterialTheme.colorScheme
     val slugs = recipes.keys.toList()
-    val n = if (slugs.size == 1) "1 Rezept" else "${slugs.size} Rezepte"
+    val n = slugs.size
     var page by remember { mutableStateOf(Bulk.Main) }
     var busy by remember { mutableStateOf(false) }
-    fun run(ok: String, work: suspend () -> Unit) {
+    fun run(ok: Txt, work: suspend () -> Unit) {
         busy = true
         app.scope.launch {
             runCatching { work() }.onSuccess { tray.close(); done(); slugs.forEach(app.store::forget); app.store.touchRecipes(); app.store.say(ok) }.onFailure(app.store::fail)
@@ -155,24 +163,24 @@ private fun BulkTray(recipes: Map<String, String>, organize: Boolean, done: () -
         Column(Modifier.padding(24.dp).verticalScroll(rememberScrollState()), Arrangement.spacedBy(if (p == Bulk.Main) 0.dp else 12.dp)) {
             when (p) {
                 Bulk.Main -> {
-                    TrayTitle(n)
-                    MenuRow(Ic.Tags, "Kategorien und Tags geben", chevron = true) { page = Bulk.Sort }
-                    MenuRow(Ic.SlidersHorizontal, "Einstellungen", chevron = true) { page = Bulk.Settings }
-                    if (app.session.server supports Feature.BulkExport) MenuRow(Ic.FileArchive, "Exportieren", sub = "Alles zusammen in einer Zip-Datei") {
+                    TrayTitle(pluralStringResource(R.plurals.recipes_count, n, n))
+                    MenuRow(Ic.Tags, stringResource(R.string.bulk_sort), chevron = true) { page = Bulk.Sort }
+                    MenuRow(Ic.SlidersHorizontal, stringResource(R.string.bulk_settings), chevron = true) { page = Bulk.Settings }
+                    if (app.session.server supports Feature.BulkExport) MenuRow(Ic.FileArchive, stringResource(R.string.bulk_export), sub = stringResource(R.string.bulk_export_sub)) {
                         if (!busy) { busy = true; app.scope.launch { runCatching { app.api.callLong("POST", "recipes/bulk-actions/export", json("recipes" to slugs, "exportType" to "json")) }.onSuccess { tray.close(); done(); nav.go(Route.Panel(Route.Sub.Exports)) }.onFailure(app.store::fail); busy = false } }
                     }
-                    MenuRow(Ic.Trash, "Löschen", c.error) {
-                        val names = recipes.values.take(6).joinToString(", ") + if (recipes.size > 6) " und ${recipes.size - 6} weitere" else ""
-                        tray.confirm(null, "$n löschen?", "$names. Das lässt sich nicht zurückholen.", "Löschen") { app.api.callLong("POST", "recipes/bulk-actions/delete", json("recipes" to slugs)); done(); slugs.forEach(app.store::forget); app.store.touchRecipes() }
+                    MenuRow(Ic.Trash, stringResource(R.string.action_delete), c.error) {
+                        val names = recipes.values.listed(6, R.plurals.recipe_list_and_more)
+                        tray.confirm(null, plural(R.plurals.bulk_delete_title, n), txt(R.string.bulk_delete_text, names), txt(R.string.action_delete)) { app.api.callLong("POST", "recipes/bulk-actions/delete", json("recipes" to slugs)); done(); slugs.forEach(app.store::forget); app.store.touchRecipes() }
                     }
                 }
                 Bulk.Sort -> {
                     val s = remember { Sorting() }
-                    BackTitle("Einordnen") { page = Bulk.Main }
+                    BackTitle(stringResource(R.string.bulk_sort_title)) { page = Bulk.Main }
                     SortingChips(s)
-                    Hint("Kommt dazu. Was die Rezepte schon haben, bleibt.")
-                    PillButton("Auf $n anwenden", Modifier.fillMaxWidth(), enabled = s.categories.isNotEmpty() || s.tags.isNotEmpty(), loading = busy) {
-                        run("$n eingeordnet") {
+                    Hint(stringResource(R.string.bulk_sort_text))
+                    PillButton(pluralStringResource(R.plurals.bulk_apply, n, n), Modifier.fillMaxWidth(), enabled = s.categories.isNotEmpty() || s.tags.isNotEmpty(), loading = busy) {
+                        run(plural(R.plurals.bulk_sorted, n)) {
                             if (s.categories.isNotEmpty()) app.api.callLong("POST", "recipes/bulk-actions/categorize", json("recipes" to slugs, "categories" to s.categories.toList()))
                             if (s.tags.isNotEmpty()) app.api.callLong("POST", "recipes/bulk-actions/tag", json("recipes" to slugs, "tags" to s.tags.toList()))
                         }
@@ -180,11 +188,11 @@ private fun BulkTray(recipes: Map<String, String>, organize: Boolean, done: () -
                 }
                 Bulk.Settings -> {
                     val s = remember { mutableStateMapOf<String, Boolean>() }
-                    BackTitle("Einstellungen") { page = Bulk.Main }
-                    Hint("Gilt danach für alle ausgewählten Rezepte und ersetzt, was dort eingestellt ist.")
+                    BackTitle(stringResource(R.string.bulk_settings)) { page = Bulk.Main }
+                    Hint(stringResource(R.string.bulk_settings_text))
                     Group { RecipeSwitches(s, false) { k, on -> s[k] = on } }
-                    PillButton("Auf $n anwenden", Modifier.fillMaxWidth(), loading = busy) {
-                        run("Einstellungen übernommen") { app.api.callLong("POST", "recipes/bulk-actions/settings", json("recipes" to slugs, "settings" to listOf("public", "showNutrition", "showAssets", "landscapeView", "disableComments").associateWith { s[it] == true })) }
+                    PillButton(pluralStringResource(R.plurals.bulk_apply, n, n), Modifier.fillMaxWidth(), loading = busy) {
+                        run(txt(R.string.bulk_settings_done)) { app.api.callLong("POST", "recipes/bulk-actions/settings", json("recipes" to slugs, "settings" to listOf("public", "showNutrition", "showAssets", "landscapeView", "disableComments").associateWith { s[it] == true })) }
                     }
                 }
             }
@@ -202,17 +210,17 @@ fun ExportsScreen() {
     val a = remember { Anchor() }
     val save = rememberSaveAs("application/zip")
     suspend fun path(id: String) = "utils/download?token=" + (app.api.one("recipes/bulk-actions/export/$id/download").str("fileToken"))
-    LoadPage("Exporte", load, actions = {
-        if (!load.value.isNullOrEmpty()) RoundButton(Ic.Trash, "Alle löschen", Modifier.anchor(a)) { tray.confirm(a.rect, "Alle Exporte löschen?", "Nur die Zip-Dateien verschwinden, deine Rezepte bleiben.", "Löschen") { app.api.call("DELETE", "recipes/bulk-actions/export/purge"); load.reload() } }
+    LoadPage(stringResource(R.string.exports_title), load, actions = {
+        if (!load.value.isNullOrEmpty()) RoundButton(Ic.Trash, stringResource(R.string.exports_delete_all), Modifier.anchor(a)) { tray.confirm(a.rect, txt(R.string.exports_delete_title), txt(R.string.exports_delete_text), txt(R.string.action_delete)) { app.api.call("DELETE", "recipes/bulk-actions/export/purge"); load.reload() } }
     }) { l ->
-        if (l.isEmpty()) item { Empty(Ic.FileArchive, "Keine Exporte", "Wähle unter „Rezepte verwalten“ aus, was du mitnehmen willst.") }
-        else item("h") { Hint("Mealie hebt die Dateien nur kurz auf. Tippe auf eine, um sie zu speichern.", Modifier.padding(bottom = 14.dp)) }
+        if (l.isEmpty()) item { Empty(Ic.FileArchive, stringResource(R.string.exports_empty), stringResource(R.string.exports_empty_text)) }
+        else item("h") { Hint(stringResource(R.string.exports_text), Modifier.padding(bottom = 14.dp)) }
         itemsIndexed(l, key = { _, x -> x.id }) { i, x ->
-            val name = "rezepte-${x.str("filename").take(8)}.zip"
+            val name = stringResource(R.string.exports_file, x.str("filename").take(8))
             GroupLine(i == 0, i == l.lastIndex, onClick = { save(name) { app.api.download(path(x.id), it) } }) {
                 Icon(Ic.FileArchive, null, Modifier.size(22.dp), MaterialTheme.colorScheme.onSurfaceVariant)
-                Lines("Rezepte · ${x.str("size")}", "Verfügbar bis ${moment(x.str("expires"))?.day()?.friendly().orEmpty()}")
-                Icon(Ic.Share, "Teilen", pressIcon { app.scope.launch { runCatching { app.api.download(path(x.id), Files.temp(ctx, name)) }.onSuccess { Files.share(ctx, it) }.onFailure(app.store::fail) } }.size(20.dp), MaterialTheme.colorScheme.primary)
+                Lines(stringResource(R.string.exports_row, x.str("size")), moment(x.str("expires"))?.day()?.friendly()?.let { stringResource(R.string.exports_until, it.text()) })
+                Icon(Ic.Share, stringResource(R.string.action_share), pressIcon { app.scope.launch { runCatching { app.api.download(path(x.id), Files.temp(ctx, name)) }.onSuccess { Files.share(ctx, it) }.onFailure(app.store::fail) } }.size(20.dp), MaterialTheme.colorScheme.primary)
             }
         }
     }

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="login_canceled">Anmeldung abgebrochen</string>
+    <string name="login_wrong_link">Das ist nicht der Link aus der E-Mail. Kopiere ihn ganz und füge ihn ein.</string>
+    <string name="login_error_address">%1$s (%2$s)</string>
+    <string name="login_address_title">Wo steht dein\nMealie?</string>
+    <string name="login_address_text">Gib die Adresse ein, unter der du Mealie im Browser öffnest, oder füge deine Einladung ein.</string>
+    <string name="login_welcome">Schön, dass\ndu da bist</string>
+    <string name="login_user">E-Mail oder Benutzername</string>
+    <string name="login_api_token">API-Token</string>
+    <string name="login_password">Passwort</string>
+    <string name="login_show_password">Passwort anzeigen</string>
+    <string name="login_open_settings">Einstellungen öffnen</string>
+    <string name="login_connect">Verbinden</string>
+    <string name="login_connecting">Verbinde</string>
+    <string name="login_sign_in">Anmelden</string>
+    <string name="login_signing_in">Melde an</string>
+    <string name="login_oidc_later">„%1$s“ geht in der App ab Mealie %2$s. Nimm bis dahin Passwort oder API-Token.</string>
+    <string name="login_oidc">Weiter mit %1$s</string>
+    <string name="login_forgot">Passwort vergessen?</string>
+    <string name="login_new_account">Neues Konto anlegen</string>
+    <string name="login_use_password">Mit Passwort anmelden</string>
+    <string name="login_use_token">Mit API-Token anmelden</string>
+
+    <string name="register_title">Koch doch mit</string>
+    <string name="register_invited">Du bist eingeladen. Leg dir ein Konto an, und los geht’s.</string>
+    <string name="register_text">Leg ein Konto und deinen Haushalt an.</string>
+    <string name="register_name">Dein Name</string>
+    <string name="register_user">Benutzername</string>
+    <string name="register_mail">E-Mail</string>
+    <string name="register_home">Name eures Haushalts</string>
+    <string name="register_seed">Mit Lebensmitteln und Einheiten starten</string>
+    <string name="register_button">Konto anlegen</string>
+
+    <string name="forgot_title">Passwort\nvergessen?</string>
+    <string name="forgot_text">Mealie schickt dir einen Link, mit dem du ein neues wählst.</string>
+    <string name="forgot_mail">Deine E-Mail</string>
+    <string name="forgot_button">Link schicken</string>
+    <string name="reset_title">Neues Passwort</string>
+    <string name="reset_text">Schau in dein Postfach. Kopiere den Link aus der E-Mail und füge ihn hier ein.</string>
+    <string name="reset_text_link">Danach bist du gleich angemeldet.</string>
+    <string name="reset_link">Link aus der E-Mail</string>
+    <string name="reset_button">Passwort speichern</string>
+    <string name="login_back">Zurück zur Anmeldung</string>
+</resources>

@@ -1,7 +1,9 @@
 package app.mealie.client
 
 import android.app.Application
+import android.content.res.Configuration
 import app.mealie.client.data.ImportCenter
+import app.mealie.client.data.Language
 import app.mealie.client.data.MealieApi
 import app.mealie.client.data.SessionStore
 import app.mealie.client.data.StaySignedIn
@@ -30,13 +32,24 @@ class MealieApp : Application(), SingletonImageLoader.Factory {
     val imports by lazy { ImportCenter(store, scope) }
     val timers by lazy { TimerCenter(this) }
 
+    override fun onCreate() {
+        super.onCreate()
+        Language.apply(resources)
+    }
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        Language.apply(resources)
+        timers.nameChannels()
+    }
+
     private var doubt: Job? = null
 
     /** Abgemeldet wird nur, wenn der Server den Token nachweislich nicht mehr kennt. */
     private fun doubtSession() {
         scope.launch {
             if (doubt?.isActive == true || session.token == null) return@launch
-            doubt = launch { if (api.isRejected()) { store.signOut(); store.say("Dein Server kennt diese Anmeldung nicht mehr") } }
+            doubt = launch { if (api.isRejected()) { store.signOut(); store.say(R.string.error_signed_out) } }
         }
     }
 

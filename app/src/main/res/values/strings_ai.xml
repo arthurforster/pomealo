@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tasks Mealie gives to the AI. Each has a name and one line that explains it. -->
+    <string name="prompt_build">Create recipe</string>
+    <string name="prompt_build_sub">Turns a website, photo or text into a recipe</string>
+    <string name="prompt_enrich">Enrich steps</string>
+    <string name="prompt_enrich_sub">Links steps to ingredients, duration and title</string>
+    <string name="prompt_parse">Parse ingredients</string>
+    <string name="prompt_parse_sub">Separates amount, unit, food and note</string>
+    <string name="prompt_video">Recipe from video</string>
+    <string name="prompt_video_sub">Reads what is spoken and the description</string>
+    <string name="prompt_organize">Assign categories and tags</string>
+    <string name="prompt_organize_sub">Chooses tags, categories and tools</string>
+    <string name="prompt_translate">Translate recipe</string>
+    <string name="prompt_translate_sub">Translates imported recipes</string>
+    <!-- The source of an import, not program code. -->
+    <string name="prompt_source">Read source</string>
+    <string name="prompt_source_sub">Turns web pages, photos and texts into plain text</string>
+    <string name="prompt_audio">Transcribe audio</string>
+    <string name="prompt_audio_sub">For providers without their own speech recognition</string>
+
+    <!-- Page “AI prompts”: what Mealie tells the AI. -->
+    <!-- Page title. -->
+    <string name="prompts_title">AI prompts</string>
+    <!-- Heading. -->
+    <string name="prompts_always">Always applies</string>
+    <!-- Text field. -->
+    <string name="prompts_own">Your instruction to the AI</string>
+    <string name="prompts_own_hint">For example: Always use grams and milliliters.</string>
+    <string name="prompts_own_text">Mealie adds this to every task that creates recipes.</string>
+    <!-- Heading. -->
+    <string name="prompts_tasks">Individual tasks</string>
+    <!-- Small mark: your instruction was added to Mealie’s. -->
+    <string name="prompts_extended">Extended</string>
+    <!-- Small mark: your instruction replaces Mealie’s. -->
+    <string name="prompts_replaced">Custom</string>
+    <string name="prompts_system">This task only copies what is in the source. Changes can make imports less reliable.</string>
+    <string name="prompts_changed">Mealie has changed its template since you replaced it. Compare both or go back to the default.</string>
+    <!-- Chip: use Mealie’s own template. -->
+    <string name="prompts_mode_default">Default</string>
+    <!-- Chip, verb: add something to Mealie’s template. -->
+    <string name="prompts_mode_append">Extend</string>
+    <!-- Chip, verb: use your own template. -->
+    <string name="prompts_mode_override">Replace</string>
+    <!-- Text field. -->
+    <string name="prompts_template">Your template</string>
+    <!-- Text field. -->
+    <string name="prompts_extra">Extra instruction</string>
+    <string name="prompts_override_text">Replaces Mealie’s template completely. You won’t get improvements from new versions.</string>
+    <string name="prompts_append_text">Is added to Mealie’s template and wins if the two contradict each other.</string>
+    <!-- Row. -->
+    <string name="prompts_hide">Hide Mealie’s template</string>
+    <!-- Row. -->
+    <string name="prompts_show">View Mealie’s template</string>
+
+    <!-- Sheet for one AI provider, a service such as OpenAI or Ollama. -->
+    <!-- The placeholder is the name of the provider. -->
+    <string name="provider_remove_title">Remove “%1$s”?</string>
+    <string name="provider_remove_text">Mealie forgets the key. Whatever the provider took care of will stop working.</string>
+    <!-- Result of a test. -->
+    <string name="provider_no_answer">No answer from the provider.</string>
+    <!-- Result of a test. -->
+    <string name="provider_ok_photos">All good, photos included.</string>
+    <!-- Result of a test. -->
+    <string name="provider_ok">All good.</string>
+    <!-- Switch: what the provider is used for. -->
+    <string name="provider_for_text">For texts and links</string>
+    <!-- Switch. -->
+    <string name="provider_for_photos">For photos</string>
+    <!-- Switch. -->
+    <string name="provider_for_videos">For videos</string>
+    <string name="provider_for_videos_sub">Needs a transcription model</string>
+    <!-- Row. -->
+    <string name="provider_test">Test connection</string>
+    <!-- Error. -->
+    <string name="provider_silent">The provider doesn’t answer.</string>
+    <!-- Text field: name of the AI model. -->
+    <string name="provider_model">Model</string>
+    <!-- Text field: web address of the service. -->
+    <string name="provider_address">Address</string>
+    <!-- Placeholder of that field. -->
+    <string name="provider_address_hint">Empty means OpenAI</string>
+    <!-- Text field: secret API key. -->
+    <string name="provider_key">Key</string>
+    <!-- Placeholder of that field. -->
+    <string name="provider_key_again">Please enter again</string>
+    <!-- Placeholder of that field: the stored key is kept. -->
+    <string name="provider_key_kept">Stays as it is</string>
+    <string name="provider_key_needed">Mealie needs the key again for a new address. If your provider doesn’t need one, enter any word.</string>
+    <!-- The quoted word is the row provider_advanced. -->
+    <string name="provider_stale">Also re-enter or remove the headers and parameters under “Advanced”.</string>
+    <!-- Row that unfolds more settings. -->
+    <string name="provider_advanced">Advanced</string>
+    <!-- Text field. -->
+    <string name="provider_timeout">Timeout in seconds</string>
+    <!-- Placeholder of that field. -->
+    <string name="provider_timeout_hint">No limit</string>
+    <!-- Heading. Technical term from web requests. -->
+    <string name="provider_headers">Extra headers</string>
+    <!-- Heading. -->
+    <string name="provider_params">Extra parameters</string>
+    <!-- Button after a failed test. -->
+    <string name="provider_save_anyway">Save anyway</string>
+    <!-- Button. -->
+    <string name="provider_test_save">Test and save</string>
+    <!-- Spoken label. The placeholder is the name of a header, for example “X-Api-Key”. -->
+    <string name="provider_pair_remove">Remove %1$s</string>
+    <!-- Text field, half the width of the screen. -->
+    <string name="provider_pair_value">Value</string>
+    <!-- Verb, spoken label. -->
+    <string name="provider_pair_add">Add</string>
+    <!-- Spoken label of the eye. -->
+    <string name="provider_key_show">Show key</string>
+    <string name="ai_openai" translatable="false">OpenAI</string>
+    <string name="ai_claude" translatable="false">Claude</string>
+    <string name="ai_gemini" translatable="false">Gemini</string>
+    <string name="ai_ollama" translatable="false">Ollama</string>
+    <!-- Tile: a provider that is not listed. -->
+    <string name="ai_other">Other</string>
+
+    <!-- Page “AI kitchen”: connect Mealie to an AI provider. -->
+    <!-- Page title, a playful name. -->
+    <string name="ai_title">AI kitchen</string>
+    <string name="ai_text">Your Mealie server talks to the provider directly. The key is stored only there, not in the app.</string>
+    <string name="ai_need_group">Only people who manage the group can manage providers.</string>
+    <!-- Below a provider: what it is used for. Several are joined with commas. -->
+    <string name="ai_for_text">Texts</string>
+    <!-- Below a provider. -->
+    <string name="ai_for_photos">Photos</string>
+    <!-- Below a provider. -->
+    <string name="ai_for_videos">Videos</string>
+    <!-- Below a provider. -->
+    <string name="ai_unused">Not used</string>
+    <!-- Button. -->
+    <string name="ai_connect">Connect provider</string>
+    <!-- Button. -->
+    <string name="ai_connect_more">Connect another provider</string>
+    <!-- Switch. -->
+    <string name="ai_enrich">Refine imports</string>
+    <string name="ai_enrich_sub">Matches ingredients to steps and adds times for ordinary links too.</string>
+    <!-- Title above the list of providers, playful. -->
+    <string name="ai_who">Who’s cooking with you?</string>
+    <!-- Name of a second entry that turns speech into text. The placeholder is a provider, for example OpenAI. -->
+    <string name="ai_transcription">%1$s transcription</string>
+    <!-- Short message. The placeholder is a provider. -->
+    <string name="ai_connected">%1$s is connected</string>
+    <!-- Text field: web address of the service. -->
+    <string name="ai_address">Address</string>
+    <string name="ai_address_hint">The Mealie server must be able to reach this address.</string>
+    <!-- Text field. -->
+    <string name="ai_key">API key</string>
+    <!-- Text field. -->
+    <string name="ai_model">Model name</string>
+    <!-- Chip. -->
+    <string name="ai_videos">Understand videos too</string>
+    <!-- Error. -->
+    <string name="ai_test_failed">The test failed.</string>
+    <!-- Button. -->
+    <string name="ai_test_again">Test again</string>
+    <!-- Button. -->
+    <string name="ai_test_connect">Test and connect</string>
+</resources>

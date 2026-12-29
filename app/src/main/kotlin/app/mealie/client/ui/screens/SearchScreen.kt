@@ -1,5 +1,10 @@
 package app.mealie.client.ui.screens
 
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import app.mealie.client.R
+import app.mealie.client.data.Quantities
+import app.mealie.client.ui.components.text
 import app.mealie.client.ui.theme.glass
 import app.mealie.client.ui.components.Pinned
 import app.mealie.client.ui.theme.groupShape
@@ -101,11 +106,11 @@ fun SearchScreen() {
     LaunchedEffect(list) {
         snapshotFlow { (list.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0) to list.layoutInfo.totalItemsCount }.collect { (l, n) -> if (n > 5 && l > n - 6) vm.pager.more() }
     }
-    Pinned("Suche", list, onBack = { nav.back() }, bar = {
+    Pinned(stringResource(R.string.search_title), list, onBack = { nav.back() }, bar = {
         Field(
-            vm.text, { vm.text = it }, "Gericht, Zutat, Tag", Modifier.weight(1f).sharedContainer("search", 24.dp).glass(CircleShape).focusRequester(focus), icon = Ic.Search,
+            vm.text, { vm.text = it }, stringResource(R.string.search_hint), Modifier.weight(1f).sharedContainer("search", 24.dp).glass(CircleShape).focusRequester(focus), icon = Ic.Search,
             container = androidx.compose.ui.graphics.Color.Transparent, shape = CircleShape, keyboard = KeyboardOptions(imeAction = ImeAction.Search),
-            trailing = if (vm.text.isEmpty()) null else { { Icon(Ic.X, "Leeren", Modifier.then(pressIcon { vm.text = "" }), c.onSurfaceVariant) } },
+            trailing = if (vm.text.isEmpty()) null else { { Icon(Ic.X, stringResource(R.string.action_clear_input), Modifier.then(pressIcon { vm.text = "" }), c.onSurfaceVariant) } },
         )
     }) { top ->
         LazyColumn(Modifier.fillMaxSize(), list, PaddingValues(start = 16.dp, end = 16.dp, top = top + 4.dp, bottom = 60.dp)) {
@@ -113,13 +118,13 @@ fun SearchScreen() {
                 // Beschreibt immer die Liste darunter, nicht die laufende Suche. Sonst springt der Text bei jedem Buchstaben.
                 val p = vm.pager
                 MorphText(
-                    if (p.error != null && p.items.isNotEmpty()) "Keine Verbindung" else if (p.shown?.search.isNullOrBlank()) "Neueste Rezepte" else if (p.total == 1) "1 Treffer" else "${p.total} Treffer",
+                    if (p.error != null && p.items.isNotEmpty()) stringResource(R.string.state_offline) else if (p.shown?.search.isNullOrBlank()) stringResource(R.string.search_latest) else pluralStringResource(R.plurals.search_hits, p.total, p.total),
                     Modifier.padding(start = 16.dp, bottom = 8.dp), MaterialTheme.typography.bodyMedium, c.onSurfaceVariant,
                 )
             }
             if (vm.pager.items.isEmpty() && (vm.pager.shown != null || vm.pager.error != null)) item("none") {
                 val e = vm.pager.error
-                if (e != null) Empty(Ic.CloudOff, "Keine Verbindung", e.readable()) else Empty(Ic.Search, "Kein Treffer", "Versuch es mit einer Zutat oder einem kürzeren Wort.")
+                if (e != null) Empty(Ic.CloudOff, stringResource(R.string.state_offline), e.readable().text()) else Empty(Ic.Search, stringResource(R.string.search_none), stringResource(R.string.search_none_text))
             }
             itemsIndexed(vm.pager.items, key = { _, r -> r.id }) { i, r ->
                 DishRow(r, Modifier.animateItem(fadeInSpec = Springs.fade(), placementSpec = Springs.offset, fadeOutSpec = Springs.fade()).enter(vm.entrance, r.id, i, 24.dp), "search", groupShape(i == 0, i == vm.pager.items.lastIndex), i < vm.pager.items.lastIndex)
@@ -149,7 +154,7 @@ fun BookScreen(book: Route.Book) {
     ) {
         if (book.description.isNotBlank()) item("h", span = StaggeredGridItemSpan.FullLine) { Text(book.description, Modifier.padding(start = 4.dp), c.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium) }
         if (vm.pager.items.isEmpty() && !vm.pager.loading) item("e", span = StaggeredGridItemSpan.FullLine) {
-            Empty(Ic.BookOpen, "Noch leer", vm.pager.error?.readable() ?: "Kein Rezept passt gerade zu den Regeln dieses Kochbuchs.")
+            Empty(Ic.BookOpen, stringResource(R.string.book_empty), vm.pager.error?.readable()?.text() ?: stringResource(R.string.book_empty_text))
         }
         itemsIndexed(vm.pager.items, { _, r -> r.id }) { i, r ->
             if (i == vm.pager.items.lastIndex) LaunchedEffect(r.id) { vm.pager.more() }
@@ -181,37 +186,37 @@ fun FilterTray(start: RecipeQuery, store: Store, apply: (RecipeQuery) -> Unit) {
         launch { runCatching { store.api.tags() }.onSuccess { l -> tags = l.sortedByDescending { it.recipeCount }.take(40) } }
     }
     Column(Modifier.padding(24.dp)) {
-        TrayTitle("Filtern") {
-            if (q.activeFilters > 0) Text("Zurücksetzen", pressIcon { q = RecipeQuery(sort = q.sort) }, MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
+        TrayTitle(stringResource(R.string.filter_title)) {
+            if (q.activeFilters > 0) Text(stringResource(R.string.filter_reset), pressIcon { q = RecipeQuery(sort = q.sort) }, MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
         }
         Column(Modifier.weight(1f, false).heightIn(max = 460.dp).verticalScroll(rememberScrollState()), Arrangement.spacedBy(10.dp)) {
-            Label("Sortieren")
+            Label(stringResource(R.string.filter_sort))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Sort.entries.forEach { s -> Chip(s.label, q.sort == s) { q = q.copy(sort = s, seed = System.nanoTime().toString()) } }
+                Sort.entries.forEach { s -> Chip(stringResource(s.label), q.sort == s) { q = q.copy(sort = s, seed = System.nanoTime().toString()) } }
             }
-            Label("Dauer")
+            Label(stringResource(R.string.filter_time))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf(15, 30, 45, 60).forEach { m -> Chip("bis $m Min", q.maxMinutes == m) { q = q.copy(maxMinutes = if (q.maxMinutes == m) null else m) } }
+                listOf(15, 30, 45, 60).forEach { m -> Chip(stringResource(R.string.filter_up_to_minutes, m), q.maxMinutes == m) { q = q.copy(maxMinutes = if (q.maxMinutes == m) null else m) } }
             }
-            Label("Bewertung")
+            Label(stringResource(R.string.filter_rating))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf(3, 4, 5).forEach { r -> Chip(if (r == 5) "5" else "ab $r", q.minRating == r, icon = Ic.Star) { q = q.copy(minRating = if (q.minRating == r) null else r) } }
+                listOf(3, 4, 5).forEach { r -> Chip(if (r == 5) Quantities.number(5.0, 0) else stringResource(R.string.filter_stars_from, r), q.minRating == r, icon = Ic.Star) { q = q.copy(minRating = if (q.minRating == r) null else r) } }
             }
             if (cats.isNotEmpty()) {
-                Label("Kategorie")
+                Label(stringResource(R.string.filter_category))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     cats.forEach { o -> Chip(o.name, o.slug in q.categories) { q = q.copy(categories = if (o.slug in q.categories) q.categories - o.slug else q.categories + o.slug) } }
                 }
             }
             if (tags.isNotEmpty()) {
-                Label("Tags")
+                Label(stringResource(R.string.filter_tags))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     tags.forEach { o -> Chip(o.name, o.slug in q.tags) { q = q.copy(tags = if (o.slug in q.tags) q.tags - o.slug else q.tags + o.slug) } }
                 }
             }
         }
         Row(Modifier.fillMaxWidth().padding(top = 18.dp)) {
-            PillButton(count?.let { if (it == 1) "1 Rezept zeigen" else "$it Rezepte zeigen" } ?: "Rezepte zeigen", Modifier.weight(1f)) { apply(q); tray.close() }
+            PillButton(count?.let { pluralStringResource(R.plurals.filter_show, it, it) } ?: stringResource(R.string.filter_show_plain), Modifier.weight(1f)) { apply(q); tray.close() }
         }
     }
 }

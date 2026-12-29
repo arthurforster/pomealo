@@ -1,5 +1,15 @@
 package app.mealie.client.ui.screens
 
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import app.mealie.client.R
+import app.mealie.client.data.Quantities
+import app.mealie.client.data.Txt
+import app.mealie.client.data.label
+import app.mealie.client.data.plain
+import app.mealie.client.data.plural
+import app.mealie.client.data.txt
+import app.mealie.client.ui.components.text
 import kotlinx.serialization.json.JsonObject
 import androidx.compose.foundation.lazy.LazyColumn
 import app.mealie.client.ui.components.Waiting
@@ -67,7 +77,6 @@ import app.mealie.client.ui.theme.NumberStyle
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.format.TextStyle
-import java.util.Locale
 
 /** Fragt beim ersten Timer nach der Benachrichtigungs-Erlaubnis, nicht vorher. */
 @Composable
@@ -99,21 +108,22 @@ fun ToShoppingTray(recipes: List<Pair<String, Double>>) {
         scope.launch {
             runCatching { app.api.addRecipesToShopping(id, recipes, parts?.groupBy({ it.recipe }, { it.o to it.on })?.mapValues { (_, l) -> l.filter { it.second }.map { it.first } }) }.onSuccess {
                 app.session.lastShoppingList = id; app.store.touchShopping()
-                app.store.say(if (recipes.size == 1) "Zutaten stehen auf der Liste" else "Zutaten aus ${recipes.size} Rezepten hinzugefügt"); tray.close()
+                app.store.say(if (recipes.size == 1) txt(R.string.to_list_done) else plural(R.plurals.to_list_done_many, recipes.size)); tray.close()
             }.onFailure { app.store.fail(it); busy = null }
         }
     }
     TrayPages(choosing, { if (it) 1 else 0 }) { p ->
         val l = parts
         if (!p) Column(Modifier.padding(24.dp)) {
-            TrayTitle("Auf welche Liste?")
-            lists?.forEach { x -> MenuRow(Ic.ListChecks, x.name ?: "Liste", sub = if (busy == x.id) "Wird hinzugefügt" else null) { add(x.id) } }
-            if (lists?.isEmpty() == true) PillButton("Neue Liste anlegen", Modifier.fillMaxWidth(), Ic.Plus) {
-                scope.launch { runCatching { app.api.createShoppingList("Einkauf") }.onSuccess { add(it.id) }.onFailure(app.store::fail) }
+            TrayTitle(stringResource(R.string.to_list_title))
+            lists?.forEach { x -> MenuRow(Ic.ListChecks, x.name ?: stringResource(R.string.to_list_unnamed), sub = if (busy == x.id) stringResource(R.string.to_list_adding) else null) { add(x.id) } }
+            val name = stringResource(R.string.to_list_default_name)
+            if (lists?.isEmpty() == true) PillButton(stringResource(R.string.to_list_new), Modifier.fillMaxWidth(), Ic.Plus) {
+                scope.launch { runCatching { app.api.createShoppingList(name) }.onSuccess { add(it.id) }.onFailure(app.store::fail) }
             }
-            MenuRow(Ic.SlidersHorizontal, if (l == null) "Zutaten auswählen" else "${l.count { it.on }} von ${l.size} Zutaten", MaterialTheme.colorScheme.primary, chevron = true) { choosing = true }
+            MenuRow(Ic.SlidersHorizontal, if (l == null) stringResource(R.string.to_list_choose) else pluralStringResource(R.plurals.to_list_picked, l.size, l.size, l.count { it.on }), MaterialTheme.colorScheme.primary, chevron = true) { choosing = true }
         } else Column(Modifier.padding(24.dp)) {
-            BackTitle("Was brauchst du?") { choosing = false }
+            BackTitle(stringResource(R.string.to_list_need)) { choosing = false }
             LaunchedEffect(Unit) {
                 if (parts == null) runCatching {
                     val mine = app.store.user.value?.householdSlug
@@ -123,16 +133,16 @@ fun ToShoppingTray(recipes: List<Pair<String, Double>>) {
                 }.onSuccess { parts = it }.onFailure { app.store.fail(it); choosing = false }
             }
             if (l == null) Waiting() else {
-                LazyColumn(Modifier.heightIn(max = 380.dp)) { items(l) { x -> TickRow(x.o.str("display").ifBlank { x.o.str("note") }.ifBlank { "Zutat" }, x.on) { x.on = !x.on } } }
-                PillButton("Weiter", Modifier.fillMaxWidth().padding(top = 12.dp), enabled = l.any { it.on }) { choosing = false }
+                LazyColumn(Modifier.heightIn(max = 380.dp)) { items(l) { x -> TickRow(x.o.str("display").ifBlank { x.o.str("note") }.ifBlank { stringResource(R.string.to_list_ingredient) }, x.on) { x.on = !x.on } } }
+                PillButton(stringResource(R.string.timers_resume), Modifier.fillMaxWidth().padding(top = 12.dp), enabled = l.any { it.on }) { choosing = false }
             }
         }
     }
 }
 
-fun LocalDate.dayName(): String = when (this) {
-    LocalDate.now() -> "Heute"; LocalDate.now().plusDays(1) -> "Morgen"
-    else -> dayOfWeek.getDisplayName(TextStyle.FULL, Locale.GERMAN)
+fun LocalDate.dayName(): Txt = when (this) {
+    LocalDate.now() -> txt(R.string.date_today); LocalDate.now().plusDays(1) -> txt(R.string.date_tomorrow)
+    else -> plain(dayOfWeek.label())
 }
 
 @Composable
@@ -147,8 +157,8 @@ fun DayPicker(selected: LocalDate, days: List<LocalDate> = remember { List(14) {
                 Modifier.pressable(scale = 0.9f, haptic = HapticFeedbackType.SegmentTick) { onSelect(d) }.width(58.dp).clip(RoundedCornerShape(16.dp)).background(bg).padding(vertical = 12.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Text(d.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.GERMAN).trimEnd('.'), style = MaterialTheme.typography.labelMedium, color = fg.copy(alpha = 0.75f))
-                Text("${d.dayOfMonth}", style = NumberStyle.copy(fontSize = MaterialTheme.typography.titleLarge.fontSize), color = fg)
+                Text(d.dayOfWeek.label(TextStyle.SHORT_STANDALONE), style = MaterialTheme.typography.labelMedium, color = fg.copy(alpha = 0.75f))
+                Text(Quantities.number(d.dayOfMonth.toDouble(), 0), style = NumberStyle.copy(fontSize = MaterialTheme.typography.titleLarge.fontSize), color = fg)
             }
         }
     }
@@ -164,14 +174,14 @@ fun ToPlanTray(recipeId: String, preset: LocalDate?) {
     var type by remember { mutableStateOf(MealType.Dinner) }
     var busy by remember { mutableStateOf(false) }
     Column(Modifier.padding(24.dp), Arrangement.spacedBy(16.dp)) {
-        MorphText("${day.dayName()} kochen", style = MaterialTheme.typography.headlineMedium)
+        MorphText(when (day) { LocalDate.now() -> stringResource(R.string.to_plan_today); LocalDate.now().plusDays(1) -> stringResource(R.string.to_plan_tomorrow); else -> stringResource(R.string.to_plan_on, day.dayName().text()) }, style = MaterialTheme.typography.headlineMedium)
         DayPicker(day) { day = it }
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { MealType.entries.forEach { t -> Chip(t.label, t == type) { type = t } } }
-        PillButton("Einplanen", Modifier.fillMaxWidth(), Ic.CalendarDays, loading = busy) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { MealType.entries.forEach { t -> Chip(stringResource(t.label), t == type) { type = t } } }
+        PillButton(stringResource(R.string.to_plan_add), Modifier.fillMaxWidth(), Ic.CalendarDays, loading = busy) {
             busy = true
             scope.launch {
                 runCatching { app.api.addPlan(day.toString(), type, recipeId, "") }
-                    .onSuccess { app.store.touchPlan(); app.store.say("Eingeplant: ${day.dayName()}, ${type.label}"); tray.close() }
+                    .onSuccess { app.store.touchPlan(); app.store.say(R.string.to_plan_done, day.dayName(), txt(type.label)); tray.close() }
                     .onFailure { app.store.fail(it); busy = false }
             }
         }
@@ -185,7 +195,7 @@ fun TimersTray() {
     val timers by app.timers.timers.collectAsStateWithLifecycle()
     LaunchedEffect(timers.isEmpty()) { if (timers.isEmpty()) tray.close() }
     Column(Modifier.padding(24.dp)) {
-        TrayTitle(if (timers.size == 1) "Timer" else "${timers.size} Timer")
+        TrayTitle(pluralStringResource(R.plurals.timers_title, timers.size, timers.size))
         Column(Modifier.heightIn(max = 520.dp).verticalScroll(rememberScrollState()), Arrangement.spacedBy(12.dp)) {
             timers.forEach { t -> key(t.id) { TimerCard(t) } }
         }
@@ -202,18 +212,18 @@ private fun TimerCard(t: CookTimer) {
     Row(Modifier.fillMaxWidth().background(c.surfaceContainer, RoundedCornerShape(20.dp)).padding(14.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
         LiquidDial({ if (done) 1f else t.leftMillis() / t.total.toFloat() }, slosh, if (done) c.secondary else c.primary, c.surfaceContainerHighest, Modifier.size(78.dp), 5f)
         Column(Modifier.weight(1f)) {
-            MorphText(if (done) "Fertig" else Durations.clock((t.leftMillis(now) + 999) / 1000), style = NumberStyle.copy(fontSize = MaterialTheme.typography.headlineMedium.fontSize), mode = MorphMode.Digits)
+            MorphText(if (done) stringResource(R.string.timer_finished) else Durations.clock((t.leftMillis(now) + 999) / 1000), style = NumberStyle.copy(fontSize = MaterialTheme.typography.headlineMedium.fontSize), mode = MorphMode.Digits)
             Text(t.label, style = MaterialTheme.typography.titleSmall, maxLines = 1)
             Text(t.recipeName, style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant, maxLines = 1)
         }
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (!done) {
-                    RoundButton(if (t.paused) Ic.PlayFilled else Ic.PauseFilled, if (t.paused) "Weiter" else "Pause", size = 42.dp, container = c.surfaceContainerHighest) { app.timers.toggle(t.id); slosh.kick(3f) }
+                    RoundButton(if (t.paused) Ic.PlayFilled else Ic.PauseFilled, if (t.paused) stringResource(R.string.timers_resume) else stringResource(R.string.timers_pause), size = 42.dp, container = c.surfaceContainerHighest) { app.timers.toggle(t.id); slosh.kick(3f) }
                 }
-                RoundButton(if (done) Ic.Check else Ic.X, "Timer entfernen", size = 42.dp, container = c.surfaceContainerHighest) { app.timers.remove(t.id) }
+                RoundButton(if (done) Ic.Check else Ic.X, stringResource(R.string.timers_remove), size = 42.dp, container = c.surfaceContainerHighest) { app.timers.remove(t.id) }
             }
-            Text("+1 Min", pressIcon { app.timers.addMinute(t.id); slosh.kick(-4f) }.padding(6.dp).align(Alignment.CenterHorizontally), c.primary, style = MaterialTheme.typography.labelLarge)
+            Text(stringResource(R.string.timer_add_minute), pressIcon { app.timers.addMinute(t.id); slosh.kick(-4f) }.padding(6.dp).align(Alignment.CenterHorizontally), c.primary, style = MaterialTheme.typography.labelLarge)
         }
     }
 }

@@ -1,5 +1,11 @@
 package app.mealie.client.ui.screens
 
+import androidx.compose.ui.res.stringResource
+import app.mealie.client.R
+import app.mealie.client.data.label
+import app.mealie.client.data.range
+import app.mealie.client.data.shown
+import app.mealie.client.ui.components.text
 import kotlinx.serialization.json.JsonObject
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.foundation.text.KeyboardOptions
@@ -126,11 +132,9 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import java.time.DayOfWeek
 import java.time.LocalDate
-import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 import java.time.temporal.IsoFields
 import java.time.temporal.TemporalAdjusters
-import java.util.Locale
 import kotlin.math.roundToInt
 
 class PlanVm(val store: Store) : ViewModel() {
@@ -284,7 +288,7 @@ fun PlanTab() {
     }
 
     Pinned(
-        "Woche ${vm.monday.plusDays(3).get(IsoFields.WEEK_OF_WEEK_BASED_YEAR)}", scroll, Modifier.onGloballyPositioned { root = it.boundsInRoot() },
+        stringResource(R.string.plan_week_title, vm.monday.plusDays(3).get(IsoFields.WEEK_OF_WEEK_BASED_YEAR)), scroll, Modifier.onGloballyPositioned { root = it.boundsInRoot() },
         actions = {
             // Nur in anderen Wochen: zurück zu heute.
             val now = vm.weekOf(today)
@@ -294,20 +298,20 @@ fun PlanTab() {
                 exit = fadeOut(Springs.fade()) + scaleOut(Springs.snappy(), 0.6f, TransformOrigin(1f, 0.5f)),
             ) {
                 Box(
-                    Modifier.pressable(scale = 0.9f, label = "Zur aktuellen Woche") {
+                    Modifier.pressable(scale = 0.9f, label = stringResource(R.string.plan_to_current)) {
                         vm.week(now); spot = today to System.nanoTime()
                         scope.launch { scroll.animateScrollTo(tops[ChronoUnit.DAYS.between(now, today).toInt()].toInt().coerceAtLeast(0), Springs.smooth()) }
                     }.height(46.dp).glass(CircleShape).padding(horizontal = 16.dp), Alignment.Center,
-                ) { Text("Heute", style = MaterialTheme.typography.titleMedium, maxLines = 1) }
+                ) { Text(stringResource(R.string.plan_today), style = MaterialTheme.typography.titleMedium, maxLines = 1) }
             }
-            RoundButton(Ic.ArrowLeft, "Vorige Woche", size = 46.dp) { vm.week(vm.monday.minusWeeks(1)) }
-            RoundButton(Ic.ArrowRight, "Nächste Woche", size = 46.dp) { vm.week(vm.monday.plusWeeks(1)) }
+            RoundButton(Ic.ArrowLeft, stringResource(R.string.plan_previous), size = 46.dp) { vm.week(vm.monday.minusWeeks(1)) }
+            RoundButton(Ic.ArrowRight, stringResource(R.string.plan_next), size = 46.dp) { vm.week(vm.monday.plusWeeks(1)) }
         },
         overlay = { drag?.let { g -> Carried(g, pos.value, root, lift.value) } },
     ) { top ->
         // Nur sieben Tage: alle bleiben bestehen, damit eine gezogene Karte auch beim Weiterscrollen am Finger bleibt.
         Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(start = 16.dp, end = 16.dp, top = top, bottom = 160.dp), Arrangement.spacedBy(14.dp)) {
-            MorphText(rangeLabel(vm.monday), Modifier.padding(start = 4.dp), style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
+            MorphText(range(vm.monday, vm.monday.plusDays(6)), Modifier.padding(start = 4.dp), style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
                 AnimatedContent(vm.monday, label = "week", transitionSpec = {
                     val d = if (targetState > initialState) 1 else -1
                     (slideInHorizontally(Springs.offset) { d * it } + fadeIn(Springs.fade())) togetherWith (slideOutHorizontally(Springs.offset) { -d * it } + fadeOut(Springs.fade()))
@@ -316,7 +320,7 @@ fun PlanTab() {
             AnimatedVisibility(whole.isNotEmpty(), enter = expandVertically(Springs.size) + fadeIn(Springs.fade()), exit = shrinkVertically(Springs.size) + fadeOut(Springs.fade())) {
                 Column(Modifier.fillMaxWidth().background(c.surfaceContainerLowest, CardShape).padding(16.dp)) {
                     CompositionLocalProvider(LocalOnCard provides true) {
-                        Text("Irgendwann diese Woche", style = MaterialTheme.typography.titleLarge)
+                        Text(stringResource(R.string.plan_whole_week_card), style = MaterialTheme.typography.titleLarge)
                         key(vm.monday) { CollapsingColumn(whole, { it.id }) { e, here -> Line(e, here, null) } }
                     }
                 }
@@ -333,13 +337,13 @@ fun PlanTab() {
                 ) { CompositionLocalProvider(LocalOnCard provides true) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         Row(Modifier.weight(1f), Arrangement.spacedBy(8.dp)) {
-                            Text(day.dayName(), Modifier.alignByBaseline(), if (day == today) c.primary else c.onSurface, style = MaterialTheme.typography.titleLarge)
-                            Text(day.format(ShortDate), Modifier.alignByBaseline(), c.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium, maxLines = 1)
+                            Text(day.dayName().text(), Modifier.alignByBaseline(), if (day == today) c.primary else c.onSurface, style = MaterialTheme.typography.titleLarge)
+                            Text(day.shown("dMMM"), Modifier.alignByBaseline(), c.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium, maxLines = 1)
                         }
                         val d = remember { Anchor() }
-                        RoundButton(Ic.Dices, "Zufälliges Gericht", Modifier.anchor(d), size = 36.dp) { tray.open(d.rect) { DiceTray(day, vm) } }
+                        RoundButton(Ic.Dices, stringResource(R.string.plan_roll), Modifier.anchor(d), size = 36.dp) { tray.open(d.rect) { DiceTray(day, vm) } }
                         val a = remember { Anchor() }
-                        RoundButton(Ic.Plus, "Gericht einplanen", Modifier.anchor(a), size = 36.dp) { tray.open(a.rect) { PickTray(day, vm) } }
+                        RoundButton(Ic.Plus, stringResource(R.string.plan_add), Modifier.anchor(a), size = 36.dp) { tray.open(a.rect) { PickTray(day, vm) } }
                     }
                     key(day) {
                         CollapsingColumn(entries, { it.id }) { e, here -> Line(e, here, day) }
@@ -348,7 +352,7 @@ fun PlanTab() {
             }
                 val ids = ((0L..6L).flatMap { vm.of(vm.monday.plusDays(it)) } + whole).mapNotNull { e -> e.recipeId?.let { it to e.recipeScale } }
                 val a = remember { Anchor() }
-                if (ids.isNotEmpty()) PillButton("Woche auf die Einkaufsliste", Modifier.anchor(a).fillMaxWidth(), Ic.ShoppingBasket) { tray.open(a.rect) { ToShoppingTray(ids) } }
+                if (ids.isNotEmpty()) PillButton(stringResource(R.string.plan_to_shopping), Modifier.anchor(a).fillMaxWidth(), Ic.ShoppingBasket) { tray.open(a.rect) { ToShoppingTray(ids) } }
         }
     }
 }
@@ -368,13 +372,6 @@ private val Offset.Companion.VectorConverter get() = androidx.compose.animation.
     { androidx.compose.animation.core.AnimationVector2D(it.x, it.y) }, { Offset(it.v1, it.v2) },
 )
 
-private val ShortDate = DateTimeFormatter.ofPattern("d. MMM", Locale.GERMAN)
-
-private fun rangeLabel(m: LocalDate): String {
-    val e = m.plusDays(6); val f = DateTimeFormatter.ofPattern("d. MMMM", Locale.GERMAN)
-    return if (m.month == e.month) "${m.dayOfMonth}. bis ${e.format(f)}" else "${m.format(f)} bis ${e.format(f)}"
-}
-
 /** Wochenleiste: Punkte zeigen, an welchen Tagen etwas geplant ist. */
 @Composable
 private fun WeekStrip(m: LocalDate, today: LocalDate, spot: LocalDate?, vm: PlanVm, onDay: (Int) -> Unit) {
@@ -391,8 +388,8 @@ private fun WeekStrip(m: LocalDate, today: LocalDate, spot: LocalDate?, vm: Plan
                     .drawBehind { val col = if (on) c.onPrimary else c.secondary; drawCircle(col, 2.8f.dp.toPx() * dot.coerceAtLeast(0f), Offset(size.width / 2, size.height + 1.dp.toPx())) },
                 Arrangement.spacedBy(2.dp), Alignment.CenterHorizontally,
             ) {
-                Text(d.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.GERMAN).trimEnd('.'), style = MaterialTheme.typography.labelSmall, color = if (on) c.onPrimary else c.onSurfaceVariant)
-                Text("${d.dayOfMonth}", Modifier.padding(bottom = 6.dp), style = NumberStyle.copy(fontSize = MaterialTheme.typography.titleMedium.fontSize), color = if (on) c.onPrimary else c.onSurface)
+                Text(d.dayOfWeek.label(TextStyle.SHORT_STANDALONE), style = MaterialTheme.typography.labelSmall, color = if (on) c.onPrimary else c.onSurfaceVariant)
+                Text(Quantities.number(d.dayOfMonth.toDouble(), 0), Modifier.padding(bottom = 6.dp), style = NumberStyle.copy(fontSize = MaterialTheme.typography.titleMedium.fontSize), color = if (on) c.onPrimary else c.onSurface)
             }
         }
     }
@@ -422,12 +419,12 @@ private fun PlanCard(e: PlanEntry, menu: Modifier?) {
         if (r != null) Box((if (menu != null) Modifier.shared("img-plan${e.id}-${r.id}") else Modifier).size(60.dp).clip(RoundedCornerShape(14.dp))) { DishImage(r.id, r.image, Modifier.fillMaxSize(), MealieApi.ImageSize.Card, r.name) }
         else Box(Modifier.size(60.dp).clip(RoundedCornerShape(14.dp)).background(c.surfaceContainerHigh), Alignment.Center) { Icon(Ic.Utensils, null, Modifier.size(24.dp), c.onSurfaceVariant) }
         Column(Modifier.weight(1f)) {
-            Text(e.entryType.label, style = MaterialTheme.typography.labelMedium, color = c.onSurfaceVariant)
+            Text(stringResource(e.entryType.label), style = MaterialTheme.typography.labelMedium, color = c.onSurfaceVariant)
             Text(r?.name ?: e.title.ifBlank { e.text }, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            val more = listOfNotNull(e.recipeScale.takeIf { r != null && it != 1.0 }?.let { "${Quantities.format(it)}-fache Menge" }, e.text.takeIf { r == null && e.title.isNotBlank() && it.isNotBlank() })
+            val more = listOfNotNull(e.recipeScale.takeIf { r != null && it != 1.0 }?.let { stringResource(R.string.plan_scaled, Quantities.format(it)) }, e.text.takeIf { r == null && e.title.isNotBlank() && it.isNotBlank() })
             if (more.isNotEmpty()) Text(more.joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant, maxLines = 3, overflow = TextOverflow.Ellipsis)
         }
-        if (menu != null) Box(menu.size(40.dp), Alignment.Center) { Icon(Ic.Ellipsis, "Optionen", Modifier.size(20.dp), c.onSurfaceVariant) }
+        if (menu != null) Box(menu.size(40.dp), Alignment.Center) { Icon(Ic.Ellipsis, stringResource(R.string.plan_options), Modifier.size(20.dp), c.onSurfaceVariant) }
     }
 }
 
@@ -440,37 +437,37 @@ private fun EntryTray(start: PlanEntry, vm: PlanVm) {
     var text by remember { mutableStateOf(e.text) }
     fun set(n: PlanEntry) { val old = e; e = n; vm.update(old, n) }
     Column(Modifier.padding(24.dp).verticalScroll(rememberScrollState()), Arrangement.spacedBy(6.dp)) {
-        TrayTitle(e.recipe?.name ?: e.title.ifBlank { "Notiz" })
+        TrayTitle(e.recipe?.name ?: e.title.ifBlank { stringResource(R.string.plan_entry_note) })
         DayPicker(LocalDate.parse(e.date).let { if (e.endDate == null) it else LocalDate.MIN }) { vm.move(e, it); tray.close() }
         FlowRow(Modifier.padding(vertical = 8.dp), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(8.dp)) {
-            MealType.entries.forEach { t -> Chip(t.label, t == e.entryType) { if (t != e.entryType) set(e.copy(entryType = t)) } }
-            if (vm.store.session.server supports Feature.WholeWeek) Chip("Ganze Woche", e.endDate != null, icon = Ic.CalendarDays) {
+            MealType.entries.forEach { t -> Chip(stringResource(t.label), t == e.entryType) { if (t != e.entryType) set(e.copy(entryType = t)) } }
+            if (vm.store.session.server supports Feature.WholeWeek) Chip(stringResource(R.string.plan_whole_week), e.endDate != null, icon = Ic.CalendarDays) {
                 if (e.endDate == null) { val m = vm.weekOf(LocalDate.parse(e.date)); set(e.copy(date = m.toString(), endDate = m.plusDays(6).toString())) } else set(e.copy(endDate = null))
             }
         }
         if (e.recipeId != null && vm.store.session.server supports Feature.PlanAmount) Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text("Menge", style = MaterialTheme.typography.titleMedium)
-                Text("Gilt auch für die Einkaufsliste", style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant)
+                Text(stringResource(R.string.plan_amount), style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.plan_amount_sub), style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant)
             }
-            RoundButton(Ic.Minus, "Weniger", size = 38.dp) { if (e.recipeScale > 0.5) set(e.copy(recipeScale = e.recipeScale - 0.5)) }
+            RoundButton(Ic.Minus, stringResource(R.string.plan_less), size = 38.dp) { if (e.recipeScale > 0.5) set(e.copy(recipeScale = e.recipeScale - 0.5)) }
             MorphText("${Quantities.format(e.recipeScale, false)}×", Modifier.widthIn(min = 40.dp), style = NumberStyle.copy(fontSize = MaterialTheme.typography.titleLarge.fontSize))
-            RoundButton(Ic.Plus, "Mehr", size = 38.dp) { set(e.copy(recipeScale = e.recipeScale + 0.5)) }
+            RoundButton(Ic.Plus, stringResource(R.string.plan_more), size = 38.dp) { set(e.copy(recipeScale = e.recipeScale + 0.5)) }
         }
         if (e.recipeId == null) {
             Group {
-                TextRow("Titel", title, { title = it }, hint = "Essen gehen", divider = true, keyboard = KeyboardOptions(KeyboardCapitalization.Sentences))
-                TextRow("Notiz", text, { text = it }, hint = "Tisch um sieben", singleLine = false, keyboard = KeyboardOptions(KeyboardCapitalization.Sentences))
+                TextRow(stringResource(R.string.word_title), title, { title = it }, hint = stringResource(R.string.plan_note_title_hint), divider = true, keyboard = KeyboardOptions(KeyboardCapitalization.Sentences))
+                TextRow(stringResource(R.string.plan_entry_note), text, { text = it }, hint = stringResource(R.string.plan_note_text_hint), singleLine = false, keyboard = KeyboardOptions(KeyboardCapitalization.Sentences))
             }
             Fold(title != e.title || text != e.text) {
-                PillButton("Sichern", Modifier.fillMaxWidth().padding(top = 10.dp), enabled = title.isNotBlank() || text.isNotBlank()) { set(e.copy(title = title.trim(), text = text.trim())); tray.close() }
+                PillButton(stringResource(R.string.action_save), Modifier.fillMaxWidth().padding(top = 10.dp), enabled = title.isNotBlank() || text.isNotBlank()) { set(e.copy(title = title.trim(), text = text.trim())); tray.close() }
             }
         }
-        if (vm.beside(e, -1) != null) MenuRow(Ic.ArrowUp, "Nach oben") { vm.shift(e, -1); tray.close() }
-        if (vm.beside(e, 1) != null) MenuRow(Ic.ArrowDown, "Nach unten") { vm.shift(e, 1); tray.close() }
-        MenuRow(Ic.Dices, if (e.recipeId != null) "Neu würfeln" else "Rezept würfeln", modifier = Modifier.padding(top = 4.dp)) { vm.reroll(e); tray.close() }
-        if (e.recipeId != null) MenuRow(Ic.ShoppingBasket, "Auf die Einkaufsliste") { tray.open { ToShoppingTray(listOf(e.recipeId!! to e.recipeScale)) } }
-        MenuRow(Ic.Trash, "Aus dem Plan nehmen", c.error) { vm.remove(e); tray.close() }
+        if (vm.beside(e, -1) != null) MenuRow(Ic.ArrowUp, stringResource(R.string.plan_move_up)) { vm.shift(e, -1); tray.close() }
+        if (vm.beside(e, 1) != null) MenuRow(Ic.ArrowDown, stringResource(R.string.plan_move_down)) { vm.shift(e, 1); tray.close() }
+        MenuRow(Ic.Dices, if (e.recipeId != null) stringResource(R.string.plan_reroll) else stringResource(R.string.plan_roll_recipe), modifier = Modifier.padding(top = 4.dp)) { vm.reroll(e); tray.close() }
+        if (e.recipeId != null) MenuRow(Ic.ShoppingBasket, stringResource(R.string.plan_entry_to_shopping)) { tray.open { ToShoppingTray(listOf(e.recipeId!! to e.recipeScale)) } }
+        MenuRow(Ic.Trash, stringResource(R.string.plan_remove), c.error) { vm.remove(e); tray.close() }
     }
 }
 
@@ -480,12 +477,12 @@ private fun DiceTray(day: LocalDate, vm: PlanVm) {
     val nav = LocalNav.current
     val tray = LocalTray.current
     Column(Modifier.padding(24.dp), Arrangement.spacedBy(6.dp)) {
-        Text("Was wird gewürfelt?", style = MaterialTheme.typography.headlineMedium)
-        Text("Ein zufälliges Rezept für ${day.dayName().let { if (it == "Heute" || it == "Morgen") it.lowercase() else it }}", Modifier.padding(bottom = 10.dp), MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
+        Text(stringResource(R.string.plan_roll_title), style = MaterialTheme.typography.headlineMedium)
+        Text(when (day) { LocalDate.now() -> stringResource(R.string.plan_roll_today); LocalDate.now().plusDays(1) -> stringResource(R.string.plan_roll_tomorrow); else -> stringResource(R.string.plan_roll_on, day.dayName().text()) }, Modifier.padding(bottom = 10.dp), MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            MealType.entries.forEach { t -> Chip(t.label, false) { vm.dice(day, t); tray.close() } }
+            MealType.entries.forEach { t -> Chip(stringResource(t.label), false) { vm.dice(day, t); tray.close() } }
         }
-        MenuRow(Ic.SlidersHorizontal, "Regeln für den Würfel", modifier = Modifier.padding(top = 8.dp), chevron = true) { tray.close(); nav.go(Route.Panel(Route.Sub.Rules)) }
+        MenuRow(Ic.SlidersHorizontal, stringResource(R.string.plan_roll_rules), modifier = Modifier.padding(top = 8.dp), chevron = true) { tray.close(); nav.go(Route.Panel(Route.Sub.Rules)) }
     }
 }
 
@@ -509,15 +506,15 @@ private fun PickTray(day: LocalDate, vm: PlanVm) {
         scope.launch { runCatching { (if (whole) vm.weekOf(day) else day).let { d -> store.api.addPlan(d.toString(), type, id, title, if (whole) d.plusDays(6).toString() else null) } }.onSuccess { vm.entries[it.id] = it; store.touchPlan(); tray.close() }.onFailure(store::fail) }
     }
     Column(Modifier.padding(24.dp), Arrangement.spacedBy(14.dp)) {
-        MorphText("${type.label}, ${if (whole) "diese Woche" else day.dayName()}", style = MaterialTheme.typography.headlineMedium)
+        MorphText(if (whole) stringResource(R.string.plan_pick_title_week, stringResource(type.label)) else stringResource(R.string.plan_pick_title, stringResource(type.label), day.dayName().text()), style = MaterialTheme.typography.headlineMedium)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            MealType.entries.forEach { t -> Chip(t.label, t == type) { type = t } }
-            if (store.session.server supports Feature.WholeWeek) Chip("Ganze Woche", whole, icon = Ic.CalendarDays) { whole = !whole }
-            if (where != null) Chip("Nach deinen Regeln", strict, icon = Ic.SlidersHorizontal) { strict = !strict }
+            MealType.entries.forEach { t -> Chip(stringResource(t.label), t == type) { type = t } }
+            if (store.session.server supports Feature.WholeWeek) Chip(stringResource(R.string.plan_whole_week), whole, icon = Ic.CalendarDays) { whole = !whole }
+            if (where != null) Chip(stringResource(R.string.plan_by_rules), strict, icon = Ic.SlidersHorizontal) { strict = !strict }
         }
-        Field(text, { text = it }, "Rezept oder Notiz", icon = Ic.Search)
+        Field(text, { text = it }, stringResource(R.string.plan_pick_hint), icon = Ic.Search)
         LazyColumn(Modifier.heightIn(max = 330.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            if (text.isNotBlank()) item("note") { MenuRow(Ic.Pencil, "„${text.trim()}“ notieren", modifier = Modifier.animateItem()) { add(null, text.trim()) } }
+            if (text.isNotBlank()) item("note") { MenuRow(Ic.Pencil, stringResource(R.string.plan_pick_note, text.trim()), modifier = Modifier.animateItem()) { add(null, text.trim()) } }
             items(pager.items, key = { it.id }) { r -> DishRow(r, Modifier.animateItem(placementSpec = Springs.offset)) { add(r.id, "") } }
         }
     }

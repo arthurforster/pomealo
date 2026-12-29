@@ -24,19 +24,27 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.mealie.client.R
 import app.mealie.client.data.LabelPlace
+import app.mealie.client.data.Language
 import app.mealie.client.data.MealType
+import app.mealie.client.data.Rule
 import app.mealie.client.data.Rules
+import app.mealie.client.data.Txt
 import app.mealie.client.data.copyText
 import app.mealie.client.data.id
 import app.mealie.client.data.json
+import app.mealie.client.data.label
 import app.mealie.client.data.shareText
 import app.mealie.client.data.str
+import app.mealie.client.data.timeOfDay
 import app.mealie.client.data.toJson
+import app.mealie.client.data.txt
 import app.mealie.client.ui.LocalApp
 import app.mealie.client.ui.LocalNav
 import app.mealie.client.ui.LocalTray
@@ -60,6 +68,7 @@ import app.mealie.client.ui.components.TimePage
 import app.mealie.client.ui.components.anchor
 import app.mealie.client.ui.components.confirm
 import app.mealie.client.ui.components.rememberLoad
+import app.mealie.client.ui.components.text
 import app.mealie.client.ui.theme.Ic
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonObject
@@ -68,11 +77,17 @@ import sh.calvin.reorderable.rememberReorderableLazyListState
 import java.net.URLEncoder
 import java.time.DayOfWeek
 import java.time.ZoneId
-import java.time.format.TextStyle
-import java.util.Locale
 
-private fun dayLabel(d: String) = DayOfWeek.entries.firstOrNull { it.name.equals(d, true) }?.getDisplayName(TextStyle.FULL, Locale.GERMAN)
+private fun dayLabel(d: String) = DayOfWeek.entries.firstOrNull { it.name.equals(d, true) }?.label()
 private fun mealLabel(t: String) = MealType.entries.firstOrNull { it.name.equals(t, true) }?.label
+
+/** „Montag, Abendessen“ oder „Jeden Tag, jede Mahlzeit“. */
+private fun whenLabel(day: String, meal: String) =
+    txt(R.string.rules_when, dayLabel(day) ?: txt(R.string.rule_every_day), txt(mealLabel(meal) ?: R.string.rules_any_meal_inline))
+
+/** Alle Bedingungen als ein Satz. */
+private fun List<Rule>.sentence(names: Map<String, String>): Txt = drop(1).fold(first().part(names)) { a, x -> txt(if (x.or) R.string.rules_or else R.string.rules_and, a, x.part(names)) }
+private fun Rule.part(names: Map<String, String>) = field?.let { txt(R.string.rules_condition, txt(it.label), words(names)) } ?: words(names)
 
 /** Regeln, an die sich der Würfel im Planer hält. */
 @Composable
@@ -87,15 +102,15 @@ fun RulesScreen() {
         l.orEmpty().flatMap { Rules.parse(it.str("queryFilterString")).orEmpty() }.mapNotNull { it.field?.source }.filter { it.isNotEmpty() }.distinct()
             .forEach { src -> runCatching { app.api.all(src) }.onSuccess { all -> all.forEach { names[it.id] = it.title } } }
     }
-    LoadPage("Würfelregeln", load, actions = { RoundButton(Ic.Plus, "Neue Regel") { nav.go(Route.Panel(Route.Sub.Rule)) } }) { rules ->
-        if (rules.isEmpty()) item("e") { Empty(Ic.Dices, "Noch keine Regeln", "Zum Beispiel: montags abends nur Rezepte unter 30 Minuten. Der Würfel im Planer hält sich dann daran.", action = "Regel anlegen") { nav.go(Route.Panel(Route.Sub.Rule)) } }
-        else item("h") { Hint("Passen mehrere Regeln, gelten sie zusammen.", Modifier.padding(bottom = 14.dp)) }
+    LoadPage(stringResource(R.string.rules_title), load, actions = { RoundButton(Ic.Plus, stringResource(R.string.rules_new)) { nav.go(Route.Panel(Route.Sub.Rule)) } }) { rules ->
+        if (rules.isEmpty()) item("e") { Empty(Ic.Dices, stringResource(R.string.rules_empty), stringResource(R.string.rules_empty_text), action = stringResource(R.string.rules_create)) { nav.go(Route.Panel(Route.Sub.Rule)) } }
+        else item("h") { Hint(stringResource(R.string.rules_hint), Modifier.padding(bottom = 14.dp)) }
         itemsIndexed(rules, key = { _, r -> r.id }) { i, r ->
             GroupLine(i == 0, i == rules.lastIndex, onClick = { nav.go(Route.Panel(Route.Sub.Rule, r.id)) }) {
                 val f = r.str("queryFilterString")
                 Lines(
-                    (dayLabel(r.str("day")) ?: "Jeden Tag") + ", " + (mealLabel(r.str("entryType")) ?: "jede Mahlzeit"),
-                    if (f.isBlank()) "Alle Rezepte" else Rules.parse(f)?.withIndex()?.joinToString(" ") { (n, x) -> (if (n == 0) "" else if (x.or) "oder " else "und ") + (x.field?.label ?: x.attr) + " " + x.words(names) } ?: f, maxSub = 3,
+                    whenLabel(r.str("day"), r.str("entryType")).text(),
+                    if (f.isBlank()) stringResource(R.string.rules_all_recipes) else Rules.parse(f)?.takeIf { it.isNotEmpty() }?.sentence(names)?.text() ?: f, maxSub = 3,
                 )
                 Icon(Ic.ChevronRight, null, Modifier.size(17.dp), c.outline)
             }
@@ -117,9 +132,9 @@ fun RuleScreen(id: String) {
     load.value?.let { v -> if (base == null) { base = v; day = v.str("day").ifEmpty { "unset" }; type = v.str("entryType").ifEmpty { "unset" }; filter = FilterState(v.str("queryFilterString")) } }
     val f = filter; val b = base
     val dirty = b != null && f != null && (day != b.str("day") || type != b.str("entryType") || f.value != b.str("queryFilterString"))
-    fun leave() { if (dirty) tray.confirm(null, "Änderungen verwerfen?", null, "Verwerfen") { nav.back() } else nav.back() }
+    fun leave() { if (dirty) tray.confirm(null, txt(R.string.discard_title), null, txt(R.string.discard_action)) { nav.back() } else nav.back() }
     androidx.activity.compose.BackHandler(dirty && !tray.isOpen) { leave() }
-    LoadPage(if (id.isEmpty()) "Neue Regel" else "Regel", load, onBack = { leave() }, actions = {
+    LoadPage(if (id.isEmpty()) stringResource(R.string.rules_new) else stringResource(R.string.rule_title), load, onBack = { leave() }, actions = {
         SaveButton(dirty && !f?.value.isNullOrBlank(), busy) {
             busy = true
             app.scope.launch {
@@ -131,25 +146,25 @@ fun RuleScreen(id: String) {
     }) { _ ->
         if (f == null) return@LoadPage
         item("day") {
-            Caption("Tag")
+            Caption(stringResource(R.string.rule_day))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Chip("Jeden Tag", day == "unset") { day = "unset" }
-                DayOfWeek.entries.forEach { d -> val n = d.name.lowercase(); Chip(d.getDisplayName(TextStyle.FULL, Locale.GERMAN), day == n) { day = n } }
+                Chip(stringResource(R.string.rule_every_day), day == "unset") { day = "unset" }
+                DayOfWeek.entries.forEach { d -> val n = d.name.lowercase(); Chip(d.label(), day == n) { day = n } }
             }
         }
         item("type") {
-            Caption("Mahlzeit", Modifier.padding(top = 14.dp))
+            Caption(stringResource(R.string.rule_meal), Modifier.padding(top = 14.dp))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Chip("Jede Mahlzeit", type == "unset") { type = "unset" }
-                MealType.entries.forEach { t -> val n = t.name.lowercase(); Chip(t.label, type == n) { type = n } }
+                Chip(stringResource(R.string.rule_any_meal), type == "unset") { type = "unset" }
+                MealType.entries.forEach { t -> val n = t.name.lowercase(); Chip(stringResource(t.label), type == n) { type = n } }
             }
         }
-        item("rules") { Caption("Diese Rezepte kommen in Frage", Modifier.padding(top = 14.dp)); FilterEditor(f) }
+        item("rules") { Caption(stringResource(R.string.rule_recipes), Modifier.padding(top = 14.dp)); FilterEditor(f) }
         if (id.isNotEmpty()) item("del") {
             val a = remember { Anchor() }
             Group(Modifier.padding(top = 24.dp)) {
-                MenuRow(Ic.Trash, "Regel löschen", MaterialTheme.colorScheme.error, modifier = Modifier.anchor(a)) {
-                    tray.confirm(a.rect, "Regel löschen?", "Die Regel für ${(dayLabel(day) ?: "jeden Tag")}, ${mealLabel(type) ?: "jede Mahlzeit"}. Deine Rezepte bleiben.", "Löschen") { app.api.call("DELETE", "households/mealplans/rules/$id"); nav.back() }
+                MenuRow(Ic.Trash, stringResource(R.string.rule_delete), MaterialTheme.colorScheme.error, modifier = Modifier.anchor(a)) {
+                    tray.confirm(a.rect, txt(R.string.rule_delete_title), txt(R.string.rule_delete_text, whenLabel(day, type)), txt(R.string.action_delete)) { app.api.call("DELETE", "households/mealplans/rules/$id"); nav.back() }
                 }
             }
         }
@@ -174,56 +189,56 @@ fun CalendarScreen() {
     val token = load.value?.str("mealplanIcalToken").orEmpty()
     fun enc(s: String) = URLEncoder.encode(s, "UTF-8")
     val on = MealType.entries.filter { types[it] == true }
-    val url = app.session.baseUrl.orEmpty().trimEnd('/') + "/api/households/mealplans/ical/$token?lang=de-DE" +
+    val url = app.session.baseUrl.orEmpty().trimEnd('/') + "/api/households/mealplans/ical/$token?lang=${Language.forServer()}" +
         (if (on.size < MealType.entries.size) on.joinToString("") { "&types=${it.name.lowercase()}" } else "") + (if (notes) "" else "&includeNotes=false") +
         on.mapNotNull { t -> times[t]?.let { "&${t.name.lowercase()}=${enc(it)}" } }.joinToString("") +
         (if (on.any { times[it] != null }) "&tz=${enc(ZoneId.systemDefault().id)}" + (length.toIntOrNull()?.takeIf { it in 1..1440 && it != 60 }?.let { "&duration=$it" } ?: "") else "") +
         (if (title.isBlank()) "" else "&summary=${enc(title.trim())}")
-    LoadPage("Kalender-Abo", load) { _ ->
+    LoadPage(stringResource(R.string.ical_title), load) { _ ->
         if (token.isEmpty()) item("off") {
-            Empty(Ic.CalendarPlus, "Dein Essensplan im Kalender", if (can) "Mealie erstellt einen geheimen Link. Den abonnierst du in deiner Kalender-App, und der Plan steht immer aktuell neben deinen Terminen." else "Bitte jemanden, der euren Haushalt verwaltet, das Abo einzuschalten.", action = if (can) "Einschalten" else null) {
+            Empty(Ic.CalendarPlus, stringResource(R.string.ical_off), if (can) stringResource(R.string.ical_off_text) else stringResource(R.string.ical_off_ask), action = if (can) stringResource(R.string.ical_turn_on) else null) {
                 app.scope.launch { runCatching { app.api.call("POST", "households/mealplans/ical") }.onSuccess { load.reload() }.onFailure(app.store::fail) }
             }
         } else {
             item("what") {
-                Caption("Was in den Kalender soll")
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { MealType.entries.forEach { t -> Chip(t.label, types[t] == true) { if (types[t] != true || on.size > 1) types[t] = types[t] != true } } }
-                Group(Modifier.padding(top = 14.dp)) { SwitchRow("Notizen zum Plan", notes) { notes = it } }
+                Caption(stringResource(R.string.ical_what))
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { MealType.entries.forEach { t -> Chip(stringResource(t.label), types[t] == true) { if (types[t] != true || on.size > 1) types[t] = types[t] != true } } }
+                Group(Modifier.padding(top = 14.dp)) { SwitchRow(stringResource(R.string.ical_notes), notes) { notes = it } }
             }
             item("when") {
-                Caption("Uhrzeiten", Modifier.padding(top = 14.dp))
+                Caption(stringResource(R.string.ical_times), Modifier.padding(top = 14.dp))
                 Group {
                     on.forEachIndexed { i, t ->
                         val a = remember(t) { Anchor() }
-                        MenuRow(null, t.label, value = times[t] ?: "Ganztägig", modifier = Modifier.anchor(a), divider = i < on.lastIndex, chevron = true) {
-                            tray.open(a.rect) { TimePage(t.label, times[t] ?: when (t) { MealType.Breakfast -> "08:00"; MealType.Lunch -> "12:30"; MealType.Dinner -> "18:30"; else -> "15:00" }, "Ganztägig") { if (it == null) times.remove(t) else times[t] = it; tray.close() } }
+                        MenuRow(null, stringResource(t.label), value = times[t]?.let(::timeOfDay) ?: stringResource(R.string.ical_all_day), modifier = Modifier.anchor(a), divider = i < on.lastIndex, chevron = true) {
+                            tray.open(a.rect) { TimePage(stringResource(t.label), times[t] ?: when (t) { MealType.Breakfast -> "08:00"; MealType.Lunch -> "12:30"; MealType.Dinner -> "18:30"; else -> "15:00" }, stringResource(R.string.ical_all_day)) { if (it == null) times.remove(t) else times[t] = it; tray.close() } }
                         }
                     }
                 }
                 Group(Modifier.padding(top = 14.dp)) {
-                    if (on.any { times[it] != null }) TextRow("Dauer in Minuten", length, { length = it.filter(Char::isDigit).take(4) }, divider = true, keyboard = KeyboardOptions(keyboardType = KeyboardType.Number))
-                    TextRow("Titel im Kalender", title, { title = it }, hint = "\${type}: \${title}")
+                    if (on.any { times[it] != null }) TextRow(stringResource(R.string.ical_duration), length, { length = it.filter(Char::isDigit).take(4) }, divider = true, keyboard = KeyboardOptions(keyboardType = KeyboardType.Number))
+                    TextRow(stringResource(R.string.ical_name), title, { title = it }, hint = "\${type}: \${title}")
                 }
-                Hint("\${type} ist die Mahlzeit, \${title} das Gericht.", Modifier.padding(top = 8.dp))
+                Hint(stringResource(R.string.ical_name_hint), Modifier.padding(top = 8.dp))
             }
             item("link") {
                 Column(Modifier.padding(top = 20.dp), Arrangement.spacedBy(10.dp)) {
-                    PillButton("Im Kalender abonnieren", Modifier.fillMaxWidth(), Ic.CalendarPlus) {
+                    PillButton(stringResource(R.string.ical_subscribe), Modifier.fillMaxWidth(), Ic.CalendarPlus) {
                         runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, url.replaceFirst(Regex("^https?"), "webcal").toUri())) }
-                            .onFailure { copyText(ctx, url); app.store.say("Keine App dafür gefunden. Der Link ist kopiert.") }
+                            .onFailure { copyText(ctx, url); app.store.say(R.string.ical_no_app) }
                     }
                     Group {
-                        MenuRow(Ic.Copy, "Link kopieren", divider = true) { copyText(ctx, url); app.store.say("Link kopiert") }
-                        MenuRow(Ic.Share, "Link teilen") { shareText(ctx, url) }
+                        MenuRow(Ic.Copy, stringResource(R.string.ical_copy), divider = true) { copyText(ctx, url); app.store.say(R.string.ical_copied) }
+                        MenuRow(Ic.Share, stringResource(R.string.ical_share)) { shareText(ctx, url) }
                     }
-                    Hint("Google Kalender nimmt neue Abos nur am Computer an, unter „Weitere Kalender“ und „Per URL“. Nach einer Änderung hier abonnierst du den Link neu.")
+                    Hint(stringResource(R.string.ical_google))
                 }
             }
             if (can) item("manage") {
                 val a = remember { Anchor() }; val b = remember { Anchor() }
                 Group(Modifier.padding(top = 20.dp)) {
-                    MenuRow(Ic.RotateCw, "Neuen Link erzeugen", modifier = Modifier.anchor(a), divider = true) { tray.confirm(a.rect, "Neuen Link erzeugen?", "Der bisherige Link hört auf zu funktionieren. Alle müssen den neuen abonnieren.", "Erzeugen") { app.api.call("POST", "households/mealplans/ical"); load.reload() } }
-                    MenuRow(Ic.Ban, "Abo ausschalten", c.error, modifier = Modifier.anchor(b)) { tray.confirm(b.rect, "Abo ausschalten?", "In allen Kalendern, die den Link nutzen, kommt nichts mehr an.", "Ausschalten") { app.api.call("DELETE", "households/mealplans/ical"); load.reload() } }
+                    MenuRow(Ic.RotateCw, stringResource(R.string.ical_new_link), modifier = Modifier.anchor(a), divider = true) { tray.confirm(a.rect, txt(R.string.ical_new_link_title), txt(R.string.ical_new_link_text), txt(R.string.ical_new_link_action)) { app.api.call("POST", "households/mealplans/ical"); load.reload() } }
+                    MenuRow(Ic.Ban, stringResource(R.string.ical_turn_off), c.error, modifier = Modifier.anchor(b)) { tray.confirm(b.rect, txt(R.string.ical_turn_off_title), txt(R.string.ical_turn_off_text), txt(R.string.ical_turn_off_action)) { app.api.call("DELETE", "households/mealplans/ical"); load.reload() } }
                 }
             }
         }
@@ -249,15 +264,15 @@ fun LabelOrderScreen(listId: String) {
                 .onSuccess { app.store.touchShopping() }.onFailure { app.store.fail(it); load.reload() }
         }
     }
-    LoadPage("Reihenfolge", load, list) { l ->
-        if (l.isEmpty()) item("e") { Empty(Ic.Tags, "Noch keine Kategorien", "Lege zuerst Kategorien an, dann kannst du sie hier so ordnen wie die Gänge in deinem Laden.") }
-        else item("h") { Hint("Ziehe die Kategorien in die Reihenfolge, in der du durch den Laden gehst. Sie gilt nur für diese Liste.", Modifier.padding(bottom = 14.dp)) }
+    LoadPage(stringResource(R.string.order_title), load, list) { l ->
+        if (l.isEmpty()) item("e") { Empty(Ic.Tags, stringResource(R.string.order_empty), stringResource(R.string.order_empty_text)) }
+        else item("h") { Hint(stringResource(R.string.order_text), Modifier.padding(bottom = 14.dp)) }
         itemsIndexed(l, key = { _, x -> x.id }) { i, x ->
             ReorderableItem(reorder, x.id) {
                 GroupLine(i == 0, i == l.lastIndex, onClick = null) {
                     Dot(x.label.tint(), size = 12.dp)
                     Lines(x.label?.name.orEmpty())
-                    Icon(Ic.GripVertical, "Verschieben", Modifier.draggableHandle(onDragStarted = { haptics.performHapticFeedback(HapticFeedbackType.LongPress) }, onDragStopped = { load.value?.let(::save) }).size(20.dp), c.outline)
+                    Icon(Ic.GripVertical, stringResource(R.string.order_move), Modifier.draggableHandle(onDragStarted = { haptics.performHapticFeedback(HapticFeedbackType.LongPress) }, onDragStopped = { load.value?.let(::save) }).size(20.dp), c.outline)
                 }
             }
         }

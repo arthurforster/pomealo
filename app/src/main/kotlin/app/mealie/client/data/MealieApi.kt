@@ -1,5 +1,6 @@
 package app.mealie.client.data
 
+import app.mealie.client.R
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.awaitClose
@@ -42,7 +43,10 @@ import java.util.concurrent.TimeUnit
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 
-class ApiException(val code: Int, message: String) : IOException(message)
+/** Ein Fehler, der schon sagt, was los ist. Die Oberfläche zeigt [text] in der Sprache der App. */
+open class TellingException(val text: Txt) : IOException()
+
+class ApiException(val code: Int, text: Txt) : TellingException(text)
 
 @OptIn(ExperimentalSerializationApi::class)
 val MealieJson = Json {
@@ -54,7 +58,7 @@ val MealieJson = Json {
 sealed interface ImportEvent {
     data class Progress(val message: String) : ImportEvent
     data class Done(val slug: String) : ImportEvent
-    data class Failed(val message: String) : ImportEvent
+    data class Failed(val message: Txt) : ImportEvent
 }
 
 class Upload(val name: String, val mime: String, val bytes: ByteArray)
@@ -68,7 +72,7 @@ class MealieApi(private val session: SessionStore) {
             val base = session.baseUrl?.toHttpUrlOrNull()
             // Der Token geht ausschließlich an den eigenen Mealie-Server.
             val own = base != null && req.url.host == base.host && req.url.port == base.port && req.url.scheme == base.scheme
-            val b = req.newBuilder().header("Accept-Language", "de-DE").removeHeader(PROBE)
+            val b = req.newBuilder().header("Accept-Language", Language.forServer()).removeHeader(PROBE)
             val token = session.token
             if (own && token != null && req.header("Authorization") == null) b.header("Authorization", "Bearer $token")
             chain.proceed(b.build())
@@ -82,7 +86,7 @@ class MealieApi(private val session: SessionStore) {
     var onUnauthorized: () -> Unit = {}
 
     private fun url(path: String, query: List<Pair<String, String?>> = emptyList(), base: String? = session.baseUrl): HttpUrl {
-        val root = base?.toHttpUrlOrNull() ?: throw IOException("Keine gültige Server-Adresse")
+        val root = base?.toHttpUrlOrNull() ?: throw TellingException(txt(R.string.error_address))
         return root.newBuilder().addPathSegments("api/$path").apply {
             query.forEach { (k, v) -> if (v != null) addQueryParameter(k, v) }
         }.build()
@@ -109,23 +113,23 @@ class MealieApi(private val session: SessionStore) {
         }
     }
 
-    private fun errorText(code: Int, body: String): String {
+    private fun errorText(code: Int, body: String): Txt {
         val detail = runCatching {
             when (val d = MealieJson.parseToJsonElement(body).jsonObject["detail"]) {
                 is JsonObject -> d["message"]?.jsonPrimitive?.contentOrNull
                 is JsonPrimitive -> d.contentOrNull
                 else -> null
             }
-        }.getOrNull()?.let { when (it) { "Invalid group token" -> "Diese Einladung gilt nicht mehr. Lass dir eine neue schicken."; "Invalid token" -> "Dieser Link gilt nicht mehr. Fordere einen neuen an."; else -> it } }
+        }.getOrNull()?.let { when (it) { "Invalid group token" -> txt(R.string.error_invitation_expired); "Invalid token" -> txt(R.string.error_link_expired); else -> plain(it) } }
         return when (code) {
-            401 -> "Anmeldung fehlgeschlagen oder abgelaufen"
-            403 -> "Dafür fehlt dir die Berechtigung"
-            404 -> "Nicht gefunden"
-            413 -> "Die Datei ist zu groß für deinen Server"
-            422 -> detail ?: "Ein Wert fehlt oder passt nicht. Schau die Felder noch einmal durch."
-            429 -> "Zu viele Versuche, bitte kurz warten"
-            in 500..599 -> detail ?: "Der Server hat gerade ein Problem ($code)"
-            else -> detail ?: "Fehler $code"
+            401 -> txt(R.string.error_401)
+            403 -> txt(R.string.error_403)
+            404 -> txt(R.string.error_404)
+            413 -> txt(R.string.error_413)
+            422 -> detail ?: txt(R.string.error_422)
+            429 -> txt(R.string.error_429)
+            in 500..599 -> detail ?: txt(R.string.error_500, code)
+            else -> detail ?: txt(R.string.error_code, code)
         }
     }
 
@@ -359,7 +363,7 @@ class MealieApi(private val session: SessionStore) {
         return when (event) {
             "progress" -> ImportEvent.Progress(s("message"))
             "done" -> ImportEvent.Done(s("slug"))
-            "error" -> ImportEvent.Failed(s("message").ifBlank { "Das Rezept konnte nicht erstellt werden" })
+            "error" -> ImportEvent.Failed(s("message").takeIf { it.isNotBlank() }?.let(::plain) ?: txt(R.string.import_failed_generic))
             else -> null
         }
     }

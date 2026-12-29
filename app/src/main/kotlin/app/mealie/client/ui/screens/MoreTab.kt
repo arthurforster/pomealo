@@ -1,5 +1,11 @@
 package app.mealie.client.ui.screens
 
+import android.content.Intent
+import android.os.Build
+import android.provider.Settings
+import androidx.compose.ui.res.stringResource
+import app.mealie.client.R
+import app.mealie.client.data.Quantities
 import app.mealie.client.ui.theme.Tile
 import app.mealie.client.ui.components.Pinned
 import app.mealie.client.ui.components.Caption
@@ -69,6 +75,7 @@ import app.mealie.client.ui.motion.Springs
 import app.mealie.client.ui.motion.pressable
 import app.mealie.client.ui.theme.Ic
 import app.mealie.client.ui.theme.NumberStyle
+import java.util.Locale
 import kotlinx.coroutines.launch
 
 /** Freiwillig und ohne Gegenleistung: Wer hier etwas gibt, schaltet nichts frei. Das verlangt auch Google Play für Trinkgeld. */
@@ -92,8 +99,8 @@ fun MoreTab() {
     LaunchedEffect(Unit) { runCatching { app.api.statistics() }.onSuccess { stats = it } }
 
     val scroll = rememberScrollState()
-    Pinned("Mehr", scroll) { top -> Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(start = 16.dp, end = 16.dp, top = top + 6.dp, bottom = 160.dp)) {
-        Row(Modifier.fillMaxWidth().pressable(scale = 0.98f, corner = 20.dp, label = "Profil") { nav.go(Route.Panel(Route.Sub.Profile)) }.padding(horizontal = 4.dp, vertical = 4.dp), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
+    Pinned(stringResource(R.string.more_title), scroll) { top -> Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(start = 16.dp, end = 16.dp, top = top + 6.dp, bottom = 160.dp)) {
+        Row(Modifier.fillMaxWidth().pressable(scale = 0.98f, corner = 20.dp, label = stringResource(R.string.more_profile)) { nav.go(Route.Panel(Route.Sub.Profile)) }.padding(horizontal = 4.dp, vertical = 4.dp), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
             Box(Modifier.size(64.dp).luminous(c.primary, CircleShape).clip(CircleShape), Alignment.Center) {
                 Text(user?.displayName?.take(1)?.uppercase().orEmpty(), style = MaterialTheme.typography.headlineLarge, color = c.onPrimary)
                 user?.let { coil3.compose.AsyncImage("${app.session.baseUrl}/api/media/users/${it.id}/profile.webp?v=${it.cacheKey}", null, Modifier.fillMaxSize(), contentScale = androidx.compose.ui.layout.ContentScale.Crop) }
@@ -105,49 +112,54 @@ fun MoreTab() {
             Icon(Ic.ChevronRight, null, Modifier.size(18.dp), c.outline)
         }
         Row(Modifier.fillMaxWidth().padding(top = 24.dp, bottom = 8.dp), Arrangement.spacedBy(10.dp)) {
-            Stat(stats?.totalRecipes, "Rezepte", Modifier.weight(1f))
-            Stat(stats?.totalTags, "Tags", Modifier.weight(1f))
-            Stat(stats?.totalUsers, "Köche", Modifier.weight(1f))
+            Stat(stats?.totalRecipes, stringResource(R.string.more_stat_recipes), Modifier.weight(1f))
+            Stat(stats?.totalTags, stringResource(R.string.more_stat_tags), Modifier.weight(1f))
+            Stat(stats?.totalUsers, stringResource(R.string.more_stat_users), Modifier.weight(1f))
         }
-        Caption("Küche")
+        Caption(stringResource(R.string.more_kitchen))
         Column(Modifier.background(c.surfaceContainerLowest, CardShape).padding(horizontal = 16.dp)) {
-            MenuRow(Ic.Salad, "Kochen, was da ist", duo = Tile.Leaf, sub = "Vorschläge aus deinen Vorräten", divider = true, chevron = true) { nav.go(Route.Finder) }
-            MenuRow(Ic.History, "Verlauf", duo = Tile.Blue, sub = "Was zuletzt gekocht und geändert wurde", divider = true, chevron = true) { nav.go(Route.Panel(Route.Sub.Timeline)) }
-            if (ServerVersion.parse(version) supports Feature.AiProviders) MenuRow(Ic.Sparkles, "KI-Anbieter", duo = Tile.Sand, value = when (ai?.aiEnabled) { true -> ai?.providers?.firstOrNull { it.id == ai?.defaultProviderId }?.name ?: "An"; false -> "Aus"; null -> null }, divider = true, chevron = true) { nav.go(Route.Ai) }
-            MenuRow(Ic.Globe, "Mealie im Browser", duo = Tile.Sky, chevron = true) {
+            MenuRow(Ic.Salad, stringResource(R.string.more_finder), duo = Tile.Leaf, sub = stringResource(R.string.more_finder_sub), divider = true, chevron = true) { nav.go(Route.Finder) }
+            MenuRow(Ic.History, stringResource(R.string.more_timeline), duo = Tile.Blue, sub = stringResource(R.string.more_timeline_sub), divider = true, chevron = true) { nav.go(Route.Panel(Route.Sub.Timeline)) }
+            if (ServerVersion.parse(version) supports Feature.AiProviders) MenuRow(Ic.Sparkles, stringResource(R.string.more_ai), duo = Tile.Sand, value = when (ai?.aiEnabled) { true -> ai?.providers?.firstOrNull { it.id == ai?.defaultProviderId }?.name ?: stringResource(R.string.word_on); false -> stringResource(R.string.word_off); null -> null }, divider = true, chevron = true) { nav.go(Route.Ai) }
+            MenuRow(Ic.Globe, stringResource(R.string.more_browser), duo = Tile.Sky, chevron = true) {
                 ctx.openPage(app.session.baseUrl!!)
             }
         }
-        Caption("Ordnung", Modifier.padding(top = 8.dp))
+        Caption(stringResource(R.string.more_organize), Modifier.padding(top = 8.dp))
         Group {
-            MenuRow(Ic.ListChecks, "Rezepte verwalten", duo = Tile.Orange, sub = "Mehrere auf einmal ändern", divider = true, chevron = true) { nav.go(Route.Panel(Route.Sub.Recipes)) }
-            MenuRow(Ic.Library, "Kochbücher", duo = Tile.Clay, divider = true, chevron = true) { nav.go(Route.Panel(Route.Sub.Books)) }
-            MenuRow(Ic.Tags, "Kategorien und Zutaten", duo = Tile.Violet, chevron = true) { nav.go(Route.Panel(Route.Sub.Sorting)) }
+            MenuRow(Ic.ListChecks, stringResource(R.string.more_manage_recipes), duo = Tile.Orange, sub = stringResource(R.string.more_manage_recipes_sub), divider = true, chevron = true) { nav.go(Route.Panel(Route.Sub.Recipes)) }
+            MenuRow(Ic.Library, stringResource(R.string.more_cookbooks), duo = Tile.Clay, divider = true, chevron = true) { nav.go(Route.Panel(Route.Sub.Books)) }
+            MenuRow(Ic.Tags, stringResource(R.string.more_sorting), duo = Tile.Violet, chevron = true) { nav.go(Route.Panel(Route.Sub.Sorting)) }
         }
-        Caption("Zuhause", Modifier.padding(top = 8.dp))
+        Caption(stringResource(R.string.more_home), Modifier.padding(top = 8.dp))
         Group {
-            MenuRow(Ic.House, "Haushalt", duo = Tile.Leaf, sub = "Menschen, Würfelregeln und Kalender", divider = true, chevron = true) { nav.go(Route.Panel(Route.Sub.Home)) }
-            if (user?.canManageHousehold == true || user?.canOrganize == true) MenuRow(Ic.Zap, "Automatik", duo = Tile.Orange, sub = "Benachrichtigungen und andere Programme", divider = true, chevron = true) { nav.go(Route.Panel(Route.Sub.Automation)) }
-            MenuRow(Ic.Download, "Rezepte umziehen", duo = Tile.Blue, sub = "Aus Paprika, Tandoor und anderen", divider = user?.admin == true, chevron = true) { nav.go(Route.Panel(Route.Sub.Import)) }
-            if (user?.admin == true) MenuRow(Ic.ShieldCheck, "Verwaltung", duo = Tile.Red, sub = "Nutzer, Sicherungen und Server", chevron = true) { nav.go(Route.Panel(Route.Sub.Admin)) }
+            MenuRow(Ic.House, stringResource(R.string.more_household), duo = Tile.Leaf, sub = stringResource(R.string.more_household_sub), divider = true, chevron = true) { nav.go(Route.Panel(Route.Sub.Home)) }
+            if (user?.canManageHousehold == true || user?.canOrganize == true) MenuRow(Ic.Zap, stringResource(R.string.more_automation), duo = Tile.Orange, sub = stringResource(R.string.more_automation_sub), divider = true, chevron = true) { nav.go(Route.Panel(Route.Sub.Automation)) }
+            MenuRow(Ic.Download, stringResource(R.string.more_import), duo = Tile.Blue, sub = stringResource(R.string.more_import_sub), divider = user?.admin == true, chevron = true) { nav.go(Route.Panel(Route.Sub.Import)) }
+            if (user?.admin == true) MenuRow(Ic.ShieldCheck, stringResource(R.string.more_admin), duo = Tile.Red, sub = stringResource(R.string.more_admin_sub), chevron = true) { nav.go(Route.Panel(Route.Sub.Admin)) }
         }
-        Caption("Darstellung", Modifier.padding(top = 8.dp))
+        Caption(stringResource(R.string.more_appearance), Modifier.padding(top = 8.dp))
         ThemePicker()
-        Caption("Danke sagen", Modifier.padding(top = 8.dp))
-        Group { MenuRow(Ic.Coffee, "Pomealo unterstützen", duo = Tile.Clay, sub = "Gib Arthur einen Kaffee aus", chevron = true) { ctx.openPage(SUPPORT_PAGE) } }
+        if (Build.VERSION.SDK_INT >= 33) Group(Modifier.padding(top = 10.dp)) {
+            MenuRow(Ic.Languages, stringResource(R.string.more_language), duo = Tile.Sky, value = Locale.getDefault().let { it.getDisplayLanguage(it).replaceFirstChar { x -> x.titlecase(it) } }, chevron = true) {
+                runCatching { ctx.startActivity(Intent(Settings.ACTION_APP_LOCALE_SETTINGS, "package:${ctx.packageName}".toUri())) }.onFailure(app.store::fail)
+            }
+        }
+        Caption(stringResource(R.string.more_thanks), Modifier.padding(top = 8.dp))
+        Group { MenuRow(Ic.Coffee, stringResource(R.string.more_support), duo = Tile.Clay, sub = stringResource(R.string.more_support_sub), chevron = true) { ctx.openPage(SUPPORT_PAGE) } }
         androidx.compose.foundation.layout.Spacer(Modifier.height(24.dp))
         val a = remember { Anchor() }
-        PillButton("Abmelden", Modifier.anchor(a).fillMaxWidth(), container = c.surfaceContainerLowest, content = c.error) {
+        PillButton(stringResource(R.string.more_sign_out), Modifier.anchor(a).fillMaxWidth(), container = c.surfaceContainerLowest, content = c.error) {
             tray.open(a.rect) {
                 Column(Modifier.padding(24.dp), Arrangement.spacedBy(12.dp)) {
-                    Text("Wirklich abmelden?", style = MaterialTheme.typography.headlineMedium)
-                    Text("Deine Rezepte bleiben auf dem Server.", style = MaterialTheme.typography.bodyLarge, color = c.onSurfaceVariant)
-                    PillButton("Abmelden", Modifier.fillMaxWidth(), container = c.error, content = c.onError) { tray.close(); app.store.signOut() }
+                    Text(stringResource(R.string.more_sign_out_title), style = MaterialTheme.typography.headlineMedium)
+                    Text(stringResource(R.string.more_sign_out_text), style = MaterialTheme.typography.bodyLarge, color = c.onSurfaceVariant)
+                    PillButton(stringResource(R.string.more_sign_out), Modifier.fillMaxWidth(), container = c.error, content = c.onError) { tray.close(); app.store.signOut() }
                 }
             }
         }
-        Text("Pomealo ${BuildConfig.VERSION_NAME}" + if (version.isNotBlank()) " · Server $version" else "", Modifier.align(Alignment.CenterHorizontally).padding(top = 16.dp), c.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
-        Text("Entwickelt von Arthur Forster", Modifier.align(Alignment.CenterHorizontally).padding(top = 2.dp), c.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+        Text(if (version.isBlank()) stringResource(R.string.more_version, BuildConfig.VERSION_NAME) else stringResource(R.string.more_version_server, BuildConfig.VERSION_NAME, version), Modifier.align(Alignment.CenterHorizontally).padding(top = 16.dp), c.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+        Text(stringResource(R.string.more_developer), Modifier.align(Alignment.CenterHorizontally).padding(top = 2.dp), c.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
     } }
 }
 
@@ -158,7 +170,7 @@ private fun Stat(value: Int?, label: String, modifier: Modifier) {
     LaunchedEffect(value) { if (value != null) shown = value }
     Column(modifier.background(c.surfaceContainerLowest, CardShape).padding(horizontal = 16.dp, vertical = 14.dp), Arrangement.spacedBy(14.dp)) {
         Text(label, style = MaterialTheme.typography.titleSmall)
-        MorphText("$shown", style = NumberStyle.copy(fontSize = MaterialTheme.typography.headlineLarge.fontSize), color = c.onSurface, mode = MorphMode.Digits)
+        MorphText(Quantities.number(shown.toDouble(), 0), style = NumberStyle.copy(fontSize = MaterialTheme.typography.headlineLarge.fontSize), color = c.onSurface, mode = MorphMode.Digits)
     }
 }
 
@@ -184,7 +196,7 @@ private fun ThemePicker() {
             val fg by animateColorAsState(if (m == mode) c.onSurface else c.onSurfaceVariant, Springs.fade(), label = "fg")
             Row(Modifier.weight(1f).fillMaxSize().anchor(a).pressable(scale = 0.92f, haptic = HapticFeedbackType.SegmentTick) { switch.request?.invoke(m, a.rect.center) }, Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), Alignment.CenterVertically) {
                 Icon(when (m) { ThemeMode.System -> Ic.SunMoon; ThemeMode.Light -> Ic.Sun; ThemeMode.Dark -> Ic.Moon }, null, Modifier.size(18.dp), fg)
-                Text(m.label, style = MaterialTheme.typography.labelLarge, color = fg, maxLines = 1)
+                Text(stringResource(m.label), style = MaterialTheme.typography.labelLarge, color = fg, maxLines = 1)
             }
         }
     }

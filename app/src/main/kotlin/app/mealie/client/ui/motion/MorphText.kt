@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.AlignmentLine
@@ -27,7 +28,10 @@ import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.LayoutDirection
+import app.mealie.client.data.Quantities
 import kotlin.math.roundToInt
 
 enum class MorphMode { Letters, Digits }
@@ -40,6 +44,8 @@ private class Morph(val from: String, val to: String, val glyphs: List<Glyph>, v
  * Text, der sich verwandelt statt ausgetauscht zu werden: gemeinsame Buchstaben gleiten an ihren neuen Platz,
  * neue blenden ein. Mit [MorphMode.Digits] rollen Ziffern wie bei einem Zählwerk.
  * Gezeichnet wird alles in einem einzigen Draw-Aufruf, ohne Rekomposition pro Bild.
+ * Schriften, deren Buchstaben sich verbinden (Arabisch, Hindi, Thai …), wechseln als ganzes Wort. Was nicht in die
+ * Breite passt, wird kleiner gezeichnet statt abgeschnitten.
  */
 @Composable
 fun MorphText(
@@ -79,8 +85,12 @@ fun MorphText(
                 val mo = morph
                 val p = progress.value
                 val h = size.height
-                mo.glyphs.forEach { g ->
-                    val a = g.fromX; val b = g.toX
+                val need = lerp(mo.fromW, mo.toW, p)
+                val fit = if (need > size.width + 1f && need > 0f) size.width / need else 1f
+                val rtl = layoutDirection == LayoutDirection.Rtl
+                scale(fit, fit, Offset(if (rtl) size.width else 0f, mo.baseline)) { mo.glyphs.forEach { g ->
+                    // In einer Zeile von rechts nach links sitzt der Text am rechten Rand, solange sich die Breite noch ändert.
+                    val a = g.fromX?.let { if (rtl) size.width - mo.fromW + it else it }; val b = g.toX?.let { if (rtl) size.width - mo.toW + it else it }
                     if (a != null && b != null) {
                         drawText(g.layout, ink, Offset(lerp(a, b, p), 0f))
                     } else {
@@ -97,14 +107,29 @@ fun MorphText(
                             if (alpha > 0.01f) drawText(g.layout, ink, Offset(a, -t * travel * dir), alpha = alpha * ink.alpha)
                         }
                     }
-                }
+                } }
             },
     )
 }
 
-private fun numeric(s: String): Double = s.filter { it.isDigit() || it == ',' }.replace(',', '.').toDoubleOrNull() ?: 0.0
+private fun numeric(s: String): Double = Quantities.parse(s.filter { it.isDigit() || it in ".,٫" }) ?: 0.0
 
-private fun build(m: TextMeasurer, style: TextStyle, from: String, to: String, mode: MorphMode): Morph {
+/** Ob man den Text Buchstabe für Buchstabe zeichnen darf, ohne dass Verbindungen oder Akzente verloren gehen. */
+private fun loose(s: String) = s.all { c ->
+    c.isDigit() || !c.isSurrogate() && c.category != CharCategory.NON_SPACING_MARK && when (Character.UnicodeScript.of(c.code)) {
+        Character.UnicodeScript.LATIN, Character.UnicodeScript.CYRILLIC, Character.UnicodeScript.GREEK, Character.UnicodeScript.HAN,
+        Character.UnicodeScript.HIRAGANA, Character.UnicodeScript.KATAKANA, Character.UnicodeScript.HANGUL, Character.UnicodeScript.COMMON -> true
+        else -> false
+    }
+}
+
+private fun build(m: TextMeasurer, base: TextStyle, from: String, to: String, mode: MorphMode): Morph {
+    if (!loose(from) || !loose(to)) {
+        val a = m.measure(from, base, maxLines = 1, softWrap = false); val b = if (from == to) a else m.measure(to, base, maxLines = 1, softWrap = false)
+        val glyphs = if (from == to) listOf(Glyph(to, b, 0f, 0f, 0)) else listOf(Glyph(from, a, 0f, null, 0), Glyph(to, b, null, 0f, 0))
+        return Morph(from, to, glyphs, a.size.width.toFloat(), b.size.width.toFloat(), maxOf(a.size.height, b.size.height), b.firstBaseline)
+    }
+    val style = base.copy(textDirection = TextDirection.Ltr)
     val lf = m.measure(from, style, maxLines = 1, softWrap = false)
     val lt = if (from == to) lf else m.measure(to, style, maxLines = 1, softWrap = false)
     val pairs = if (from == to) from.indices.associateWith { it } else if (mode == MorphMode.Digits) rightAligned(from, to) else lcs(from, to)

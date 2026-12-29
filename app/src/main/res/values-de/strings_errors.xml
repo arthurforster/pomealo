@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_address">Keine gültige Server-Adresse</string>
+    <string name="error_invitation_expired">Diese Einladung gilt nicht mehr. Lass dir eine neue schicken.</string>
+    <string name="error_link_expired">Dieser Link gilt nicht mehr. Fordere einen neuen an.</string>
+    <string name="error_401">Anmeldung fehlgeschlagen oder abgelaufen</string>
+    <string name="error_403">Dafür fehlt dir die Berechtigung</string>
+    <string name="error_404">Nicht gefunden</string>
+    <string name="error_413">Die Datei ist zu groß für deinen Server</string>
+    <string name="error_422">Ein Wert fehlt oder passt nicht. Schau die Felder noch einmal durch.</string>
+    <string name="error_429">Zu viele Versuche, bitte kurz warten</string>
+    <string name="error_500">Der Server hat gerade ein Problem (%1$d)</string>
+    <string name="error_code">Fehler %1$d</string>
+    <string name="error_unknown_host">Server nicht gefunden. Stimmt die Adresse, bist du online?</string>
+    <string name="error_timeout">Der Server antwortet nicht</string>
+    <string name="error_ssl">Sichere Verbindung fehlgeschlagen</string>
+    <string name="error_no_connection">Keine Verbindung zum Server</string>
+    <string name="error_interrupted">Verbindung unterbrochen</string>
+    <string name="error_unexpected">Unerwarteter Fehler</string>
+    <string name="error_signed_out">Dein Server kennt diese Anmeldung nicht mehr</string>
+    <string name="error_home_network">Dein Mealie steht im Heimnetz. Erlaube „Geräte in der Nähe“, damit die App es erreicht.</string>
+    <string name="error_server_too_old">Dein Mealie ist noch auf Version %1$s. Pomealo braucht mindestens %2$s.</string>
+</resources>

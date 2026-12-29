@@ -1,5 +1,7 @@
 package app.mealie.client.data
 
+import androidx.annotation.StringRes
+import app.mealie.client.R
 import kotlinx.coroutines.delay
 import android.net.Network
 import android.net.ConnectivityManager
@@ -20,7 +22,7 @@ import java.io.File
 import java.util.concurrent.ConcurrentHashMap
 
 /** App-weiter Zustand: alles, was mehrere Screens gleichzeitig zeigen, lebt genau einmal hier. */
-class Store(context: Context, val api: MealieApi, val session: SessionStore, private val scope: CoroutineScope) {
+class Store(private val context: Context, val api: MealieApi, val session: SessionStore, private val scope: CoroutineScope) {
     private val dir = File(context.filesDir, "cache").apply { mkdirs() }
 
     private val _user = MutableStateFlow<User?>(null)
@@ -49,8 +51,8 @@ class Store(context: Context, val api: MealieApi, val session: SessionStore, pri
     private val _shoppingChanged = MutableStateFlow(0)
     val shoppingChanged: StateFlow<Int> = _shoppingChanged
 
-    private val _messages = MutableSharedFlow<String>(extraBufferCapacity = 8)
-    val messages: SharedFlow<String> = _messages
+    private val _messages = MutableSharedFlow<Txt>(extraBufferCapacity = 8)
+    val messages: SharedFlow<Txt> = _messages
 
     private val details = ConcurrentHashMap<String, Recipe>()
 
@@ -70,7 +72,8 @@ class Store(context: Context, val api: MealieApi, val session: SessionStore, pri
         }
     }
 
-    fun say(text: String) { _messages.tryEmit(text) }
+    fun say(text: Txt) { _messages.tryEmit(text) }
+    fun say(@StringRes id: Int, vararg args: Any?) = say(txt(id, *args))
     fun fail(e: Throwable) = say(e.readable())
     fun touchRecipes() = _recipesChanged.update { it + 1 }
     fun touchPlan() = _planChanged.update { it + 1 }
@@ -138,7 +141,7 @@ class Store(context: Context, val api: MealieApi, val session: SessionStore, pri
 
     /** Hält fest, dass gekocht wurde: im Verlauf und als letztes Mal. */
     suspend fun cooked(id: String, slug: String, at: java.time.Instant = java.time.Instant.now(), note: String = "", photo: Upload? = null) {
-        val e = api.call("POST", "recipes/timeline/events", json("recipeId" to id, "userId" to _user.value?.id, "subject" to "${_user.value?.displayName ?: "Jemand"} hat gekocht", "eventType" to "comment", "eventMessage" to note, "timestamp" to at.toString())) as JsonObject
+        val e = api.call("POST", "recipes/timeline/events", json("recipeId" to id, "userId" to _user.value?.id, "subject" to (_user.value?.displayName?.let { txt(R.string.timeline_cooked, it) } ?: txt(R.string.timeline_cooked_someone)).resolve(context.resources), "eventType" to "comment", "eventMessage" to note, "timestamp" to at.toString())) as JsonObject
         if (photo != null) api.timelinePhoto(e.id, photo)
         val last = runCatching { moment(api.one("households/self/recipes/$slug").str("lastMade")) }.getOrNull()
         if (last == null || at > last) api.setLastMade(slug, at.toString())
@@ -180,13 +183,12 @@ class Store(context: Context, val api: MealieApi, val session: SessionStore, pri
     }
 }
 
-fun Throwable.readable(): String = when (this) {
-    is ApiException -> message ?: "Fehler $code"
-    is java.net.UnknownHostException -> "Server nicht gefunden. Stimmt die Adresse, bist du online?"
-    is HomeNetworkDenied, is ServerTooOld -> message!!
-    is java.net.SocketTimeoutException -> "Der Server antwortet nicht"
-    is javax.net.ssl.SSLException -> "Sichere Verbindung fehlgeschlagen"
-    is java.net.ConnectException -> "Keine Verbindung zum Server"
-    is java.io.IOException -> "Verbindung unterbrochen"
-    else -> message ?: "Unerwarteter Fehler"
+fun Throwable.readable(): Txt = when (this) {
+    is TellingException -> text
+    is java.net.UnknownHostException -> txt(R.string.error_unknown_host)
+    is java.net.SocketTimeoutException -> txt(R.string.error_timeout)
+    is javax.net.ssl.SSLException -> txt(R.string.error_ssl)
+    is java.net.ConnectException -> txt(R.string.error_no_connection)
+    is java.io.IOException -> txt(R.string.error_interrupted)
+    else -> message?.let(::plain) ?: txt(R.string.error_unexpected)
 }

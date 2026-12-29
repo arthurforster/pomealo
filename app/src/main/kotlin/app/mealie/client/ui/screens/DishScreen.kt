@@ -1,5 +1,9 @@
 package app.mealie.client.ui.screens
 
+import androidx.compose.ui.res.stringResource
+import app.mealie.client.R
+import app.mealie.client.data.comma
+import app.mealie.client.ui.components.text
 import app.mealie.client.ui.theme.DuoIcon
 import app.mealie.client.ui.components.EdgeBlur
 import app.mealie.client.ui.components.EdgeVeil
@@ -294,7 +298,7 @@ fun DishScreen(route: Route.Dish) = DishTheme(Seeds[route.id]) {
                     Text(r?.name ?: route.name, style = MaterialTheme.typography.displaySmall)
                     if (r != null) Head(r, ratings[r.id] ?: r.rating ?: 0.0) { app.store.rate(r.id, r.slug, it.toDouble()) }
                     else if (vm.error == null) repeat(3) { Box(Modifier.fillMaxWidth(if (it == 2) 0.6f else 1f).height(18.dp).clip(CircleShape).shimmer(c.surfaceContainer, c.surfaceContainerLowest)) }
-                    else Empty(Ic.CloudOff, "Rezept nicht geladen", vm.error!!.readable(), action = "Erneut versuchen") { vm.load() }
+                    else Empty(Ic.CloudOff, stringResource(R.string.dish_not_loaded), vm.error!!.readable().text(), action = stringResource(R.string.action_retry)) { vm.load() }
                 }
             }
             if (r != null) {
@@ -305,14 +309,14 @@ fun DishScreen(route: Route.Dish) = DishTheme(Seeds[route.id]) {
                     }
                     sheetItem("toList", rise, stretch) {
                         val a = remember { Anchor() }
-                        PillButton("Auf die Einkaufsliste", Modifier.anchor(a).fillMaxWidth().padding(top = 14.dp), Ic.ShoppingBasket, container = c.surfaceContainerLowest, content = c.primary) {
+                        PillButton(stringResource(R.string.dish_to_shopping), Modifier.anchor(a).fillMaxWidth().padding(top = 14.dp), Ic.ShoppingBasket, container = c.surfaceContainerLowest, content = c.primary) {
                             tray.open(a.rect) { ToShoppingTray(listOf(r.id to vm.scale)) }
                         }
                     }
                 }
                 if (r.tools.isNotEmpty()) sheetItem("tools", rise, stretch) { Tools(r) }
                 if (r.recipeInstructions.isNotEmpty()) {
-                    sheetItem("stepsTitle", rise, stretch) { SectionTitle("Zubereitung", Modifier.padding(start = 4.dp, top = 30.dp, bottom = 12.dp)) }
+                    sheetItem("stepsTitle", rise, stretch) { SectionTitle(stringResource(R.string.dish_steps), Modifier.padding(start = 4.dp, top = 30.dp, bottom = 12.dp)) }
                     itemsIndexed(r.recipeInstructions, { i, _ -> "st$i" }, { _, _ -> "step" }) { i, s ->
                         Sheet(rise, stretch) { StepRow(i, s, r, vm.scale) }
                     }
@@ -331,7 +335,7 @@ fun DishScreen(route: Route.Dish) = DishTheme(Seeds[route.id]) {
                 if (r.settings.showNutrition && r.nutrition.values().isNotEmpty()) sheetItem("nutri", rise, stretch) { NutritionBlock(r) }
                 if (!r.settings.disableComments) sheetItem("comments", rise, stretch) { Comments(r, vm) }
                 sheetItem("history", rise, stretch) {
-                    Group(Modifier.padding(top = 26.dp)) { MenuRow(Ic.History, "Verlauf", sub = vm.lastMade?.let { "Zuletzt gekocht: ${it.friendly()}" } ?: "Noch nicht gekocht", chevron = true) { nav.go(Route.Panel(Route.Sub.Timeline, r.id, r.name)) } }
+                    Group(Modifier.padding(top = 26.dp)) { MenuRow(Ic.History, stringResource(R.string.dish_timeline), sub = vm.lastMade?.let { stringResource(R.string.dish_last_made, it.friendly().text()) } ?: stringResource(R.string.dish_never_made), chevron = true) { nav.go(Route.Panel(Route.Sub.Timeline, r.id, r.name)) } }
                 }
                 r.orgURL?.takeIf { it.isNotBlank() }?.let { u -> sheetItem("src", rise, stretch) { Source(u) } }
             }
@@ -347,7 +351,7 @@ fun DishScreen(route: Route.Dish) = DishTheme(Seeds[route.id]) {
             Modifier.fillMaxWidth().graphicsLayer { alpha = chrome() }.statusBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp),
             Arrangement.spacedBy(10.dp), Alignment.CenterVertically,
         ) {
-            RoundButton(Ic.ArrowLeft, "Zurück") { nav.back() }
+            RoundButton(Ic.ArrowLeft, stringResource(R.string.action_back)) { nav.back() }
             Text(
                 r?.name ?: route.name,
                 Modifier.weight(1f).graphicsLayer {
@@ -357,7 +361,7 @@ fun DishScreen(route: Route.Dish) = DishTheme(Seeds[route.id]) {
             )
             HeartButton(route.id in favorites, { app.store.toggleFavorite(route.id, route.slug) }, tint = c.onSurface)
             val a = remember { Anchor() }
-            RoundButton(Ic.Ellipsis, "Mehr", Modifier.anchor(a)) { if (r != null) tray.open(a.rect) { DishMenu(r, vm.scale) } }
+            RoundButton(Ic.Ellipsis, stringResource(R.string.dish_more_servings), Modifier.anchor(a)) { if (r != null) tray.open(a.rect) { DishMenu(r, vm.scale) } }
         }
 
         AnimatedVisibility(
@@ -368,8 +372,8 @@ fun DishScreen(route: Route.Dish) = DishTheme(Seeds[route.id]) {
                 Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 20.dp, vertical = 14.dp), Arrangement.spacedBy(10.dp),
             ) {
                 val a = remember { Anchor() }
-                RoundButton(Ic.CalendarDays, "Einplanen", Modifier.anchor(a), size = 56.dp) { tray.open(a.rect) { ToPlanTray(r!!.id, null) } }
-                PillButton("Jetzt kochen", Modifier.weight(1f), Ic.Flame, height = 56.dp) { nav.go(Route.Cook(route.slug, vm.scale)) }
+                RoundButton(Ic.CalendarDays, stringResource(R.string.dish_plan), Modifier.anchor(a), size = 56.dp) { tray.open(a.rect) { ToPlanTray(r!!.id, null) } }
+                PillButton(stringResource(R.string.dish_cook), Modifier.weight(1f), Ic.Flame, height = 56.dp) { nav.go(Route.Cook(route.slug, vm.scale)) }
             }
         }
     }
@@ -392,9 +396,9 @@ private fun Head(r: Recipe, rating: Double, onRate: (Int) -> Unit) {
     val c = MaterialTheme.colorScheme
     if (!r.description.isNullOrBlank()) Text(r.description, style = MaterialTheme.typography.bodyLarge, color = c.onSurfaceVariant)
     FlowRow(horizontalArrangement = Arrangement.spacedBy(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
-        Durations.label(r.prepTimeSeconds, r.prepTime)?.let { Meta(Ic.Utensils, "$it Vorbereitung") }
-        Durations.label(r.performTimeSeconds, r.performTime)?.let { Meta(Ic.Flame, "$it Kochen") }
-        Durations.label(r.totalTimeSeconds, r.totalTime)?.let { Meta(Ic.Clock, "$it gesamt") }
+        Durations.label(r.prepTimeSeconds, r.prepTime)?.let { Meta(Ic.Utensils, stringResource(R.string.dish_time_prep, it.text())) }
+        Durations.label(r.performTimeSeconds, r.performTime)?.let { Meta(Ic.Flame, stringResource(R.string.dish_time_cook, it.text())) }
+        Durations.label(r.totalTimeSeconds, r.totalTime)?.let { Meta(Ic.Clock, stringResource(R.string.dish_time_total, it.text())) }
     }
     Stars(rating, onRate, Modifier.padding(vertical = 2.dp))
     if (r.tags.isNotEmpty()) FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -409,8 +413,8 @@ private fun Tools(r: Recipe) {
     Row(Modifier.fillMaxWidth().padding(top = 14.dp).background(c.surfaceContainerLowest, CardShape).padding(16.dp), Arrangement.spacedBy(14.dp)) {
         Icon(Ic.CookingPot, null, Modifier.size(22.dp), c.onSurfaceVariant)
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text("Du brauchst", style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant)
-            Text(r.tools.joinToString(", ") { it.name }, style = MaterialTheme.typography.bodyLarge)
+            Text(stringResource(R.string.dish_you_need), style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant)
+            Text(r.tools.joinToString(comma) { it.name }, style = MaterialTheme.typography.bodyLarge)
         }
     }
 }
@@ -420,14 +424,14 @@ private fun Servings(r: Recipe, vm: DishVm) {
     val c = MaterialTheme.colorScheme
     fun change(d: Int) { val n = (vm.servings + d); if (n >= 1 && n <= 200) vm.servings = n.roundToInt().toDouble() }
     Row(Modifier.fillMaxWidth().padding(start = 4.dp, top = 22.dp, bottom = 12.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-        Text("Zutaten", style = MaterialTheme.typography.headlineSmall)
+        Text(stringResource(R.string.dish_ingredients), style = MaterialTheme.typography.headlineSmall)
         Row(Modifier.background(c.surfaceContainerHigh, CircleShape).padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
-            RoundButton(Ic.Minus, "Weniger", size = 36.dp, container = c.surfaceContainerLowest) { change(-1) }
+            RoundButton(Ic.Minus, stringResource(R.string.dish_fewer), size = 36.dp, container = c.surfaceContainerLowest) { change(-1) }
             Column(Modifier.width(86.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 MorphText(Quantities.format(vm.servings), style = NumberStyle.copy(fontSize = MaterialTheme.typography.titleLarge.fontSize), mode = MorphMode.Digits)
-                Text(r.yieldLabel, style = MaterialTheme.typography.labelSmall, color = c.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(r.yieldLabel.text(), style = MaterialTheme.typography.labelSmall, color = c.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            RoundButton(Ic.Plus, "Mehr", size = 36.dp, container = c.surfaceContainerLowest) { change(1) }
+            RoundButton(Ic.Plus, stringResource(R.string.dish_more_servings), size = 36.dp, container = c.surfaceContainerLowest) { change(1) }
         }
     }
 }
@@ -451,7 +455,7 @@ private fun IngredientRow(i: Ingredient, scale: Double, ticked: Boolean, first: 
                 Text(name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.W500)
                 val extra = listOfNotNull(
                     i.note?.takeIf { it.isNotBlank() && it != name },
-                    i.substitutions.mapNotNull { it.substituteFood?.name }.takeIf { it.isNotEmpty() }?.joinToString(", ", "oder "),
+                    i.substitutions.mapNotNull { it.substituteFood?.name }.takeIf { it.isNotEmpty() }?.joinToString(comma)?.let { stringResource(R.string.dish_substitute, it) },
                 ).joinToString(" · ")
                 if (extra.isNotBlank()) Text(extra, style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant)
             }
@@ -495,7 +499,7 @@ private fun Assets(r: Recipe) {
     val app = LocalApp.current
     val ctx = LocalContext.current
     Column(Modifier.padding(top = 34.dp)) {
-        SectionTitle("Anhänge", Modifier.padding(start = 4.dp, bottom = 12.dp))
+        SectionTitle(stringResource(R.string.dish_assets), Modifier.padding(start = 4.dp, bottom = 12.dp))
         Group {
             r.assets.forEachIndexed { i, a -> MenuRow(if (a.isImage) Ic.Image else Ic.FileText, a.name, divider = i < r.assets.lastIndex) { a.fileName?.let { openAsset(app, ctx, r.id, it) } } }
         }
@@ -513,7 +517,8 @@ private fun StepRow(i: Int, s: Step, r: Recipe, scale: Double) {
             Box(Modifier.size(26.dp).background(c.primaryContainer, CircleShape), Alignment.Center) { Text("${i + 1}", color = c.onPrimaryContainer, style = NumberStyle.copy(fontSize = MaterialTheme.typography.titleSmall.fontSize)) }
             Column(Modifier.weight(1f).padding(top = 1.dp), Arrangement.spacedBy(6.dp)) {
                 if (!s.summary.isNullOrBlank()) Text(s.summary, style = MaterialTheme.typography.titleLarge)
-                StepText(s.text, MaterialTheme.typography.bodyLarge) { sec, _ -> ask(); app.timers.start("${r.slug}-$i-$sec", s.summary?.takeIf { it.isNotBlank() } ?: "Schritt ${i + 1}", r.name, sec) }
+                val label = s.summary?.takeIf { it.isNotBlank() } ?: stringResource(R.string.dish_step, i + 1)
+                StepText(s.text, MaterialTheme.typography.bodyLarge) { sec, _ -> ask(); app.timers.start("${r.slug}-$i-$sec", label, r.name, sec) }
                 StepImages(s.text)
                 val refs = remember(s, r) { s.ingredientReferences.mapNotNull { ref -> r.recipeIngredient.firstOrNull { it.referenceId == ref.referenceId } } }
                 if (refs.isNotEmpty()) Text(refs.joinToString("   ") { listOf(it.amount(scale), it.label).filter(String::isNotBlank).joinToString(" ") }, style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant)
@@ -525,7 +530,7 @@ private fun StepRow(i: Int, s: Step, r: Recipe, scale: Double) {
 @Composable
 private fun NutritionBlock(r: Recipe) {
     val c = MaterialTheme.colorScheme
-    fun n(s: String?) = s?.replace(',', '.')?.filter { it.isDigit() || it == '.' }?.toFloatOrNull() ?: 0f
+    fun n(s: String?) = s?.filter { it.isDigit() || it in ".,٫" }?.let(Quantities::parse)?.toFloat() ?: 0f
     val carb = n(r.nutrition.carbohydrateContent); val prot = n(r.nutrition.proteinContent); val fat = n(r.nutrition.fatContent)
     val sum = (carb + prot + fat).coerceAtLeast(1f)
     val p = remember { Animatable(0f) }
@@ -533,7 +538,7 @@ private fun NutritionBlock(r: Recipe) {
     val all = r.nutrition.values()
     val rest = if (carb + prot + fat > 0f) all.filterNot { it.first in setOf("calories", "carbohydrateContent", "proteinContent", "fatContent") } else all
     Column(Modifier.padding(top = 34.dp)) {
-        SectionTitle("Pro Portion", Modifier.padding(start = 4.dp, bottom = 12.dp))
+        SectionTitle(stringResource(R.string.nutrition_per_serving), Modifier.padding(start = 4.dp, bottom = 12.dp))
         Column(Modifier.fillMaxWidth().background(c.surfaceContainerLowest, CardShape)) {
         if (carb + prot + fat > 0f) Row(Modifier.fillMaxWidth().padding(18.dp), Arrangement.spacedBy(24.dp), Alignment.CenterVertically) {
             Box(contentAlignment = Alignment.Center) {
@@ -549,25 +554,25 @@ private fun NutritionBlock(r: Recipe) {
                 }
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(r.nutrition.calories.orEmpty().filter { it.isDigit() }, style = NumberStyle.copy(fontSize = MaterialTheme.typography.headlineMedium.fontSize))
-                    Text("kcal", style = MaterialTheme.typography.labelSmall, color = c.onSurfaceVariant)
+                    Text(stringResource(R.string.nutrition_kcal), style = MaterialTheme.typography.labelSmall, color = c.onSurfaceVariant)
                 }
             }
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                listOf(Triple("Kohlenhydrate", carb, c.primary), Triple("Eiweiß", prot, c.secondary), Triple("Fett", fat, c.tertiary)).forEach { (l, v, col) ->
+                listOf(Triple(stringResource(R.string.nutrition_carbs_short), carb, c.primary), Triple(stringResource(R.string.nutrition_protein_short), prot, c.secondary), Triple(stringResource(R.string.nutrition_fat_short), fat, c.tertiary)).forEach { (l, v, col) ->
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         Box(Modifier.size(10.dp).clip(CircleShape).background(col))
-                        Text(l, Modifier.width(116.dp), style = MaterialTheme.typography.bodyMedium)
-                        Text("${Quantities.format(v.toDouble(), false).ifEmpty { "0" }} g", style = NumberStyle.copy(fontSize = MaterialTheme.typography.bodyMedium.fontSize))
+                        Text(l, Modifier.widthIn(min = 116.dp).weight(1f, false), style = MaterialTheme.typography.bodyMedium)
+                        Text(stringResource(R.string.nutrition_grams, Quantities.number(v.toDouble(), 1)), style = NumberStyle.copy(fontSize = MaterialTheme.typography.bodyMedium.fontSize))
                     }
                 }
             }
         }
         if (rest.isNotEmpty()) Column(Modifier.padding(horizontal = 18.dp).padding(bottom = 10.dp, top = if (rest.size == all.size) 10.dp else 0.dp)) {
             rest.forEachIndexed { i, (k, v) ->
-                val f = NutrientFields.first { it.first == k }
+                val f = NutrientFields.first { it.key == k }
                 Row(Modifier.fillMaxWidth().divider(i < rest.lastIndex, 0.dp, 0.dp).padding(vertical = 9.dp), Arrangement.SpaceBetween) {
-                    Text(f.second, style = MaterialTheme.typography.bodyMedium)
-                    Text(if (v.any { it.isLetter() }) v else "$v ${f.third}", style = NumberStyle.copy(fontSize = MaterialTheme.typography.bodyMedium.fontSize))
+                    Text(stringResource(f.label), style = MaterialTheme.typography.bodyMedium)
+                    Text(if (v.any { it.isLetter() }) v else "$v ${stringResource(f.unit)}", style = NumberStyle.copy(fontSize = MaterialTheme.typography.bodyMedium.fontSize))
                 }
             }
         }
@@ -581,7 +586,7 @@ private fun Source(url: String) {
     val c = MaterialTheme.colorScheme
     Row(Modifier.padding(top = 26.dp).pressable { runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) } }.padding(vertical = 8.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
         Icon(Ic.ExternalLink, null, Modifier.size(18.dp), c.primary)
-        Text("Original auf ${Uri.parse(url).host?.removePrefix("www.") ?: "der Website"}", style = MaterialTheme.typography.labelLarge, color = c.primary)
+        Text(Uri.parse(url).host?.removePrefix("www.")?.let { stringResource(R.string.dish_source, it) } ?: stringResource(R.string.dish_source_site), style = MaterialTheme.typography.labelLarge, color = c.primary)
     }
 }
 

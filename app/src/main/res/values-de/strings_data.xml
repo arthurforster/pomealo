@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="books_title">Kochbücher</string>
+    <string name="books_new">Neues Kochbuch</string>
+    <string name="books_empty">Noch kein Kochbuch</string>
+    <string name="books_empty_text">Ein Kochbuch sammelt von selbst alle Rezepte, die zu seinen Bedingungen passen.</string>
+    <string name="books_create">Kochbuch anlegen</string>
+    <string name="books_public">Öffentlich</string>
+    <string name="books_public_sub">Auch ohne Anmeldung sichtbar, wenn Gruppe und Haushalt öffentlich sind</string>
+    <string name="books_move">Verschieben</string>
+    <string name="books_others">Aus anderen Haushalten</string>
+    <string name="book_title">Kochbuch</string>
+    <string name="book_name_hint">Sonntagsessen</string>
+    <string name="book_recipes">Diese Rezepte gehören dazu</string>
+    <string name="book_open">Kochbuch ansehen</string>
+    <string name="book_pdf">Als PDF</string>
+    <string name="book_pdf_sub">Alle Rezepte in einem Dokument</string>
+    <string name="book_pdf_busy">Mealie setzt die Seiten, das dauert etwas</string>
+    <string name="book_pdf_save">Speichern</string>
+    <string name="book_delete">Kochbuch löschen</string>
+    <string name="book_delete_title">„%1$s“ löschen?</string>
+    <string name="book_delete_text">Die Rezepte darin bleiben alle erhalten.</string>
+
+    <string name="data_categories">Kategorien</string>
+    <string name="data_category">Kategorie</string>
+    <string name="data_category_new">Neue Kategorie</string>
+    <string name="data_category_hint">Suppen, Desserts …</string>
+    <string name="data_category_stays">Die Rezepte bleiben, nur die Kategorie fehlt ihnen dann.</string>
+    <string name="data_tags">Tags</string>
+    <string name="data_tag">Tag</string>
+    <string name="data_tag_new">Neuer Tag</string>
+    <string name="data_tag_hint">schnell, vegetarisch …</string>
+    <string name="data_tag_stays">Die Rezepte bleiben, nur der Tag fehlt ihnen dann.</string>
+    <string name="data_tools">Küchengeräte</string>
+    <string name="data_tool">Küchengerät</string>
+    <string name="data_tool_new">Neues Küchengerät</string>
+    <string name="data_tool_hint">Backofen, Mixer …</string>
+    <string name="data_tool_stays">Die Rezepte bleiben, nur das Gerät fehlt ihnen dann.</string>
+    <string name="data_foods">Lebensmittel</string>
+    <string name="data_food">Lebensmittel</string>
+    <string name="data_food_new">Neues Lebensmittel</string>
+    <string name="data_food_hint">Mehl, Tomate …</string>
+    <string name="data_food_stays">In Rezepten und Einkaufslisten fehlt es dann.</string>
+    <string name="data_units">Einheiten</string>
+    <string name="data_unit">Einheit</string>
+    <string name="data_unit_new">Neue Einheit</string>
+    <string name="data_unit_hint">Gramm, Esslöffel …</string>
+    <string name="data_unit_stays">In Rezepten und Einkaufslisten fehlt sie dann.</string>
+    <string name="data_labels">Einkaufskategorien</string>
+    <string name="data_label">Kategorie</string>
+    <string name="data_label_new">Neue Kategorie</string>
+    <string name="data_label_hint">Backen, Getränke …</string>
+    <string name="data_label_stays">Die Lebensmittel bleiben und stehen dann unter Sonstiges.</string>
+
+    <string name="seed_foods_sub">Übliche Lebensmittel auf Deutsch</string>
+    <string name="seed_foods_text">Mealie legt viele übliche Lebensmittel auf Deutsch an. Was es schon gibt, bleibt.</string>
+    <string name="seed_foods_done">Lebensmittel geladen</string>
+    <string name="seed_units_sub">Übliche Einheiten auf Deutsch</string>
+    <string name="seed_units_text">Mealie legt viele übliche Einheiten auf Deutsch an. Was es schon gibt, bleibt.</string>
+    <string name="seed_units_done">Einheiten geladen</string>
+    <string name="seed_title">Grundbestand laden?</string>
+    <plurals name="seed_doubles">
+        <item quantity="one">Du hast schon %1$d Eintrag, es kann also Doppeltes entstehen.</item>
+        <item quantity="other">Du hast schon %1$d Einträge, es kann also Doppeltes entstehen.</item>
+    </plurals>
+    <string name="seed_action">Laden</string>
+    <string name="seed_row">Grundbestand laden</string>
+
+    <string name="data_select_stop">Auswahl beenden</string>
+    <plurals name="data_selected">
+        <item quantity="one">%1$d ausgewählt</item>
+        <item quantity="other">%1$d ausgewählt</item>
+    </plurals>
+    <string name="data_assign_label">Kategorie zuweisen</string>
+    <plurals name="data_delete_many">
+        <item quantity="one">%1$d Eintrag löschen?</item>
+        <item quantity="other">%1$d löschen?</item>
+    </plurals>
+    <string name="data_empty">Noch nichts da</string>
+    <string name="data_empty_can">Lege oben rechts den ersten Eintrag an.</string>
+    <string name="data_empty_cannot">Hier hat noch niemand etwas angelegt.</string>
+    <string name="data_select_many">Mehrere auswählen</string>
+    <string name="data_unused_delete">Unbenutzte löschen</string>
+    <string name="data_unused_none">Alles wird benutzt</string>
+    <plurals name="data_unused_title">
+        <item quantity="one">%1$d unbenutzten Eintrag löschen?</item>
+        <item quantity="other">%1$d unbenutzte löschen?</item>
+    </plurals>
+    <plurals name="data_unused_text">
+        <item quantity="one">%2$s kommt in keinem Rezept vor.</item>
+        <item quantity="other">%2$s kommen in keinem Rezept vor.</item>
+    </plurals>
+    <plurals name="data_unused_done">
+        <item quantity="one">%1$d aufgeräumt</item>
+        <item quantity="other">%1$d aufgeräumt</item>
+    </plurals>
+    <plurals name="data_label_for">
+        <item quantity="one">Kategorie für %1$d Lebensmittel</item>
+        <item quantity="other">Kategorie für %1$d Lebensmittel</item>
+    </plurals>
+    <string name="data_label_clear">Keine Kategorie</string>
+    <plurals name="data_changed">
+        <item quantity="one">%1$d geändert</item>
+        <item quantity="other">%1$d geändert</item>
+    </plurals>
+
+    <string name="data_plural">Mehrzahl</string>
+    <string name="data_abbreviation">Kürzel</string>
+    <string name="data_abbreviation_hint">EL</string>
+    <string name="data_abbreviation_plural">Kürzel Mehrzahl</string>
+    <string name="data_shopping_label">Kategorie im Einkauf</string>
+    <string name="data_label_none">Keine</string>
+    <string name="data_on_hand">Haben wir immer da</string>
+    <string name="data_on_hand_sub">Landet beim Einkaufen nicht auf der Liste</string>
+    <string name="data_use_abbreviation">Kürzel anzeigen</string>
+    <string name="data_fraction">Als Bruch anzeigen</string>
+    <string name="data_fraction_sub">½ statt 0,5</string>
+    <string name="data_standard">Entspricht</string>
+    <string name="data_standard_sub">Damit Mealie umrechnen kann</string>
+    <string name="data_standard_unset">Nicht festgelegt</string>
+    <string name="data_standard_value">%1$s %2$s</string>
+    <string name="data_standard_of">1 %1$s sind …</string>
+    <string name="data_standard_hint">Menge, zum Beispiel 15</string>
+    <string name="data_done">Fertig</string>
+    <string name="data_taken">Das gibt es schon.</string>
+    <string name="data_have_tool">Haben wir</string>
+    <string name="data_aliases">Andere Namen</string>
+    <string name="data_alias_hint">Weiterer Name</string>
+    <string name="data_alias_add">Hinzufügen</string>
+    <string name="data_substitutes">Lässt sich ersetzen durch</string>
+    <string name="data_substitute_note">Notiz dazu</string>
+    <string name="data_substitute">Ersatz</string>
+    <string name="data_create">Anlegen</string>
+    <plurals name="data_see_recipes">
+        <item quantity="one">%1$d Rezept ansehen</item>
+        <item quantity="other">%1$d Rezepte ansehen</item>
+    </plurals>
+    <string name="data_merge_with">Zusammenführen mit …</string>
+    <string name="data_merge">Zusammenführen</string>
+    <string name="data_merge_title">Zusammenführen?</string>
+    <string name="data_merge_text">Überall, wo „%1$s“ steht, steht danach „%2$s“. „%1$s“ gibt es dann nicht mehr.</string>
+    <string name="data_delete_title">„%1$s“ löschen?</string>
+    <string name="data_assign_title">Kategorie</string>
+
+    <string name="unit_gram">Gramm</string>
+    <string name="unit_kilogram">Kilogramm</string>
+    <string name="unit_milliliter">Milliliter</string>
+    <string name="unit_liter">Liter</string>
+    <string name="unit_ounce">Unze</string>
+    <string name="unit_pound">Pfund</string>
+    <string name="unit_fluid_ounce">Flüssigunze</string>
+    <string name="unit_cup">Tasse</string>
+</resources>

@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Creating a recipe: name of each way (page title) and the hint inside its empty text field. -->
+    <string name="create_link">Link or video</string>
+    <string name="create_photo">Photo</string>
+    <string name="create_document">Document</string>
+    <string name="create_ai_hint">Note for the AI (optional)</string>
+    <string name="create_text">Recipe text</string>
+    <string name="create_text_hint">Paste the recipe here, no matter how messy. Mealie picks out ingredients and steps.</string>
+    <string name="create_blank">Your own recipe</string>
+    <string name="create_blank_hint">What is your dish called?</string>
+    <string name="create_links">Many links</string>
+    <string name="create_links_hint">One link per line</string>
+    <string name="create_code">HTML or JSON</string>
+    <string name="create_code_hint">Source of the page or recipe as JSON</string>
+
+    <!-- Status while an import runs, shown large with a moving light. No full stop at the end. -->
+    <string name="import_reading_archive">Reading archive</string>
+    <string name="import_reading_code">Reading source</string>
+    <string name="import_opening_page">Opening page</string>
+    <string name="import_preparing_photos">Preparing photos</string>
+    <string name="import_preparing">Preparing recipe</string>
+
+    <!-- Reasons why an import failed. -->
+    <string name="import_failed_generic">The recipe couldn’t be created</string>
+    <string name="import_file_unreadable">The file couldn’t be opened. Save it on your phone first, then choose it here.</string>
+    <string name="import_connection_lost">The connection dropped. Mealie keeps working on the server, and the recipe will show up in your list soon.</string>
+
+    <!-- Sheet “New recipe” with large tiles. The second line of a tile has room for about 18 letters. -->
+    <!-- The placeholder is a version number, for example 3.4. -->
+    <string name="create_ai_later">Mealie reads photos, texts and documents from version %1$s on. Update your server and it will work here too.</string>
+    <string name="create_title">New recipe</string>
+    <!-- Tile, noun: a web address. -->
+    <string name="create_tile_link">Link</string>
+    <string name="create_tile_link_sub">Recipe from a website</string>
+    <!-- Tile. -->
+    <string name="create_tile_photo">Photo</string>
+    <!-- A printed cookbook or a handwritten slip of paper. -->
+    <string name="create_tile_photo_sub">Cookbook, note</string>
+    <!-- Tile. -->
+    <string name="create_tile_video">Link, video</string>
+    <string name="create_tile_video_sub">Website, TikTok</string>
+    <!-- Tile. -->
+    <string name="create_tile_text">Text</string>
+    <string name="create_tile_text_sub">Paste a recipe</string>
+    <!-- Tile. -->
+    <string name="create_tile_document">Document</string>
+    <string name="create_tile_document_sub">PDF, Word, text</string>
+    <!-- Row. -->
+    <string name="create_write">Write it yourself</string>
+    <!-- Row and title: further ways to add recipes. -->
+    <string name="create_more">More ways</string>
+    <string name="create_more_sub">Many links, source code, Mealie archive</string>
+    <!-- Row. -->
+    <string name="create_ai_setup">Set up AI</string>
+    <string name="create_ai_setup_sub">Mealie needs a provider for photos, texts and videos</string>
+    <!-- Row. -->
+    <string name="create_many_links">Many links at once</string>
+    <string name="create_many_links_sub">Mealie gets them one by one in the background</string>
+    <!-- Row. -->
+    <string name="create_code_row">HTML or JSON</string>
+    <string name="create_code_row_sub">If a page can’t be imported by link</string>
+    <!-- Row. -->
+    <string name="create_archive">Mealie archive</string>
+    <string name="create_archive_sub">One recipe as a zip file</string>
+    <!-- Short message. -->
+    <string name="create_file_unreadable">The file couldn’t be opened</string>
+    <!-- Short message after starting many links. -->
+    <plurals name="create_fetching">
+        <item quantity="one">Mealie is getting %1$d recipe</item>
+        <item quantity="other">Mealie is getting %1$d recipes</item>
+    </plurals>
+    <!-- Verb, button. Half the width of the screen. -->
+    <string name="create_take_photo">Take photo</string>
+    <!-- Button: choose photos. Half the width of the screen. -->
+    <string name="create_gallery">Gallery</string>
+    <!-- Button. -->
+    <string name="create_choose_file">Choose file</string>
+    <!-- Verb, small text button: insert the clipboard. -->
+    <string name="create_paste">Paste</string>
+    <string name="create_link_ai">Recipe sites, YouTube, TikTok and Instagram. If structured data is missing, the AI helps out.</string>
+    <string name="create_link_plain">Works with most recipe sites. Mealie needs an AI provider for videos.</string>
+    <!-- Chip: translate the recipe into the language of the app. Name your own language here. -->
+    <string name="create_translate">In English</string>
+    <!-- Name of your own language as Mealie passes it to the AI: “translate into …”. Not shown. -->
+    <string name="create_translate_to">English</string>
+    <!-- Chip: also create the tags of the web page. -->
+    <string name="create_with_tags">Create tags</string>
+    <!-- Button for an empty recipe with a name. -->
+    <string name="create_button">Create recipe</string>
+    <!-- Button: import from a link. -->
+    <string name="create_button_fetch">Get recipe</string>
+    <!-- Button before links have been typed. -->
+    <string name="create_button_fetch_none">Get recipes</string>
+    <!-- Button with the number of links. -->
+    <plurals name="create_button_fetch_many">
+        <item quantity="one">Get %1$d recipe</item>
+        <item quantity="other">Get %1$d recipes</item>
+    </plurals>
+    <!-- Button: let the AI build the recipe from photos or text. -->
+    <string name="create_button_ai">Create recipe</string>
+    <!-- Tappable notice. -->
+    <string name="create_needs_provider">Your Mealie needs an AI provider for this. Set it up now.</string>
+    <string name="create_wait">You can keep browsing. You’ll be told as soon as it’s done.</string>
+    <!-- Button. -->
+    <string name="create_background">Keep in background</string>
+    <!-- Below the finished recipe. 1 is “12 ingredients”, 2 is “5 steps”. -->
+    <string name="create_done_counts">%1$s, %2$s</string>
+    <plurals name="create_done_ingredients">
+        <item quantity="one">%1$d ingredient</item>
+        <item quantity="other">%1$d ingredients</item>
+    </plurals>
+    <plurals name="create_done_steps">
+        <item quantity="one">%1$d step</item>
+        <item quantity="other">%1$d steps</item>
+    </plurals>
+    <!-- Button. -->
+    <string name="create_view">View recipe</string>
+    <!-- Button: create one more recipe. -->
+    <string name="create_another">Another one</string>
+    <!-- Title. The reason follows below. -->
+    <string name="create_failed">That didn’t work</string>
+    <!-- Button. -->
+    <string name="create_try_again">Try again</string>
+    <!-- Name of a chosen file that has none. -->
+    <string name="create_file">File</string>
+
+    <!-- Page “Move recipes”: import a collection from another program. Per program a short instruction; for its menus use the words shown there. -->
+    <string name="migrate_paprika">Export your recipes in Paprika and change the file extension to .zip.</string>
+    <string name="migrate_tandoor">Export your recipes in Tandoor in the “Default” format.</string>
+    <string name="migrate_copymethat">Export your recipes there as HTML. You’ll get a zip file.</string>
+    <string name="migrate_plantoeat">Export your recipes there.</string>
+    <string name="migrate_recipekeeper">Export your recipes there as a zip.</string>
+    <string name="migrate_myrecipebox">Export your recipes there as CSV.</string>
+    <string name="migrate_nextcloud">Download the recipes folder from Nextcloud as a zip.</string>
+    <string name="migrate_cookn">Export a cookbook or menu in the “Cook\'n” format and change the file extension to .zip.</string>
+    <string name="migrate_chowdown">Download the repository as a zip.</string>
+    <string name="migrate_mealie_alpha">Export the recipes from the old installation as a zip.</string>
+    <string name="migrate_name_paprika" translatable="false">Paprika</string>
+    <string name="migrate_name_tandoor" translatable="false">Tandoor</string>
+    <string name="migrate_name_copymethat" translatable="false">Copy Me That</string>
+    <string name="migrate_name_plantoeat" translatable="false">Plan to Eat</string>
+    <string name="migrate_name_recipekeeper" translatable="false">Recipe Keeper</string>
+    <string name="migrate_name_myrecipebox" translatable="false">My Recipe Box</string>
+    <!-- Name of the program. -->
+    <string name="migrate_name_nextcloud">Nextcloud Cookbook</string>
+    <string name="migrate_name_cookn" translatable="false">Cook\'n</string>
+    <string name="migrate_name_chowdown" translatable="false">Chowdown</string>
+    <string name="migrate_name_mealie_alpha">Mealie before version 1</string>
+    <!-- Row that opens the file picker. -->
+    <string name="migrate_choose_zip">Choose zip file</string>
+    <!-- Row that opens the file picker. -->
+    <string name="migrate_choose_csv">Choose CSV file</string>
+    <!-- Row that opens the file picker. -->
+    <string name="migrate_choose_any">Choose zip, CSV or text file</string>
+    <!-- Page title: bring recipes over from another program. -->
+    <string name="migrate_title">Move recipes</string>
+    <string name="migrate_text">Bring your collection over from another program. What you already have in Mealie stays unchanged.</string>
+    <!-- Heading above the next two rows: what is useful after an import. -->
+    <string name="migrate_afterwards">Afterwards</string>
+    <!-- Row: results of past imports. -->
+    <string name="migrate_reports">Reports</string>
+    <string name="migrate_reports_sub">What worked and what didn’t</string>
+    <!-- Row: files with exported recipes. -->
+    <string name="migrate_exports">Exports</string>
+    <!-- The quoted words are the title of another page. -->
+    <string name="migrate_exports_sub">Zip files from “Manage recipes”</string>
+    <!-- Title. The placeholder is a program, for example “Paprika”. -->
+    <string name="migrate_from">From %1$s</string>
+    <!-- Switch. -->
+    <string name="migrate_tag">Mark new recipes</string>
+    <string name="migrate_tag_sub">They all get their own tag so you can find them again</string>
+    <!-- Button while it is working. -->
+    <string name="migrate_busy">Moving, this can take a while</string>
+    <!-- Verb, button: start the import. -->
+    <string name="migrate_start">Move</string>
+
+    <!-- Reports about long-running jobs. First the kinds, used as titles. -->
+    <string name="report_links">Many links</string>
+    <string name="report_migration">Data migration</string>
+    <!-- Noun: a backup was restored. -->
+    <string name="report_restore">Restore</string>
+    <!-- Noun. -->
+    <string name="report_backup">Backup</string>
+    <!-- Noun, also the title of a single report. -->
+    <string name="report_other">Report</string>
+
+    <!-- State of a report. -->
+    <string name="report_running">Still running</string>
+    <string name="report_success">Everything worked</string>
+    <string name="report_partial">Partly worked</string>
+    <string name="report_failed">Failed</string>
+    <!-- Page title. -->
+    <string name="reports_title">Reports</string>
+    <!-- Title. -->
+    <string name="reports_empty">No reports yet</string>
+    <string name="reports_empty_text">After an import you’ll see here what worked and what didn’t.</string>
+    <!-- Second line of a report: state and time. -->
+    <string name="report_line">%1$s · %2$s</string>
+    <!-- Spoken label of the trash can. -->
+    <string name="report_delete">Delete report</string>
+    <string name="report_delete_title">Delete report?</string>
+    <!-- The placeholder is a point in time, for example “Today, 6:30 PM” or “March 3, 6:30 PM”. -->
+    <string name="report_delete_text">Only the report from %1$s disappears. Everything imported stays.</string>
+    <!-- How many entries worked. -->
+    <plurals name="report_done">
+        <item quantity="one">%1$d done</item>
+        <item quantity="other">%1$d done</item>
+    </plurals>
+    <!-- How many entries worked and how many did not. -->
+    <string name="report_done_and_failed">%1$d done, %2$d failed</string>
+    <string name="report_server_works">Mealie keeps working on the server even if you leave this page.</string>
+    <!-- Spoken label of the check mark. -->
+    <string name="report_entry_ok">Worked</string>
+    <!-- Spoken label of the x. -->
+    <string name="report_entry_failed">Didn’t work</string>
+</resources>

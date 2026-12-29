@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Details of a person, on your own profile and when an admin edits someone. -->
+    <!-- Text field: full name. -->
+    <string name="person_name">Name</string>
+    <!-- Text field. -->
+    <string name="person_username">Username</string>
+    <!-- Text field. -->
+    <string name="person_email">Email</string>
+    <!-- Hint below the password. -->
+    <string name="password_at_least">At least 8 characters.</string>
+
+    <!-- Page “Profile”. -->
+    <!-- Page title. -->
+    <string name="profile_title">Profile</string>
+    <!-- Title of the sheet for the profile picture. -->
+    <string name="profile_photo">Your photo</string>
+    <!-- Row. -->
+    <string name="profile_photo_gallery">From gallery</string>
+    <!-- Row. -->
+    <string name="profile_photo_camera">Take photo</string>
+    <!-- Link below the picture. -->
+    <string name="profile_change_photo">Change photo</string>
+    <!-- Heading. -->
+    <string name="profile_recipes">Your recipes</string>
+    <!-- Row and page title. -->
+    <string name="profile_favorites">Favorite recipes</string>
+    <!-- Row and page title: recipes. -->
+    <string name="profile_created">Created by you</string>
+    <!-- Heading. -->
+    <string name="profile_security">Security</string>
+    <!-- Row and title. -->
+    <string name="profile_password">Change password</string>
+    <!-- Row. -->
+    <string name="profile_tokens">Devices and API tokens</string>
+    <!-- Text field. -->
+    <string name="password_new">New password</string>
+    <!-- Text field: type the same password again. -->
+    <string name="password_again">Once more</string>
+    <!-- Hint below the two passwords. -->
+    <string name="password_mismatch">The two don’t match yet.</string>
+    <!-- Short message. -->
+    <string name="password_changed">Password changed</string>
+    <!-- Text field. -->
+    <string name="password_current">Current password</string>
+    <!-- Verb, button. -->
+    <string name="password_change">Change</string>
+    <string name="password_after">You’ll have to sign in again in the browser. Here in the app you stay signed in.</string>
+
+    <!-- Page with the keys that devices and programs use to sign in. Mealie calls them API tokens. -->
+    <!-- Page title. -->
+    <string name="tokens_title">Devices and tokens</string>
+    <!-- Spoken label of the plus and title. -->
+    <string name="tokens_new">New token</string>
+    <!-- Title. -->
+    <string name="tokens_empty">No tokens</string>
+    <string name="tokens_empty_text">With a token, other programs can access Mealie, such as Home Assistant.</string>
+    <string name="tokens_hint">Whoever has a token can do anything in your name. Delete what you no longer need.</string>
+    <!-- The placeholder is the name of the token, for example “Home Assistant”. -->
+    <string name="tokens_delete_title">Delete “%1$s”?</string>
+    <string name="tokens_delete_text">The device or program with this token loses access right away.</string>
+    <!-- The placeholder is a date, for example “March 3” or “Today”. -->
+    <string name="tokens_since_here">This phone, since %1$s</string>
+    <!-- The placeholder is a date, for example “March 3” or “Today”. -->
+    <string name="tokens_since">Since %1$s</string>
+    <!-- Placeholder of the name field. -->
+    <string name="tokens_name_hint">What for? For example Home Assistant</string>
+    <!-- Verb, button. -->
+    <string name="tokens_create">Create</string>
+    <!-- Title. -->
+    <string name="tokens_copy_now">Copy it now</string>
+    <string name="tokens_copy_text">Mealie shows the token only this once.</string>
+    <!-- Verb, button. -->
+    <string name="tokens_copy">Copy</string>
+    <!-- Short message. -->
+    <string name="tokens_copied">Token copied</string>
+
+    <!-- Permissions of a member: name of the switch, and what it allows. -->
+    <!-- Verb: may tidy up data. -->
+    <string name="right_organize">Organize</string>
+    <string name="right_organize_sub">Change categories, tags, foods and units</string>
+    <!-- Verb: may invite people. -->
+    <string name="right_invite">Invite</string>
+    <string name="right_invite_sub">Bring new people into the household</string>
+    <string name="right_household">Manage household</string>
+    <string name="right_household_sub">Settings, notifications and webhooks</string>
+    <string name="right_group">Manage group</string>
+    <string name="right_group_sub">Permissions of members and AI providers</string>
+
+    <!-- Page “Members” of your household. -->
+    <!-- Page title. -->
+    <string name="members_title">Members</string>
+    <!-- Below the name of an admin. -->
+    <string name="members_all_rights">Can do everything</string>
+    <!-- Below the name of someone without special permissions, friendly. -->
+    <string name="members_no_rights">Cooks along</string>
+    <string name="members_self">Only someone else can change your own permissions.</string>
+    <string name="members_admin">Admins can always do everything.</string>
+    <string name="members_need_group">Whoever manages the group can change permissions.</string>
+
+    <!-- Sheet to invite someone. -->
+    <!-- Title and spoken label. Verb. -->
+    <string name="invite_title">Invite</string>
+    <!-- Short message. -->
+    <string name="invite_sent">Invitation sent</string>
+    <!-- Short message. -->
+    <string name="invite_no_mail">Mealie can’t send emails. Share the link yourself.</string>
+    <!-- Row and title: the household the person will join. -->
+    <string name="invite_household">Household</string>
+    <!-- Label, the number of people follows below. -->
+    <string name="invite_valid_for">Valid for</string>
+    <!-- Spoken label of the minus: fewer people. -->
+    <string name="invite_less">Fewer</string>
+    <!-- Spoken label of the plus: more people. -->
+    <string name="invite_more">More</string>
+    <!-- Button. -->
+    <string name="invite_create_link">Create link</string>
+    <!-- Title. -->
+    <string name="invite_ready">Your invitation</string>
+    <string name="invite_text">Whoever opens the link creates an account and can start cooking with you. In Pomealo it can also be pasted into the address field.</string>
+    <!-- Placeholder of a text field. -->
+    <string name="invite_mail_hint">Or by email to …</string>
+
+    <!-- Settings of a household. -->
+    <!-- Page title. -->
+    <string name="house_title">Household</string>
+    <!-- Heading. -->
+    <string name="house_week">Week</string>
+    <!-- Row, a weekday follows at the end: “Starts on   Monday”. -->
+    <string name="house_week_start">Starts on</string>
+    <!-- Title above a list of weekdays. -->
+    <string name="house_week_start_title">The week starts on</string>
+    <!-- Heading. -->
+    <string name="house_visibility">Visibility</string>
+    <!-- Switch. -->
+    <string name="house_private">Private household</string>
+    <string name="house_private_sub">Nothing is visible without signing in. Share links still work.</string>
+    <!-- Switch. -->
+    <string name="house_lock">Protect recipes from others</string>
+    <string name="house_lock_sub">Other households can view your recipes but not change them</string>
+    <!-- Heading; the switches below complete it: public, with nutrition … -->
+    <string name="house_new_recipes">New recipes start out</string>
+    <!-- Switch. -->
+    <string name="house_new_public">Public</string>
+    <!-- Switch. -->
+    <string name="house_new_nutrition">With nutrition</string>
+    <!-- Switch. -->
+    <string name="house_new_assets">With assets</string>
+    <!-- Switch. -->
+    <string name="house_new_landscape">In landscape view</string>
+    <string name="house_new_landscape_sub">Only for the browser</string>
+    <!-- Switch. -->
+    <string name="house_new_comments">Without comments</string>
+
+    <!-- Settings of your group. -->
+    <!-- Page title. -->
+    <string name="group_page_title">Group</string>
+    <string name="group_page_text">A group connects several households. They share recipes, categories and foods.</string>
+    <string name="group_page_private_sub">Nothing is visible without signing in, not even public recipes</string>
+    <!-- Heading. -->
+    <string name="group_page_storage">Storage and AI</string>
+    <!-- Row with a size at the end, for example 1.2 GB. -->
+    <string name="group_page_used">Storage used</string>
+    <!-- Row. -->
+    <string name="group_page_ai">AI providers</string>
+    <!-- Row. -->
+    <string name="group_page_prompts">AI prompts</string>
+    <string name="group_page_prompts_sub">What Mealie tells the AI for each task</string>
+    <!-- Switch. -->
+    <string name="group_private">Private group</string>
+    <!-- Switch. -->
+    <string name="mealie_news">News from Mealie</string>
+    <string name="mealie_news_sub">Notes about new versions in the browser</string>
+    <!-- Number of people in a household or group, or for whom an invitation is valid. -->
+    <plurals name="people_count">
+        <item quantity="one">%1$d person</item>
+        <item quantity="other">%1$d people</item>
+    </plurals>
+    <!-- Number of households in a group. -->
+    <plurals name="households_count">
+        <item quantity="one">%1$d household</item>
+        <item quantity="other">%1$d households</item>
+    </plurals>
+    <!-- Marks your own name in a list. -->
+    <string name="person_is_you">%1$s (you)</string>
+    <!-- Small line with two short facts, for example “Family · 3 people”. -->
+    <string name="two_facts">%1$s · %2$s</string>
+
+    <!-- Admin pages “Households” and “Groups”. -->
+    <!-- Page title. -->
+    <string name="households_title">Households</string>
+    <!-- Spoken label of the plus and title. -->
+    <string name="households_new">New household</string>
+    <!-- Text field. -->
+    <string name="households_name">Name</string>
+    <!-- Row and title: the group a household belongs to. -->
+    <string name="households_group">Group</string>
+    <string name="households_hint">Households in the same group share recipes. Meal plans and shopping lists stay separate.</string>
+    <!-- Page title while the name is not known yet. -->
+    <string name="households_one">Household</string>
+    <!-- Row. -->
+    <string name="households_delete">Delete household</string>
+    <!-- The placeholder is the name of the household or group. -->
+    <string name="households_delete_title">Delete “%1$s”?</string>
+    <string name="households_delete_text">Meal plans, shopping lists and cookbooks of this household will be lost too.</string>
+    <plurals name="households_not_empty">
+        <item quantity="one">%1$d person still lives here. You can only delete an empty household.</item>
+        <item quantity="other">%1$d people still live here. You can only delete an empty household.</item>
+    </plurals>
+    <!-- Page title. -->
+    <string name="groups_title">Groups</string>
+    <!-- Spoken label of the plus and title. -->
+    <string name="groups_new">New group</string>
+    <string name="groups_hint">A group is a world of its own: only its households see its recipes, categories and foods.</string>
+    <string name="groups_delete_text">All recipes, households, categories and foods of this group will be lost.</string>
+    <string name="groups_private_sub">Nothing is visible without signing in</string>
+    <!-- Row. -->
+    <string name="groups_delete">Delete group</string>
+    <string name="groups_not_empty">You can only delete a group once nobody is in it.</string>
+
+    <!-- Admin page “Users”. -->
+    <!-- Page title. -->
+    <string name="users_title">Users</string>
+    <!-- Row. -->
+    <string name="users_invite">Invite with link</string>
+    <!-- Row and title. Open means: not used yet. -->
+    <string name="users_invitations">Open invitations</string>
+    <!-- Row: lift the lock on accounts. -->
+    <string name="users_unlock">Unlock accounts</string>
+    <string name="users_unlock_sub">Entering a wrong password too often locks an account for a while</string>
+    <!-- Short message. -->
+    <string name="users_unlocked_none">Nobody was locked out</string>
+    <!-- Short message. -->
+    <plurals name="users_unlocked">
+        <item quantity="one">%1$d account unlocked</item>
+        <item quantity="other">%1$d accounts unlocked</item>
+    </plurals>
+    <!-- Spoken label of the plus and page title. -->
+    <string name="users_new">New user</string>
+    <!-- Marks an admin in the list, also the name of a switch. -->
+    <string name="users_admin">Admin</string>
+    <string name="users_no_invitations">There are no open invitations right now.</string>
+    <!-- Name of an invitation whose household is unknown. -->
+    <string name="users_invitation">Invitation</string>
+    <!-- How often the invitation can still be used. -->
+    <plurals name="users_invitation_left">
+        <item quantity="one">For %1$d more person</item>
+        <item quantity="other">For %1$d more people</item>
+    </plurals>
+    <!-- Page title while the name is not known yet. Singular. -->
+    <string name="users_one">User</string>
+    <!-- Short message. -->
+    <string name="users_created">User created</string>
+    <!-- Text field. -->
+    <string name="users_password">Password</string>
+    <!-- Placeholder of that field. -->
+    <string name="users_password_hint">At least 8 characters</string>
+    <!-- Row and title. -->
+    <string name="users_household">Household</string>
+    <!-- Value of that row while nothing is chosen. Verb. -->
+    <string name="users_choose">Choose</string>
+    <!-- Row and title: the sign-in service, for example LDAP. -->
+    <string name="users_sign_in_by">Signs in with</string>
+    <!-- Heading. -->
+    <string name="users_rights">Permissions</string>
+    <string name="users_admin_self">You can’t take this away from yourself</string>
+    <string name="users_admin_sub">Can do everything, including managing users and backups</string>
+    <!-- Heading. -->
+    <string name="users_account">Account</string>
+    <!-- Row. -->
+    <string name="users_reset">Reset password</string>
+    <string name="users_reset_sub">Creates a link for choosing a new password</string>
+    <!-- Title. -->
+    <string name="users_reset_title">Reset link</string>
+    <!-- The placeholder is the name of the person. -->
+    <string name="users_reset_text">Send it only to %1$s. Whoever has it can choose a new password, in the browser or in Pomealo.</string>
+    <!-- Row. -->
+    <string name="users_delete">Delete account</string>
+    <!-- The placeholder is the name of the person. -->
+    <string name="users_delete_title">Delete the account of %1$s?</string>
+    <string name="users_delete_text">The recipes pass to someone else in the group. Shopping lists, meal plan entries and comments of this person will be deleted too.</string>
+</resources>

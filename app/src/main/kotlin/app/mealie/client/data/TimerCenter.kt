@@ -46,11 +46,14 @@ class TimerCenter(private val context: Context) {
     private val _timers = MutableStateFlow(load())
     val timers: StateFlow<List<CookTimer>> = _timers
 
-    init {
+    init { nameChannels() }
+
+    /** Legt die Kanäle an. Gibt es sie schon, bekommen sie nur ihren Namen in der Sprache der App. */
+    fun nameChannels() {
         val nm = context.getSystemService(NotificationManager::class.java)
-        nm.createNotificationChannel(NotificationChannel(RUNNING, "Laufende Timer", NotificationManager.IMPORTANCE_LOW))
+        nm.createNotificationChannel(NotificationChannel(RUNNING, context.getString(R.string.timer_channel_running), NotificationManager.IMPORTANCE_LOW))
         nm.createNotificationChannel(
-            NotificationChannel(DONE, "Timer abgelaufen", NotificationManager.IMPORTANCE_HIGH).apply {
+            NotificationChannel(DONE, context.getString(R.string.timer_channel_done), NotificationManager.IMPORTANCE_HIGH).apply {
                 setSound(
                     RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM),
                     AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).build(),
@@ -142,7 +145,7 @@ class TimerCenter(private val context: Context) {
             NotificationManagerCompat.from(context).notify(
                 id,
                 NotificationCompat.Builder(context, DONE).setSmallIcon(R.drawable.ic_notification)
-                    .setContentTitle("${t.label} ist fertig").setContentText(t.recipeName)
+                    .setContentTitle(context.getString(R.string.timer_done_named, t.label)).setContentText(t.recipeName)
                     .setPriority(NotificationCompat.PRIORITY_MAX).setCategory(NotificationCompat.CATEGORY_ALARM)
                     .setAutoCancel(true).setContentIntent(open()).build(),
             )

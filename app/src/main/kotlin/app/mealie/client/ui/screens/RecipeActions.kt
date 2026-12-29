@@ -40,9 +40,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.mealie.client.R
+import app.mealie.client.data.Txt
+import app.mealie.client.data.plain
 import app.mealie.client.data.supports
 import app.mealie.client.data.Feature
 import app.mealie.client.data.Files
@@ -58,6 +62,7 @@ import app.mealie.client.data.rememberPhotoPicker
 import app.mealie.client.data.rememberSaveAs
 import app.mealie.client.data.shareText
 import app.mealie.client.data.str
+import app.mealie.client.data.txt
 import app.mealie.client.ui.LocalApp
 import app.mealie.client.ui.LocalNav
 import app.mealie.client.ui.LocalTray
@@ -71,6 +76,7 @@ import app.mealie.client.ui.components.PillButton
 import app.mealie.client.ui.components.RoundButton
 import app.mealie.client.ui.components.SwitchRow
 import app.mealie.client.ui.components.TrayPages
+import app.mealie.client.ui.components.text
 import app.mealie.client.ui.motion.MorphText
 import app.mealie.client.ui.motion.Spinner
 import app.mealie.client.ui.theme.Ic
@@ -101,35 +107,36 @@ internal fun DishMenu(r: Recipe, scale: Double = 1.0) {
     TrayPages(page, { if (it == DishPage.Main) 0 else 1 }) { p ->
         when (p) {
             DishPage.Main -> Column(Modifier.padding(24.dp).verticalScroll(rememberScrollState())) {
-                if (app.store.canEdit(r)) MenuRow(Ic.Pencil, "Bearbeiten") { tray.close(); nav.go(Route.Edit(r.slug)) }
-                MenuRow(Ic.CircleCheck, "Gekocht", sub = "Mit Notiz und Foto festhalten") { tray.open { CookedTray(r) } }
-                MenuRow(Ic.History, "Verlauf") { tray.close(); nav.go(Route.Panel(Route.Sub.Timeline, r.id, r.name)) }
-                MenuRow(Ic.Share, "Link teilen", chevron = true) { page = DishPage.Share }
-                MenuRow(Ic.Printer, "Drucken und exportieren", chevron = true) { page = DishPage.Export }
-                MenuRow(Ic.Copy, "Duplizieren", chevron = true) { page = DishPage.Copy }
+                if (app.store.canEdit(r)) MenuRow(Ic.Pencil, stringResource(R.string.action_edit)) { tray.close(); nav.go(Route.Edit(r.slug)) }
+                MenuRow(Ic.CircleCheck, stringResource(R.string.menu_made), sub = stringResource(R.string.menu_made_sub)) { tray.open { CookedTray(r) } }
+                MenuRow(Ic.History, stringResource(R.string.menu_timeline)) { tray.close(); nav.go(Route.Panel(Route.Sub.Timeline, r.id, r.name)) }
+                MenuRow(Ic.Share, stringResource(R.string.menu_share_link), chevron = true) { page = DishPage.Share }
+                MenuRow(Ic.Printer, stringResource(R.string.menu_export), chevron = true) { page = DishPage.Export }
+                MenuRow(Ic.Copy, stringResource(R.string.menu_duplicate), chevron = true) { page = DishPage.Copy }
                 actions.forEach { a -> MenuRow(if (a.str("actionType") == "post") Ic.Send else Ic.ExternalLink, a.str("title")) { tray.close(); app.scope.launch { runCatching { app.runAction(ctx, a, r, scale) }.onFailure(app.store::fail) } } }
-                if (app.store.canDelete(r)) MenuRow(Ic.Trash, "Löschen", c.error) { page = DishPage.Delete }
+                if (app.store.canDelete(r)) MenuRow(Ic.Trash, stringResource(R.string.action_delete), c.error) { page = DishPage.Delete }
             }
             DishPage.Share -> SharePage(r) { page = DishPage.Main }
             DishPage.Export -> ExportPage(r) { page = DishPage.Main }
             DishPage.Copy -> {
-                var name by remember { mutableStateOf("${r.name} (Kopie)") }
+                val first = stringResource(R.string.copy_name, r.name)
+                var name by remember { mutableStateOf(first) }
                 var busy by remember { mutableStateOf(false) }
                 Column(Modifier.padding(24.dp), Arrangement.spacedBy(14.dp)) {
-                    BackTitle("Duplizieren") { page = DishPage.Main }
-                    Field(name, { name = it }, "Name der Kopie", keyboard = KeyboardOptions(KeyboardCapitalization.Sentences))
-                    PillButton("Kopie anlegen", Modifier.fillMaxWidth(), enabled = name.isNotBlank(), loading = busy) {
+                    BackTitle(stringResource(R.string.menu_duplicate)) { page = DishPage.Main }
+                    Field(name, { name = it }, stringResource(R.string.copy_hint), keyboard = KeyboardOptions(KeyboardCapitalization.Sentences))
+                    PillButton(stringResource(R.string.copy_create), Modifier.fillMaxWidth(), enabled = name.isNotBlank(), loading = busy) {
                         busy = true
                         app.scope.launch {
-                            runCatching { app.api.duplicateRecipe(r.slug, name.trim()) }.onSuccess { app.store.touchRecipes(); app.store.say("Kopie angelegt"); tray.close() }.onFailure(app.store::fail)
+                            runCatching { app.api.duplicateRecipe(r.slug, name.trim()) }.onSuccess { app.store.touchRecipes(); app.store.say(R.string.copy_done); tray.close() }.onFailure(app.store::fail)
                             busy = false
                         }
                     }
                 }
             }
-            DishPage.Delete -> Confirm("Rezept löschen?", "„${r.name}“ verschwindet mit Foto, Kommentaren und Verlauf für alle. Das lässt sich nicht zurückholen.", "Löschen", back = { page = DishPage.Main }) {
+            DishPage.Delete -> Confirm(stringResource(R.string.dish_delete_title), stringResource(R.string.dish_delete_text, r.name), stringResource(R.string.action_delete), back = { page = DishPage.Main }) {
                 app.api.deleteRecipe(r.slug)
-                tray.close(); nav.home(); app.store.forget(r.slug); app.store.touchRecipes(); app.store.say("Rezept gelöscht")
+                tray.close(); nav.home(); app.store.forget(r.slug); app.store.touchRecipes(); app.store.say(R.string.dish_deleted)
             }
         }
     }
@@ -142,7 +149,7 @@ private fun SharePage(r: Recipe, back: () -> Unit) {
     val c = MaterialTheme.colorScheme
     val user by app.store.user.collectAsStateWithLifecycle()
     var links by remember { mutableStateOf<List<JsonObject>?>(null) }
-    var error by remember { mutableStateOf<String?>(null) }
+    var error by remember { mutableStateOf<Txt?>(null) }
     var days by remember { mutableStateOf(30L) }
     var busy by remember { mutableStateOf(false) }
     var gone by remember { mutableStateOf<JsonObject?>(null) }
@@ -151,34 +158,34 @@ private fun SharePage(r: Recipe, back: () -> Unit) {
     fun send(id: String) = shareText(ctx, "${r.name}\n${app.session.baseUrl}/g/${user?.groupSlug ?: "home"}/shared/r/$id")
 
     val g = gone
-    if (g != null) Confirm("Link löschen?", "Wer den Link hat, kommt danach nicht mehr an „${r.name}“.", "Löschen", back = { gone = null }) {
+    if (g != null) Confirm(stringResource(R.string.share_delete_title), stringResource(R.string.share_delete_text, r.name), stringResource(R.string.action_delete), back = { gone = null }) {
         app.api.call("DELETE", "shared/recipes/${g.id}"); links = links?.minus(g)
     } else Column(Modifier.padding(24.dp).verticalScroll(rememberScrollState()), Arrangement.spacedBy(14.dp)) {
-        BackTitle("Link teilen", back)
-        Hint("Wer den Link hat, sieht das Rezept ohne Anmeldung, bis er abläuft.")
+        BackTitle(stringResource(R.string.menu_share_link), back)
+        Hint(stringResource(R.string.share_text))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf(1L to "1 Tag", 7L to "1 Woche", 30L to "1 Monat", 365L to "1 Jahr").forEach { (d, t) -> Chip(t, d == days) { days = d } }
+            listOf(1L to R.string.share_day, 7L to R.string.share_week, 30L to R.string.share_month, 365L to R.string.share_year).forEach { (d, t) -> Chip(stringResource(t), d == days) { days = d } }
         }
-        PillButton("Link erstellen", Modifier.fillMaxWidth(), Ic.Share, loading = busy) {
+        PillButton(stringResource(R.string.share_create), Modifier.fillMaxWidth(), Ic.Share, loading = busy) {
             busy = true
             app.scope.launch { runCatching { app.api.share(r.id, days) }.onSuccess { send(it); round++ }.onFailure(app.store::fail); busy = false }
         }
-        if (error != null) Hint(error!!, color = c.error)
+        if (error != null) Hint(error!!.text(), color = c.error)
         links?.takeIf { it.isNotEmpty() }?.let { l ->
             Column {
-                Label("Aktive Links")
+                Label(stringResource(R.string.share_active))
                 l.forEach { t -> key(t.id) {
                     val end = moment(t.str("expiresAt"))
                     val over = end != null && end < Instant.now()
-                    MenuRow(Ic.Link, if (over) "Abgelaufen" else "Gültig bis ${end?.day()?.friendly().orEmpty()}", if (over) c.onSurfaceVariant else c.onSurface, "Erstellt: ${moment(t.str("createdAt"))?.day()?.friendly().orEmpty()}",
-                        trailing = { Icon(Ic.Trash, "Link löschen", pressIcon { gone = t }.size(20.dp), c.onSurfaceVariant) }) { if (!over) send(t.id) }
+                    MenuRow(Ic.Link, if (over) stringResource(R.string.share_expired) else stringResource(R.string.share_until, end?.day()?.friendly()?.text().orEmpty()), if (over) c.onSurfaceVariant else c.onSurface, stringResource(R.string.share_created, moment(t.str("createdAt"))?.day()?.friendly()?.text().orEmpty()),
+                        trailing = { Icon(Ic.Trash, stringResource(R.string.share_delete), pressIcon { gone = t }.size(20.dp), c.onSurfaceVariant) }) { if (!over) send(t.id) }
                 } }
             }
         }
     }
 }
 
-private enum class Format(val label: String, val ext: String, val mime: String) { Pdf("PDF", "pdf", "application/pdf"), Zip("Mealie-Archiv", "zip", "application/zip"), Json("JSON", "json", "application/json") }
+private enum class Format(val label: Txt, val ext: String, val mime: String) { Pdf(plain("PDF"), "pdf", "application/pdf"), Zip(txt(R.string.export_archive), "zip", "application/zip"), Json(plain("JSON"), "json", "application/json") }
 
 @Composable
 private fun ExportPage(r: Recipe, back: () -> Unit) {
@@ -207,14 +214,14 @@ private fun ExportPage(r: Recipe, back: () -> Unit) {
         }
     }
     Column(Modifier.padding(24.dp), Arrangement.spacedBy(14.dp)) {
-        BackTitle("Exportieren", back)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { formats.forEach { f -> Chip(f.label, f == format) { format = f } } }
-        if (format == Format.Pdf) SwitchRow("Mit Foto", photo) { photo = it }
-        else Hint(if (format == Format.Zip) "Mit Foto und Anhängen. Lässt sich in jedem Mealie wieder einlesen." else "Alle Angaben als Text, zum Beispiel für eigene Skripte.")
-        if (format == Format.Pdf) PillButton("Drucken", Modifier.fillMaxWidth(), Ic.Printer, loading = busy == "print") { fetch("print") { f -> activity?.let { printPdf(it, r.name, f) } } }
+        BackTitle(stringResource(R.string.export_title), back)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { formats.forEach { f -> Chip(f.label.text(), f == format) { format = f } } }
+        if (format == Format.Pdf) SwitchRow(stringResource(R.string.export_photo), photo) { photo = it }
+        else Hint(if (format == Format.Zip) stringResource(R.string.export_archive_text) else stringResource(R.string.export_json_text))
+        if (format == Format.Pdf) PillButton(stringResource(R.string.export_print), Modifier.fillMaxWidth(), Ic.Printer, loading = busy == "print") { fetch("print") { f -> activity?.let { printPdf(it, r.name, f) } } }
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            PillButton("Teilen", Modifier.weight(1f), Ic.Share, loading = busy == "share", container = c.surfaceContainerHigh, content = c.onSurface) { fetch("share") { Files.share(ctx, it) } }
-            PillButton("Speichern", Modifier.weight(1f), Ic.Download, container = c.surfaceContainerHigh, content = c.onSurface) { save(name) { write(it) } }
+            PillButton(stringResource(R.string.action_share), Modifier.weight(1f), Ic.Share, loading = busy == "share", container = c.surfaceContainerHigh, content = c.onSurface) { fetch("share") { Files.share(ctx, it) } }
+            PillButton(stringResource(R.string.export_save), Modifier.weight(1f), Ic.Download, container = c.surfaceContainerHigh, content = c.onSurface) { save(name) { write(it) } }
         }
     }
 }
@@ -248,20 +255,20 @@ internal fun CookedTray(r: Recipe) {
     val parts = remember(r) { r.recipeIngredient.mapNotNull { it.referencedRecipe }.filter { it.id != null }.distinctBy { it.id } }
     val also = remember { mutableStateListOf<String>().apply { addAll(parts.mapNotNull { it.id }) } }
     Column(Modifier.padding(24.dp).verticalScroll(rememberScrollState()), Arrangement.spacedBy(14.dp)) {
-        MorphText("${day.friendly()} gekocht", style = MaterialTheme.typography.headlineMedium)
+        MorphText(when (day) { days[0] -> stringResource(R.string.made_today); days[1] -> stringResource(R.string.made_yesterday); else -> stringResource(R.string.made_on, day.friendly().text()) }, style = MaterialTheme.typography.headlineMedium)
         DayPicker(day, days) { day = it }
-        Field(note, { note = it }, "Wie war es? (optional)", singleLine = false, minLines = 2, maxLines = 6, keyboard = KeyboardOptions(KeyboardCapitalization.Sentences))
+        Field(note, { note = it }, stringResource(R.string.made_note), singleLine = false, minLines = 2, maxLines = 6, keyboard = KeyboardOptions(KeyboardCapitalization.Sentences))
         PhotoLine(photo) { photo = it }
-        parts.forEach { p -> SwitchRow("Auch „${p.name}“ merken", p.id in also) { on -> if (on) also += p.id!! else also -= p.id!! } }
-        PillButton("Festhalten", Modifier.fillMaxWidth(), Ic.CircleCheck, loading = busy) {
+        parts.forEach { p -> SwitchRow(stringResource(R.string.made_also, p.name.orEmpty()), p.id in also) { on -> if (on) also += p.id!! else also -= p.id!! } }
+        PillButton(stringResource(R.string.made_save), Modifier.fillMaxWidth(), Ic.CircleCheck, loading = busy) {
             busy = true
             app.scope.launch {
                 runCatching {
                     val at = if (day == LocalDate.now()) Instant.now() else day.atTime(LocalTime.of(18, 0)).atZone(ZoneId.systemDefault()).toInstant()
                     val up = photo?.let { withContext(Dispatchers.IO) { photoUpload(ctx, it) } }
                     app.store.cooked(r.id, r.slug, at, note.trim(), up)
-                    parts.filter { it.id in also && it.slug.isNotEmpty() }.forEach { p -> runCatching { app.store.cooked(p.id!!, p.slug, at, "Für ${r.name}") } }
-                }.onSuccess { app.store.touchRecipes(); app.store.say("Gemerkt, guten Appetit!"); tray.close() }.onFailure(app.store::fail)
+                    parts.filter { it.id in also && it.slug.isNotEmpty() }.forEach { p -> runCatching { app.store.cooked(p.id!!, p.slug, at, ctx.getString(R.string.made_part_of, r.name)) } }
+                }.onSuccess { app.store.touchRecipes(); app.store.say(R.string.made_done); tray.close() }.onFailure(app.store::fail)
                 busy = false
             }
         }
@@ -275,9 +282,9 @@ internal fun PhotoLine(photo: Any?, onPick: (android.net.Uri?) -> Unit) {
     val pick = rememberPhotoPicker { onPick(it) }
     if (photo != null) Box(Modifier.fillMaxWidth()) {
         AsyncImage(photo, null, Modifier.fillMaxWidth().heightIn(max = 200.dp).clip(RoundedCornerShape(16.dp)), contentScale = ContentScale.Crop)
-        RoundButton(Ic.X, "Foto entfernen", Modifier.align(Alignment.TopEnd).padding(8.dp), container = c.inverseSurface, tint = c.inverseOnSurface, size = 32.dp) { onPick(null) }
+        RoundButton(Ic.X, stringResource(R.string.photo_remove), Modifier.align(Alignment.TopEnd).padding(8.dp), container = c.inverseSurface, tint = c.inverseOnSurface, size = 32.dp) { onPick(null) }
     } else Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        PillButton("Kamera", Modifier.weight(1f), Ic.Camera, container = c.surfaceContainerHigh, content = c.onSurface, onClick = pick.camera)
-        PillButton("Galerie", Modifier.weight(1f), Ic.Image, container = c.surfaceContainerHigh, content = c.onSurface, onClick = pick.gallery)
+        PillButton(stringResource(R.string.photo_camera), Modifier.weight(1f), Ic.Camera, container = c.surfaceContainerHigh, content = c.onSurface, onClick = pick.camera)
+        PillButton(stringResource(R.string.photo_gallery), Modifier.weight(1f), Ic.Image, container = c.surfaceContainerHigh, content = c.onSurface, onClick = pick.gallery)
     }
 }

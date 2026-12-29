@@ -21,11 +21,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import app.mealie.client.MealieApp
+import app.mealie.client.R
 import app.mealie.client.data.Recipe
 import app.mealie.client.data.id
 import app.mealie.client.data.json
@@ -60,8 +62,8 @@ fun ActionsScreen() {
     val c = MaterialTheme.colorScheme
     val load = rememberLoad("actions") { all("households/recipe-actions") }
     val plus = remember { Anchor() }
-    LoadPage("Rezept-Aktionen", load, actions = { RoundButton(Ic.Plus, "Neue Aktion", Modifier.anchor(plus)) { tray.open(plus.rect) { ActionTray(null, load) } } }) { l ->
-        if (l.isEmpty()) item("e") { Empty(Ic.Zap, "Noch keine Aktionen", "Eine Aktion steht im Menü jedes Rezepts. Sie öffnet einen Link oder schickt das Rezept an ein anderes Programm.") }
+    LoadPage(stringResource(R.string.actions_title), load, actions = { RoundButton(Ic.Plus, stringResource(R.string.actions_new), Modifier.anchor(plus)) { tray.open(plus.rect) { ActionTray(null, load) } } }) { l ->
+        if (l.isEmpty()) item("e") { Empty(Ic.Zap, stringResource(R.string.actions_empty), stringResource(R.string.actions_empty_text)) }
         itemsIndexed(l, key = { _, x -> x.id }) { i, x ->
             val a = remember { Anchor() }
             GroupLine(i == 0, i == l.lastIndex, Modifier.anchor(a), { tray.open(a.rect) { ActionTray(x, load) } }) {
@@ -73,7 +75,7 @@ fun ActionsScreen() {
     }
 }
 
-private val Fields = listOf("url" to "Link zum Rezept", "id" to "Kennung", "slug" to "Kurzname", "servings" to "Portionen", "yieldQuantity" to "Ertrag", "yieldText" to "Ertrag als Text")
+private val Fields = listOf("url" to R.string.field_url, "id" to R.string.field_id, "slug" to R.string.field_slug, "servings" to R.string.field_servings, "yieldQuantity" to R.string.field_yield, "yieldText" to R.string.field_yield_text)
 
 @Composable
 private fun ActionTray(x: JsonObject?, load: Load<List<JsonObject>>) {
@@ -95,23 +97,23 @@ private fun ActionTray(x: JsonObject?, load: Load<List<JsonObject>>) {
         }
     }
     TrayPages(sure, { if (it) 1 else 0 }) { s ->
-        if (s && x != null) Confirm("„${x.str("title")}“ löschen?", "Die Aktion verschwindet aus dem Menü aller Rezepte.", "Löschen", back = { sure = false }) { app.api.call("DELETE", "households/recipe-actions/${x.id}"); tray.close(); changed() }
+        if (s && x != null) Confirm(stringResource(R.string.actions_delete_title, x.str("title")), stringResource(R.string.actions_delete_text), stringResource(R.string.action_delete), back = { sure = false }) { app.api.call("DELETE", "households/recipe-actions/${x.id}"); tray.close(); changed() }
         else Column(Modifier.padding(24.dp).verticalScroll(rememberScrollState()), Arrangement.spacedBy(12.dp)) {
-            Text(if (x == null) "Neue Aktion" else x.str("title"), style = MaterialTheme.typography.headlineMedium)
+            Text(if (x == null) stringResource(R.string.actions_new) else x.str("title"), style = MaterialTheme.typography.headlineMedium)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Chip("Link öffnen", type == "link") { type = "link" }
-                Chip("Rezept schicken", type == "post") { type = "post" }
+                Chip(stringResource(R.string.actions_type_link), type == "link") { type = "link" }
+                Chip(stringResource(R.string.actions_type_post), type == "post") { type = "post" }
             }
             Group {
-                TextRow("Name im Menü", title, { title = it }, hint = "An den Thermomix", divider = true, keyboard = KeyboardOptions(KeyboardCapitalization.Sentences))
-                TextRow("Adresse", url, { url = it }, hint = "https://", singleLine = false, keyboard = KeyboardOptions(keyboardType = KeyboardType.Uri, autoCorrectEnabled = false))
+                TextRow(stringResource(R.string.actions_name), title, { title = it }, hint = stringResource(R.string.actions_name_hint), divider = true, keyboard = KeyboardOptions(KeyboardCapitalization.Sentences))
+                TextRow(stringResource(R.string.hook_address), url, { url = it }, hint = "https://", singleLine = false, keyboard = KeyboardOptions(keyboardType = KeyboardType.Uri, autoCorrectEnabled = false))
             }
             if (type == "link") {
-                Hint("Diese Angaben setzt die App für jedes Rezept passend ein:")
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { Fields.forEach { (k, t) -> Chip(t, false, icon = Ic.Plus) { url += "\${$k}" } } }
-            } else Hint("Mealie schickt das ganze Rezept als JSON an diese Adresse.")
-            PillButton(if (x == null) "Anlegen" else "Sichern", Modifier.fillMaxWidth(), enabled = title.isNotBlank() && url.isNotBlank(), loading = busy) { save() }
-            if (x != null) MenuRow(Ic.Trash, "Löschen", c.error) { sure = true }
+                Hint(stringResource(R.string.actions_fields))
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { Fields.forEach { (k, t) -> Chip(stringResource(t), false, icon = Ic.Plus) { url += "\${$k}" } } }
+            } else Hint(stringResource(R.string.actions_post_text))
+            PillButton(if (x == null) stringResource(R.string.action_create) else stringResource(R.string.action_save), Modifier.fillMaxWidth(), enabled = title.isNotBlank() && url.isNotBlank(), loading = busy) { save() }
+            if (x != null) MenuRow(Ic.Trash, stringResource(R.string.action_delete), c.error) { sure = true }
         }
     }
 }
@@ -120,7 +122,7 @@ private val ShareField = Regex("""\$\{share-link-expires-seconds-(\d+)\}""")
 
 /** Führt eine Aktion für ein Rezept aus, so wie es die Weboberfläche täte. */
 internal suspend fun MealieApp.runAction(ctx: Context, a: JsonObject, r: Recipe, scale: Double) {
-    if (a.str("actionType") == "post") { api.call("POST", "households/recipe-actions/${a.id}/trigger/${r.slug}", json("recipe_scale" to scale)); store.say("„${a.str("title")}“ ist unterwegs"); return }
+    if (a.str("actionType") == "post") { api.call("POST", "households/recipe-actions/${a.id}/trigger/${r.slug}", json("recipe_scale" to scale)); store.say(R.string.actions_sent, a.str("title")); return }
     val home = session.baseUrl.orEmpty().trimEnd('/') + "/g/${store.user.value?.groupSlug}"
     var url = a.str("url")
     ShareField.findAll(url).map { it.value to it.groupValues[1].toLong() }.distinct().toList().forEach { (field, sec) ->
@@ -128,7 +130,7 @@ internal suspend fun MealieApp.runAction(ctx: Context, a: JsonObject, r: Recipe,
         url = url.replace(field, "$home/shared/r/${s.id}")
     }
     url = filled(url, r, "$home/r/${r.slug}", scale)
-    runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, url.toUri()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.onFailure { store.say("Keine App kann diesen Link öffnen.") }
+    runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, url.toUri()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.onFailure { store.say(R.string.actions_no_app) }
 }
 
 /** Setzt die Angaben des Rezepts in den Link einer Aktion ein, so wie es Mealie im Browser macht. */

@@ -4,6 +4,9 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.layout.height
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.res.stringResource
+import app.mealie.client.R
+import app.mealie.client.data.Quantities
 import app.mealie.client.ui.theme.divider
 import app.mealie.client.ui.theme.LocalOnCard
 import app.mealie.client.ui.theme.CardShape
@@ -130,12 +133,12 @@ fun Meta(icon: androidx.compose.ui.graphics.vector.ImageVector, text: String, co
 fun DishCard(recipe: RecipeSummary, source: String, modifier: Modifier = Modifier, ratio: Float = 0.86f, rating: Double? = recipe.rating) {
     val nav = LocalNav.current
     val r = remember(recipe, source) { recipe.route(source) }
-    Column(modifier.pressable(label = "Rezept öffnen", corner = 20.dp, light = Color.White.copy(alpha = 0.24f)) { nav.go(r) }.semantics(mergeDescendants = true) {}) {
+    Column(modifier.pressable(label = stringResource(R.string.action_open_recipe), corner = 20.dp, light = Color.White.copy(alpha = 0.24f)) { nav.go(r) }.semantics(mergeDescendants = true) {}) {
         DishImage(recipe.id, recipe.image, Modifier.shared("img-$source-${recipe.id}").fillMaxWidth().aspectRatio(ratio).clip(CardShape))
         Text(recipe.name, Modifier.padding(start = 4.dp, end = 4.dp, top = 10.dp), style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
         Row(Modifier.padding(start = 4.dp, top = 3.dp, bottom = 6.dp), Arrangement.spacedBy(12.dp)) {
-            recipe.timeLabel?.let { Meta(Ic.Clock, it) }
-            rating?.takeIf { it > 0 }?.let { Meta(Ic.Star, if (it % 1.0 == 0.0) it.toInt().toString() else "%.1f".format(it)) }
+            recipe.timeLabel?.let { Meta(Ic.Clock, it.text()) }
+            rating?.takeIf { it > 0 }?.let { Meta(Ic.Star, Quantities.number(it, 1)) }
         }
     }
 }
@@ -145,7 +148,7 @@ fun DishCard(recipe: RecipeSummary, source: String, modifier: Modifier = Modifie
 fun DishBanner(recipe: RecipeSummary, source: String, kicker: String?, modifier: Modifier = Modifier, corner: Dp = 24.dp, imageModifier: Modifier = Modifier) {
     val nav = LocalNav.current
     val r = remember(recipe, source) { recipe.route(source) }
-    Box(modifier.pressable(scale = 0.97f, label = "Rezept öffnen", corner = corner, light = Color.White.copy(alpha = 0.24f)) { nav.go(r) }.clip(RoundedCornerShape(corner)).semantics(mergeDescendants = true) {}) {
+    Box(modifier.pressable(scale = 0.97f, label = stringResource(R.string.action_open_recipe), corner = corner, light = Color.White.copy(alpha = 0.24f)) { nav.go(r) }.clip(RoundedCornerShape(corner)).semantics(mergeDescendants = true) {}) {
         Box(Modifier.shared("img-$source-${recipe.id}", stay = true).fillMaxSize().clip(RoundedCornerShape(corner))) {
             DishImage(recipe.id, recipe.image, Modifier.fillMaxSize().then(imageModifier))
         }
@@ -169,7 +172,7 @@ fun DishRow(recipe: RecipeSummary, modifier: Modifier = Modifier, source: String
         DishImage(recipe.id, recipe.image, img.size(60.dp).clip(RoundedCornerShape(14.dp)), MealieApi.ImageSize.Card)
         Column(Modifier.weight(1f), Arrangement.spacedBy(3.dp)) {
             Text(recipe.name, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            recipe.timeLabel?.let { Meta(Ic.Clock, it) }
+            recipe.timeLabel?.let { Meta(Ic.Clock, it.text()) }
         }
         trailing()
     }

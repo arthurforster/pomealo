@@ -1,5 +1,9 @@
 package app.mealie.client.ui.screens
 
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import app.mealie.client.R
+import app.mealie.client.ui.components.text
 import kotlinx.coroutines.delay
 import app.mealie.client.ui.components.RoundButton
 import app.mealie.client.ui.components.Pinned
@@ -200,11 +204,11 @@ private fun RecipesTab() {
     }
 
     Pinned("Pomealo", grid, actions = {
-        RoundButton(Ic.Search, "Suchen", Modifier.sharedContainer("search", 24.dp), size = 46.dp) { nav.go(Route.Search) }
+        RoundButton(Ic.Search, stringResource(R.string.action_search), Modifier.sharedContainer("search", 24.dp), size = 46.dp) { nav.go(Route.Search) }
         Box(
-            Modifier.anchor(filterAnchor).pressable(scale = 0.86f, label = "Filter") { tray.open(filterAnchor.rect) { FilterTray(vm.query, app.store) { vm.set(it) } } }
+            Modifier.anchor(filterAnchor).pressable(scale = 0.86f, label = stringResource(R.string.home_filter)) { tray.open(filterAnchor.rect) { FilterTray(vm.query, app.store) { vm.set(it) } } }
                 .size(46.dp).then(if (q.activeFilters > 0) Modifier.luminous(c.primary, CircleShape) else Modifier.glass(CircleShape)), Alignment.Center,
-        ) { Icon(Ic.SlidersHorizontal, "Filter", Modifier.size(20.dp), if (q.activeFilters > 0) c.onPrimary else c.onSurface) }
+        ) { Icon(Ic.SlidersHorizontal, stringResource(R.string.home_filter), Modifier.size(20.dp), if (q.activeFilters > 0) c.onPrimary else c.onSurface) }
     }) { top ->
     Box(Modifier.fillMaxSize().nestedScroll(pull)) {
         LazyVerticalStaggeredGrid(
@@ -217,14 +221,14 @@ private fun RecipesTab() {
         ) {
             item("head", "head", StaggeredGridItemSpan.FullLine) {
                 MorphText(
-                    (user?.firstName?.let { "Was kochst du heute, $it?" } ?: "Was kochst du heute?") + if (vm.all > 1) " ${vm.all} Rezepte warten." else "",
+                    (user?.firstName?.let { stringResource(R.string.home_greeting_named, it) } ?: stringResource(R.string.home_greeting)) + if (vm.all > 1) " " + pluralStringResource(R.plurals.home_recipes_waiting, vm.all, vm.all) else "",
                     Modifier.padding(start = 4.dp), style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant,
                 )
             }
             if (vm.today.isNotEmpty() && q.activeFilters == 0) item("today", "today", StaggeredGridItemSpan.FullLine) { Today(vm.today) }
             if (vm.categories.isNotEmpty()) item("cats", "cats", StaggeredGridItemSpan.FullLine) {
                 LazyRow(Modifier.bleed(16), horizontalArrangement = Arrangement.spacedBy(8.dp), contentPadding = PaddingValues(horizontal = 16.dp)) {
-                    item { Chip("Favoriten", q.favoritesOf != null, icon = Ic.Heart) { vm.set(q.copy(favoritesOf = if (q.favoritesOf == null) favorites else null)) } }
+                    item { Chip(stringResource(R.string.home_favorites), q.favoritesOf != null, icon = Ic.Heart) { vm.set(q.copy(favoritesOf = if (q.favoritesOf == null) favorites else null)) } }
                     items(vm.categories, key = { it.id }) { o ->
                         Chip(o.name, o.slug in q.categories) { vm.set(q.copy(categories = if (o.slug in q.categories) emptySet() else setOf(o.slug))) }
                     }
@@ -234,7 +238,7 @@ private fun RecipesTab() {
             item("title", "title", StaggeredGridItemSpan.FullLine) {
                 Box(Modifier.padding(top = 8.dp)) {
                     MorphText(
-                        when { q.favoritesOf != null -> "Deine Favoriten"; q.categories.size == 1 -> vm.categories.firstOrNull { it.slug in q.categories }?.name ?: "Auswahl"; else -> q.sort.label },
+                        when { q.favoritesOf != null -> stringResource(R.string.home_your_favorites); q.categories.size == 1 -> vm.categories.firstOrNull { it.slug in q.categories }?.name ?: stringResource(R.string.home_selection); else -> stringResource(q.sort.label) },
                         style = MaterialTheme.typography.headlineSmall,
                     )
                 }
@@ -246,9 +250,9 @@ private fun RecipesTab() {
             } else if (pager.items.isEmpty()) {
                 item("empty", "empty", StaggeredGridItemSpan.FullLine) {
                     val e = pager.error
-                    if (e != null) Empty(Ic.CloudOff, "Keine Verbindung", e.readable(), action = "Erneut versuchen") { vm.refresh() }
-                    else if (q.activeFilters > 0) Empty(Ic.Search, "Nichts gefunden", "Mit diesen Filtern gibt es kein Rezept.", action = "Filter entfernen") { vm.set(RecipeQuery(sort = q.sort)) }
-                    else Empty(Ic.CookingPot, "Noch keine Rezepte", "Tippe auf das Plus und hol dir dein erstes Gericht, zum Beispiel aus einem Foto oder Link.")
+                    if (e != null) Empty(Ic.CloudOff, stringResource(R.string.state_offline), e.readable().text(), action = stringResource(R.string.action_retry)) { vm.refresh() }
+                    else if (q.activeFilters > 0) Empty(Ic.Search, stringResource(R.string.state_nothing_found), stringResource(R.string.home_filter_empty), action = stringResource(R.string.home_filter_clear)) { vm.set(RecipeQuery(sort = q.sort)) }
+                    else Empty(Ic.CookingPot, stringResource(R.string.home_empty), stringResource(R.string.home_empty_text))
                 }
             }
             if (vm.ready) itemsIndexed(pager.items, { _, r -> r.id }, { _, _ -> "dish" }) { i, r ->
@@ -277,14 +281,14 @@ fun Modifier.bleed(dp: Int) = layout { m, c ->
 private fun Today(entries: List<PlanEntry>) {
     val state = rememberPagerState { entries.size }
     Column {
-        SectionTitle("Heute", Modifier.padding(top = 8.dp, bottom = 12.dp))
+        SectionTitle(stringResource(R.string.home_today), Modifier.padding(top = 8.dp, bottom = 12.dp))
         HorizontalPager(state, Modifier.bleed(16), contentPadding = PaddingValues(horizontal = 16.dp), pageSpacing = 10.dp, key = { entries[it].id }) { i ->
             val e = entries[i]
             Box(Modifier.padding(bottom = 14.dp).fillMaxWidth().aspectRatio(1.08f).graphicsLayer {
                 val o = state.offset(i).absoluteValue.coerceIn(0f, 1f); val s = 1f - o * 0.07f; scaleX = s; scaleY = s
             }.floating(RoundedCornerShape(24.dp))) {
             DishBanner(
-                e.recipe!!, "today${e.id}", e.entryType.label, Modifier.fillMaxSize(),
+                e.recipe!!, "today${e.id}", stringResource(e.entryType.label), Modifier.fillMaxSize(),
                 imageModifier = Modifier.graphicsLayer { scaleX = BANNER_ZOOM; scaleY = BANNER_ZOOM; translationX = state.offset(i) * size.width * 0.09f },
             )
             }
@@ -300,7 +304,7 @@ private fun Books(books: List<Cookbook>, covers: Map<String, Pair<RecipeSummary?
     val nav = LocalNav.current
     val c = MaterialTheme.colorScheme
     Column {
-        SectionTitle("Kochbücher", Modifier.padding(top = 8.dp, bottom = 12.dp))
+        SectionTitle(stringResource(R.string.home_cookbooks), Modifier.padding(top = 8.dp, bottom = 12.dp))
         LazyRow(Modifier.bleed(16), horizontalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(horizontal = 16.dp)) {
             itemsIndexed(books, key = { _, b -> b.id }) { _, b ->
                 val cover = covers[b.id]
@@ -310,7 +314,7 @@ private fun Books(books: List<Cookbook>, covers: Map<String, Pair<RecipeSummary?
                         if (r != null) DishImage(r.id, r.image, Modifier.fillMaxSize(), description = null) else Icon(Ic.BookOpen, null, Modifier.size(34.dp), c.outline)
                     }
                     Text(b.name, Modifier.padding(start = 4.dp, top = 9.dp), style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    if (cover != null) Text(if (cover.second == 1) "1 Rezept" else "${cover.second} Rezepte", Modifier.padding(start = 4.dp), c.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+                    if (cover != null) Text(pluralStringResource(R.plurals.recipes_count, cover.second, cover.second), Modifier.padding(start = 4.dp), c.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
                 }
             }
         }

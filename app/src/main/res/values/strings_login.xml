@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sign-in screens. A line break in a title keeps it on two short lines, place it where it reads well. -->
+    <!-- Short message. -->
+    <string name="login_canceled">Sign-in canceled</string>
+    <!-- Error. -->
+    <string name="login_wrong_link">This isn’t the link from the email. Copy all of it and paste it here.</string>
+    <!-- Error. 1 is the reason as a full sentence, 2 the address it was about, for example 192.168.0.5. -->
+    <string name="login_error_address">%1$s (%2$s)</string>
+    <!-- Large title of the first screen. -->
+    <string name="login_address_title">Where is your\nMealie?</string>
+    <string name="login_address_text">Enter the address you use to open Mealie in the browser, or paste your invitation.</string>
+    <!-- Large title of the screen with the password. Two short lines. -->
+    <string name="login_welcome">Good to\nsee you</string>
+    <!-- Text field. -->
+    <string name="login_user">Email or username</string>
+    <!-- Text field instead of the password. -->
+    <string name="login_api_token">API token</string>
+    <!-- Text field. -->
+    <string name="login_password">Password</string>
+    <!-- Spoken label of the eye. -->
+    <string name="login_show_password">Show password</string>
+    <!-- Link below an error: opens the settings of the phone. -->
+    <string name="login_open_settings">Open settings</string>
+    <!-- Verb, button. -->
+    <string name="login_connect">Connect</string>
+    <!-- The same button while it is working. -->
+    <string name="login_connecting">Connecting</string>
+    <!-- Verb, button. -->
+    <string name="login_sign_in">Sign in</string>
+    <!-- The same button while it is working. -->
+    <string name="login_signing_in">Signing in</string>
+    <!-- 1 is the name of a sign-in service, for example Authentik, 2 a version number. -->
+    <string name="login_oidc_later">“%1$s” works in the app from Mealie %2$s on. Until then, use your password or an API token.</string>
+    <!-- Button. The placeholder is the name of a sign-in service, for example Authentik. -->
+    <string name="login_oidc">Continue with %1$s</string>
+    <!-- Link. -->
+    <string name="login_forgot">Forgot your password?</string>
+    <!-- Link. -->
+    <string name="login_new_account">Create new account</string>
+    <!-- Link. -->
+    <string name="login_use_password">Sign in with password</string>
+    <!-- Link. -->
+    <string name="login_use_token">Sign in with API token</string>
+
+    <!-- Creating an account. -->
+    <!-- Large title. -->
+    <string name="register_title">Come cook with us</string>
+    <string name="register_invited">You’re invited. Create an account and off you go.</string>
+    <string name="register_text">Create an account and your household.</string>
+    <!-- Text field. -->
+    <string name="register_name">Your name</string>
+    <!-- Text field. -->
+    <string name="register_user">Username</string>
+    <!-- Text field. -->
+    <string name="register_mail">Email</string>
+    <!-- Text field. -->
+    <string name="register_home">Name of your household</string>
+    <!-- Switch: Mealie fills in common ones. -->
+    <string name="register_seed">Start with foods and units</string>
+    <!-- Button. -->
+    <string name="register_button">Create account</string>
+
+    <!-- Forgotten password. -->
+    <!-- Large title. -->
+    <string name="forgot_title">Forgot your\npassword?</string>
+    <string name="forgot_text">Mealie sends you a link to choose a new one.</string>
+    <!-- Text field: your email address. -->
+    <string name="forgot_mail">Your email</string>
+    <!-- Button. -->
+    <string name="forgot_button">Send link</string>
+    <!-- Large title. -->
+    <string name="reset_title">New password</string>
+    <string name="reset_text">Check your inbox. Copy the link from the email and paste it here.</string>
+    <string name="reset_text_link">After that you’re signed in right away.</string>
+    <!-- Text field. -->
+    <string name="reset_link">Link from the email</string>
+    <!-- Button. -->
+    <string name="reset_button">Save password</string>
+    <!-- Link. -->
+    <string name="login_back">Back to sign-in</string>
+</resources>

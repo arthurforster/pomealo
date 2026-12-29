@@ -1,11 +1,14 @@
 package app.mealie.client.data
 
-enum class Sort(val label: String, val field: String, val direction: String) {
-    Newest("Neueste zuerst", "created_at", "desc"),
-    Name("Alphabetisch", "name", "asc"),
-    Rating("Beste Bewertung", "rating", "desc"),
-    LastMade("Zuletzt gekocht", "last_made", "desc"),
-    Random("Überrasch mich", "random", "asc"),
+import androidx.annotation.StringRes
+import app.mealie.client.R
+
+enum class Sort(@param:StringRes val label: Int, val field: String, val direction: String) {
+    Newest(R.string.sort_newest, "created_at", "desc"),
+    Name(R.string.sort_name, "name", "asc"),
+    Rating(R.string.sort_rating, "rating", "desc"),
+    LastMade(R.string.sort_last_made, "last_made", "desc"),
+    Random(R.string.sort_random, "random", "asc"),
 }
 
 data class RecipeQuery(

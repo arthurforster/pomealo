@@ -1,1 +1,123 @@
-<resources><string name="app_name">Pomealo</string><string name="share_label">In Pomealo speichern</string></resources>
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App-wide. Do not translate the product names Pomealo, Mealie, OpenAI, Google and so on. -->
+    <string name="app_name" translatable="false">Pomealo</string>
+
+    <!-- Tag of the language these files are written in, as in "fr" or "pt-BR". The app uses it to pick the right date and number formats. Set it to your own language, never translate it like a word. -->
+    <string name="language_tag">en</string>
+
+    <!-- Buttons and symbols used on many screens. All of them are verbs or commands unless noted, and space is tight. -->
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_save">Save</string>
+    <!-- Verb. Placeholder in search fields and spoken label of the magnifying glass. -->
+    <string name="action_search">Search</string>
+    <!-- Spoken label of the arrow in the page header: go to the previous page. -->
+    <string name="action_back">Back</string>
+    <string name="action_retry">Try again</string>
+    <!-- Button that confirms a choice or a typed value and closes the sheet. -->
+    <string name="action_apply">Apply</string>
+    <!-- Verb: send a file or text to another app. -->
+    <string name="action_share">Share</string>
+    <!-- Verb. Spoken label of the small x that empties a text field. -->
+    <string name="action_clear_input">Clear</string>
+    <!-- Spoken label of the three dots that open a menu with more actions. -->
+    <string name="action_more">More</string>
+    <!-- Verb. -->
+    <string name="action_edit">Edit</string>
+    <!-- Verb: take something out of a list without destroying it. -->
+    <string name="action_remove">Remove</string>
+    <!-- Verb: go on to the next step. -->
+    <string name="action_continue">Continue</string>
+    <!-- Verb, button that creates what was just entered. -->
+    <string name="action_create">Create</string>
+    <!-- Verb. -->
+    <string name="action_send">Send</string>
+    <!-- Verb, row, button or spoken label. -->
+    <string name="action_copy_link">Copy link</string>
+    <!-- Verb, button. -->
+    <string name="action_share_link">Share link</string>
+    <!-- Spoken when a recipe card gets focus: what a tap does. -->
+    <string name="action_open_recipe">Open recipe</string>
+    <!-- Verb: try out whether a connection or address works. -->
+    <string name="action_test">Test</string>
+    <string name="action_open_browser">Open in browser</string>
+    <!-- Short message after changes were saved. -->
+    <string name="message_saved">Saved</string>
+    <!-- Short message. -->
+    <string name="message_link_copied">Link copied</string>
+
+    <!-- Picker sheet with a search field, used for foods, units, categories and more. -->
+    <!-- Placeholder of the search field when a missing entry can be created right there. -->
+    <string name="choose_search_or_create">Search or create</string>
+    <!-- Row or chip that creates what was typed. The placeholder is the typed text, for example “Oat milk”. -->
+    <string name="choose_create">Create “%1$s”</string>
+    <!-- Spoken label of the check mark next to the current choice. -->
+    <string name="choose_selected">Selected</string>
+    <string name="choose_nothing_found">Nothing found.</string>
+    <string name="choose_nothing_yet">There is nothing to choose from yet.</string>
+
+    <!-- Titles of full-page states while something could not be loaded. -->
+    <!-- Title. The reason follows below as its own sentence. -->
+    <string name="state_not_loaded">Couldn’t load</string>
+    <!-- Title or short status line. -->
+    <string name="state_offline">No connection</string>
+    <!-- Title when a search or filter has no result. -->
+    <string name="state_nothing_found">Nothing found</string>
+
+    <!-- Words that name the same thing everywhere. -->
+    <!-- Value at the end of a settings row: the feature is switched on. -->
+    <string name="word_on">On</string>
+    <!-- Value at the end of a settings row: the feature is switched off. -->
+    <string name="word_off">Off</string>
+    <!-- Value at the end of a row: nothing has been chosen. -->
+    <string name="word_none">None</string>
+    <!-- Label of a text field. -->
+    <string name="word_name">Name</string>
+    <!-- Label of a text field for a short free text. -->
+    <string name="word_note">Note</string>
+    <!-- Label of a text field: the headline of an entry. -->
+    <string name="word_title">Title</string>
+    <!-- Label of a text field. -->
+    <string name="word_description">Description</string>
+    <!-- Heading. Recipe categories as in Mealie, such as Dinner or Dessert. -->
+    <string name="word_categories">Categories</string>
+    <!-- Heading. Recipe tags as in Mealie. -->
+    <string name="word_tags">Tags</string>
+    <!-- Heading. -->
+    <string name="word_recipes">Recipes</string>
+    <!-- Chip: no restriction. -->
+    <string name="word_everyone">All</string>
+    <!-- Small label below a number, noun in the plural: how many portions the recipe makes. Space is tight. -->
+    <string name="servings">Servings</string>
+    <!-- Last item of a list of recipe names that got too long: “Soup, Bread and 3 more”. -->
+    <plurals name="recipe_list_and_more">
+        <item quantity="one">%1$d more</item>
+        <item quantity="other">%1$d more</item>
+    </plurals>
+
+    <!-- Time spans. They must stay short, and the abbreviation must be listed for your language in TimeWords.kt so the app can read it back. -->
+    <!-- Days, abbreviated: 2 d -->
+    <string name="duration_days">%1$d d</string>
+    <!-- Hours, abbreviated: 1 hr -->
+    <string name="duration_hours">%1$d hr</string>
+    <!-- Minutes, abbreviated: 45 min -->
+    <string name="duration_minutes">%1$d min</string>
+    <!-- Seconds, abbreviated: 30 sec -->
+    <string name="duration_seconds">%1$d sec</string>
+
+    <!-- Days close to today. They stand alone or before a time (“Today, 6:30 PM”), so start them with a capital letter if your language does that. -->
+    <string name="date_today">Today</string>
+    <string name="date_yesterday">Yesterday</string>
+    <string name="date_tomorrow">Tomorrow</string>
+
+    <!-- Saving, picking and taking files and photos. -->
+    <!-- Short message while a file is written to the phone. -->
+    <string name="file_saving">Saving</string>
+    <!-- Short message: the file is on the phone now. -->
+    <string name="file_saved">Saved</string>
+    <!-- Short message when no file picker is installed. -->
+    <string name="file_no_app">This phone has no app for files</string>
+    <!-- Short message. -->
+    <string name="file_no_camera">No camera app found</string>
+</resources>

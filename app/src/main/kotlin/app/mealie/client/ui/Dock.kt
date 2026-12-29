@@ -1,7 +1,12 @@
 package app.mealie.client.ui
 
+import androidx.annotation.StringRes
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.res.stringResource
+import app.mealie.client.R
+import app.mealie.client.data.Txt
+import app.mealie.client.ui.components.text
 import app.mealie.client.ui.theme.luminous
 import app.mealie.client.ui.theme.glass
 import androidx.compose.animation.AnimatedContent
@@ -84,7 +89,7 @@ import dev.chrisbanes.haze.HazeState
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-enum class Tab(val label: String) { Recipes("Rezepte"), Plan("Planer"), Shopping("Einkauf"), More("Mehr") }
+enum class Tab(@param:StringRes val label: Int) { Recipes(R.string.tab_recipes), Plan(R.string.tab_plan), Shopping(R.string.tab_shopping), More(R.string.tab_more) }
 
 /**
  * Schwebende Glasleiste, das Plus daneben als eigener Leuchtknopf. Eine ruhige graue Fläche markiert den aktiven
@@ -157,12 +162,13 @@ fun Dock(tab: Tab, onTab: (Tab) -> Unit, onAgain: (Tab) -> Unit, onCreate: (Anch
                         }
                     }
                 }.background(if (dark) Color(0xFFEDEDEF) else Color(0xFF1B1D21), CircleShape).padding(horizontal = 14.dp, vertical = 7.dp),
-            ) { MorphText(hover.label, style = MaterialTheme.typography.labelLarge, color = if (dark) Color(0xFF111214) else Color.White) }
+            ) { MorphText(stringResource(hover.label), style = MaterialTheme.typography.labelLarge, color = if (dark) Color(0xFF111214) else Color.White) }
         }
         val a = remember { Anchor() }
+        val create = stringResource(R.string.dock_create)
         Box(
-            Modifier.anchor(a).pressable(scale = 0.88f, label = "Rezept anlegen", light = Color.White.copy(alpha = 0.5f)) { onCreate(a) }
-                .semantics { contentDescription = "Rezept anlegen" }.size(62.dp).luminous(c.primary, CircleShape),
+            Modifier.anchor(a).pressable(scale = 0.88f, label = create, light = Color.White.copy(alpha = 0.5f)) { onCreate(a) }
+                .semantics { contentDescription = create }.size(62.dp).luminous(c.primary, CircleShape),
             Alignment.Center,
         ) { Icon(Ic.Plus, null, Modifier.size(27.dp), Color.White) }
     }
@@ -184,7 +190,7 @@ private fun DockItem(t: Tab, current: Tab, onTab: (Tab) -> Unit, modifier: Modif
         Arrangement.Center, Alignment.CenterHorizontally,
     ) {
         TabIcon(t, { lit.value }, { kick.value }, { tint.value }, paper, Modifier.size(24.dp))
-        Text(t.label, Modifier.padding(top = 2.dp), style = MaterialTheme.typography.labelSmall, color = tint.value, maxLines = 1)
+        Text(stringResource(t.label), Modifier.padding(top = 2.dp), style = MaterialTheme.typography.labelSmall, color = tint.value, maxLines = 1)
     }
 }
 
@@ -197,7 +203,7 @@ fun rememberNow(active: Boolean): Long {
 }
 
 private sealed interface Isle {
-    data class Message(val text: String) : Isle
+    data class Message(val text: Txt) : Isle
     data class Work(val s: ImportState) : Isle
     data object Timers : Isle
 }
@@ -208,7 +214,7 @@ private sealed interface Isle {
  */
 @Composable
 fun Island(
-    message: String?, import: ImportState, showImport: Boolean, timers: List<CookTimer>,
+    message: Txt?, import: ImportState, showImport: Boolean, timers: List<CookTimer>,
     onImport: (Anchor) -> Unit, onTimers: (Anchor) -> Unit, haze: HazeState, modifier: Modifier = Modifier,
 ) {
     val c = MaterialTheme.colorScheme
@@ -239,7 +245,7 @@ fun Island(
             Arrangement.spacedBy(11.dp), Alignment.CenterVertically,
         ) {
             when (s) {
-                is Isle.Message -> Text(s.text, Modifier.padding(vertical = 5.dp), Color.White, style = MaterialTheme.typography.titleSmall, maxLines = 3)
+                is Isle.Message -> Text(s.text.text(), Modifier.padding(vertical = 5.dp), Color.White, style = MaterialTheme.typography.titleSmall, maxLines = 3)
                 is Isle.Work -> ImportLine(s.s)
                 Isle.Timers -> TimerLine(timers)
             }
@@ -260,9 +266,9 @@ private fun ImportLine(s: ImportState) {
     }
     MorphText(
         when (s) {
-            is ImportState.Working -> s.message.trimEnd('.', '…').take(34)
-            is ImportState.Done -> "Rezept ist fertig"
-            else -> if (failed) "Import hat nicht geklappt" else ""
+            is ImportState.Working -> s.message.text().trimEnd('.', '…').take(34)
+            is ImportState.Done -> stringResource(R.string.island_import_done)
+            else -> if (failed) stringResource(R.string.island_import_failed) else ""
         },
         style = MaterialTheme.typography.titleSmall, color = Color.White,
     )
@@ -281,7 +287,7 @@ private fun TimerLine(timers: List<CookTimer>) {
         drawCircle(Color.White.copy(alpha = 0.18f), size.minDimension / 2 - w / 2, style = Stroke(w))
         drawArc(accent, -90f, 360f * if (done) 1f else p, false, Offset(w / 2, w / 2), Size(size.width - w, size.height - w), style = Stroke(w, cap = StrokeCap.Round))
     }
-    MorphText(if (done) "Fertig" else Durations.clock((t.leftMillis(now) + 999) / 1000), style = NumberStyle.merge(MaterialTheme.typography.titleMedium.copy(fontFamily = NumberStyle.fontFamily)), color = Color.White, mode = if (done) MorphMode.Letters else MorphMode.Digits)
+    MorphText(if (done) stringResource(R.string.timer_finished) else Durations.clock((t.leftMillis(now) + 999) / 1000), style = NumberStyle.merge(MaterialTheme.typography.titleMedium.copy(fontFamily = NumberStyle.fontFamily)), color = Color.White, mode = if (done) MorphMode.Letters else MorphMode.Digits)
     Text(t.label, Modifier.widthIn(max = 150.dp), Color.White.copy(alpha = 0.72f), style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
     if (timers.size > 1) Text("+${timers.size - 1}", style = MaterialTheme.typography.labelMedium, color = Color.White.copy(alpha = 0.72f))
 }

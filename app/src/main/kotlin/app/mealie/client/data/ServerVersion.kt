@@ -1,6 +1,6 @@
 package app.mealie.client.data
 
-import java.io.IOException
+import app.mealie.client.R
 
 /** Version eines Mealie-Servers, z. B. „v3.33.0“. */
 data class ServerVersion(val major: Int, val minor: Int, val patch: Int = 0) : Comparable<ServerVersion> {
@@ -59,4 +59,4 @@ enum class Feature(val since: ServerVersion) {
 infix fun ServerVersion?.supports(feature: Feature) = this == null || this >= feature.since
 
 class ServerTooOld(version: ServerVersion) :
-    IOException("Dein Mealie ist noch auf Version $version. Pomealo braucht mindestens ${ServerVersion.OLDEST}.")
+    TellingException(txt(R.string.error_server_too_old, version, ServerVersion.OLDEST))

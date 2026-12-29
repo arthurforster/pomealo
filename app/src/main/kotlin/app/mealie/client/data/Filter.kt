@@ -1,38 +1,52 @@
 package app.mealie.client.data
 
+import androidx.annotation.StringRes
+import app.mealie.client.R
 import kotlinx.serialization.json.JsonObject
 import java.time.LocalDate
 
 /** Womit Kochbücher und Würfelregeln Rezepte auswählen können. */
-enum class RuleField(val key: String, val label: String, val kind: Kind, val source: String = "") {
-    Category("recipe_category.id", "Kategorie", Kind.Pick, "organizers/categories"),
-    Tag("tags.id", "Tag", Kind.Pick, "organizers/tags"),
-    Food("recipe_ingredient.food.id", "Zutat", Kind.Pick, "foods"),
-    FoodLabel("recipe_ingredient.food.label_id", "Zutaten-Kategorie", Kind.Pick, "groups/labels"),
-    Tool("tools.id", "Küchengerät", Kind.Pick, "organizers/tools"),
-    Household("household_id", "Haushalt", Kind.Pick, "groups/households"),
-    Owner("user_id", "Gehört", Kind.Pick, "groups/members"),
-    Favorite("favorited_by.id", "Lieblingsrezept von", Kind.Pick, "groups/members"),
-    Rating("rating", "Bewertung", Kind.Number),
-    Time("total_time_seconds", "Gesamtzeit", Kind.Duration),
-    LastMade("last_made", "Zuletzt gekocht", Kind.Ago),
-    Created("created_at", "Angelegt", Kind.Date),
-    Updated("updated_at", "Geändert", Kind.Date);
+enum class RuleField(val key: String, @param:StringRes val label: Int, val kind: Kind, val source: String = "") {
+    Category("recipe_category.id", R.string.filter_field_category, Kind.Pick, "organizers/categories"),
+    Tag("tags.id", R.string.filter_field_tag, Kind.Pick, "organizers/tags"),
+    Food("recipe_ingredient.food.id", R.string.filter_field_food, Kind.Pick, "foods"),
+    FoodLabel("recipe_ingredient.food.label_id", R.string.filter_field_food_label, Kind.Pick, "groups/labels"),
+    Tool("tools.id", R.string.filter_field_tool, Kind.Pick, "organizers/tools"),
+    Household("household_id", R.string.filter_field_household, Kind.Pick, "groups/households"),
+    Owner("user_id", R.string.filter_field_owner, Kind.Pick, "groups/members"),
+    Favorite("favorited_by.id", R.string.filter_field_favorite, Kind.Pick, "groups/members"),
+    Rating("rating", R.string.filter_field_rating, Kind.Number),
+    Time("total_time_seconds", R.string.filter_field_time, Kind.Duration),
+    LastMade("last_made", R.string.filter_field_last_made, Kind.Ago),
+    Created("created_at", R.string.filter_field_created, Kind.Date),
+    Updated("updated_at", R.string.filter_field_updated, Kind.Date);
 
     enum class Kind(val ops: List<String>) {
         Pick(listOf("IN", "NOT IN", "CONTAINS ALL")), Number(listOf(">=", "<=", "=", "<>", ">", "<", "IS", "IS NOT")), Duration(listOf("<=", ">=", "<", ">", "IS", "IS NOT")),
         Ago(listOf("<=", ">=", "IS", "IS NOT")), Date(listOf(">=", "<=", "=", "<>", ">", "<")),
     }
 
-    fun op(o: String) = when (kind) {
-        Kind.Pick -> when (o) { "IN" -> "eins davon"; "NOT IN" -> "keins davon"; else -> "alle davon" }
-        Kind.Ago -> when (o) { "<=" -> "länger her als"; ">=" -> "in den letzten"; "IS" -> "noch nie"; else -> "schon mal" }
-        Kind.Date -> when (o) { ">=" -> "ab dem"; "<=" -> "bis zum"; "=" -> "am"; "<>" -> "nicht am"; ">" -> "nach dem"; else -> "vor dem" }
-        else -> when (o) { ">=" -> "mindestens"; "<=" -> "höchstens"; "=" -> "genau"; "<>" -> "nicht"; ">" -> "mehr als"; "<" -> "weniger als"; "IS" -> "nicht angegeben"; else -> "angegeben" }
+    @StringRes
+    fun op(o: String): Int = when (kind) {
+        Kind.Pick -> when (o) { "IN" -> R.string.filter_op_any_of; "NOT IN" -> R.string.filter_op_none_of; else -> R.string.filter_op_all_of }
+        Kind.Ago -> when (o) { "<=" -> R.string.filter_op_longer_ago; ">=" -> R.string.filter_op_in_last; "IS" -> R.string.filter_op_never; else -> R.string.filter_op_ever }
+        Kind.Date -> when (o) { ">=" -> R.string.filter_op_from; "<=" -> R.string.filter_op_until; "=" -> R.string.filter_op_on; "<>" -> R.string.filter_op_not_on; ">" -> R.string.filter_op_after; else -> R.string.filter_op_before }
+        else -> when (o) {
+            ">=" -> R.string.filter_op_at_least; "<=" -> R.string.filter_op_at_most; "=" -> R.string.filter_op_exactly; "<>" -> R.string.filter_op_not
+            ">" -> R.string.filter_op_more; "<" -> R.string.filter_op_less; "IS" -> R.string.filter_op_unset; else -> R.string.filter_op_set
+        }
+    }
+
+    /** Derselbe Vergleich mit Platz für den Wert. [Kind.Ago] zählt Tage und hat eigene Formen. */
+    @StringRes
+    fun line(o: String): Int = when (kind) {
+        Kind.Pick -> when (o) { "IN" -> R.string.filter_line_any_of; "NOT IN" -> R.string.filter_line_none_of; else -> R.string.filter_line_all_of }
+        Kind.Date -> when (o) { ">=" -> R.string.filter_line_from; "<=" -> R.string.filter_line_until; "=" -> R.string.filter_line_on; "<>" -> R.string.filter_line_not_on; ">" -> R.string.filter_line_after; else -> R.string.filter_line_before }
+        else -> when (o) { ">=" -> R.string.filter_line_at_least; "<=" -> R.string.filter_line_at_most; "=" -> R.string.filter_line_exactly; "<>" -> R.string.filter_line_not; ">" -> R.string.filter_line_more; else -> R.string.filter_line_less }
     }
 }
 
-/** Eine Bedingung. Felder, die die App nicht kennt, bleiben unverändert erhalten. */
+/** Eine Bedingung. Felder@, die die App nicht kennt, bleiben unverändert erhalten. */
 data class Rule(val attr: String, val op: String, val values: List<String>, val list: Boolean, val or: Boolean = false, val left: String = "", val right: String = "", val quoted: Boolean = true) {
     val field get() = RuleField.entries.firstOrNull { it.key == attr }
     val empty get() = op == "IS" || op == "IS NOT"

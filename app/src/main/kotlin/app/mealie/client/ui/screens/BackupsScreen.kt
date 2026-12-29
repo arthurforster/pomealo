@@ -18,9 +18,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import app.mealie.client.R
+import app.mealie.client.data.Txt
 import app.mealie.client.data.list
+import app.mealie.client.data.moment
 import app.mealie.client.data.name
+import app.mealie.client.data.plain
 import app.mealie.client.data.rememberPickFile
 import app.mealie.client.data.rememberSaveAs
 import app.mealie.client.data.stamp
@@ -42,6 +47,7 @@ import app.mealie.client.ui.components.SwitchRow
 import app.mealie.client.ui.components.TrayPages
 import app.mealie.client.ui.components.anchor
 import app.mealie.client.ui.components.rememberLoad
+import app.mealie.client.ui.components.text
 import app.mealie.client.ui.theme.Ic
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonObject
@@ -51,39 +57,39 @@ fun BackupsScreen() {
     val app = LocalApp.current
     val tray = LocalTray.current
     val c = MaterialTheme.colorScheme
-    val save = rememberSaveAs("application/zip") { app.store.say("Sicherung gespeichert") }
+    val save = rememberSaveAs("application/zip") { app.store.say(R.string.backup_saved) }
     val load = rememberLoad("backups") { one("admin/backups").list("imports") }
     var busy by remember { mutableStateOf(false) }
     var sending by remember { mutableStateOf(false) }
     val pick = rememberPickFile { f ->
-        if (f.extension.lowercase() != "zip") { app.store.say("Das ist keine Sicherung. Mealie packt sie als Zip-Datei."); return@rememberPickFile }
+        if (f.extension.lowercase() != "zip") { app.store.say(R.string.backup_no_zip); return@rememberPickFile }
         sending = true
-        app.scope.launch { runCatching { app.api.upload("POST", "admin/backups/upload", "archive", f.name, f.body()) }.onSuccess { app.store.say("Sicherung hochgeladen") }.onFailure(app.store::fail); sending = false; load.reload() }
+        app.scope.launch { runCatching { app.api.upload("POST", "admin/backups/upload", "archive", f.name, f.body()) }.onSuccess { app.store.say(R.string.backup_uploaded) }.onFailure(app.store::fail); sending = false; load.reload() }
     }
-    LoadPage("Sicherungen", load, actions = { RoundButton(if (sending) Ic.RotateCw else Ic.Upload, "Sicherung hochladen") { if (!sending) pick(arrayOf("application/zip", "application/octet-stream")) } }) { l ->
+    LoadPage(stringResource(R.string.backup_title), load, actions = { RoundButton(if (sending) Ic.RotateCw else Ic.Upload, stringResource(R.string.backup_upload)) { if (!sending) pick(arrayOf("application/zip", "application/octet-stream")) } }) { l ->
         item("new") {
             Column(Modifier.padding(bottom = 18.dp), Arrangement.spacedBy(12.dp)) {
-                Hint("Eine Sicherung enthält alles auf dem Server: Rezepte, Bilder, Planer und Nutzer. Lade sie herunter, damit sie auch woanders liegt.")
-                PillButton(if (busy) "Wird gesichert" else "Jetzt sichern", Modifier.fillMaxWidth(), Ic.Archive, loading = busy) {
+                Hint(stringResource(R.string.backup_text))
+                PillButton(if (busy) stringResource(R.string.backup_busy) else stringResource(R.string.backup_now), Modifier.fillMaxWidth(), Ic.Archive, loading = busy) {
                     if (busy) return@PillButton
                     busy = true
-                    app.scope.launch { runCatching { app.api.callLong("POST", "admin/backups", null) }.onSuccess { app.store.say("Sicherung erstellt") }.onFailure(app.store::fail); busy = false; load.reload() }
+                    app.scope.launch { runCatching { app.api.callLong("POST", "admin/backups", null) }.onSuccess { app.store.say(R.string.backup_created) }.onFailure(app.store::fail); busy = false; load.reload() }
                 }
             }
         }
-        if (l.isEmpty()) item("e") { Empty(Ic.Archive, "Noch keine Sicherung", "Leg eine an, bevor du etwas Größeres änderst oder Mealie aktualisierst.") }
+        if (l.isEmpty()) item("e") { Empty(Ic.Archive, stringResource(R.string.backup_empty), stringResource(R.string.backup_empty_text)) }
         itemsIndexed(l, key = { _, b -> b.name }) { i, b ->
             val a = remember { Anchor() }
             GroupLine(i == 0, i == l.lastIndex, Modifier.anchor(a), { tray.open(a.rect) { BackupTray(b, save) { load.reload() } } }) {
                 Icon(Ic.FileArchive, null, Modifier.size(22.dp), c.onSurfaceVariant)
-                Lines(backupDate(b), "${b.str("size")} · ${b.name}", maxSub = 1)
+                Lines(backupDate(b).text(), stringResource(R.string.two_facts, b.str("size"), b.name), maxSub = 1)
                 Icon(Ic.ChevronRight, null, Modifier.size(17.dp), c.outline)
             }
         }
     }
 }
 
-private fun backupDate(b: JsonObject) = stamp(b.str("date")).ifEmpty { b.name }
+private fun backupDate(b: JsonObject): Txt = if (moment(b.str("date")) != null) stamp(b.str("date")) else plain(b.name)
 
 private enum class BackupPage { Main, Restore, Sure }
 
@@ -99,32 +105,32 @@ private fun BackupTray(b: JsonObject, save: (String, suspend (java.io.OutputStre
     TrayPages(page, { if (it == BackupPage.Main) 0 else 1 }) { p ->
         when (p) {
             BackupPage.Main -> Column(Modifier.padding(24.dp)) {
-                TrayTitle(backupDate(b))
-                Hint("${b.name}, ${b.str("size")}", Modifier.padding(bottom = 8.dp))
-                MenuRow(Ic.Download, "Auf dem Handy speichern") {
+                TrayTitle(backupDate(b).text())
+                Hint(stringResource(R.string.backup_file, b.name, b.str("size")), Modifier.padding(bottom = 8.dp))
+                MenuRow(Ic.Download, stringResource(R.string.backup_download)) {
                     tray.close()
                     save(b.name) { out -> val t = (app.api.call("GET", path) as JsonObject).str("fileToken"); app.api.download("utils/download?token=" + android.net.Uri.encode(t), out) }
                 }
-                MenuRow(Ic.History, "Diesen Stand wiederherstellen") { page = BackupPage.Restore }
-                MenuRow(Ic.Trash, "Löschen", c.error) { page = BackupPage.Sure }
+                MenuRow(Ic.History, stringResource(R.string.backup_restore_row)) { page = BackupPage.Restore }
+                MenuRow(Ic.Trash, stringResource(R.string.action_delete), c.error) { page = BackupPage.Sure }
             }
             BackupPage.Restore -> Column(Modifier.padding(24.dp).verticalScroll(rememberScrollState()), Arrangement.spacedBy(12.dp)) {
-                BackTitle("Wiederherstellen") { page = BackupPage.Main }
-                Text("Der ganze Server springt zurück auf den Stand von ${backupDate(b)}.", style = MaterialTheme.typography.titleMedium)
-                Text("Alles, was danach dazukam, ist weg: Rezepte, Bilder, Pläne, Einkaufslisten und Nutzer von allen. Das lässt sich nicht zurücknehmen. Danach musst du dich vielleicht neu anmelden.", style = MaterialTheme.typography.bodyLarge, color = c.onSurfaceVariant)
-                Group { SwitchRow("Ja, der jetzige Stand darf überschrieben werden", ok, enabled = !busy) { ok = it } }
-                Hint("Tipp: Leg vorher noch schnell eine frische Sicherung an.")
-                PillButton(if (busy) "Bitte warten, App offen lassen" else "Alles überschreiben", Modifier.fillMaxWidth(), enabled = ok, loading = busy, container = c.error, content = c.onError) {
+                BackTitle(stringResource(R.string.backup_restore)) { page = BackupPage.Main }
+                Text(stringResource(R.string.backup_restore_title, backupDate(b).text()), style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.backup_restore_text), style = MaterialTheme.typography.bodyLarge, color = c.onSurfaceVariant)
+                Group { SwitchRow(stringResource(R.string.backup_restore_ok), ok, enabled = !busy) { ok = it } }
+                Hint(stringResource(R.string.backup_restore_tip))
+                PillButton(if (busy) stringResource(R.string.backup_restore_busy) else stringResource(R.string.backup_restore_go), Modifier.fillMaxWidth(), enabled = ok, loading = busy, container = c.error, content = c.onError) {
                     if (busy) return@PillButton
                     busy = true
                     app.scope.launch {
-                        runCatching { app.api.callLong("POST", "$path/restore", null) }.onSuccess { tray.close(); app.store.say("Stand wiederhergestellt"); app.store.reloadAll() }
+                        runCatching { app.api.callLong("POST", "$path/restore", null) }.onSuccess { tray.close(); app.store.say(R.string.backup_restored); app.store.reloadAll() }
                             .onFailure(app.store::fail)
                         busy = false; done()
                     }
                 }
             }
-            BackupPage.Sure -> Confirm("Sicherung löschen?", "${backupDate(b)} (${b.name}) wird vom Server gelöscht.", "Löschen", back = { page = BackupPage.Main }) { app.api.call("DELETE", path); tray.close(); done() }
+            BackupPage.Sure -> Confirm(stringResource(R.string.backup_delete_title), stringResource(R.string.backup_delete_text, backupDate(b).text(), b.name), stringResource(R.string.action_delete), back = { page = BackupPage.Main }) { app.api.call("DELETE", path); tray.close(); done() }
         }
     }
 }
