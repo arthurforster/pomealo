@@ -2,7 +2,7 @@
 
 What changed in each version of Pomealo, newest first. Version numbers follow the pattern major.minor.patch: large rebuilds, new features, improvements.
 
-## 1.1.0 – unreleased
+## 1.1.0 – 2026-12-29
 
 Everything you do in Mealie's web interface as a signed-in user moves into the app.
 
