@@ -1,5 +1,6 @@
 package app.mealie.client.ui.screens
 
+import app.mealie.client.ui.motion.written
 import androidx.compose.ui.res.stringResource
 import app.mealie.client.R
 import app.mealie.client.data.comma
@@ -327,7 +328,7 @@ fun DishScreen(route: Route.Dish) = DishTheme(Seeds[route.id]) {
                         r.notes.forEach { n ->
                             Column(Modifier.fillMaxWidth().background(c.tertiaryContainer, CardShape).padding(16.dp), Arrangement.spacedBy(4.dp)) {
                                 if (n.title.isNotBlank()) Text(n.title, style = MaterialTheme.typography.titleLarge, color = c.onTertiaryContainer)
-                                Text(n.text, color = c.onTertiaryContainer, style = MaterialTheme.typography.bodyLarge)
+                                Text(n.text, color = c.onTertiaryContainer, style = MaterialTheme.typography.bodyLarge.written)
                             }
                         }
                     }
@@ -395,7 +396,7 @@ private fun Sheet(rise: Animatable<Float, *>, stretch: Stretch, content: @Compos
 @Composable
 private fun Head(r: Recipe, rating: Double, onRate: (Int) -> Unit) {
     val c = MaterialTheme.colorScheme
-    if (!r.description.isNullOrBlank()) Text(r.description, style = MaterialTheme.typography.bodyLarge, color = c.onSurfaceVariant)
+    if (!r.description.isNullOrBlank()) Text(r.description, style = MaterialTheme.typography.bodyLarge.written, color = c.onSurfaceVariant)
     FlowRow(horizontalArrangement = Arrangement.spacedBy(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
         Durations.label(r.prepTimeSeconds, r.prepTime)?.let { Meta(Ic.Utensils, stringResource(R.string.dish_time_prep, it.text())) }
         Durations.label(r.performTimeSeconds, r.performTime)?.let { Meta(Ic.Flame, stringResource(R.string.dish_time_cook, it.text())) }
@@ -515,18 +516,22 @@ private fun StepRow(i: Int, s: Step, r: Recipe, scale: Double) {
     Column {
         if (!s.title.isNullOrBlank()) Text(s.title, Modifier.padding(top = 18.dp, bottom = 2.dp), c.primary, style = MaterialTheme.typography.titleMedium)
         Row(Modifier.fillMaxWidth().padding(bottom = 10.dp).background(c.surfaceContainerLowest, CardShape).padding(16.dp), Arrangement.spacedBy(14.dp)) {
-            Box(Modifier.size(26.dp).background(c.primaryContainer, CircleShape), Alignment.Center) { Text("${i + 1}", color = c.onPrimaryContainer, style = NumberStyle.copy(fontSize = MaterialTheme.typography.titleSmall.fontSize)) }
+            Box(Modifier.size(26.dp).background(c.primaryContainer, CircleShape), Alignment.Center) { Text(Quantities.number(i + 1.0, 0), color = c.onPrimaryContainer, style = NumberStyle.copy(fontSize = MaterialTheme.typography.titleSmall.fontSize)) }
             Column(Modifier.weight(1f).padding(top = 1.dp), Arrangement.spacedBy(6.dp)) {
-                if (!s.summary.isNullOrBlank()) Text(s.summary, style = MaterialTheme.typography.titleLarge)
+                if (!s.summary.isNullOrBlank()) Text(s.summary, style = MaterialTheme.typography.titleLarge.written)
                 val label = s.summary?.takeIf { it.isNotBlank() } ?: stringResource(R.string.dish_step, i + 1)
-                StepText(s.text, MaterialTheme.typography.bodyLarge) { sec, _ -> ask(); app.timers.start("${r.slug}-$i-$sec", label, r.name, sec) }
+                StepText(s.text, MaterialTheme.typography.bodyLarge.written) { sec, _ -> ask(); app.timers.start("${r.slug}-$i-$sec", label, r.name, sec) }
                 StepImages(s.text)
                 val refs = remember(s, r) { s.ingredientReferences.mapNotNull { ref -> r.recipeIngredient.firstOrNull { it.referenceId == ref.referenceId } } }
-                if (refs.isNotEmpty()) Text(refs.joinToString("   ") { listOf(it.amount(scale), it.label).filter(String::isNotBlank).joinToString(" ") }, style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant)
+                if (refs.isNotEmpty()) Text(refs.joinToString("   ") { listOf(it.amount(scale), it.label).filter(String::isNotBlank).joinToString(" ") }, style = MaterialTheme.typography.bodySmall.written, color = c.onSurfaceVariant)
             }
         }
     }
 }
+
+/** Die erste Zahl der Angabe ohne Nachkommastellen: „1,200 kcal“ sind 1200, „340.5“ sind 340. */
+internal fun kcal(s: String?): String = Regex("""\p{Nd}[\p{Nd}.,٬٫]*""").find(s.orEmpty())?.value
+    ?.replace(Regex("""[.,٫]\p{Nd}{1,2}$"""), "")?.filter(Char::isDigit)?.let(Quantities::parse)?.let { Quantities.number(it, 0) }.orEmpty()
 
 @Composable
 private fun NutritionBlock(r: Recipe) {
@@ -554,7 +559,7 @@ private fun NutritionBlock(r: Recipe) {
                     }
                 }
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(r.nutrition.calories.orEmpty().filter { it.isDigit() }, style = NumberStyle.copy(fontSize = MaterialTheme.typography.headlineMedium.fontSize))
+                    Text(kcal(r.nutrition.calories), style = NumberStyle.copy(fontSize = MaterialTheme.typography.headlineMedium.fontSize))
                     Text(stringResource(R.string.nutrition_kcal), style = MaterialTheme.typography.labelSmall, color = c.onSurfaceVariant)
                 }
             }

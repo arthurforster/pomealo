@@ -194,7 +194,7 @@ private fun DockItem(t: Tab, current: Tab, onTab: (Tab) -> Unit, modifier: Modif
         Arrangement.Center, Alignment.CenterHorizontally,
     ) {
         TabIcon(t, { lit.value }, { kick.value }, { tint.value }, paper, Modifier.size(24.dp))
-        Text(stringResource(t.label), Modifier.padding(top = 2.dp).shrink(), style = MaterialTheme.typography.labelSmall, color = tint.value, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(stringResource(t.label), Modifier.padding(start = 4.dp, end = 4.dp, top = 2.dp).shrink(), style = MaterialTheme.typography.labelSmall, color = tint.value, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 

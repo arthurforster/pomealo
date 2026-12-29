@@ -1,5 +1,6 @@
 package app.mealie.client.ui.components
 
+import app.mealie.client.ui.motion.written
 import androidx.compose.ui.res.stringResource
 import app.mealie.client.R
 import app.mealie.client.ui.motion.ahead
@@ -291,10 +292,10 @@ fun Field(
         }
         BasicTextField(
             value, onChange, Modifier.weight(1f).onFocusChanged { focus = it.isFocused },
-            textStyle = style.copy(color = LocalContentColor.current), singleLine = singleLine, minLines = minLines, maxLines = maxLines,
+            textStyle = style.written.copy(color = LocalContentColor.current), singleLine = singleLine, minLines = minLines, maxLines = maxLines,
             cursorBrush = SolidColor(c.primary), keyboardOptions = keyboard, keyboardActions = actions, visualTransformation = visual,
             decorationBox = { inner ->
-                Box { if (value.isEmpty()) Text(placeholder, style = style, color = c.onSurfaceVariant.copy(alpha = 0.75f), maxLines = maxLines, overflow = TextOverflow.Ellipsis); inner() }
+                Box { if (value.isEmpty()) Text(placeholder, style = style.written, color = c.onSurfaceVariant.copy(alpha = 0.75f), maxLines = maxLines, overflow = TextOverflow.Ellipsis); inner() }
             },
         )
         trailing?.invoke(this)

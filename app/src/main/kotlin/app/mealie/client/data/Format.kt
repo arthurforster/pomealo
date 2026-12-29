@@ -17,6 +17,7 @@ import java.time.OffsetDateTime
 import java.time.ZoneId
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
+import java.time.format.DecimalStyle
 import java.time.format.TextStyle
 import java.time.temporal.TemporalAccessor
 import java.util.Locale
@@ -130,7 +131,9 @@ fun moment(s: String?): Instant? = s?.takeIf { it.isNotBlank() }?.let {
 
 /** Datum oder Uhrzeit in der üblichen Reihenfolge der Sprache. [skeleton] nennt nur, was vorkommen soll, etwa „dMMMM“. */
 fun TemporalAccessor.shown(skeleton: String): String =
-    DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(Locale.getDefault(), skeleton), Locale.getDefault()).format(this)
+    DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(Locale.getDefault(), skeleton), Locale.getDefault())
+        // Von sich aus schreibt der Formatierer immer 0 bis 9, auch wo sonst arabische Ziffern stehen.
+        .withDecimalStyle(DecimalStyle.of(Locale.getDefault())).format(this)
 
 /** Datum zum Eintippen, etwa „24.12.2026“ oder „12/24/2026“. */
 fun LocalDate.typed(): String = typing().format(this)
