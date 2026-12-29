@@ -4,6 +4,7 @@ Hier steht jeder Wunsch zur App, damit nichts verloren geht. Neues kommt unten u
 Stand: `[ ]` offen, `[~]` gebaut, noch nicht geprüft, `[x]` gebaut und im Emulator geprüft.
 
 ## Gilt immer
+- Repo und App: Englisch ist die Hauptsprache, Deutsch die zweite
 - Zu jeder Version gehört ein Eintrag im [Changelog](CHANGELOG.md), geschrieben für Nutzer
 - Keine GitHub Actions ohne ausdrückliche Zustimmung, die APK wird lokal gebaut
 - Als Autoren stehen immer Arthur Forster und Claude
@@ -30,7 +31,12 @@ Stand: `[ ]` offen, `[~]` gebaut, noch nicht geprüft, `[x]` gebaut und im Emula
 ## Offen
 - [ ] Danke-Knopf unter „Mehr“ (Empfehlung Ko-fi, wartet auf den Link)
 - [ ] Repo umbenennen und öffentlich stellen. Lizenz, neuer Schlüssel und Autor sind drin, es fehlt noch: App auf main
-- [ ] Code für andere aufräumen: automatische Tests, einheitliche Formatierung, Texte in Sprachdateien (Deutsch und Englisch), große Dateien teilen, Abbrüche sauber behandeln, Anleitung zum Mitmachen
+- [ ] Aufräumrunde vor dem Veröffentlichen, sobald die Arbeit des Agenten übernommen ist:
+  - [ ] App auf Englisch (Hauptsprache) und Deutsch
+  - [ ] Einheitliche Formatierung, große Dateien teilen, Logik von der Oberfläche trennen
+  - [ ] Mehr automatische Tests, abgebrochene Ladevorgänge nicht als Fehler behandeln
+  - [ ] Kommentare, Animationsregeln und Werkzeuge auf Englisch
+  - [x] README, Changelog und Anleitung zum Mitmachen auf Englisch, README zusätzlich auf Deutsch
 - [~] Aktuell bleiben: Abgleich mit neuen Mealie-Versionen als Skript, Funktionen nur zeigen, wenn der Server sie kann
 - [~] Anmeldebildschirm: Kern der Avocado sitzt mittig, Pomelo und Zitrone ohne Blatt
 - [~] Anmeldebildschirm: Obst bewegt sich von allein, lässt sich schieben und werfen und reagiert aufs Antippen

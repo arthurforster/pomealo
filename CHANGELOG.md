@@ -1,61 +1,61 @@
 # Changelog
 
-Hier steht, was sich in jeder Version von Pomealo geändert hat, die neueste zuerst. Die Nummern folgen dem Muster Groß.Neu.Fehler: die erste für große Umbauten, die zweite für neue Funktionen, die dritte für Verbesserungen.
+What changed in each version of Pomealo, newest first. Version numbers follow the pattern major.minor.patch: large rebuilds, new features, improvements.
 
-## 1.0.3 – noch nicht veröffentlicht
+## 1.0.3 – unreleased
 
-Die App heißt jetzt **Pomealo** und hat eine neue Kennung. Sie erscheint deshalb als eigene App neben der alten: einmal neu anmelden, danach die alte „Mealie“-App entfernen.
+The app is now called **Pomealo** and has a new app ID. It therefore installs next to the old one: sign in once, then remove the old "Mealie" app.
 
-### Neu
-- Neuer Name und neues Symbol: eine dampfende Schale aus einer halben Pomelo
-- Einkauf: Kategorien umbenennen, färben und löschen
-- Planer: Antippen eines Tages lässt ihn aufleuchten, neben jedem Tag steht klein das Datum
-- Planer: Der Knopf „Heute“ springt zurück in die aktuelle Woche
-- Planer: Der Würfel fragt, für welche Mahlzeit
-- Anmeldebildschirm: Das Obst wiegt sich von allein, lässt sich greifen, schieben und werfen und spritzt beim Antippen
-- Leiste unten: Mit dem Finger darübergleiten wechselt den Bereich
-- Nochmal auf „Rezepte“ tippen öffnet die Suche mit Tastatur
-- Anmeldung erkennt die Adresse selbst, mit oder ohne https://
-- Funktionen erscheinen passend zur Version des Mealie-Servers, mindestens nötig ist Mealie 3.0
+### Added
+- New name and new icon: a steaming bowl made from half a pomelo
+- Sign-in screen: the fruit sways on its own, can be grabbed, pushed and thrown, and splashes when tapped
+- Shopping: rename, recolour and delete categories
+- Planner: tapping a day highlights it, and every day shows its date
+- Planner: a "Today" button jumps back to the current week
+- Planner: the dice asks which meal to pick
+- Bottom bar: slide your finger across to switch sections
+- Tapping "Recipes" again opens search with the keyboard
+- Sign-in accepts the address with or without https://
+- Features adapt to the version of your Mealie server; Mealie 3.0 is the minimum
 
-### Verbessert
-- Anmeldebildschirm mit aufgeschnittener Pomelo und Tomate, der Kern der Avocado sitzt mittig, Pomelo und Zitrone ohne Blatt
-- Herunterziehen aktualisiert, sobald der Kreis voll ist
-- Einträge im Planer fallen beim Entfernen in sich zusammen
-- Buttons leuchten sanfter, die Leiste zeigt beim Antippen keine Welle mehr
-- Der Einkaufskorb hat als Umriss und gefüllt dieselbe Form
+### Changed
+- Sign-in screen with a sliced pomelo and a tomato; the avocado stone is centred
+- Pull to refresh starts as soon as the circle is full
+- Planner entries collapse when removed
+- Buttons glow more softly, and the bottom bar no longer shows a ripple
+- The shopping basket has the same shape outlined and filled
 
-### Behoben
-- Rezept nach unten wischen schließt ohne Sprung und ohne weiße Fläche
-- Einkauf: Wegwischen bleibt nicht mehr hängen, der Titel springt beim letzten Eintrag nicht mehr
-- Suche: Die Trefferzahl springt beim Tippen nicht mehr
-- Fenster fliegen beim Herunterwischen nicht mehr zurück und springen beim Hochziehen nicht mehr
-- Die Uhrzeit bleibt nach dem Startbild lesbar
+### Fixed
+- Swiping a recipe down closes it without a jump or a white area
+- Shopping: swiping an item away no longer gets stuck, and the title no longer jumps after the last item
+- Search: the number of results no longer jumps while typing
+- Sheets no longer fly back when swiped down or jump when pulled up
+- The clock stays readable after the splash screen
 
-## 1.0.2 – 29.12.2026
+## 1.0.2 – 2026-12-29
 
-### Neu
-- Rezept ganz oben nach unten ziehen, um es zu schließen
+### Added
+- Pull a recipe down from the top to close it
 
-### Verbessert
-- Oberer Rand dunkelt mit feiner Unschärfe ab, unten liegt nur ein heller Schleier
-- Neue Einkäufe stehen sofort in der Liste
-- Leiste unten ist besser lesbar und hat eine ruhige graue Markierung
+### Changed
+- The top edge darkens with a subtle blur, the bottom only has a light veil
+- New shopping items appear in the list right away
+- The bottom bar is easier to read and has a calm grey marker
 
-### Behoben
-- Die Darstellungswahl reagiert auf jeden Tipp
-- Der Haken bleibt beim Abhaken rund
+### Fixed
+- The appearance setting reacts to every tap
+- The check mark stays round while ticking items off
 
-## 1.0.1 – 29.12.2026
+## 1.0.1 – 2026-12-29
 
-### Neu
-- Obst und Gemüse im Anmeldebildschirm
-- Timer als Live-Benachrichtigung
+### Added
+- Fruit and vegetables on the sign-in screen
+- Timers as live notifications
 
-### Behoben
-- Verbindung zu Servern im Heimnetz unter Android 17
-- Verständlichere Meldungen bei Verbindungs- und Importfehlern
+### Fixed
+- Connecting to servers in the home network on Android 17
+- Clearer messages for connection and import errors
 
-## 1.0.0 – 29.12.2026
+## 1.0.0 – 2026-12-29
 
-Erste Version: Rezepte, Suche, Kochmodus, Planer und Einkaufsliste, Rezepte per KI aus Link, Video, Foto, Dokument oder Text, dauerhafte Anmeldung und ein Design im Stil von ColorOS.
+First version: recipes, search, cooking mode, planner and shopping list, recipes read by AI from links, videos, photos, documents or text, permanent sign-in, and a design inspired by ColorOS.
