@@ -96,7 +96,7 @@ internal fun Rule.words(names: Map<String, String>): Txt {
     if (empty) return txt(f.op(op))
     return txt(f.line(op), when (f.kind) {
         Kind.Pick -> values.joinToString(comma) { names[it] ?: "…" }
-        Kind.Number -> v.toDoubleOrNull()?.let { Txt.Plural(R.plurals.filter_stars, if (it % 1.0 == 0.0) it.toInt() else 2, listOf(Quantities.number(it, 1))) } ?: v
+        Kind.Number -> v.toDoubleOrNull()?.let { Txt.Plural(R.plurals.filter_stars, Quantities.pluralCount(it), listOf(Quantities.number(it, 1))) } ?: v
         Kind.Duration -> Durations.label(v.toDoubleOrNull()?.toLong(), null) ?: v
         Kind.Ago -> { val days = Regex("""\d+""").find(v)?.value?.toIntOrNull() ?: return plain("$attr $op $v"); return plural(if (op == ">=") R.plurals.filter_line_in_last else R.plurals.filter_line_longer_ago, days) }
         Kind.Date -> runCatching { LocalDate.parse(v.take(10)).written() }.getOrDefault(v)

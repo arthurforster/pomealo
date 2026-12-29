@@ -34,11 +34,11 @@ class TimeWords(val days: List<String>, val hours: List<String>, val minutes: Li
             "pl" to words("dzień dni", "godzina godziny godzin godzinę godz godz. h", "minuta minuty minut minutę min min.", "sekunda sekundy sekund sekundę sek sek. s", "do"),
             "pt" to words("dia dias d", "hora horas h", "minuto minutos min min.", "segundo segundos seg seg. s", "a ou"),
             "ro" to words("zi zile", "oră ore h", "minut minute min min.", "secundă secunde sec sec. s", "până sau"),
-            "ru" to words("день дня дней дн дн.", "час часа часов ч ч.", "минута минуты минут минуту мин мин.", "секунда секунды секунд секунду сек сек. с", "до", listOf("ч. л", "ч.л", "ч л")),
+            "ru" to words("день дня дней дн дн.", "час часа часов ч ч.", "минута минуты минут минуту мин мин.", "секунда секунды секунд секунду сек сек.", "до", listOf("ч. л", "ч.л", "ч л")),
             "sv" to words("dag dagar d", "timme timmar tim tim. h t", "minut minuter min min.", "sekund sekunder sek sek. s", "till"),
             "th" to words("วัน", "ชั่วโมง ชม.", "นาที", "วินาที", "ถึง"),
             "tr" to words("gün", "saat sa sa.", "dakika dk dk.", "saniye sn sn.", "ila"),
-            "uk" to words("день дні днів дн дн.", "година години годин годину год год.", "хвилина хвилини хвилин хвилину хв хв.", "секунда секунди секунд секунду сек сек. с", "до"),
+            "uk" to words("день дні днів дн дн.", "година години годин годину год год.", "хвилина хвилини хвилин хвилину хв хв.", "секунда секунди секунд секунду сек сек.", "до"),
             "vi" to words("ngày", "giờ tiếng", "phút", "giây", "đến tới"),
             "zh" to words("天", "小时 小時 个小时 個小時", "分钟 分鐘 分", "秒钟 秒鐘 秒", "到 至", listOf("分之")),
         )

@@ -2,6 +2,7 @@ package app.mealie.client.data
 
 import android.icu.text.DateIntervalFormat
 import android.icu.text.ListFormatter
+import android.icu.text.PluralRules
 import android.icu.util.DateInterval
 import android.text.format.DateFormat
 import androidx.annotation.PluralsRes
@@ -30,6 +31,15 @@ object Quantities {
         0.125 to "⅛", 0.25 to "¼", 1 / 3.0 to "⅓", 0.375 to "⅜", 0.5 to "½",
         0.625 to "⅝", 2 / 3.0 to "⅔", 0.75 to "¾", 0.875 to "⅞",
     )
+
+    /** Android picks plural forms by whole numbers only, so this finds one that takes the same form as [value], such as 4.5. */
+    fun pluralCount(value: Double): Int {
+        if (value % 1.0 == 0.0) return value.toInt()
+        val rules = PluralRules.forLocale(Locale.getDefault())
+        val form = rules.select(value)
+        // Slavic languages have a form of their own for fractions, which reads like the one for two.
+        return (0..100).firstOrNull { rules.select(it.toDouble()) == form } ?: 2
+    }
 
     fun format(value: Double, fraction: Boolean = true): String {
         if (value <= 0) return ""

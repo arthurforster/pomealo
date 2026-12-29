@@ -61,8 +61,8 @@
     <string name="provider_timeout_hint">Ohne Grenze</string>
     <string name="provider_headers">Zusätzliche Header</string>
     <string name="provider_params">Zusätzliche Parameter</string>
-    <string name="provider_save_anyway">Trotzdem sichern</string>
-    <string name="provider_test_save">Prüfen und sichern</string>
+    <string name="provider_save_anyway">Trotzdem speichern</string>
+    <string name="provider_test_save">Prüfen und speichern</string>
     <string name="provider_pair_remove">%1$s entfernen</string>
     <string name="provider_pair_value">Wert</string>
     <string name="provider_pair_add">Hinzufügen</string>
