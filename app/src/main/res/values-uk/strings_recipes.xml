@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_greeting">Що готуємо сьогодні?</string>
+    <string name="home_greeting_named">Що готуємо сьогодні, %1$s?</string>
+    <plurals name="home_recipes_waiting">
+        <item quantity="one">На вас чекає %1$d рецепт.</item>
+        <item quantity="few">На вас чекають %1$d рецепти.</item>
+        <item quantity="many">На вас чекають %1$d рецептів.</item>
+        <item quantity="other">На вас чекають %1$d рецепта.</item>
+    </plurals>
+    <string name="home_filter">Фільтр</string>
+    <string name="home_favorites">Улюблені</string>
+    <string name="home_your_favorites">Ваші улюблені</string>
+    <string name="home_selection">Добірка</string>
+    <string name="home_filter_empty">Немає рецептів, що відповідають цим фільтрам.</string>
+    <string name="home_filter_clear">Скинути фільтри</string>
+    <string name="home_empty">Рецептів ще немає</string>
+    <string name="home_empty_text">Торкніться плюса й додайте першу страву, наприклад із фото або за посиланням.</string>
+    <string name="home_today">Сьогодні</string>
+    <string name="home_cookbooks">Кулінарні книги</string>
+    <plurals name="recipes_count">
+        <item quantity="one">%1$d рецепт</item>
+        <item quantity="few">%1$d рецепти</item>
+        <item quantity="many">%1$d рецептів</item>
+        <item quantity="other">%1$d рецепта</item>
+    </plurals>
+
+    <string name="sort_newest">Спочатку нові</string>
+    <string name="sort_name">За абеткою</string>
+    <string name="sort_rating">Найвищий рейтинг</string>
+    <string name="sort_last_made">Нещодавно готували</string>
+    <string name="sort_random">Здивуйте мене</string>
+
+    <string name="search_title">Пошук</string>
+    <string name="search_hint">Страва, інгредієнт, мітка</string>
+    <string name="search_latest">Нові рецепти</string>
+    <plurals name="search_hits">
+        <item quantity="one">Знайдено: %1$d</item>
+        <item quantity="few">Знайдено: %1$d</item>
+        <item quantity="many">Знайдено: %1$d</item>
+        <item quantity="other">Знайдено: %1$d</item>
+    </plurals>
+    <string name="search_none">Нічого не знайдено</string>
+    <string name="search_none_text">Спробуйте інгредієнт або коротше слово.</string>
+    <string name="book_empty">Поки порожньо</string>
+    <string name="book_empty_text">Зараз жоден рецепт не відповідає умовам цієї книги.</string>
+
+    <string name="filter_title">Фільтр</string>
+    <string name="filter_reset">Скинути</string>
+    <string name="filter_sort">Сортування</string>
+    <string name="filter_time">Час</string>
+    <string name="filter_up_to_minutes">до %1$d хв</string>
+    <string name="filter_rating">Рейтинг</string>
+    <string name="filter_stars_from">від %1$d</string>
+    <string name="filter_category">Категорія</string>
+    <string name="filter_tags">Мітки</string>
+    <plurals name="filter_show">
+        <item quantity="one">Показати %1$d рецепт</item>
+        <item quantity="few">Показати %1$d рецепти</item>
+        <item quantity="many">Показати %1$d рецептів</item>
+        <item quantity="other">Показати %1$d рецепта</item>
+    </plurals>
+    <string name="filter_show_plain">Показати рецепти</string>
+
+    <string name="manage_title">Керування рецептами</string>
+    <string name="manage_select">Вибрати</string>
+    <string name="manage_select_none">Зняти вибір</string>
+    <string name="manage_select_all">Вибрати всі</string>
+    <string name="manage_change">Змінити</string>
+    <string name="manage_empty_text">Для цієї добірки рецептів немає.</string>
+    <plurals name="manage_selected">
+        <item quantity="one">Вибрано: %1$d</item>
+        <item quantity="few">Вибрано: %1$d</item>
+        <item quantity="many">Вибрано: %1$d</item>
+        <item quantity="other">Вибрано: %1$d</item>
+    </plurals>
+
+    <string name="bulk_sort">Додати категорії та мітки</string>
+    <string name="bulk_settings">Налаштування</string>
+    <string name="bulk_export">Експортувати</string>
+    <string name="bulk_export_sub">Усе разом в одному zip-файлі</string>
+    <plurals name="bulk_delete_title">
+        <item quantity="one">Видалити %1$d рецепт?</item>
+        <item quantity="few">Видалити %1$d рецепти?</item>
+        <item quantity="many">Видалити %1$d рецептів?</item>
+        <item quantity="other">Видалити %1$d рецепта?</item>
+    </plurals>
+    <string name="bulk_delete_text">%1$s. Це не можна скасувати.</string>
+    <string name="bulk_sort_title">Категорії та мітки</string>
+    <string name="bulk_sort_text">Вони додадуться до рецептів. Те, що вже є, залишиться.</string>
+    <plurals name="bulk_apply">
+        <item quantity="one">Застосувати до %1$d рецепта</item>
+        <item quantity="few">Застосувати до %1$d рецептів</item>
+        <item quantity="many">Застосувати до %1$d рецептів</item>
+        <item quantity="other">Застосувати до %1$d рецепта</item>
+    </plurals>
+    <plurals name="bulk_sorted">
+        <item quantity="one">Оновлено %1$d рецепт</item>
+        <item quantity="few">Оновлено %1$d рецепти</item>
+        <item quantity="many">Оновлено %1$d рецептів</item>
+        <item quantity="other">Оновлено %1$d рецепта</item>
+    </plurals>
+    <string name="bulk_settings_text">Налаштування застосуються до всіх вибраних рецептів і замінять поточні.</string>
+    <string name="bulk_settings_done">Налаштування застосовано</string>
+
+    <string name="exports_title">Експорт</string>
+    <string name="exports_delete_all">Видалити всі</string>
+    <string name="exports_delete_title">Видалити всі файли експорту?</string>
+    <string name="exports_delete_text">Зникнуть лише zip-файли, ваші рецепти залишаться.</string>
+    <string name="exports_empty">Файлів експорту немає</string>
+    <string name="exports_empty_text">Виберіть у розділі «Керування рецептами», що взяти із собою.</string>
+    <string name="exports_text">Mealie зберігає файли недовго. Торкніться файлу, щоб зберегти його на телефон.</string>
+    <string name="exports_row">Рецепти · %1$s</string>
+    <string name="exports_until">Доступно до: %1$s</string>
+    <string name="exports_file">retsepty-%1$s.zip</string>
+
+    <string name="finder_title">Що у вас є?</string>
+    <string name="finder_add">Додати інгредієнт</string>
+    <plurals name="finder_results">
+        <item quantity="one">%1$d ідея</item>
+        <item quantity="few">%1$d ідеї</item>
+        <item quantity="many">%1$d ідей</item>
+        <item quantity="other">%1$d ідеї</item>
+    </plurals>
+    <string name="finder_searching">Шукаємо</string>
+    <string name="finder_less">Менше</string>
+    <string name="finder_more">Більше</string>
+    <string name="finder_missing_none">усе є</string>
+    <plurals name="finder_missing">
+        <item quantity="one">бракує %1$d</item>
+        <item quantity="few">бракує %1$d</item>
+        <item quantity="many">бракує %1$d</item>
+        <item quantity="other">бракує %1$d</item>
+    </plurals>
+    <string name="finder_start">Із залишків — рецепти</string>
+    <string name="finder_start_text">Виберіть, що лежить у холодильнику. Першими Mealie покаже рецепти, для яких майже все вже є.</string>
+    <string name="finder_none">Поки нічого</string>
+    <string name="finder_none_text">Дозвольте більше відсутніх інгредієнтів або додайте інші.</string>
+    <string name="finder_have_all">Усе є</string>
+    <string name="finder_lacks">Бракує: %1$s</string>
+    <plurals name="finder_lacks_more">
+        <item quantity="one">ще %1$d</item>
+        <item quantity="few">ще %1$d</item>
+        <item quantity="many">ще %1$d</item>
+        <item quantity="other">ще %1$d</item>
+    </plurals>
+
+    <string name="sorting_hint">Категорії та мітки (необов’язково)</string>
+
+    <string name="timeline_title">Хронологія</string>
+    <string name="timeline_add">Записати приготування</string>
+    <string name="timeline_all">Усе</string>
+    <string name="timeline_made">Приготовано</string>
+    <string name="timeline_changes">Зміни</string>
+    <string name="timeline_empty">Поки нічого не сталося</string>
+    <string name="timeline_empty_text">Після готування запишіть, як усе вийшло. З нотаткою і фото.</string>
+    <string name="timeline_delete_title">Видалити запис?</string>
+    <string name="timeline_delete_text">«%1$s» (%2$s) зникне з хронології.</string>
+    <string name="timeline_edit">Редагувати запис</string>
+    <string name="timeline_delete">Видалити запис</string>
+    <string name="timeline_cooked">%1$s: страву приготовано</string>
+    <string name="timeline_cooked_someone">Хтось приготував цю страву</string>
+</resources>

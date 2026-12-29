@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language_tag">uk</string>
+
+    <string name="action_cancel">Скасувати</string>
+    <string name="action_delete">Видалити</string>
+    <string name="action_save">Зберегти</string>
+    <string name="action_search">Пошук</string>
+    <string name="action_back">Назад</string>
+    <string name="action_retry">Повторити</string>
+    <string name="action_apply">Застосувати</string>
+    <string name="action_continue">Продовжити</string>
+    <string name="join_sentences">%1$s %2$s</string>
+    <string name="action_share">Поділитися</string>
+    <string name="action_clear_input">Очистити</string>
+    <string name="action_more">Ще</string>
+    <string name="action_edit">Редагувати</string>
+    <string name="action_remove">Прибрати</string>
+    <string name="action_create">Створити</string>
+    <string name="action_send">Надіслати</string>
+    <string name="action_copy_link">Копіювати посилання</string>
+    <string name="action_share_link">Поділитися посиланням</string>
+    <string name="action_open_recipe">Відкрити рецепт</string>
+    <string name="message_saved">Збережено</string>
+    <string name="message_link_copied">Посилання скопійовано</string>
+
+    <string name="choose_search_or_create">Знайти або створити</string>
+    <string name="choose_create">Створити «%1$s»</string>
+    <string name="choose_selected">Вибрано</string>
+    <string name="choose_nothing_found">Нічого не знайдено.</string>
+    <string name="choose_nothing_yet">Поки що немає з чого вибирати.</string>
+
+    <string name="state_not_loaded">Не вдалося завантажити</string>
+    <string name="state_offline">Немає з’єднання</string>
+    <string name="state_nothing_found">Нічого не знайдено</string>
+
+    <string name="word_on">Увімкнено</string>
+    <string name="word_off">Вимкнено</string>
+    <string name="word_name">Назва</string>
+    <string name="word_note">Нотатка</string>
+    <string name="word_title">Заголовок</string>
+    <string name="word_description">Опис</string>
+    <string name="word_categories">Категорії</string>
+    <string name="word_tags">Мітки</string>
+    <string name="servings">Порції</string>
+    <plurals name="recipe_list_and_more">
+        <item quantity="one">ще %1$d</item>
+        <item quantity="few">ще %1$d</item>
+        <item quantity="many">ще %1$d</item>
+        <item quantity="other">ще %1$d</item>
+    </plurals>
+
+    <string name="duration_days">%1$d дн.</string>
+    <string name="duration_hours">%1$d год</string>
+    <string name="duration_minutes">%1$d хв</string>
+    <string name="duration_seconds">%1$d сек</string>
+
+    <string name="date_today">Сьогодні</string>
+    <string name="date_yesterday">Учора</string>
+    <string name="date_tomorrow">Завтра</string>
+
+    <string name="file_saving">Зберігаємо</string>
+    <string name="file_saved">Збережено</string>
+    <string name="file_no_app">На телефоні немає застосунку для файлів</string>
+    <string name="file_no_camera">Застосунок камери не знайдено</string>
+</resources>

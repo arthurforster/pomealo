@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="more_title">Ще</string>
+    <string name="more_profile">Профіль</string>
+
+    <string name="more_stat_recipes">Рецепти</string>
+    <string name="more_stat_tags">Мітки</string>
+    <string name="more_stat_users">Кухарі</string>
+
+    <string name="more_kitchen">Кухня</string>
+    <string name="more_finder">Готуємо з того, що є</string>
+    <string name="more_finder_sub">Ідеї з ваших запасів</string>
+    <string name="more_timeline">Хронологія</string>
+    <string name="more_timeline_sub">Що нещодавно готували й змінювали</string>
+    <string name="more_ai">Постачальники ШІ</string>
+    <string name="more_browser">Mealie у браузері</string>
+    <string name="more_organize">Порядок</string>
+    <string name="more_manage_recipes">Керування рецептами</string>
+    <string name="more_manage_recipes_sub">Змінити одразу кілька</string>
+    <string name="more_cookbooks">Кулінарні книги</string>
+    <string name="more_sorting">Категорії та інгредієнти</string>
+    <string name="more_home">Дім</string>
+    <string name="more_household">Сім’я</string>
+    <string name="more_household_sub">Люди, правила меню та календар</string>
+    <string name="more_automation">Автоматизація</string>
+    <string name="more_automation_sub">Сповіщення та інші програми</string>
+    <string name="more_import">Перенести рецепти</string>
+    <string name="more_import_sub">З Paprika, Tandoor та інших</string>
+    <string name="more_admin">Адміністрування</string>
+    <string name="more_admin_sub">Користувачі, резервні копії та сервер</string>
+    <string name="more_appearance">Вигляд</string>
+    <string name="more_language">Мова</string>
+    <string name="more_thanks">Подякувати</string>
+    <string name="more_support">Підтримати Pomealo</string>
+    <string name="more_support_sub">Пригостіть Артура кавою</string>
+    <string name="more_sign_out">Вийти</string>
+    <string name="more_sign_out_title">Справді вийти?</string>
+    <string name="more_sign_out_text">Ваші рецепти залишаться на сервері.</string>
+    <string name="more_version">Pomealo %1$s</string>
+    <string name="more_version_server">Pomealo %1$s · Сервер %2$s</string>
+    <string name="more_developer">Розробник: Arthur Forster</string>
+
+    <string name="theme_system">Система</string>
+    <string name="theme_light">Світла</string>
+    <string name="theme_dark">Темна</string>
+
+    <string name="hub_sorting">Категорії та інгредієнти</string>
+    <string name="hub_recipes">Рецепти</string>
+    <string name="hub_categories">Категорії</string>
+    <string name="hub_tags">Мітки</string>
+    <string name="hub_tools">Інструменти</string>
+    <string name="hub_ingredients">Інгредієнти</string>
+    <string name="hub_foods">Продукти</string>
+    <string name="hub_units">Одиниці виміру</string>
+    <string name="hub_labels">Відділи магазину</string>
+
+    <string name="hub_household">Сім’я</string>
+    <string name="hub_people">Люди</string>
+    <string name="hub_members">Учасники</string>
+    <string name="hub_members_sub">Кому що можна</string>
+    <string name="hub_invite">Запросити людину</string>
+    <string name="hub_planner">Меню</string>
+    <string name="hub_rules">Правила меню</string>
+    <string name="hub_calendar">Підписка на календар</string>
+    <string name="hub_calendar_sub">Меню у вашому календарі</string>
+    <string name="hub_settings">Налаштування</string>
+    <string name="hub_household_settings">Сім’я</string>
+    <string name="hub_household_settings_sub">Початок тижня, видимість, нові рецепти</string>
+    <string name="hub_group">Група</string>
+
+    <string name="hub_automation">Автоматизація</string>
+    <string name="hub_automation_text">Mealie повідомляє інші програми, щойно щось відбувається.</string>
+    <string name="hub_notifiers">Сповіщення</string>
+    <string name="hub_notifiers_sub">На телефон, у чат або на пошту</string>
+    <string name="hub_webhooks">Вебхуки</string>
+    <string name="hub_webhooks_sub">Щодня передають меню далі</string>
+    <string name="hub_actions">Дії з рецептом</string>
+    <string name="hub_actions_sub">Власні дії в кожному рецепті</string>
+
+    <string name="hub_admin">Адміністрування</string>
+    <string name="hub_users">Користувачі</string>
+    <string name="hub_households">Сім’ї</string>
+    <string name="hub_groups">Групи</string>
+    <string name="hub_server">Сервер</string>
+    <string name="hub_backups">Резервні копії</string>
+    <string name="hub_maintenance">Обслуговування</string>
+    <string name="hub_status">Стан</string>
+    <string name="hub_status_sub">Версія, перевірка та пошта</string>
+</resources>

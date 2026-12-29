@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="books_title">Книги рецептов</string>
+    <string name="books_new">Новая книга рецептов</string>
+    <string name="books_empty">Книг рецептов пока нет</string>
+    <string name="books_empty_text">Книга рецептов сама собирает все рецепты, которые подходят под её условия.</string>
+    <string name="books_create">Создать книгу рецептов</string>
+    <string name="books_public">Открытый доступ</string>
+    <string name="books_public_sub">Видно без входа, если группа и домохозяйство тоже открыты</string>
+    <string name="books_move">Переместить</string>
+    <string name="books_others">Из других домохозяйств</string>
+    <string name="book_title">Книга рецептов</string>
+    <string name="book_name_hint">Воскресные обеды</string>
+    <string name="book_recipes">Какие рецепты в неё входят</string>
+    <string name="book_open">Посмотреть книгу рецептов</string>
+    <string name="book_pdf">В формате PDF</string>
+    <string name="book_pdf_sub">Все рецепты в одном документе</string>
+    <string name="book_pdf_busy">Mealie верстает страницы, это займёт немного времени</string>
+    <string name="book_pdf_save">Сохранить</string>
+    <string name="book_delete">Удалить книгу рецептов</string>
+    <string name="book_delete_title">Удалить «%1$s»?</string>
+    <string name="book_delete_text">Все рецепты из неё останутся.</string>
+
+    <string name="data_categories">Категории</string>
+    <string name="data_category">Категория</string>
+    <string name="data_category_new">Новая категория</string>
+    <string name="data_category_hint">Супы, десерты…</string>
+    <string name="data_category_stays">Рецепты останутся, просто уже без этой категории.</string>
+    <string name="data_tags">Теги</string>
+    <string name="data_tag">Тег</string>
+    <string name="data_tag_new">Новый тег</string>
+    <string name="data_tag_hint">быстро, вегетарианское…</string>
+    <string name="data_tag_stays">Рецепты останутся, просто уже без этого тега.</string>
+    <string name="data_tools">Инструменты</string>
+    <string name="data_tool">Инструмент</string>
+    <string name="data_tool_new">Новый инструмент</string>
+    <string name="data_tool_hint">Блендер, форма для выпечки…</string>
+    <string name="data_tool_stays">Рецепты останутся, просто уже без этого инструмента.</string>
+    <string name="data_foods">Продукты</string>
+    <string name="data_food">Продукт</string>
+    <string name="data_food_new">Новый продукт</string>
+    <string name="data_food_hint">Мука, помидор…</string>
+    <string name="data_food_stays">Он пропадёт из рецептов и списков покупок.</string>
+    <string name="data_units">Единицы измерения</string>
+    <string name="data_unit">Единица измерения</string>
+    <string name="data_unit_new">Новая единица измерения</string>
+    <string name="data_unit_hint">Грамм, столовая ложка…</string>
+    <string name="data_unit_stays">Она пропадёт из рецептов и списков покупок.</string>
+    <string name="data_labels">Метки покупок</string>
+    <string name="data_label">Метка</string>
+    <string name="data_label_new">Новая метка</string>
+    <string name="data_label_hint">Выпечка, напитки…</string>
+    <string name="data_label_stays">Продукты останутся и попадут в «Прочее».</string>
+
+    <string name="seed_foods_sub">Самые обычные продукты на русском</string>
+    <string name="seed_foods_text">Mealie добавит много обычных продуктов на русском. Всё, что уже есть, останется.</string>
+    <string name="seed_foods_done">Продукты загружены</string>
+    <string name="seed_units_sub">Самые обычные единицы на русском</string>
+    <string name="seed_units_text">Mealie добавит много обычных единиц измерения на русском. Всё, что уже есть, останется.</string>
+    <string name="seed_units_done">Единицы измерения загружены</string>
+    <string name="seed_title">Загрузить стартовый набор?</string>
+    <plurals name="seed_doubles">
+        <item quantity="one">У вас уже есть %1$d запись, поэтому возможны повторы.</item>
+        <item quantity="few">У вас уже есть %1$d записи, поэтому возможны повторы.</item>
+        <item quantity="many">У вас уже есть %1$d записей, поэтому возможны повторы.</item>
+        <item quantity="other">У вас уже есть %1$d записи, поэтому возможны повторы.</item>
+    </plurals>
+    <string name="seed_action">Загрузить</string>
+    <string name="seed_row">Загрузить стартовый набор</string>
+
+    <string name="data_select_stop">Закончить выбор</string>
+    <plurals name="data_selected">
+        <item quantity="one">Выбрано: %1$d</item>
+        <item quantity="few">Выбрано: %1$d</item>
+        <item quantity="many">Выбрано: %1$d</item>
+        <item quantity="other">Выбрано: %1$d</item>
+    </plurals>
+    <string name="data_assign_label">Назначить метку</string>
+    <plurals name="data_delete_many">
+        <item quantity="one">Удалить %1$d запись?</item>
+        <item quantity="few">Удалить %1$d записи?</item>
+        <item quantity="many">Удалить %1$d записей?</item>
+        <item quantity="other">Удалить %1$d записи?</item>
+    </plurals>
+    <string name="data_empty">Здесь пока пусто</string>
+    <string name="data_empty_can">Добавьте первую запись с помощью плюса вверху.</string>
+    <string name="data_empty_cannot">Здесь ещё никто ничего не создал.</string>
+    <string name="data_select_many">Выбрать несколько</string>
+    <string name="data_unused_delete">Удалить неиспользуемые</string>
+    <string name="data_unused_none">Всё используется</string>
+    <plurals name="data_unused_title">
+        <item quantity="one">Удалить %1$d неиспользуемую запись?</item>
+        <item quantity="few">Удалить %1$d неиспользуемые записи?</item>
+        <item quantity="many">Удалить %1$d неиспользуемых записей?</item>
+        <item quantity="other">Удалить %1$d неиспользуемой записи?</item>
+    </plurals>
+    <plurals name="data_unused_text">
+        <item quantity="one">Нет ни в одном рецепте: %2$s.</item>
+        <item quantity="few">Нет ни в одном рецепте: %2$s.</item>
+        <item quantity="many">Нет ни в одном рецепте: %2$s.</item>
+        <item quantity="other">Нет ни в одном рецепте: %2$s.</item>
+    </plurals>
+    <plurals name="data_unused_done">
+        <item quantity="one">Удалено: %1$d</item>
+        <item quantity="few">Удалено: %1$d</item>
+        <item quantity="many">Удалено: %1$d</item>
+        <item quantity="other">Удалено: %1$d</item>
+    </plurals>
+    <plurals name="data_label_for">
+        <item quantity="one">Метка для %1$d продукта</item>
+        <item quantity="few">Метка для %1$d продуктов</item>
+        <item quantity="many">Метка для %1$d продуктов</item>
+        <item quantity="other">Метка для %1$d продукта</item>
+    </plurals>
+    <string name="data_label_clear">Без метки</string>
+    <plurals name="data_changed">
+        <item quantity="one">Изменено: %1$d</item>
+        <item quantity="few">Изменено: %1$d</item>
+        <item quantity="many">Изменено: %1$d</item>
+        <item quantity="other">Изменено: %1$d</item>
+    </plurals>
+
+    <string name="data_plural">Множественное число</string>
+    <string name="data_abbreviation">Сокращение</string>
+    <string name="data_abbreviation_hint">ст. л.</string>
+    <string name="data_abbreviation_plural">Сокращение, мн. ч.</string>
+    <string name="data_shopping_label">Метка для покупок</string>
+    <string name="data_label_none">Нет</string>
+    <string name="data_on_hand">Всегда есть дома</string>
+    <string name="data_on_hand_sub">Не попадёт в список покупок</string>
+    <string name="data_use_abbreviation">Показывать сокращение</string>
+    <string name="data_fraction">Показывать дробью</string>
+    <string name="data_fraction_sub">½ вместо 0,5</string>
+    <string name="data_standard">Соответствует</string>
+    <string name="data_standard_sub">Чтобы Mealie умел пересчитывать</string>
+    <string name="data_standard_unset">Не задано</string>
+    <string name="data_standard_value">%1$s %2$s</string>
+    <string name="data_standard_of">1 %1$s — это…</string>
+    <string name="data_standard_hint">Количество, например 15</string>
+    <string name="data_done">Готово</string>
+    <string name="data_taken">Такое уже есть.</string>
+    <string name="data_have_tool">У нас есть</string>
+    <string name="data_aliases">Другие названия</string>
+    <string name="data_alias_hint">Ещё одно название</string>
+    <string name="data_alias_add">Добавить</string>
+    <string name="data_substitutes">Чем можно заменить</string>
+    <string name="data_substitute_note">Заметка к замене</string>
+    <string name="data_substitute">Замена</string>
+    <string name="data_create">Создать</string>
+    <plurals name="data_see_recipes">
+        <item quantity="one">Посмотреть %1$d рецепт</item>
+        <item quantity="few">Посмотреть %1$d рецепта</item>
+        <item quantity="many">Посмотреть %1$d рецептов</item>
+        <item quantity="other">Посмотреть %1$d рецепта</item>
+    </plurals>
+    <string name="data_merge_with">Объединить с…</string>
+    <string name="data_merge">Объединить</string>
+    <string name="data_merge_title">Объединить?</string>
+    <string name="data_merge_text">Везде вместо «%1$s» будет «%2$s». После этого «%1$s» больше не будет.</string>
+    <string name="data_delete_title">Удалить «%1$s»?</string>
+    <string name="data_assign_title">Метка</string>
+
+    <string name="unit_gram">г</string>
+    <string name="unit_kilogram">кг</string>
+    <string name="unit_milliliter">мл</string>
+    <string name="unit_liter">л</string>
+    <string name="unit_ounce">унц.</string>
+    <string name="unit_pound">фунт.</string>
+    <string name="unit_fluid_ounce">жидк. унц.</string>
+    <string name="unit_cup">чашек</string>
+</resources>

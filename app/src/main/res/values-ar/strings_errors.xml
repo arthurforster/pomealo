@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_address">عنوان الخادم غير صالح</string>
+    <string name="error_invitation_expired">لم تعد هذه الدعوة صالحة. اطلب دعوة جديدة.</string>
+    <string name="error_link_expired">لم يعد هذا الرابط صالحًا. اطلب رابطًا جديدًا.</string>
+    <string name="error_401">فشل تسجيل الدخول أو انتهت صلاحيته</string>
+    <string name="error_403">ليست لديك صلاحية لذلك</string>
+    <string name="error_404">غير موجود</string>
+    <string name="error_413">الملف أكبر مما يقبله خادمك</string>
+    <string name="error_422">هناك قيمة ناقصة أو غير مناسبة. راجع الحقول مرة أخرى.</string>
+    <string name="error_429">محاولات كثيرة جدًا، انتظر قليلًا</string>
+    <string name="error_500">حدثت مشكلة في الخادم (%1$d)</string>
+    <string name="error_code">خطأ %1$d</string>
+    <string name="error_unknown_host">لم يتم العثور على الخادم. هل العنوان صحيح؟ هل أنت متصل بالإنترنت؟</string>
+    <string name="error_timeout">الخادم لا يستجيب</string>
+    <string name="error_ssl">فشل الاتصال الآمن</string>
+    <string name="error_no_connection">تعذّر الوصول إلى الخادم</string>
+    <string name="error_interrupted">انقطع الاتصال</string>
+    <string name="error_unexpected">خطأ غير متوقع</string>
+    <string name="error_signed_out">لم يعد خادمك يتعرّف على تسجيل الدخول هذا</string>
+    <string name="error_home_network">خادم Mealie موجود على شبكتك المنزلية. اسمح بإذن «الأجهزة المجاورة» ليتمكن التطبيق من الوصول إليه.</string>
+    <string name="error_server_too_old">لا يزال Mealie لديك على الإصدار %1$s. يحتاج Pomealo إلى الإصدار %2$s على الأقل.</string>
+</resources>

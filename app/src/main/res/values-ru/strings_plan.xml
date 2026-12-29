@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="plan_week_title">Неделя %1$d</string>
+    <string name="plan_today">Сегодня</string>
+    <string name="plan_to_current">К текущей неделе</string>
+    <string name="plan_previous">Предыдущая неделя</string>
+    <string name="plan_next">Следующая неделя</string>
+    <string name="plan_whole_week_card">Когда-нибудь на этой неделе</string>
+    <string name="plan_roll">Случайное блюдо</string>
+    <string name="plan_add">Добавить блюдо</string>
+    <string name="plan_to_shopping">Всю неделю в список покупок</string>
+    <string name="plan_scaled">Количество ×%1$s</string>
+    <string name="plan_options">Действия</string>
+
+    <string name="plan_entry_note">Заметка</string>
+    <string name="plan_whole_week">Вся неделя</string>
+    <string name="plan_amount">Количество</string>
+    <string name="plan_amount_sub">Учитывается и в списке покупок</string>
+    <string name="plan_less">Меньше</string>
+    <string name="plan_more">Больше</string>
+    <string name="plan_note_title_hint">Ужин в ресторане</string>
+    <string name="plan_note_text_hint">Столик на семь</string>
+    <string name="plan_move_up">Выше</string>
+    <string name="plan_move_down">Ниже</string>
+    <string name="plan_reroll">Бросить кубик ещё раз</string>
+    <string name="plan_roll_recipe">Выбрать случайный рецепт</string>
+    <string name="plan_entry_to_shopping">Добавить в список покупок</string>
+    <string name="plan_remove">Убрать из плана питания</string>
+
+    <string name="plan_roll_title">Что выберет кубик?</string>
+    <string name="plan_roll_today">Случайный рецепт на сегодня</string>
+    <string name="plan_roll_tomorrow">Случайный рецепт на завтра</string>
+    <string name="plan_roll_on">Случайный рецепт, день: %1$s</string>
+    <string name="plan_roll_rules">Правила для кубика</string>
+
+    <string name="plan_pick_title">%1$s, %2$s</string>
+    <string name="plan_pick_title_week">%1$s, на этой неделе</string>
+    <string name="plan_by_rules">По вашим правилам</string>
+    <string name="plan_pick_hint">Рецепт или заметка</string>
+    <string name="plan_pick_note">Записать «%1$s»</string>
+
+    <string name="rules_title">Правила плана питания</string>
+    <string name="rules_new">Новое правило</string>
+    <string name="rules_empty">Правил пока нет</string>
+    <string name="rules_empty_text">Например, в понедельник вечером только рецепты до 30 минут. Кубик в плане питания будет это учитывать.</string>
+    <string name="rules_create">Создать правило</string>
+    <string name="rules_hint">Если подходит несколько правил, действуют все сразу.</string>
+    <string name="rules_all_recipes">Все рецепты</string>
+    <string name="rules_when">%1$s, %2$s</string>
+    <string name="rules_any_meal_inline">любой приём пищи</string>
+    <string name="rules_and">%1$s и %2$s</string>
+    <string name="rules_or">%1$s или %2$s</string>
+    <string name="rules_condition">%1$s — %2$s</string>
+    <string name="rule_title">Правило</string>
+    <string name="rule_day">День</string>
+    <string name="rule_every_day">Каждый день</string>
+    <string name="rule_meal">Приём пищи</string>
+    <string name="rule_any_meal">Любой приём пищи</string>
+    <string name="rule_recipes">Какие рецепты подходят</string>
+    <string name="rule_delete">Удалить правило</string>
+    <string name="rule_delete_title">Удалить правило?</string>
+    <string name="rule_delete_text">Правило «%1$s». Ваши рецепты останутся.</string>
+    <string name="discard_title">Сбросить изменения?</string>
+    <string name="discard_action">Сбросить</string>
+
+    <string name="ical_title">Подписка на календарь</string>
+    <string name="ical_off">План питания в календаре</string>
+    <string name="ical_off_text">Mealie создаст секретную ссылку. Подпишитесь на неё в приложении календаря, и актуальный план всегда будет рядом с вашими делами.</string>
+    <string name="ical_off_ask">Попросите того, кто управляет вашим домохозяйством, включить подписку.</string>
+    <string name="ical_turn_on">Включить</string>
+    <string name="ical_what">Что попадёт в календарь</string>
+    <string name="ical_notes">Заметки из плана</string>
+    <string name="ical_times">Время</string>
+    <string name="ical_all_day">Весь день</string>
+    <string name="ical_duration">Длительность в минутах</string>
+    <string name="ical_name">Название в календаре</string>
+    <string name="ical_name_hint">${type} — это приём пищи, ${title} — блюдо.</string>
+    <string name="ical_subscribe">Подписаться в календаре</string>
+    <string name="ical_no_app">Подходящего приложения не нашлось. Ссылка скопирована.</string>
+    <string name="ical_copy">Скопировать ссылку</string>
+    <string name="ical_copied">Ссылка скопирована</string>
+    <string name="ical_share">Поделиться ссылкой</string>
+    <string name="ical_google">Google Календарь принимает новые подписки только на компьютере: «Другие календари», затем «Добавить по URL». Если что-то здесь измените, подпишитесь на ссылку заново.</string>
+    <string name="ical_new_link">Создать новую ссылку</string>
+    <string name="ical_new_link_title">Создать новую ссылку?</string>
+    <string name="ical_new_link_text">Текущая ссылка перестанет работать. Всем придётся подписаться на новую.</string>
+    <string name="ical_new_link_action">Создать</string>
+    <string name="ical_turn_off">Отключить подписку</string>
+    <string name="ical_turn_off_title">Отключить подписку?</string>
+    <string name="ical_turn_off_text">Календари, которые используют эту ссылку, больше ничего не получат.</string>
+    <string name="ical_turn_off_action">Отключить</string>
+
+    <string name="order_title">Порядок</string>
+    <string name="order_empty">Меток пока нет</string>
+    <string name="order_empty_text">Сначала создайте метки, а потом расставьте их здесь как ряды в вашем магазине.</string>
+    <string name="order_text">Расставьте метки в том порядке, в котором вы идёте по магазину. Он действует только для этого списка.</string>
+    <string name="order_move">Переместить</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_recipes">रेसिपी</string>
+    <string name="tab_plan">प्लान</string>
+    <string name="tab_shopping">शॉपिंग</string>
+    <string name="tab_more">मेन्यू</string>
+    <string name="dock_create">रेसिपी जोड़ें</string>
+    <string name="island_import_done">रेसिपी तैयार है</string>
+    <string name="island_import_failed">इंपोर्ट नहीं हो सका</string>
+    <string name="timer_finished">पूरा हुआ</string>
+    <string name="timer_channel_running">चल रहे टाइमर</string>
+    <string name="timer_channel_done">टाइमर पूरा होना</string>
+    <string name="timer_done_named">%1$s: समय पूरा हुआ</string>
+    <string name="share_label">Pomealo में सेव करें</string>
+    <string name="favorite_remove">पसंदीदा से हटाएं</string>
+    <string name="favorite_add">पसंदीदा में जोड़ें</string>
+    <string name="rating_stars">5 में से %1$d स्टार</string>
+</resources>

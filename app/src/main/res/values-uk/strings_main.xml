@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_recipes">Рецепти</string>
+    <string name="tab_plan">Меню</string>
+    <string name="tab_shopping">Покупки</string>
+    <string name="tab_more">Ще</string>
+    <string name="dock_create">Додати рецепт</string>
+
+    <string name="island_import_done">Рецепт готовий</string>
+    <string name="island_import_failed">Імпорт не вдався</string>
+    <string name="timer_finished">Готово</string>
+
+    <string name="timer_channel_running">Запущені таймери</string>
+    <string name="timer_channel_done">Таймер спрацював</string>
+    <string name="timer_done_named">%1$s: час вийшов</string>
+
+    <string name="share_label">Зберегти в Pomealo</string>
+
+    <string name="favorite_remove">Прибрати з улюблених</string>
+    <string name="favorite_add">Додати до улюблених</string>
+    <string name="rating_stars">%1$d з 5 зірок</string>
+</resources>

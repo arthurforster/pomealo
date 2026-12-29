@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language_tag">hi</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_delete">मिटाएं</string>
+    <string name="action_save">सेव करें</string>
+    <string name="action_search">खोजें</string>
+    <string name="action_back">वापस जाएं</string>
+    <string name="action_retry">फिर से कोशिश करें</string>
+    <string name="action_apply">लागू करें</string>
+    <string name="action_continue">आगे बढ़ें</string>
+    <string name="join_sentences">%1$s %2$s</string>
+    <string name="action_share">शेयर करें</string>
+    <string name="action_clear_input">साफ़ करें</string>
+    <string name="action_more">ज़्यादा विकल्प</string>
+    <string name="action_edit">बदलाव करें</string>
+    <string name="action_remove">हटाएं</string>
+    <string name="action_create">बनाएं</string>
+    <string name="action_send">भेजें</string>
+    <string name="action_copy_link">लिंक कॉपी करें</string>
+    <string name="action_share_link">लिंक शेयर करें</string>
+    <string name="action_open_recipe">रेसिपी खोलें</string>
+    <string name="message_saved">सेव हो गया</string>
+    <string name="message_link_copied">लिंक कॉपी हो गया</string>
+    <string name="choose_search_or_create">खोजें या नया बनाएं</string>
+    <string name="choose_create">“%1$s” बनाएं</string>
+    <string name="choose_selected">चुना गया</string>
+    <string name="choose_nothing_found">कुछ नहीं मिला।</string>
+    <string name="choose_nothing_yet">अभी चुनने के लिए कुछ नहीं है।</string>
+    <string name="state_not_loaded">लोड नहीं हो सका</string>
+    <string name="state_offline">कनेक्शन नहीं है</string>
+    <string name="state_nothing_found">कुछ नहीं मिला</string>
+    <string name="word_on">चालू</string>
+    <string name="word_off">बंद</string>
+    <string name="word_name">नाम</string>
+    <string name="word_note">नोट</string>
+    <string name="word_title">शीर्षक</string>
+    <string name="word_description">ब्यौरा</string>
+    <string name="word_categories">कैटगरी</string>
+    <string name="word_tags">टैग</string>
+    <string name="servings">सर्विंग</string>
+    <plurals name="recipe_list_and_more">
+        <item quantity="one">%1$d और</item>
+        <item quantity="other">%1$d और</item>
+    </plurals>
+    <string name="duration_days">%1$d दिन</string>
+    <string name="duration_hours">%1$d घं॰</string>
+    <string name="duration_minutes">%1$d मिनट</string>
+    <string name="duration_seconds">%1$d सेकंड</string>
+    <string name="date_today">आज</string>
+    <string name="date_yesterday">कल</string>
+    <string name="date_tomorrow">कल</string>
+    <string name="file_saving">सेव हो रहा है</string>
+    <string name="file_saved">सेव हो गया</string>
+    <string name="file_no_app">इस फ़ोन में फ़ाइलों के लिए कोई ऐप नहीं है</string>
+    <string name="file_no_camera">कोई कैमरा ऐप नहीं मिला</string>
+</resources>

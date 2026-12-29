@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_address">सर्वर का यह पता सही नहीं है</string>
+    <string name="error_invitation_expired">यह न्योता अब मान्य नहीं है। नया न्योता मांगें।</string>
+    <string name="error_link_expired">यह लिंक अब मान्य नहीं है। नया लिंक मंगाएं।</string>
+    <string name="error_401">साइन इन नहीं हो सका या उसकी समयसीमा खत्म हो गई</string>
+    <string name="error_403">आपके पास इसकी अनुमति नहीं है</string>
+    <string name="error_404">नहीं मिला</string>
+    <string name="error_413">यह फ़ाइल आपके सर्वर के लिए बहुत बड़ी है</string>
+    <string name="error_422">कोई जानकारी अधूरी है या सही नहीं है। कृपया फ़ील्ड फिर से देखें।</string>
+    <string name="error_429">बहुत ज़्यादा कोशिशें हो गईं, कृपया थोड़ा रुकें</string>
+    <string name="error_500">सर्वर में कोई समस्या है (%1$d)</string>
+    <string name="error_code">गड़बड़ी %1$d</string>
+    <string name="error_unknown_host">सर्वर नहीं मिला। क्या पता सही है? क्या आप ऑनलाइन हैं?</string>
+    <string name="error_timeout">सर्वर जवाब नहीं दे रहा</string>
+    <string name="error_ssl">सुरक्षित कनेक्शन नहीं बन सका</string>
+    <string name="error_no_connection">सर्वर से संपर्क नहीं हो सका</string>
+    <string name="error_interrupted">कनेक्शन टूट गया</string>
+    <string name="error_unexpected">अचानक कोई गड़बड़ी हुई</string>
+    <string name="error_signed_out">आपका सर्वर अब इस साइन इन को नहीं पहचानता</string>
+    <string name="error_home_network">आपका Mealie घर के नेटवर्क पर है। “आस-पास मौजूद डिवाइस” की अनुमति दें, ताकि ऐप उस तक पहुंच सके।</string>
+    <string name="error_server_too_old">आपका Mealie अभी वर्शन %1$s पर है। Pomealo के लिए कम से कम %2$s चाहिए।</string>
+</resources>

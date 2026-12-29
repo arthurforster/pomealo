@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="filter_field_category">Категория</string>
+    <string name="filter_field_tag">Тег</string>
+    <string name="filter_field_food">Ингредиент</string>
+    <string name="filter_field_food_label">Метка продукта</string>
+    <string name="filter_field_tool">Инструмент</string>
+    <string name="filter_field_household">Домохозяйство</string>
+    <string name="filter_field_owner">Владелец</string>
+    <string name="filter_field_favorite">У кого в избранном</string>
+    <string name="filter_field_rating">Оценка</string>
+    <string name="filter_field_time">Общее время</string>
+    <string name="filter_field_last_made">Последнее приготовление</string>
+    <string name="filter_field_created">Дата создания</string>
+    <string name="filter_field_updated">Дата изменения</string>
+
+    <string name="filter_op_any_of">любое из них</string>
+    <string name="filter_op_none_of">ни одно из них</string>
+    <string name="filter_op_all_of">все сразу</string>
+    <string name="filter_op_longer_ago">дней назад больше чем</string>
+    <string name="filter_op_in_last">дней назад не больше чем</string>
+    <string name="filter_op_never">ни разу</string>
+    <string name="filter_op_ever">хотя бы раз</string>
+    <string name="filter_op_from">не раньше чем</string>
+    <string name="filter_op_until">не позже чем</string>
+    <string name="filter_op_on">в этот день</string>
+    <string name="filter_op_not_on">не в этот день</string>
+    <string name="filter_op_after">позже чем</string>
+    <string name="filter_op_before">раньше чем</string>
+    <string name="filter_op_at_least">минимум</string>
+    <string name="filter_op_at_most">максимум</string>
+    <string name="filter_op_exactly">ровно</string>
+    <string name="filter_op_not">не</string>
+    <string name="filter_op_more">больше чем</string>
+    <string name="filter_op_less">меньше чем</string>
+    <string name="filter_op_unset">не указано</string>
+    <string name="filter_op_set">указано</string>
+
+    <string name="filter_line_any_of">любое из: %1$s</string>
+    <string name="filter_line_none_of">ни одно из: %1$s</string>
+    <string name="filter_line_all_of">все сразу: %1$s</string>
+    <plurals name="filter_line_longer_ago">
+        <item quantity="one">больше чем %1$d день назад</item>
+        <item quantity="few">больше чем %1$d дня назад</item>
+        <item quantity="many">больше чем %1$d дней назад</item>
+        <item quantity="other">больше чем %1$d дня назад</item>
+    </plurals>
+    <plurals name="filter_line_in_last">
+        <item quantity="one">не больше чем %1$d день назад</item>
+        <item quantity="few">не больше чем %1$d дня назад</item>
+        <item quantity="many">не больше чем %1$d дней назад</item>
+        <item quantity="other">не больше чем %1$d дня назад</item>
+    </plurals>
+    <string name="filter_line_from">не раньше чем %1$s</string>
+    <string name="filter_line_until">не позже чем %1$s</string>
+    <string name="filter_line_on">именно %1$s</string>
+    <string name="filter_line_not_on">не %1$s</string>
+    <string name="filter_line_after">позже чем %1$s</string>
+    <string name="filter_line_before">раньше чем %1$s</string>
+    <string name="filter_line_at_least">минимум %1$s</string>
+    <string name="filter_line_at_most">максимум %1$s</string>
+    <string name="filter_line_exactly">ровно %1$s</string>
+    <string name="filter_line_not">не %1$s</string>
+    <string name="filter_line_more">больше чем %1$s</string>
+    <string name="filter_line_less">меньше чем %1$s</string>
+    <plurals name="filter_stars">
+        <item quantity="one">%1$s звезда</item>
+        <item quantity="few">%1$s звезды</item>
+        <item quantity="many">%1$s звёзд</item>
+        <item quantity="other">%1$s звезды</item>
+    </plurals>
+
+    <string name="filter_or">или</string>
+    <string name="filter_and">и</string>
+    <string name="filter_custom">Своё условие</string>
+    <string name="filter_remove">Убрать условие</string>
+    <string name="filter_add">Условие</string>
+    <string name="filter_bad">Mealie не понимает этот фильтр.</string>
+    <plurals name="filter_matches_all">
+        <item quantity="one">Без условий подходит %1$d рецепт.</item>
+        <item quantity="few">Без условий подходят все %1$d рецепта.</item>
+        <item quantity="many">Без условий подходят все %1$d рецептов.</item>
+        <item quantity="other">Без условий подходят все %1$d рецепта.</item>
+    </plurals>
+    <plurals name="filter_matches">
+        <item quantity="one">Подходит %1$d рецепт.</item>
+        <item quantity="few">Подходят %1$d рецепта.</item>
+        <item quantity="many">Подходят %1$d рецептов.</item>
+        <item quantity="other">Подходят %1$d рецепта.</item>
+    </plurals>
+    <string name="filter_as_rules">По одному</string>
+    <string name="filter_as_text">Текстом</string>
+    <string name="filter_not_splittable">Этот текст нельзя разбить на условия</string>
+    <string name="filter_hint_stars">Звёзды от 0 до 5</string>
+    <string name="filter_hint_time">Например, 30 мин или 1 ч 15 мин</string>
+    <string name="filter_hint_days">Количество дней</string>
+    <string name="filter_hint_date">День, месяц и год, например %1$s</string>
+</resources>
