@@ -1,5 +1,5 @@
 <resources>
-    <color name="tomato">#EE5A26</color>
+    <color name="tomato">#DF4B19</color>
     <color name="window">#F3F5F0</color>
     <style name="Theme.Mealie" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/window</item>

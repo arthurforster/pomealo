@@ -11,7 +11,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "app.mealie.client"
+        applicationId = "app.pomealo"
         minSdk = 26
         targetSdk = 37
         versionCode = 4
