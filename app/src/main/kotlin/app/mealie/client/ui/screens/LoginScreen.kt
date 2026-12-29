@@ -230,7 +230,7 @@ fun LoginScreen() {
             }
             AnimatedVisibility(error != null, enter = expandVertically(Springs.size) + fadeIn(), exit = shrinkVertically(Springs.size) + fadeOut()) {
                 Column(Modifier.fillMaxWidth()) {
-                    MorphText(error.orEmpty().take(120), Modifier.fillMaxWidth(), style = MaterialTheme.typography.titleSmall, color = c.error)
+                    Text(error.orEmpty().take(160), Modifier.fillMaxWidth(), style = MaterialTheme.typography.titleSmall, color = c.error)
                     if (denied) Text("Einstellungen öffnen", Modifier.pressable {
                         ctx.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", ctx.packageName, null)))
                     }.padding(vertical = 12.dp), c.primary, style = MaterialTheme.typography.labelLarge)
