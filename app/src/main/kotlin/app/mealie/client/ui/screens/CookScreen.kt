@@ -160,7 +160,7 @@ private fun Cooking(r: Recipe, scale: Double) {
                 }.clip(RoundedCornerShape(28.dp)).background(if (page == steps.size) c.primaryContainer else c.surfaceContainerLowest),
             ) {
                 if (page < steps.size) CookStep(page, steps[page], r, scale, slosh, active = (pager.currentPage - page).absoluteValue <= 1)
-                else Finish(r, party > 0) { party++; app.scope.launch { runCatching { app.api.setLastMade(r.slug, java.time.Instant.now().toString()) }.onFailure(app.store::fail) } }
+                else Finish(r, party > 0) { party++; app.scope.launch { runCatching { app.store.cooked(r.id, r.slug) }.onFailure(app.store::fail) } }
             }
         }
 

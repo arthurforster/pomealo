@@ -43,6 +43,6 @@ class StaySignedIn(private val api: MealieApi, private val session: SessionStore
 
     companion object {
         const val FOUR_YEARS = 4L * 365 * 24 * 3600
-        fun deviceName() = "Mealie App (${Build.MODEL})"
+        fun deviceName() = "Pomealo (${Build.MODEL})"
     }
 }

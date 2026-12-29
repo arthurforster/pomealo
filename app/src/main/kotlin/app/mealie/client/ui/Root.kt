@@ -87,6 +87,7 @@ import app.mealie.client.ui.screens.EditScreen
 import app.mealie.client.ui.screens.FinderScreen
 import app.mealie.client.ui.screens.HomeScreen
 import app.mealie.client.ui.screens.LoginScreen
+import app.mealie.client.ui.screens.PanelScreen
 import app.mealie.client.ui.screens.SearchScreen
 import app.mealie.client.ui.screens.SharedInput
 import app.mealie.client.ui.screens.TimersTray
@@ -228,6 +229,7 @@ private fun Main(app: MealieApp, sharedInput: SharedInput?, onSharedUsed: () -> 
                             entry<Route.Edit>(metadata = rise) { EditScreen(it) }
                             entry<Route.Finder>(metadata = push) { FinderScreen() }
                             entry<Route.Ai>(metadata = push) { AiScreen() }
+                            entry<Route.Panel>(metadata = push) { PanelScreen(it) }
                             entry<Route.Book>(metadata = push) { BookScreen(it) }
                         },
                     )

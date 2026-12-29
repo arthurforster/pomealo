@@ -104,12 +104,11 @@ fun LocalDate.dayName(): String = when (this) {
 }
 
 @Composable
-fun DayPicker(selected: LocalDate, onSelect: (LocalDate) -> Unit) {
+fun DayPicker(selected: LocalDate, days: List<LocalDate> = remember { List(14) { LocalDate.now().plusDays(it.toLong()) } }, onSelect: (LocalDate) -> Unit) {
     val c = MaterialTheme.colorScheme
-    val today = remember { LocalDate.now() }
     LazyRow(Modifier.bleed(24), horizontalArrangement = Arrangement.spacedBy(8.dp), contentPadding = PaddingValues(horizontal = 24.dp)) {
-        items(14) { i ->
-            val d = today.plusDays(i.toLong()); val on = d == selected
+        items(days) { d ->
+            val on = d == selected
             val bg by animateColorAsState(if (on) c.primary else c.surfaceContainer, Springs.fade(), label = "bg")
             val fg by animateColorAsState(if (on) c.onPrimary else c.onSurface, Springs.fade(), label = "fg")
             Column(

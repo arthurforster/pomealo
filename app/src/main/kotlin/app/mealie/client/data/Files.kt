@@ -76,22 +76,24 @@ fun shareText(ctx: Context, text: String) =
 fun copyText(ctx: Context, text: String) =
     ctx.getSystemService(android.content.ClipboardManager::class.java).setPrimaryClip(android.content.ClipData.newPlainText(null, text))
 
-/** Fragt nach einem Speicherort und lädt die Datei direkt dorthin. Aufruf mit Pfad auf dem Server und Dateinamen. */
+/** Fragt nach einem Speicherort und schreibt direkt dorthin. Aufruf mit Dateiname und dem, was geschrieben wird. */
 @Composable
-fun rememberSaveAs(mime: String): (suspend () -> String, String) -> Unit {
+fun rememberSaveAs(mime: String, onDone: () -> Unit = {}): (String, suspend (java.io.OutputStream) -> Unit) -> Unit {
     val app = LocalApp.current
     val ctx = LocalContext.current
-    val job = androidx.compose.runtime.remember { arrayOfNulls<suspend () -> String>(1) }
-    val l = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(mime)) { to ->
-        val path = job[0]
-        if (to != null && path != null) app.scope.launch {
-            app.store.say("Wird gespeichert")
-            runCatching { val p = path(); withContext(Dispatchers.IO) { ctx.contentResolver.openOutputStream(to, "wt")!!.use { app.api.download(p, it) } } }
-                .onSuccess { app.store.say("Gespeichert") }
-                .onFailure { e -> runCatching { android.provider.DocumentsContract.deleteDocument(ctx.contentResolver, to) }; app.store.fail(e) }
+    val job = androidx.compose.runtime.remember { arrayOfNulls<suspend (java.io.OutputStream) -> Unit>(1) }
+    val l = rememberLauncherForActivityResult(androidx.compose.runtime.remember(mime) { ActivityResultContracts.CreateDocument(mime) }) { to ->
+        val write = job[0]
+        if (to != null && write != null) {
+            app.store.say("Wird gespeichert"); onDone()
+            app.scope.launch {
+                runCatching { withContext(Dispatchers.IO) { ctx.contentResolver.openOutputStream(to, "wt")!!.use { write(it) } } }
+                    .onSuccess { app.store.say("Gespeichert") }
+                    .onFailure { e -> runCatching { android.provider.DocumentsContract.deleteDocument(ctx.contentResolver, to) }; app.store.fail(e) }
+            }
         }
     }
-    return { path, name -> job[0] = path; runCatching { l.launch(name) }.onFailure { app.store.say("Auf diesem Handy fehlt eine Dateien-App") } }
+    return { name, write -> job[0] = write; runCatching { l.launch(name) }.onFailure { app.store.say("Auf diesem Handy fehlt eine Dateien-App") } }
 }
 
 /** Dateiauswahl für Archive und Anhänge. */

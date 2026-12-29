@@ -96,7 +96,11 @@ import app.mealie.client.data.Quantities
 import app.mealie.client.data.Recipe
 import app.mealie.client.data.Step
 import app.mealie.client.data.Store
+import app.mealie.client.data.day
+import app.mealie.client.data.friendly
+import app.mealie.client.data.moment
 import app.mealie.client.data.readable
+import app.mealie.client.data.str
 import app.mealie.client.ui.LocalApp
 import app.mealie.client.ui.LocalNav
 import app.mealie.client.ui.LocalTray
@@ -156,6 +160,8 @@ class DishVm(private val store: Store, private val slug: String) : ViewModel() {
     val scale get() = recipe?.let { servings / it.servings } ?: 1.0
     val ticked = mutableStateSetOf<Int>()
 
+    var lastMade by mutableStateOf<java.time.LocalDate?>(null); private set
+
     init { load(); viewModelScope.launch { store.recipesChanged.drop(1).collect { load() } } }
 
     fun load() {
@@ -164,6 +170,7 @@ class DishVm(private val store: Store, private val slug: String) : ViewModel() {
                 if (recipe == null || servings == recipe?.servings) servings = it.servings
                 recipe = it; error = null
             }.onFailure { if (recipe == null) error = it }
+            runCatching { store.api.one("households/self/recipes/$slug") }.onSuccess { lastMade = moment(it.str("lastMade"))?.day() }
         }
     }
 
@@ -325,6 +332,9 @@ fun DishScreen(route: Route.Dish) = DishTheme(Seeds[route.id]) {
                 if (r.settings.showAssets && r.assets.isNotEmpty()) sheetItem("assets", rise, stretch) { Assets(r) }
                 if (r.settings.showNutrition && r.nutrition.values().isNotEmpty()) sheetItem("nutri", rise, stretch) { NutritionBlock(r) }
                 if (!r.settings.disableComments) sheetItem("comments", rise, stretch) { Comments(r) { vm.comment(it) } }
+                sheetItem("history", rise, stretch) {
+                    Group(Modifier.padding(top = 26.dp)) { MenuRow(Ic.History, "Verlauf", sub = vm.lastMade?.let { "Zuletzt gekocht: ${it.friendly()}" } ?: "Noch nicht gekocht", chevron = true) { nav.go(Route.Panel(Route.Sub.Timeline, r.id, r.name)) } }
+                }
                 r.orgURL?.takeIf { it.isNotBlank() }?.let { u -> sheetItem("src", rise, stretch) { Source(u) } }
             }
         }
@@ -614,46 +624,5 @@ fun MenuRow(
         if (value != null) Text(value, Modifier.widthIn(max = 130.dp), c.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
         trailing()
         if (chevron) Icon(Ic.ChevronRight, null, Modifier.padding(start = 0.dp).size(17.dp), c.outline)
-    }
-}
-
-@Composable
-private fun DishMenu(r: Recipe) {
-    val app = LocalApp.current
-    val nav = LocalNav.current
-    val tray = LocalTray.current
-    val ctx = LocalContext.current
-    val c = MaterialTheme.colorScheme
-    var sure by remember { mutableStateOf(false) }
-    val user by app.store.user.collectAsStateWithLifecycle()
-    Column(Modifier.padding(24.dp)) {
-        if (app.store.canEdit(r)) MenuRow(Ic.Pencil, "Bearbeiten") { tray.close(); nav.go(Route.Edit(r.slug)) }
-        MenuRow(Ic.Share, "Teilen", sub = "Öffentlicher Link, 30 Tage gültig") {
-            app.scope.launch {
-                runCatching { app.api.share(r.id) }.onSuccess { t ->
-                    val link = "${app.session.baseUrl}/g/${user?.groupSlug ?: "home"}/shared/r/$t"
-                    ctx.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, "${r.name}\n$link"), null))
-                }.onFailure(app.store::fail)
-            }
-            tray.close()
-        }
-        MenuRow(Ic.CircleCheck, "Heute gekocht") {
-            app.scope.launch { runCatching { app.api.setLastMade(r.slug, java.time.Instant.now().toString()) }.onSuccess { app.store.say("Gemerkt, guten Appetit!") }.onFailure(app.store::fail) }
-            tray.close()
-        }
-        MenuRow(Ic.Copy, "Duplizieren") {
-            app.scope.launch { runCatching { app.api.duplicateRecipe(r.slug, "${r.name} (Kopie)") }.onSuccess { app.store.touchRecipes(); app.store.say("Kopie angelegt") }.onFailure(app.store::fail) }
-            tray.close()
-        }
-        val tint by animateColorAsState(if (sure) c.error else c.error.copy(alpha = 0.85f), Springs.fade(), label = "del")
-        Row(Modifier.fillMaxWidth().pressable(scale = 0.975f) {
-            if (!sure) sure = true else {
-                tray.close(); nav.home()
-                app.scope.launch { runCatching { app.api.deleteRecipe(r.slug) }.onSuccess { app.store.forget(r.slug); app.store.touchRecipes(); app.store.say("Rezept gelöscht") }.onFailure(app.store::fail) }
-            }
-        }.heightIn(min = 54.dp).padding(vertical = 10.dp), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
-            Icon(Ic.Trash, null, Modifier.size(22.dp), tint)
-            MorphText(if (sure) "Wirklich löschen?" else "Löschen", style = MaterialTheme.typography.titleMedium, color = tint)
-        }
     }
 }

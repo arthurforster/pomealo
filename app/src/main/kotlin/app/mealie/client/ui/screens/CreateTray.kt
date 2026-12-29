@@ -72,6 +72,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.mealie.client.MealieApp
 import app.mealie.client.data.ImportState
 import app.mealie.client.data.MealieApi
+import app.mealie.client.data.json
+import app.mealie.client.data.rememberPickFile
+import app.mealie.client.data.str
+import app.mealie.client.ui.components.BackTitle
+import kotlinx.serialization.json.JsonObject
 import app.mealie.client.data.Upload
 import app.mealie.client.ui.LocalApp
 import app.mealie.client.ui.LocalNav
@@ -106,9 +111,10 @@ private data class Attachment(val uri: Uri, val name: String, val mime: String) 
 private enum class Mode(val title: String, val hint: String) {
     Link("Link oder Video", "https://…"), Photo("Foto", "Hinweis für die KI (optional)"), Doc("Dokument", "Hinweis für die KI (optional)"),
     Text("Rezepttext", "Rezept hier einfügen, egal wie unordentlich. Mealie liest Zutaten und Schritte aus."), Blank("Eigenes Rezept", "Wie heißt dein Gericht?"),
+    Links("Viele Links", "Ein Link pro Zeile"), Code("HTML oder JSON", "Quelltext der Seite oder Rezept als JSON"),
 }
 
-private sealed interface Page { data object Menu : Page; data class Compose(val mode: Mode) : Page; data class Run(val s: ImportState) : Page }
+private sealed interface Page { data object Menu : Page; data object More : Page; data class Compose(val mode: Mode) : Page; data class Run(val s: ImportState) : Page }
 
 private val URL = Regex("""https?://\S+""")
 
@@ -119,11 +125,12 @@ fun CreateTray(input: SharedInput?) {
     val ctx = LocalContext.current
     var mode by rememberSaveable { mutableStateOf<Mode?>(input?.let { if (it.uris.isNotEmpty()) Mode.Photo else if (it.text?.contains(URL) == true) Mode.Link else Mode.Text }) }
     var files by remember { mutableStateOf(input?.uris.orEmpty().map { describe(ctx, it) }) }
+    var more by rememberSaveable { mutableStateOf(false) }
     // Hinter dem Tray läuft der Import weiter – beim Öffnen landet man direkt beim Stand der Dinge.
-    val page: Page = if (state !is ImportState.Idle) Page.Run(state) else mode?.let { Page.Compose(it) } ?: Page.Menu
+    val page: Page = if (state !is ImportState.Idle) Page.Run(state) else mode?.let { Page.Compose(it) } ?: if (more) Page.More else Page.Menu
     // Wer ein Ergebnis oder einen Fehler gesehen und geschlossen hat, startet beim nächsten Mal frisch.
     DisposableEffect(Unit) { onDispose { if (!app.imports.busy) app.imports.reset() } }
-    fun depth(p: Page) = when (p) { Page.Menu -> 0; is Page.Compose -> 1; is Page.Run -> 2 }
+    fun depth(p: Page) = when (p) { Page.Menu -> 0; Page.More -> 1; is Page.Compose -> 2; is Page.Run -> 3 }
 
     AnimatedContent(
         page, Modifier.fillMaxWidth(), contentKey = { p -> if (p is Page.Run) p.s::class else p }, label = "create",
@@ -134,7 +141,8 @@ fun CreateTray(input: SharedInput?) {
         },
     ) { p ->
         when (p) {
-            Page.Menu -> Menu { m, f -> files = f; mode = m }
+            Page.Menu -> Menu({ more = true }) { m, f -> files = f; mode = m }
+            Page.More -> More({ more = false }) { mode = it }
             is Page.Compose -> Compose(p.mode, files, { files = it }, input?.text.orEmpty()) { mode = null; files = emptyList() }
             is Page.Run -> Run(p.s) { mode = null; files = emptyList(); app.imports.reset() }
         }
@@ -142,7 +150,7 @@ fun CreateTray(input: SharedInput?) {
 }
 
 @Composable
-private fun Menu(pick: (Mode, List<Attachment>) -> Unit) {
+private fun Menu(more: () -> Unit, pick: (Mode, List<Attachment>) -> Unit) {
     val app = LocalApp.current
     val nav = LocalNav.current
     val tray = LocalTray.current
@@ -159,7 +167,20 @@ private fun Menu(pick: (Mode, List<Attachment>) -> Unit) {
             BigTile(Ic.FileText, "Dokument", "PDF, Word, Text", Tile.Green, Modifier.weight(1f)) { pick(Mode.Doc, emptyList()) }
         }
         MenuRow(Ic.Pencil, "Selbst schreiben", chevron = true) { pick(Mode.Blank, emptyList()) }
+        MenuRow(Ic.FolderOpen, "Weitere Wege", sub = "Viele Links, Quelltext, Mealie-Archiv", chevron = true, onClick = more)
         if (ai?.aiEnabled == false) MenuRow(Ic.Sparkles, "KI einrichten", c.primary, "Für Fotos, Texte und Videos braucht Mealie einen Anbieter") { tray.close(); nav.go(Route.Ai) }
+    }
+}
+
+@Composable
+private fun More(back: () -> Unit, pick: (Mode) -> Unit) {
+    val app = LocalApp.current
+    val zip = rememberPickFile { f -> app.imports.start("Archiv wird eingelesen") { app.api.importZip(f) } }
+    Column(Modifier.padding(24.dp)) {
+        BackTitle("Weitere Wege", back)
+        MenuRow(Ic.ListPlus, "Viele Links auf einmal", sub = "Mealie holt sie nacheinander im Hintergrund", chevron = true) { pick(Mode.Links) }
+        MenuRow(Ic.Code, "HTML oder JSON", sub = "Wenn eine Seite sich nicht per Link holen lässt", chevron = true) { pick(Mode.Code) }
+        MenuRow(Ic.FileArchive, "Mealie-Archiv", sub = "Ein Rezept als Zip-Datei", chevron = true) { zip(arrayOf("application/zip", "application/x-zip-compressed", "application/octet-stream")) }
     }
 }
 
@@ -203,9 +224,12 @@ private fun Compose(mode: Mode, files: List<Attachment>, setFiles: (List<Attachm
     // Reine Links holt Mealie auch ohne KI; mit Übersetzung oder Anhängen übernimmt die KI.
     val url = if (mode == Mode.Link) URL.find(text.trim())?.value ?: text.trim().takeIf { it.contains('.') && !it.contains(' ') }?.let { "https://$it" } else null
     val aiOn = ai?.aiEnabled == true
+    val links = if (mode == Mode.Links) URL.findAll(text).map { it.value.trimEnd(',', ';') }.distinct().toList() else emptyList()
+    val sort = remember { Sorting() }
+    val source = rememberPickFile { f -> scope.launch { runCatching { withContext(Dispatchers.IO) { ctx.contentResolver.openInputStream(f.uri)!!.use { it.readBytes().decodeToString() } } }.onSuccess { text = it }.onFailure { app.store.say("Die Datei ließ sich nicht öffnen") } } }
     val needsAi = mode == Mode.Photo || mode == Mode.Doc || mode == Mode.Text
     val ready = when (mode) {
-        Mode.Link -> url != null; Mode.Photo, Mode.Doc -> files.isNotEmpty(); Mode.Text, Mode.Blank -> text.trim().length > 2
+        Mode.Link -> url != null; Mode.Photo, Mode.Doc -> files.isNotEmpty(); Mode.Text, Mode.Blank -> text.trim().length > 2; Mode.Links -> links.isNotEmpty(); Mode.Code -> text.trim().length > 20
     } && (!needsAi || aiOn)
 
     fun go() {
@@ -216,6 +240,13 @@ private fun Compose(mode: Mode, files: List<Attachment>, setFiles: (List<Attachm
                     .onSuccess { slug -> app.store.touchRecipes(); tray.close(); nav.go(Route.Edit(slug)) }
                     .onFailure { app.store.fail(it); busy = false }
             }
+            Mode.Links -> app.scope.launch {
+                runCatching {
+                    app.api.call("POST", "recipes/create/url/bulk", json("imports" to links.map { json("url" to it, "categories" to sort.categories.toList(), "tags" to sort.tags.toList()) })) as JsonObject
+                }.onSuccess { r -> tray.close(); app.store.say("Mealie holt ${links.size} ${if (links.size == 1) "Rezept" else "Rezepte"}"); nav.go(Route.Panel(Route.Sub.Report, r.str("reportId"))) }
+                    .onFailure { app.store.fail(it); busy = false }
+            }
+            Mode.Code -> app.imports.start("Quelltext wird gelesen") { app.api.importCode(text, null, organize) }
             Mode.Link -> app.imports.start("Seite wird geöffnet") { app.api.importUrl(url!!, organize) }
             else -> {
                 val list = files; val note = text; val lang = if (translate) "Deutsch" else null; val org = organize
@@ -237,6 +268,7 @@ private fun Compose(mode: Mode, files: List<Attachment>, setFiles: (List<Attachm
             PillButton("Galerie", Modifier.weight(1f), Ic.Image, container = c.surfaceContainerHigh, content = c.onSurface) { gallery.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
         }
         if (mode == Mode.Doc) PillButton("Datei auswählen", Modifier.fillMaxWidth(), Ic.FileText, container = c.primaryContainer, content = c.onPrimaryContainer) { docs.launch(DOC_TYPES) }
+        if (mode == Mode.Code) PillButton("Datei auswählen", Modifier.fillMaxWidth(), Ic.FileText, container = c.primaryContainer, content = c.onPrimaryContainer) { source(arrayOf("text/*", "application/json", "application/xhtml+xml")) }
         AnimatedVisibility(files.isNotEmpty(), enter = expandVertically(Springs.size) + fadeIn(), exit = shrinkVertically(Springs.size) + fadeOut()) {
             LazyRow(Modifier.bleed(24), contentPadding = PaddingValues(horizontal = 24.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 items(files, key = { it.uri.toString() }) { f ->
@@ -253,8 +285,8 @@ private fun Compose(mode: Mode, files: List<Attachment>, setFiles: (List<Attachm
         }
         Field(
             text, { text = it }, mode.hint, Modifier.focusRequester(focus), icon = when (mode) { Mode.Link -> Ic.Link; Mode.Blank -> Ic.CookingPot; else -> null },
-            singleLine = mode == Mode.Link || mode == Mode.Blank, minLines = if (mode == Mode.Text) 4 else 1, maxLines = if (mode == Mode.Link || mode == Mode.Blank) 1 else 8,
-            trailing = if ((mode == Mode.Link || mode == Mode.Text) && text.isEmpty()) { {
+            singleLine = mode == Mode.Link || mode == Mode.Blank, minLines = if (mode == Mode.Text || mode == Mode.Links || mode == Mode.Code) 4 else 1, maxLines = if (mode == Mode.Link || mode == Mode.Blank) 1 else 8,
+            trailing = if ((mode == Mode.Link || mode == Mode.Text || mode == Mode.Links || mode == Mode.Code) && text.isEmpty()) { {
                 Text("Einfügen", pressIcon {
                     (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).primaryClip?.getItemAt(0)?.coerceToText(ctx)?.toString()?.let { text = if (mode == Mode.Link) URL.find(it)?.value ?: it else it }
                 }, c.primary, style = MaterialTheme.typography.labelLarge)
@@ -264,12 +296,13 @@ private fun Compose(mode: Mode, files: List<Attachment>, setFiles: (List<Attachm
             if (ai?.audioProviderEnabled == true || aiOn) "Rezeptseiten, YouTube, TikTok und Instagram. Fehlen strukturierte Daten, liest die KI mit." else "Klappt mit den meisten Rezeptseiten. Für Videos braucht Mealie einen KI-Anbieter.",
             style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant,
         )
-        if (mode != Mode.Blank && (aiOn || mode == Mode.Link)) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (mode != Mode.Link) Chip("Auf Deutsch", translate, icon = Ic.Languages) { translate = !translate }
+        if (mode == Mode.Links) SortingChips(sort)
+        if (mode != Mode.Blank && mode != Mode.Links && (aiOn || mode == Mode.Link || mode == Mode.Code)) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (mode != Mode.Link && mode != Mode.Code) Chip("Auf Deutsch", translate, icon = Ic.Languages) { translate = !translate }
             Chip("Tags anlegen", organize, icon = Ic.Tags) { organize = !organize }
         }
         if (needsAi && ai != null && !aiOn) AiHint { tray.close(); nav.go(Route.Ai) }
-        PillButton(if (mode == Mode.Blank) "Rezept anlegen" else if (mode == Mode.Link) "Rezept holen" else "Rezept erstellen", Modifier.fillMaxWidth(), if (needsAi) Ic.Sparkles else null, ready, busy) { go() }
+        PillButton(if (mode == Mode.Blank) "Rezept anlegen" else if (mode == Mode.Links) (if (links.size < 2) "Rezepte holen" else "${links.size} Rezepte holen") else if (mode == Mode.Link || mode == Mode.Code) "Rezept holen" else "Rezept erstellen", Modifier.fillMaxWidth(), if (needsAi) Ic.Sparkles else null, ready, busy) { go() }
     }
 }
 

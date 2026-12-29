@@ -87,3 +87,20 @@ object Durations {
         return if (h > 0) "%d:%02d:%02d".format(h, m, sec) else "%02d:%02d".format(m, sec)
     }
 }
+
+/** Zeitpunkte vom Server, mit oder ohne Zeitzone. Ohne Angabe meint Mealie UTC. */
+fun moment(s: String?): java.time.Instant? = s?.takeIf { it.isNotBlank() }?.let {
+    runCatching { java.time.OffsetDateTime.parse(it).toInstant() }.getOrNull() ?: runCatching { java.time.LocalDateTime.parse(it).toInstant(java.time.ZoneOffset.UTC) }.getOrNull()
+}
+
+fun java.time.LocalDate.friendly(): String {
+    val now = java.time.LocalDate.now()
+    return when (this) {
+        now -> "Heute"; now.minusDays(1) -> "Gestern"; now.plusDays(1) -> "Morgen"
+        else -> format(java.time.format.DateTimeFormatter.ofPattern(if (year == now.year) "d. MMMM" else "d. MMMM yyyy", java.util.Locale.GERMAN))
+    }
+}
+fun java.time.Instant.day(): java.time.LocalDate = atZone(java.time.ZoneId.systemDefault()).toLocalDate()
+fun java.time.Instant.clock(): String = atZone(java.time.ZoneId.systemDefault()).format(java.time.format.DateTimeFormatter.ofPattern("HH:mm"))
+/** „Heute, 18:30" */
+fun stamp(s: String?): String = moment(s)?.let { "${it.day().friendly()}, ${it.clock()}" }.orEmpty()

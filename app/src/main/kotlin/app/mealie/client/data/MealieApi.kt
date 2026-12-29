@@ -233,6 +233,25 @@ class MealieApi(private val session: SessionStore) {
         send("PATCH", "recipes/$slug/last-made", buildJsonObject { put("timestamp", timestamp) })
     }
 
+    suspend fun timelinePhoto(event: String, photo: Upload) = upload("PUT", "recipes/timeline/events/$event/image", "image", photo.name, photo.bytes.toRequestBody(photo.mime.toMediaType()), "extension" to "jpg")
+
+    /** Freigabe-Link mit Ablauf in [days] Tagen. */
+    suspend fun share(recipeId: String, days: Long): String =
+        (call("POST", "shared/recipes", app.mealie.client.data.json("recipeId" to recipeId, "expiresAt" to java.time.Instant.now().plusSeconds(days * 86400).toString())) as JsonObject).id
+
+    /** Das Archiv gibt es nur über einen Freigabe-Link; der wird danach gleich wieder gelöscht. */
+    suspend fun recipeZip(recipeId: String, to: java.io.OutputStream) {
+        val token = share(recipeId, 1)
+        try { download("recipes/shared/$token/zip", to) } finally { withContext(kotlinx.coroutines.NonCancellable) { runCatching { call("DELETE", "shared/recipes/$token") } } }
+    }
+
+    fun importCode(data: String, link: String?, tags: Boolean): Flow<ImportEvent> = sse(
+        "recipes/create/html-or-json/stream", app.mealie.client.data.json("data" to data, "url" to link, "includeTags" to tags, "includeCategories" to tags).toString().toRequestBody(jsonType),
+    )
+    fun importZip(file: PickedFile): Flow<ImportEvent> = kotlinx.coroutines.flow.flow {
+        emit(ImportEvent.Done((upload("POST", "recipes/create/zip", "archive", file.name, file.body()) as JsonPrimitive).content))
+    }
+
     suspend fun setImage(slug: String, image: Upload) {
         val ext = image.mime.substringAfter('/', "jpeg").replace("jpeg", "jpg")
         multipart(
@@ -261,9 +280,6 @@ class MealieApi(private val session: SessionStore) {
     suspend fun comment(recipeId: String, text: String): Comment =
         parse(send("POST", "comments", buildJsonObject { put("recipeId", recipeId); put("text", text) }))
     suspend fun deleteComment(id: String) { send("DELETE", "comments/$id") }
-
-    suspend fun share(recipeId: String): String =
-        parse<ShareToken>(send("POST", "shared/recipes", buildJsonObject { put("recipeId", recipeId) })).id
 
     suspend fun categories(): List<Organizer> = get<Page<Organizer>>("organizers/categories", "perPage" to "-1", "orderBy" to "name", "orderDirection" to "asc").items
     suspend fun tags(): List<Organizer> = get<Page<Organizer>>("organizers/tags", "perPage" to "-1", "orderBy" to "name", "orderDirection" to "asc").items

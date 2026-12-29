@@ -129,6 +129,14 @@ class Store(context: Context, val api: MealieApi, val session: SessionStore, pri
     }
     fun canDelete(r: Recipe): Boolean = _user.value?.let { it.admin || it.id == r.userId || r.userId.isEmpty() } ?: true
 
+    /** Hält fest, dass gekocht wurde: im Verlauf und als letztes Mal. */
+    suspend fun cooked(id: String, slug: String, at: java.time.Instant = java.time.Instant.now(), note: String = "", photo: Upload? = null) {
+        val e = api.call("POST", "recipes/timeline/events", json("recipeId" to id, "userId" to _user.value?.id, "subject" to "${_user.value?.displayName ?: "Jemand"} hat gekocht", "eventType" to "comment", "eventMessage" to note, "timestamp" to at.toString())) as JsonObject
+        if (photo != null) api.timelinePhoto(e.id, photo)
+        val last = runCatching { moment(api.one("households/self/recipes/$slug").str("lastMade")) }.getOrNull()
+        if (last == null || at > last) api.setLastMade(slug, at.toString())
+    }
+
     fun cachedRecipe(slug: String): Recipe? = details[slug]
 
     suspend fun recipe(slug: String): Recipe {
