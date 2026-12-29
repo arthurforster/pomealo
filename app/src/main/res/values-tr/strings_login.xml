@@ -5,7 +5,7 @@
     <string name="login_error_address">%1$s (%2$s)</string>
     <string name="login_address_title">Mealie sunucun\nnerede?</string>
     <string name="login_address_text">Mealie’yi tarayıcıda açtığın adresi gir veya davetini yapıştır.</string>
-    <string name="login_address_hint">mealie.ornek.com</string>
+    <string name="login_address_hint">mealie.example.com</string>
     <string name="login_welcome">Seni görmek\nne güzel</string>
     <string name="login_user">E-posta veya kullanıcı adı</string>
     <string name="login_api_token">API anahtarı</string>

@@ -138,7 +138,7 @@
     <string name="server_check_settings">Controleer de instellingen op de server.</string>
     <string name="server_test_mail">Testmail</string>
     <string name="server_mail_to">Aan</string>
-    <string name="server_mail_arrived">Aangekomen, kijk in je mailbox</string>
+    <string name="server_mail_arrived">Verstuurd, kijk in je mailbox</string>
     <string name="server_mail_failed">Dat is niet gelukt. Controleer de SMTP-instellingen op de server.</string>
     <string name="server_numbers">In cijfers</string>
     <string name="server_recipes">Recepten</string>

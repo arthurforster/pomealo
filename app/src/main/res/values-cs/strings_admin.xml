@@ -141,7 +141,7 @@
     <string name="server_check_settings">Zkontrolujte nastavení na serveru.</string>
     <string name="server_test_mail">Zkušební e-mail</string>
     <string name="server_mail_to">Komu</string>
-    <string name="server_mail_arrived">Dorazilo to, mrkněte do schránky</string>
+    <string name="server_mail_arrived">Odesláno, mrkněte do schránky</string>
     <string name="server_mail_failed">Nepovedlo se. Zkontrolujte nastavení SMTP na serveru.</string>
     <string name="server_numbers">V číslech</string>
     <string name="server_recipes">Recepty</string>

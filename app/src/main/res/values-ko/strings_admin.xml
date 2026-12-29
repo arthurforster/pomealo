@@ -142,7 +142,7 @@
     <string name="server_check_settings">서버 설정을 확인하세요.</string>
     <string name="server_test_mail">테스트 이메일</string>
     <string name="server_mail_to">받는 사람</string>
-    <string name="server_mail_arrived">도착했어요. 받은편지함을 확인하세요</string>
+    <string name="server_mail_arrived">보냈어요. 받은편지함을 확인하세요</string>
     <string name="server_mail_failed">보내지 못했어요. 서버의 SMTP 설정을 확인하세요.</string>
     <string name="server_numbers">숫자로 보기</string>
     <string name="server_recipes">레시피</string>

@@ -5,7 +5,7 @@
     <string name="login_error_address">%1$s (%2$s)</string>
     <string name="login_address_title">¿Dónde está\ntu Mealie?</string>
     <string name="login_address_text">Escribe la dirección con la que abres Mealie en el navegador o pega tu invitación.</string>
-    <string name="login_address_hint">mealie.ejemplo.com</string>
+    <string name="login_address_hint">mealie.example.com</string>
     <string name="login_welcome">Qué alegría\nverte</string>
     <string name="login_user">Correo o nombre de usuario</string>
     <string name="login_api_token">Token de API</string>

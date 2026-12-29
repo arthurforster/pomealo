@@ -145,7 +145,7 @@
     <string name="server_check_settings">Revisa los ajustes en el servidor.</string>
     <string name="server_test_mail">Correo de prueba</string>
     <string name="server_mail_to">Para</string>
-    <string name="server_mail_arrived">Llegó, revisa tu bandeja de entrada</string>
+    <string name="server_mail_arrived">Enviado, revisa tu bandeja de entrada</string>
     <string name="server_mail_failed">No funcionó. Revisa los datos de SMTP en el servidor.</string>
     <string name="server_numbers">En cifras</string>
     <string name="server_recipes">Recetas</string>

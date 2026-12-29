@@ -151,7 +151,7 @@
     <string name="server_check_settings">Проверьте настройки на сервере.</string>
     <string name="server_test_mail">Тестовое письмо</string>
     <string name="server_mail_to">Кому</string>
-    <string name="server_mail_arrived">Письмо дошло, проверьте почту</string>
+    <string name="server_mail_arrived">Письмо отправлено, проверьте почту</string>
     <string name="server_mail_failed">Не получилось. Проверьте настройки SMTP на сервере.</string>
     <string name="server_numbers">В цифрах</string>
     <string name="server_recipes">Рецепты</string>

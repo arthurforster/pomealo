@@ -5,7 +5,7 @@
     <string name="login_error_address">%1$s (%2$s)</string>
     <string name="login_address_title">Kde běží\nvaše Mealie?</string>
     <string name="login_address_text">Zadejte adresu, na které otevíráte Mealie v prohlížeči, nebo vložte pozvánku.</string>
-    <string name="login_address_hint">mealie.priklad.cz</string>
+    <string name="login_address_hint">mealie.example.com</string>
     <string name="login_welcome">Rádi vás\nvidíme</string>
     <string name="login_user">E-mail nebo uživatelské jméno</string>
     <string name="login_api_token">API token</string>

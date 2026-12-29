@@ -142,7 +142,7 @@
     <string name="server_check_settings">サーバーの設定を確認してください。</string>
     <string name="server_test_mail">テストメール</string>
     <string name="server_mail_to">宛先</string>
-    <string name="server_mail_arrived">届きました。受信トレイを確認してください</string>
+    <string name="server_mail_arrived">送信しました。受信トレイを確認してください</string>
     <string name="server_mail_failed">送信できませんでした。サーバーのSMTP設定を確認してください。</string>
     <string name="server_numbers">数字で見る</string>
     <string name="server_recipes">レシピ</string>

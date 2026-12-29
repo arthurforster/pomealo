@@ -144,7 +144,7 @@
     <string name="server_check_settings">Sprawdź ustawienia na serwerze.</string>
     <string name="server_test_mail">Testowy e-mail</string>
     <string name="server_mail_to">Do</string>
-    <string name="server_mail_arrived">Dotarło, zajrzyj do skrzynki</string>
+    <string name="server_mail_arrived">Wysłano, zajrzyj do skrzynki</string>
     <string name="server_mail_failed">Nie udało się. Sprawdź ustawienia SMTP na serwerze.</string>
     <string name="server_numbers">W liczbach</string>
     <string name="server_recipes">Przepisy</string>

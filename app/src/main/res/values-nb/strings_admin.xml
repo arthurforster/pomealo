@@ -138,7 +138,7 @@
     <string name="server_check_settings">Sjekk innstillingene på serveren.</string>
     <string name="server_test_mail">Test-e-post</string>
     <string name="server_mail_to">Til</string>
-    <string name="server_mail_arrived">Den er kommet frem. Sjekk innboksen din</string>
+    <string name="server_mail_arrived">Sendt. Sjekk innboksen din</string>
     <string name="server_mail_failed">Det gikk ikke. Sjekk SMTP-innstillingene på serveren.</string>
     <string name="server_numbers">I tall</string>
     <string name="server_recipes">Oppskrifter</string>

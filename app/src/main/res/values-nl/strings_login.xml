@@ -5,7 +5,7 @@
     <string name="login_error_address">%1$s (%2$s)</string>
     <string name="login_address_title">Waar staat\nje Mealie?</string>
     <string name="login_address_text">Vul het adres in waarmee je Mealie in de browser opent, of plak je uitnodiging.</string>
-    <string name="login_address_hint">mealie.voorbeeld.nl</string>
+    <string name="login_address_hint">mealie.example.com</string>
     <string name="login_welcome">Fijn dat\nje er bent</string>
     <string name="login_user">E-mailadres of gebruikersnaam</string>
     <string name="login_api_token">API-token</string>

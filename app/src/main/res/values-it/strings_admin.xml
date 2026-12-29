@@ -145,7 +145,7 @@
     <string name="server_check_settings">Controlla le impostazioni sul server.</string>
     <string name="server_test_mail">Email di prova</string>
     <string name="server_mail_to">A</string>
-    <string name="server_mail_arrived">È arrivata, guarda nella posta</string>
+    <string name="server_mail_arrived">Inviata, guarda nella posta</string>
     <string name="server_mail_failed">Non ha funzionato. Controlla le impostazioni SMTP sul server.</string>
     <string name="server_numbers">In cifre</string>
     <string name="server_recipes">Ricette</string>

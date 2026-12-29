@@ -138,7 +138,7 @@
     <string name="server_check_settings">Sunucudaki ayarları kontrol et.</string>
     <string name="server_test_mail">Deneme e-postası</string>
     <string name="server_mail_to">Kime</string>
-    <string name="server_mail_arrived">Ulaştı, gelen kutuna bak</string>
+    <string name="server_mail_arrived">Gönderildi, gelen kutuna bak</string>
     <string name="server_mail_failed">Olmadı. Sunucudaki SMTP ayarlarını kontrol et.</string>
     <string name="server_numbers">Sayılarla</string>
     <string name="server_recipes">Tarifler</string>

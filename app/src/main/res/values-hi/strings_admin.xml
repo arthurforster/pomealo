@@ -138,7 +138,7 @@
     <string name="server_check_settings">सर्वर की सेटिंग देखें।</string>
     <string name="server_test_mail">टेस्ट ईमेल</string>
     <string name="server_mail_to">किसे</string>
-    <string name="server_mail_arrived">ईमेल पहुंच गया, अपना इनबॉक्स देखें</string>
+    <string name="server_mail_arrived">ईमेल भेज दिया गया, अपना इनबॉक्स देखें</string>
     <string name="server_mail_failed">यह नहीं हो पाया। सर्वर पर SMTP सेटिंग देखें।</string>
     <string name="server_numbers">आंकड़ों में</string>
     <string name="server_recipes">रेसिपी</string>

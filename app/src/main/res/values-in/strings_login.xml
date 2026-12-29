@@ -5,7 +5,7 @@
     <string name="login_error_address">%1$s (%2$s)</string>
     <string name="login_address_title">Di mana\nMealie-mu?</string>
     <string name="login_address_text">Masukkan alamat yang kamu pakai untuk membuka Mealie di browser, atau tempel undanganmu.</string>
-    <string name="login_address_hint">mealie.contoh.com</string>
+    <string name="login_address_hint">mealie.example.com</string>
     <string name="login_welcome">Senang bertemu\ndenganmu</string>
     <string name="login_user">Email atau nama pengguna</string>
     <string name="login_api_token">Token API</string>

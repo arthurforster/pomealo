@@ -135,7 +135,7 @@
     <string name="server_check_settings">Periksa pengaturan di server.</string>
     <string name="server_test_mail">Email uji coba</string>
     <string name="server_mail_to">Kepada</string>
-    <string name="server_mail_arrived">Sudah sampai, cek kotak masukmu</string>
+    <string name="server_mail_arrived">Terkirim, cek kotak masukmu</string>
     <string name="server_mail_failed">Tidak berhasil. Periksa pengaturan SMTP di server.</string>
     <string name="server_numbers">Dalam angka</string>
     <string name="server_recipes">Resep</string>

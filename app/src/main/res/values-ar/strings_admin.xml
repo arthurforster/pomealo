@@ -150,7 +150,7 @@
     <string name="server_check_settings">راجع الإعدادات على الخادم.</string>
     <string name="server_test_mail">رسالة تجريبية</string>
     <string name="server_mail_to">إلى</string>
-    <string name="server_mail_arrived">وصلت، تفقّد بريدك الوارد</string>
+    <string name="server_mail_arrived">أُرسلت، تفقّد بريدك الوارد</string>
     <string name="server_mail_failed">لم ينجح ذلك. راجع إعدادات SMTP على الخادم.</string>
     <string name="server_numbers">بالأرقام</string>
     <string name="server_recipes">الوصفات</string>
