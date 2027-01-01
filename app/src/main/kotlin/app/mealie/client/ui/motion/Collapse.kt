@@ -1,13 +1,14 @@
 package app.mealie.client.ui.motion
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterExitState
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.MutableTransitionState
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleOut
-import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -17,10 +18,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.IntSize
 
 /**
- * Column in which removed items collapse on the spot and new ones open up their own space.
+ * Column in which removed items fold shut on the spot ([fold]) and new ones open up their own space.
  * [content] gets `true` while the item belongs to the list and `false` while it is disappearing.
  */
 @Composable
@@ -64,13 +66,14 @@ fun <T> CollapsingColumn(
                             spring(0.86f, 420f, IntSize(1, 1)),
                             Alignment.CenterVertically,
                         ) + fadeIn(Springs.fade()),
-                    exit =
-                        shrinkVertically(
-                            spring(1f, 420f, IntSize(1, 1)),
-                            Alignment.CenterVertically,
-                        ) + scaleOut(spring(1f, 420f), 0.55f) + fadeOut(spring(1f, 520f)),
+                    // The transition below keeps the item alive until it has folded shut.
+                    exit = ExitTransition.None,
                 ) {
-                    content(item, here)
+                    val open =
+                        transition.animateFloat({ spring(1f, 300f, 0.002f) }, label = "fold") {
+                            if (it == EnterExitState.PostExit) 0f else 1f
+                        }
+                    Box(Modifier.fold { open.value }) { content(item, here) }
                 }
                 if (!here && state.isIdle && !state.currentState)
                     LaunchedEffect(Unit) {

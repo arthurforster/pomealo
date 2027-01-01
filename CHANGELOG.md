@@ -2,6 +2,14 @@
 
 What changed in each version of Pomealo, newest first. Version numbers follow the pattern major.minor.patch: large rebuilds, new features, improvements.
 
+## Unreleased
+
+### Changed
+- Planner: a removed meal folds shut instead of shrinking into the distance
+
+### Fixed
+- Touching a recipe while it was closing could block the way back: the next recipe stayed hanging in front of an empty page when pulled down, and the back gesture did nothing
+
 ## 1.3.0 – 2026-12-29
 
 Gets Pomealo ready for Google Play.
