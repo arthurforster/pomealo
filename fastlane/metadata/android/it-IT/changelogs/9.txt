@@ -1,0 +1,2 @@
+• Le ricette si chiudono di nuovo correttamente trascinandole verso il basso o con il gesto Indietro.
+• I piatti rimossi dal piano ora si ripiegano.

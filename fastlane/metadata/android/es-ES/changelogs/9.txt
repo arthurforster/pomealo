@@ -1,0 +1,2 @@
+• Las recetas vuelven a cerrarse sin fallos al arrastrarlas hacia abajo o con el gesto de volver.
+• Las comidas que quitas del plan ahora se pliegan.

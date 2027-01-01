@@ -1,0 +1,2 @@
+• Les recettes se ferment à nouveau correctement en les tirant vers le bas ou avec le geste de retour.
+• Les plats retirés du menu se replient désormais.

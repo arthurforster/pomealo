@@ -2,7 +2,9 @@
 
 What changed in each version of Pomealo, newest first. Version numbers follow the pattern major.minor.patch: large rebuilds, new features, improvements.
 
-## Unreleased
+## 1.3.1 – 2027-01-01
+
+Recipes close reliably again.
 
 ### Changed
 - Planner: a removed meal folds shut instead of shrinking into the distance

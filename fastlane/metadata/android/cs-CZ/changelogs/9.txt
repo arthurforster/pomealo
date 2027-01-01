@@ -1,0 +1,2 @@
+• Recepty se zase spolehlivě zavírají stažením dolů i gestem zpět.
+• Jídla odebraná z jídelníčku se teď složí a zmizí.
