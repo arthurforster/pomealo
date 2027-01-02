@@ -16,8 +16,8 @@ android {
         applicationId = "app.pomealo"
         minSdk = 26
         targetSdk = 37
-        versionCode = 8
-        versionName = "1.3.0"
+        versionCode = 9
+        versionName = "1.3.1"
     }
 
     // Key and password only exist locally in signing/, never in the repository.

@@ -1,0 +1,2 @@
+• As receitas voltam a fechar corretamente ao puxar para baixo ou com o gesto de voltar.
+• As refeições removidas do plano agora se dobram e somem.

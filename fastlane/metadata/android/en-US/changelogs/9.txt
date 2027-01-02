@@ -1,0 +1,2 @@
+• Recipes close reliably again when you pull them down or swipe back.
+• Meals you remove from the planner now fold shut.

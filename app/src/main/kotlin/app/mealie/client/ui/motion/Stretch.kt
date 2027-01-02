@@ -28,6 +28,8 @@ import kotlinx.coroutines.coroutineScope
 class Stretch(
     private val extent: Float,
     private val atTop: () -> Boolean,
+    /** Whether the page is the one on top. On its way out, a finger no longer moves it. */
+    private val onTop: () -> Boolean,
     private val back: DirectNavigationEventInput,
 ) : NestedScrollConnection {
     var value by mutableFloatStateOf(0f)
@@ -46,11 +48,12 @@ class Stretch(
     private var closing = false
 
     override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
+        if (pull > 0f && !onTop()) return available
         if (source == NestedScrollSource.UserInput) {
             settle?.cancel()
             if (!dragging) {
                 dragging = true
-                armed = value == 0f && atTop()
+                armed = value == 0f && atTop() && onTop()
             }
         }
         val dy = available.y
@@ -96,6 +99,26 @@ class Stretch(
             back.backProgressed(
                 NavigationEvent(progress = 0.115f * sqrt((pull / extent).coerceIn(0f, 1f)))
             )
+    }
+
+    /**
+     * Ends a pull whose page goes away under the finger. A back gesture that never ends would block
+     * every later one in the whole app.
+     */
+    fun abandon() {
+        if (closing) back.backCancelled()
+        closing = false
+        dragging = false
+        armed = false
+    }
+
+    /** Brings a page back that was opened again while it was still closing. */
+    suspend fun restore() {
+        if (pull > 0f && !dragging)
+            spring(pull, 0f) { x, _ ->
+                pull = x
+                true
+            }
     }
 
     override suspend fun onPreFling(available: Velocity): Velocity {

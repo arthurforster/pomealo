@@ -166,14 +166,19 @@ internal fun rememberDishMotion(route: Route.Dish, hero: Dp, list: LazyListState
     // Pulling at the very top closes the recipe; momentum past the start zooms into the photo.
     val dispatcher = LocalNavigationEventDispatcherOwner.current?.navigationEventDispatcher
     val back = remember { DirectNavigationEventInput() }
-    DisposableEffect(dispatcher) {
-        dispatcher?.addInput(back)
-        onDispose { dispatcher?.removeInput(back) }
-    }
     val stretch =
         remember(heroPx) {
-            Stretch(heroPx, { !list.canScrollBackward }, back)
+            Stretch(heroPx, { !list.canScrollBackward }, { nav.top == route }, back)
         }
+    DisposableEffect(dispatcher, stretch) {
+        dispatcher?.addInput(back)
+        onDispose {
+            stretch.abandon()
+            dispatcher?.removeInput(back)
+        }
+    }
+    val onTop = nav.top == route
+    LaunchedEffect(onTop, stretch) { if (onTop) stretch.restore() else stretch.abandon() }
 
     // The text waits until the photo is on its way, then rises. Coming back from cook mode,
     // everything is already in place.

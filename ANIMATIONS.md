@@ -64,6 +64,7 @@ Translated to other environments:
 ### Dragging down closes the page · `motion/Stretch.kt`
 - If the finger starts at the very top, it pulls the page shut, and the back animation runs along to the same degree.
 - Closes from 24 % of the photo height or with a momentum above 1800 px/s, otherwise springs back.
+- Once the page is on its way out, it no longer reacts to the finger. A pull always ends: if the page disappears underneath it, the back animation is cancelled.
 - If the list only reaches the top with momentum, just the photo stretches. Never show an empty area.
 
 ### Windows · `components/Tray.kt`
@@ -89,7 +90,7 @@ Translated to other environments:
 
 ### Lists · `motion/Reveal.kt`, `motion/Collapse.kt`
 - First entrance: rises by 36 dp, from 94 to 100 %, each item 38 ms later, at most 14 items. Never repeated when scrolling back.
-- Removing: the item collapses on the spot (height to 0, size to 55 %, fading out), not to the side. The neighbours move up at the same time.
+- Removing from the planner: the row folds shut on the spot like a sheet of paper, with a crease across the middle (`motion/Fold.kt`, 1 / 300). It keeps its width, never shrinks into the distance and only fades out below 15 % of its height. The neighbours move up at the same time.
 - Swipe to delete: the row flies out in the direction of the swipe, then the gap closes. Every gesture always finishes, no row gets stuck.
 - Changes appear at once, the server is asked in the background.
 
